@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795910413;
-	b=ze58UmUAFb4UKXoCQSn1oGem/J/6RPDKkW1hcfH3aZPva6IOQfpPPUtC+gF1u+q2xOKl
-	 x+9Wwox4nPhAjTr1bklei/MIT/hj7GJtFltTfjfxoIgiu1vWEE8J6PDRBPxaL9dEjDagS
-	 YzWftB47xwA0G3QeXNFz/M7TxFJw8iCMNiCEBkrk/VJDOLS3Yt3LQtr8N0V2Y57CIR94L
-	 rIeFvfeKehyfFwfG53IY5s7+LZMyXmAiKHKStLMsudoareVNoZGh0IYJFftm3ra6VoLS9
-	 wsfsJOj+qow8jb2AVg2bHGkzOdYJhUJSrWQsEnjCkUTq2g607fSDeSt6XqvuPjfKWnQ==
+	t=1795910422;
+	b=Cv76GWbHBWS6m2Q9QKFWfjf0VFjf4Qk18Kg650P+1s4g78UbP1KH9vY3eIfQABNauDYl
+	 tLxsRkUZAn4FWo8HyUWtV19vfKU7tbCePCZTdquxcgromfbkH1oJ5tzB5204iUyselE+Z
+	 +y8AwtcBQx97dYAu+kUWfFmZwZxHfFb9B1PBYknzvW2rdGD4ZozUqdDRRpYtrzFVBTlKy
+	 ssqj/DIEQFkbMP6HDYPGI9LJjVzP2frU9C9RscKwRYMI/DtGBEmo7YGC5+TfW3znK+iox
+	 EnTO6Kel1aN2YBiKyLgnI82tx19QfT6cmOdJAJ/wWOypBNQ7Q0MCEltF3t0yvVarpkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795910413;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795910422;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=lKuvDTI6FKXAAEbVhrzFDmxnTT5Wc4CNv/2+sIEwHRc=;
-	b=vzpqLRDERUi+9dYfkwYf59IR/3XQIWY7QNwTBL5wQtmK9nuLecx5rSTfBTCnI5pwVFBY
-	 tEGbyMv7MhjOauUjL02Xv+UxVZZIeYyv8hqDdIpYkWr3F3MQK9wou3WcB5DvrtZIx6v6h
-	 Y6vE3glVFsCapHCrSpkP7GnWqpMrAW6G8/FNHjNlILVwOCQ4atk28cpS+57JrF2AU89nz
-	 B1ZDLGIFFDMTBXhsZO+ifdPQRp65Xy2XT6VwKQLdeYoY+ujY6bGNuD31gzWUCT8oVCOf7
-	 WCE4w/WUJfuDdI9HyQEtIy3md3XDotZRPicztNGYiom1A9jEMYbeh3aZsDa9l7bEeMg==
+	bh=tou2D+5G6NTgQ9PhwQ46DvH70btBxt6Yn8L25Mw8BDk=;
+	b=U3xp088f6MZCGvVx14UwofD5mqcA/ffg3gF9otml+ByqnEVleKT2PUdOcw5pPXWchm35
+	 lJkGlnCoN0EcatiA4QzxXyrASKA8fQAIQZpwpyDla1AqDM4NRDqZ1SXyQ0OyBO8UEdnMJ
+	 egVGImx3s0XNFblQHHlO2GGGOOuLJNsBRiFy2DlSXNKEGk6yqy28f7SK58weBJDioakCl
+	 nkEmfLGoNt/fzzVv9J3lMMo5T0P7RDOwChIm+84GUqHakLZwlf7ZoXeGlP3JPO3dtTYeR
+	 BACCpQSLnHIR5MRRzz4GWQglfi17XuADEAID6jfh+/PKvvwjXPLJ7mx2VfrW0QfFaYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gR5C9pZx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CNndi+3T;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id F064160A2639;
-	Sun, 29 Nov 2026 00:00:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 91361606A69C;
+	Sun, 29 Nov 2026 00:00:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gR5C9pZx
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 6E9111F00A22;
-	Sun, 29 Nov 2026 00:00:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CNndi+3T
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 541241F00A22;
+	Sun, 29 Nov 2026 00:00:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795910412;
-	bh=lKuvDTI6FKXAAEbVhrzFDmxnTT5Wc4CNv/2+sIEwHRc=;
+	s=k20260515; t=1795910422;
+	bh=tou2D+5G6NTgQ9PhwQ46DvH70btBxt6Yn8L25Mw8BDk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gR5C9pZxZkAaB4hm5oyXo1Kd8Lx63+873DnFNOd9IlJWfe5SNqi6zfQH5QDrQKHdS
-	 b+Of/va+xdQs+aT00ieYft0TuCsVg18To/yCQp/XRtffFeyGgJ5+ycPy9MHdZHczve
-	 4NG4gqnNFfLaRuSTf6nTeO0ASkP8UR3vGKERbbKu5KIVa6YjFsvCYpXqdLN+ZrCClP
-	 7Ld/Kf2wD6NUQW9UKhq6JX/TAx7UrUrIV/+p1Yl5i91aPpNvjwooi1+eTZguQQDSoz
-	 QyfUwx3J4blJrjo78hNXI0Mzw4zsv4QD3nulfth5fXndpgU7FKNyVrev/7cC1dCT17
-	 M/DsueczV2D6Q==
+	b=CNndi+3Tc6jltgwk7XK53WyBWf1bAFEwR0X6/aSJIcCoi8wcdVC+4hr2ThCACfNGo
+	 uvi777dkzOzz6EwHJD1I06pBQ05nagD5zO+vrz4esaewsCbvogzifOKk4nLaq/sL/c
+	 TZehxl7K9YC8zHwit5Iiryug+X+VaUPR6gRpXxFx6lEbBDoVqSntGbXVb8HaZBOgLu
+	 IqPim2xomtP/VLHtv1WDLSoREzxMKLzKWM57azTPsnVcJ5moNk0mZK50Hxo0DIjwaJ
+	 HjJGa2dFA125g+x4dJJzQ/714HSQP60VCabAY2ll4LIMRW8NZrmKLhhjqugXT0rN9r
+	 SYWaoU19Z6AVw==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -82,9 +82,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Shuah Khan <skhan@linuxfoundation.org>,
 	Stephen Smalley <stephen.smalley.work@gmail.com>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v8 27/29] docs: Document userland uAPI
-Date: Sun, 29 Nov 2026 01:58:06 +0200
-Message-ID: <20261128235808.2369970-28-jarkko@kernel.org>
+Subject: [RFC PATCH v8 29/29] MAINTAINERS: Add entry for USERLAND
+Date: Sun, 29 Nov 2026 01:58:08 +0200
+Message-ID: <20261128235808.2369970-30-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261128235808.2369970-1-jarkko@kernel.org>
 References: <20261128235808.2369970-1-jarkko@kernel.org>
@@ -99,134 +99,36 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Userspace orchestrators need a clear specification of what a userland
-is, its build and live state transitions, USERLAND_GET_NSFD,
-USERLAND_SHARE_NSFD, waitid(P_USERLAND), pidfd_send_signal(), mount-tree
-construction, user namespace ID mapping, credential rules, and process
-creation semantics.
-
-Add Documentation/userspace-api/userland.rst including the kernel-doc
-sections, type definitions, ioctl descriptions, and system call
-reference from include/linux/userland.h, include/uapi/linux/userland.h,
-include/uapi/linux/nsfs.h, kernel/userland.c, kernel/user_namespace.c,
-fs/fsopen.c, and fs/namespace.c, and register the userland ioctl magic
-in ioctl-number.rst.
+Record maintainership and mailing list routing for userlands across
+their uAPI headers, core implementation, documentation, and selftests.
 
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- Documentation/userspace-api/index.rst         |  1 +
- .../userspace-api/ioctl/ioctl-number.rst      |  1 +
- Documentation/userspace-api/userland.rst      | 77 +++++++++++++++++++
- 3 files changed, 79 insertions(+)
- create mode 100644 Documentation/userspace-api/userland.rst
+ MAINTAINERS | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/Documentation/userspace-api/index.rst b/Documentation/userspace-api/index.rst
-index a68b1bea57a8..ac665b8fea72 100644
---- a/Documentation/userspace-api/index.rst
-+++ b/Documentation/userspace-api/index.rst
-@@ -17,6 +17,7 @@ System calls
-    :maxdepth: 1
+diff --git a/MAINTAINERS b/MAINTAINERS
+index c72a281a8167..579beed3f488 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -29244,6 +29244,17 @@ F:	arch/um/
+ F:	arch/x86/um/
+ F:	fs/hostfs/
  
-    unshare
-+   userland
-    futex2
-    ebpf/index
-    ioctl/index
-diff --git a/Documentation/userspace-api/ioctl/ioctl-number.rst b/Documentation/userspace-api/ioctl/ioctl-number.rst
-index dbe462040999..4cf194e7b648 100644
---- a/Documentation/userspace-api/ioctl/ioctl-number.rst
-+++ b/Documentation/userspace-api/ioctl/ioctl-number.rst
-@@ -385,6 +385,7 @@ Code  Seq#    Include File                                             Comments
- 0xB8  01-02  uapi/misc/mrvl_cn10k_dpi.h                                Marvell CN10K DPI driver
- 0xB8  all    uapi/linux/mshv.h                                         Microsoft Hyper-V /dev/mshv driver
-                                                                        <mailto:linux-hyperv@vger.kernel.org>
-+0xB9  00-0F  uapi/linux/userland.h                                     userland uAPI
- 0xBA  00-0F  uapi/linux/liveupdate.h                                   Pasha Tatashin
-                                                                        <mailto:pasha.tatashin@soleen.com>
- 0xC0  00-0F  linux/usb/iowarrior.h
-diff --git a/Documentation/userspace-api/userland.rst b/Documentation/userspace-api/userland.rst
-new file mode 100644
-index 000000000000..e32ea3501472
---- /dev/null
-+++ b/Documentation/userspace-api/userland.rst
-@@ -0,0 +1,77 @@
-+.. SPDX-License-Identifier: GPL-2.0
++USERLAND
++M:	David Howells <dhowells@redhat.com>
++M:	Jarkko Sakkinen <jarkko@kernel.org>
++L:	linux-fsdevel@vger.kernel.org
++S:	Maintained
++F:	Documentation/userspace-api/userland.rst
++F:	include/linux/userland.h
++F:	include/uapi/linux/userland.h
++F:	kernel/userland.c
++F:	tools/testing/selftests/userland/
 +
-+=============
-+userland uAPI
-+=============
-+
-+Overview
-+========
-+
-+.. kernel-doc:: kernel/userland.c
-+   :doc: Overview
-+
-+Lifecycle
-+=========
-+
-+.. kernel-doc:: include/linux/userland.h
-+   :identifiers: userland_state
-+
-+Flags
-+=====
-+
-+.. kernel-doc:: include/uapi/linux/userland.h
-+   :identifiers: userland_flags
-+
-+Ioctls
-+======
-+
-+.. kernel-doc:: include/uapi/linux/userland.h
-+   :doc: USERLAND_GET_NSFD
-+
-+.. kernel-doc:: include/uapi/linux/userland.h
-+   :doc: USERLAND_SHARE_NSFD
-+
-+System calls
-+============
-+
-+.. kernel-doc:: kernel/userland.c
-+   :identifiers: sys_userland_open
-+
-+Process creation
-+================
-+
-+.. kernel-doc:: kernel/userland.c
-+   :doc: CLONE_INTO_USERLAND
-+
-+Process waiting
-+===============
-+
-+.. kernel-doc:: kernel/userland.c
-+   :doc: P_USERLAND
-+
-+Signal delivery
-+===============
-+
-+.. kernel-doc:: kernel/userland.c
-+   :doc: pidfd_send_signal
-+
-+Filesystem configuration
-+========================
-+
-+.. kernel-doc:: fs/fsopen.c
-+   :doc: FSCONFIG_SET_USERLAND
-+
-+Mount tree installation
-+=======================
-+
-+.. kernel-doc:: fs/namespace.c
-+   :doc: MOVE_MOUNT_T_MNTNS
-+
-+User namespace ID mapping
-+=========================
-+
-+.. kernel-doc:: include/uapi/linux/nsfs.h
-+   :identifiers: userns_idmap_extent userns_flags userns_idmap
-+
-+.. kernel-doc:: kernel/user_namespace.c
-+   :identifiers: sys_userns_set_idmap
+ USERSPACE COPYIN/COPYOUT (UIOVEC)
+ M:	Alexander Viro <viro@zeniv.linux.org.uk>
+ L:	linux-block@vger.kernel.org
 -- 
 2.47.3
 
