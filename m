@@ -1,74 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796054536;
-	b=kHbU7Mft00OFERU/3cZxNJ/6AEWkkYFyC4JZm0wmo3caLrMYj8DOkPVCUkFifyuPoYP1
-	 /VFkdA/1RXugyOFoDgID9hU6r99Xs/ea8bYRO/Wk9Pc6wj/RhIzEQxvWckyI/E2RjYq8N
-	 JEpSzDmQ/vr9mOw7rfT53Kz6XICTRSKZ21gysN4atfYmqY0nsmydC1yUlauZUl6igyaeS
-	 wJBNGqn7utd0w9gYDQoIlh/rUJisn/mH472fcioHsB2N8jawt65tm+tIK5QGZB9MnCUYH
-	 0/1Jm2F7JI7b30MOpS/Fgv7upkSgqCzN4oYlvK7ydz8IGFaIzryq0RkDKNoLSxiVapw==
+	t=1796054951;
+	b=Mw3lRCudrHrJhywWVLh32NtKNAa63r275xDp/y2zwZGpyW8C+OBTpDCkL/ThiYkCF1ZG
+	 7hT2KYIDK3Cfg9u7R3VmVynhLQ3E6pOiMaCbrRAXA80pDvExUVv7DvYPXnmQDuY4qeyqg
+	 ZsDFK6tykQsm9YNdV343FF3CA0pB9MsTXchgLV/EN4YVHHFIoLcSR/LW8cY0w7j/1v3Lj
+	 L5ij9KFANPrz8BmkV9OFdoxwSU1zjAB0rEuiDo0Le2rik8sj+QBLQR9oG9rHnJaAgg505
+	 aieUZerf1+kjGY94BCRQ3sTwIXfgtJXFpzxn4JQSf1jTayCKMYQQIxV2oV/5eTG7usQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796054536;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796054951;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=e6DVE/kl3ZO4rETH4bf9D1CwTexOPpZY5jEP3xbOXkw=;
-	b=ldOaEe26tLhginFcQHvu8Byn0ryqiL+NcwGY6ejl0ZA4moQna9uXaffVX2MOauk5Hjvw
-	 Bnyin2BZaZWRIEDI9j3FEgGqDazC+kl5T0K/qhHMc9LwGeChS3wzpsZalGZtEIL3Ic3Ie
-	 bekrNLDfTujjTczBO1MTBWxvXgsUG3kpugRchGEuqyEw1B0N1nL+l196ce72344r4AS9N
-	 kPaMMuUuPG3/urwYHAIwPOIuCJxNX8F50u2ViIP5zfzUhU5uGjfYHiZkdqKPMjp8C9Sj3
-	 2cA7WkknoQGjWP4C6Z+cAKvBiJgrKre3F9WQGWFmgvcEMzGI1qidXPC5hzfrO0jtYFg==
+	bh=ng7JKT+d7LhusyfuKZG7g7vIxpAUFYCcvWTENnG9jvA=;
+	b=SgtqOV/kKEP7O64Az+iFdPJLJu4O6Cw76cjHApoSuXt+RSwQGVjkesMBIDsLW87VQ+Kb
+	 oohIK2jYdscOaNmWXjQAuUt9xICxsPYrQ3vCMtCBfxxfjz/zSHBeQUiMe1WsW8SlhX7Xl
+	 cIgq4rCdb9Grs9SJLeRVrgRgUHObapcVTAxpAVQjw4TyeL6HKw4WNLMDj3fc5gjWjHCrT
+	 vV3U6/zB04zd1RJMUSlnofxym14TAN+srjl7HpT5+0leo+5B/BQvW3CnJ0XIVHwxH+5gk
+	 aN67gA0I6/ofdwdi1WnRMr32LNfJYlwzHJHOhcbnseJ8II2q8HktyTwHnCF9b68/ELw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--tarunsahu.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=oWUUO35D;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HF9qHeCX;
 	arc=none smtp.remote-ip=209.85.218.70
 Received: from mail-ej1-f70.google.com (mail-ej1-f70.google.com [209.85.218.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39856606A32C
-	for <linux-arch@vger.kernel.org>; Mon, 30 Nov 2026 16:02:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39856606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 512A2606A320
+	for <linux-arch@vger.kernel.org>; Mon, 30 Nov 2026 16:09:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 512A2606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--tarunsahu.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=oWUUO35D
-Received: by mail-ej1-f70.google.com with SMTP id a640c23a62f3a-c50549f6cf1so753039866b.3
-        for <linux-arch@vger.kernel.org>; Mon, 30 Nov 2026 08:02:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HF9qHeCX
+Received: by mail-ej1-f70.google.com with SMTP id a640c23a62f3a-c508bafaddfso816111866b.1
+        for <linux-arch@vger.kernel.org>; Mon, 30 Nov 2026 08:09:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796054534; x=1796659334; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796054948; x=1796659748; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=e6DVE/kl3ZO4rETH4bf9D1CwTexOPpZY5jEP3xbOXkw=;
-        b=oWUUO35DFiChJsD6HVHeleOkNsfQBvsm7/vzLzg+EjzcGbSCI1hpaTaxuJB08wg3SC
-         nUjJ1QJj8AL0WMYNCbrR0GQQyWbvK95dbU9+LZ9aUIYZaSAAcpbzybrI8rudfN6uKQGu
-         m67RFx4tc3p+YrVKMaiDgtoE0eEnSDEQnI17vihHYM3Q3iLwaf0xNHSeRouMgvla6W6H
-         rXofIW75qciHyRmkyVK7FG2rDVE+e7C+HWD4Mon6h2hNiHhwttzQEeaMT6meGzAY8y95
-         HXfeQn5VeJ/mq8M/OJrDas3encL6+KauVwUIYxowru0ITd5sxXGPYTQZjzEx/V4odc4W
-         1Drg==
+        bh=ng7JKT+d7LhusyfuKZG7g7vIxpAUFYCcvWTENnG9jvA=;
+        b=HF9qHeCXL2GiLm7IFKri7p47HSsWAeYafBpueK5THu9Yps3nMTL3YisMg7qj2wCkcU
+         kExyfsW+bfZbvjDC/49nOVkINHy9KQuqwCQlAxugqakbCl847DthpZmlxSC50wW2j+4r
+         bKb7+iOthXcHRLq37omP6ZQ0h2C04MIqQyzSyodOzowGV3WCQTKu8fqDleBDcjDN3QgE
+         tcOKWHSKm+bECEIToQrweb9z2gd52UpLrL6qDjpB3erMjHdrCjsMkEX1sPGPZ4jSw4Bs
+         FImXiy8/74364juKRc7uEB8sHuoKlMiLrsezo4rBLCBGHFysX+vUGV51PqxBR3TiZlnD
+         U1pg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796054534; x=1796659334;
+        d=1e100.net; s=20260707; t=1796054948; x=1796659748;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=e6DVE/kl3ZO4rETH4bf9D1CwTexOPpZY5jEP3xbOXkw=;
-        b=STmYmTjy+Lp4YQXhZp+RMeQhAgW1ZGkeHHyzQxP4XpfY5X0df63lLq3HISZp8Faimn
-         MrZ8ydJ5UBQ65LlC79orfQ8Bscrxx/eodS+/oOtLgs7Fgvf/Y1BS2vq+Ed1P/3p/N1nB
-         a6v30fge8NaGeh02zJgu7iSwXcvYA8bzXK1wv+ZpYmNCX5X25keof4LHddWoRmc7gehI
-         j7KdtSfrf/dRjp7MLzhBARCgirleh4A4UdwxaO6aYJyOOmenmlZ/Is664EUddzviY56A
-         SAecCzoAlwpj67wAzDxWiDDc0c6kgv9eDbh5bLA2HPVkOFNkXLNfdk2QJ6NWkgNT2ByE
-         6nMg==
-X-Forwarded-Encrypted: i=1; AL+hErErAdnLXR/muW9/ie2iL6usrObXQkVznowTKAh6Peul184i8/F+ajymvpAk/Qp1QrMgP1fTIyY46gXX@vger.kernel.org
-X-Gm-Message-State: APuU4Z8oL3MJ3BbIPX1Q71J/Gx1NZPk6kK25ae7EdNnB9Lxq7yYI/uhW
-	paXrL8UPRLMhfH0/bscD9ETuKAkECTKwG0QjjOpbbAb7R//6vM4VsTFtYgmoAcNMt86SG+hhRUk
-	QZbGxWzocERWrjZunZg==
-X-Received: from ejdf22.prod.google.com ([2002:a17:906:856:b0:c3f:75a:4837])
+        bh=ng7JKT+d7LhusyfuKZG7g7vIxpAUFYCcvWTENnG9jvA=;
+        b=jD0eRwexP3vRj9hzjZp4Rwpw32Q2cKsYwq6+GNTQtXP8bpTFcc839mc8k8YQXORkVn
+         uWS20oPzHQHybzVnW2HxZ5s5hjIKA9JTrCoyLnHsDL7hOXPIpnVcd9+ITUO5Z7pq58fD
+         PJ5iSdKrMxRL9q/f9bdCXCZY8qGHwwm9ea+S3JT0Z/gcWyuQ/fLUUEFl4yNEMMa3MRKP
+         pc5UGyQXufTJMphB2QsAfgWxyWEW+jbK3ZTyEb8l/hGYVPSy3/vHpS5LOHEmlnqETRwO
+         4EaQ4wwVxgYJq8ScfGfE5VVx9uvi0A4eQfOrUuFkt4MVvQVYtbJptVm8M2YHFi+QOaqg
+         YNMA==
+X-Forwarded-Encrypted: i=1; AL+hErEA8HIot3vmqKbrlv5yceyC8JEi2FLsUDAjpRTigGCKOEAcjkjvDw81Dh/sstID1cXfi1pwPlKEJC4m@vger.kernel.org
+X-Gm-Message-State: APuU4Z8Ogd9v76acjd95Ob6k4/9efWuNIzaSN0SM+euzG5wjMdUic81A
+	UTXrAQ7ozAEwkxwwH/pmL2O4b0vhFtVKPZvjzBWizTeGtiSbxxTwje10q6ZEQNUBDSKS/4u7Swn
+	7A3mzEYm77TO8DMteLg==
+X-Received: from ejzr19.prod.google.com ([2002:a17:906:c293:b0:c3f:8199:7182])
  (user=tarunsahu job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:907:c491:b0:c25:91bc:ff55 with SMTP id a640c23a62f3a-c513ab0c6b4mr2651944366b.23.1796054533462;
- Mon, 30 Nov 2026 08:02:13 -0800 (PST)
-Date: Mon, 30 Nov 2026 16:02:12 +0000
-In-Reply-To: <2vxzo6bbwlqv.fsf@kernel.org>
+ 2002:a17:906:17c9:b0:c46:7ec3:fde7 with SMTP id a640c23a62f3a-c513a8920damr2165728166b.31.1796054947137;
+ Mon, 30 Nov 2026 08:09:07 -0800 (PST)
+Date: Mon, 30 Nov 2026 16:09:06 +0000
+In-Reply-To: <2vxzh5h3wjv8.fsf@kernel.org>
 X-Mailing-List: linux-arch@vger.kernel.org
 List-Id: <linux-arch.vger.kernel.org>
 List-Post: <mailto:linux-arch@vger.kernel.org>
@@ -78,10 +78,10 @@ List-Unsubscribe: <mailto:linux-arch+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arch+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <20261110050202.529473-1-tarunsahu@google.com> <20261110050202.529473-6-tarunsahu@google.com>
- <2vxzo6bbwlqv.fsf@kernel.org>
-Message-ID: <9huzse0imhob.fsf@tarunix.c.googlers.com>
-Subject: Re: [PATCH v4 05/19] kho: Add feature header for fine-grained ABI compatibility
+References: <20261110050202.529473-1-tarunsahu@google.com> <20261110050202.529473-8-tarunsahu@google.com>
+ <2vxzh5h3wjv8.fsf@kernel.org>
+Message-ID: <9huzpkvmmhct.fsf@tarunix.c.googlers.com>
+Subject: Re: [PATCH v4 07/19] kho: vmalloc: Add the feature header
 From: tarunsahu@google.com
 To: Pratyush Yadav <pratyush@kernel.org>
 Cc: Pasha Tatashin <pasha.tatashin@soleen.com>, Mike Rapoport <rppt@kernel.org>, robin.murphy@arm.com, 
@@ -100,452 +100,128 @@ Content-Type: text/plain; charset="UTF-8"
 
 Pratyush Yadav <pratyush@kernel.org> writes:
 
-> Hi,
->
-> Other than the general discussion around how we should lay out the bits,
-> here's some quick code review.
->
 > On Tue, Nov 10 2026, Tarun Sahu wrote:
-> [...]
->> ---
->>  include/linux/kho/abi/feature.h | 372 ++++++++++++++++++++++++++++++++
->>  1 file changed, 372 insertions(+)
->>  create mode 100644 include/linux/kho/abi/feature.h
+>
+>> Register struct kho_vmalloc with the KHO serialization feature header
+>> mechanism to allow future additive fields or feature extensions without
+>> breaking live update ABI compatibility.
 >>
->> diff --git a/include/linux/kho/abi/feature.h b/include/linux/kho/abi/feature.h
->> new file mode 100644
->> index 000000000000..55ff1b9e9b73
->> --- /dev/null
->> +++ b/include/linux/kho/abi/feature.h
->> @@ -0,0 +1,372 @@
->> +/* SPDX-License-Identifier: GPL-2.0 */
+>> Add DECLARE_KHO_SER(kho_vmalloc, 16, 0, 0) to register the 16-byte
+>> structure with 0 required and 0 optional features. Update function
+>> prototypes in include/linux/kexec_handover.h to take
+>> DECLARE_KHO_SER_HDR(kho_vmalloc, *fhdr) parameters, documenting which
+>> registered structure the feature header belongs to while enforcing
+>> compile-time type verification.
+>>
+>> In kho_preserve_vmalloc(), initialize the feature header with
+>> kho_ser_init() and access the payload fields via kho_ser_payload().
+>> In kho_restore_vmalloc(), validate incoming required features with
+>> kho_ser_validate() and access payload fields via kho_ser_payload().
+>> In kho_unpreserve_vmalloc(), access payload fields via kho_ser_payload().
+>> The chunk page format and traversal remain unchanged.
+>>
+>> Update memfd_luo and test_kho to pass typed feature header pointers
+>> and use kho_ser_size() for allocation sizing.
+>>
+>> Signed-off-by: Tarun Sahu <tarunsahu@google.com>
+> [...]
+>> diff --git a/include/linux/kho/abi/memfd.h b/include/linux/kho/abi/memfd.h
+>> index 7b49dd6d7e2a..b0597c438973 100644
+>> --- a/include/linux/kho/abi/memfd.h
+>> +++ b/include/linux/kho/abi/memfd.h
+>> @@ -80,9 +80,9 @@ static_assert(!IS_ENABLED(CONFIG_64BIT) ||
+>>   * @seals:     The seals present on the memfd. The seals are uABI so it is safe
+>>   *             to directly use them in the ABI.
+>>   * @flags:     Flags for the file. Unused flag bits must be set to 0.
+>> - * @nr_folios: Number of folios in the folios array.
+>> - * @folios:    Pointer to KHO vmalloc descriptor for the array of
+>> - *             struct memfd_luo_folio_ser.
+>> + * @nr_folios:   Number of folios in the folios array.
+>> + * @folios_fhdr: Pointer to KHO vmalloc descriptor for the array of
+>> + *               struct memfd_luo_folio_ser.
+>>   */
+>>  struct memfd_luo_ser {
+>>  	u64 pos;
+>> @@ -90,7 +90,7 @@ struct memfd_luo_ser {
+>>  	u32 seals;
+>>  	u32 flags;
+>>  	u64 nr_folios;
+>> -	DECLARE_KHOSER_PTR(folios, struct kho_vmalloc *);
+>> +	DECLARE_KHOSER_PTR(folios_fhdr, DECLARE_KHO_SER_HDR(kho_vmalloc, *));
+>
+> This doesn't _only_ point to the feature header. It points to the
+> vmalloc buffer of of folios, conceptually. So it should be called
+> "folios". Reading folios_fhdr everywhere is super confusing and hard to
+> read. Users of KHO vmalloc should be pointing to the KHO malloc
+> serialization structure, not to its headers or so on.
+>
+> The feature header is an implementation detail of kho_vmalloc (same for
+> others). It should not be visible to its callers.
+
+
+Sounds good to me.
+>
+>>  };
+>>  
+>>  static_assert(sizeof(struct memfd_luo_ser) == 40);
+>> diff --git a/kernel/liveupdate/kexec_handover.c b/kernel/liveupdate/kexec_handover.c
+>> index 641a3b4c88fb..6e428df717cc 100644
+>> --- a/kernel/liveupdate/kexec_handover.c
+>> +++ b/kernel/liveupdate/kexec_handover.c
+>> @@ -1378,20 +1378,20 @@ static void kho_vmalloc_unpreserve_chunk(struct kho_vmalloc_chunk *chunk,
+>>  /**
+>>   * kho_preserve_vmalloc - preserve memory allocated with vmalloc() across kexec
+>>   * @ptr: pointer to the area in vmalloc address space
+>> - * @preservation: placeholder for preservation metadata
+>> + * @fhdr:         placeholder for preservation metadata
+>>   *
+>>   * Instructs KHO to preserve the area in vmalloc address space at @ptr. The
+>>   * physical pages mapped at @ptr will be preserved and on successful return
+>> - * @preservation will hold the physical address of a structure that describes
+>> - * the preservation.
+>> + * @fhdr will hold the preservation metadata.
+>>   *
+>>   * NOTE: The memory allocated with vmalloc_node() variants cannot be reliably
+>>   * restored on the same node
+>>   *
+>>   * Return: 0 on success, error code on failure
+>>   */
+>> -int kho_preserve_vmalloc(void *ptr, struct kho_vmalloc *preservation)
+>> +int kho_preserve_vmalloc(void *ptr, DECLARE_KHO_SER_HDR(kho_vmalloc, *fhdr))
+>>  {
+>> +	struct kho_vmalloc *vmalloc_ser;
+>>  	struct kho_vmalloc_chunk *chunk;
+>>  	struct vm_struct *vm = find_vm_area(ptr);
+>>  	unsigned int order, flags, nr_contig_pages;
+>> @@ -1404,13 +1404,18 @@ int kho_preserve_vmalloc(void *ptr, struct kho_vmalloc *preservation)
+>>  	if (vm->flags & ~KHO_VMALLOC_SUPPORTED_FLAGS)
+>>  		return -EOPNOTSUPP;
+>>  
+>> +	kho_ser_init(fhdr, kho_vmalloc);
 >> +
->> +/**
->> + * DOC: KHO Serialization Feature Header ABI
->> + *
->> + * Generic feature header for serialized binary data structures preserved
->> + * across kexec via KHO or Live Update Orchestrator (LUO).
->> + *
->> + * Serialized structures start with an 8-byte base header (struct kho_ser_hdr)
->> + * containing the total structure size (size, including header, flags, and
->> + * payload) in bytes, the number of required features (nr_required), and the
->> + * number of optional features (nr_optional). Following the header is a
->> + * flexible array of 64-bit flags entries (flags[]) containing one bit per
->> + * feature.
->> + *
->> + * Feature bits:
->> + *   - Required feature N is at bit N of flags[].
->> + *   - Optional feature N is at bit (nr_required + N) of flags[].
->> + *   - The number of __u64 entries in flags[] is
->> + *     DIV_ROUND_UP(nr_required + nr_optional, 64).
->> + *   - When nr_required == 0 and nr_optional == 0, flags[] has zero entries
->> + *     and the header is exactly 8 bytes.
->> + *
->> + * A set bit indicates that the feature is present in the payload.
->> + *
->> + * Deserialization truth table:
->> + *
->> + *   Source bit       Target            Action
->> + *   ----------       ------            ------
->> + *   Not set          -                 Accept: feature absent
->> + *   Optional set     unknown or known  Accept: ignore or use the data
->> + *   Required set     known             Accept: use the feature data
->> + *   Required set     unknown           Reject: -EOPNOTSUPP
->> + *
->> + * Validation trusts the incoming header: only set required feature bits at or
->> + * beyond the target's known required feature count are rejected (-EOPNOTSUPP).
->> + * Optional feature bits are never validated.
->
-> I don't understand what this paragraph is supposed to mean.
->
->> + *
->> + * Defining features:
->> + *
->> + * A serialized structure defines its features using enums and registers with
->> + * DECLARE_KHO_SER()::
->> + *
->> + *   enum foo_ser_required {
->> + *           FOO_SER_REQ_BAR,
->> + *           __FOO_SER_NR_REQUIRED,
->> + *   };
->> + *
->> + *   enum foo_ser_optional {
->> + *           FOO_SER_OPT_BAZ,
->> + *           __FOO_SER_NR_OPTIONAL,
->> + *   };
->> + *
->> + *   struct foo_ser {
->> + *           __u64 base;     // base fields, always present
->> + *           __u64 bar;      // FOO_SER_REQ_BAR
->> + *           __u64 baz;      // FOO_SER_OPT_BAZ
->> + *   };
->> + *
->> + *   DECLARE_KHO_SER(foo_ser, 24,
->> + *                   __FOO_SER_NR_REQUIRED, __FOO_SER_NR_OPTIONAL);
->> + *
->> + *   // Serialize
->> + *   kho_ser_init(fhdr, foo_ser);
->> + *   ser = kho_ser_payload(fhdr, foo_ser);
->> + *   ser->bar = ...;
->> + *   kho_ser_set_required(fhdr, FOO_SER_REQ_BAR);
->> + *   ser->baz = ...;
->> + *   kho_ser_set_optional(fhdr, FOO_SER_OPT_BAZ);
->> + *
->> + *   // Restore
->> + *   err = kho_ser_validate(fhdr, foo_ser);
->> + *   ser = kho_ser_payload(fhdr, foo_ser);
->> + *   if (kho_ser_has_required(fhdr, FOO_SER_REQ_BAR))
->> + *           use ser->bar;
->> + *   if (kho_ser_has_optional(fhdr, FOO_SER_OPT_BAZ))
->> + *           use ser->baz;
->> + *
->> + * Rules:
->> + *   - Required and optional features each have their own enum, numbered
->> + *     independently from 0.
->> + *   - New features are only appended at the end of their enum, never
->> + *     reordered or reused.
->> + *   - The last entry of each enum (e.g. __FOO_SER_NR_REQUIRED) is the
->> + *     feature count passed to DECLARE_KHO_SER and stays last.
->
-> Why are these rules? They read more like design patterns to me. Is there
-> a reason for only using enums, and only using them in this form?
->
->> + *   - The fields of a new feature are appended at the end of the payload.
->> + *   - A reader accesses the fields of a feature only when its bit is set in
->> + *     the incoming header (kho_ser_has_required() or
->> + *     kho_ser_has_optional()), because an older source kernel does not
->> + *     serialize them.
->
-> Nit: newer source kernel might also not serialize them. No point in
-> saying that. It is enough to say that the field should not be used.
-
-Right, Will update it. Thanks
-
->
->> + *   - Use required for data the target must understand to restore
->> + *     correctly, and optional for data it can safely ignore.
->> + *   - Variable length data that follows the payload, such as an array of
->> + *     entries, starts at fhdr->size, the size recorded by the source kernel,
->> + *     so it stays correct when a later feature appends fields to the
->> + *     payload.
->
-> I don't understand this line.
-
-This is for the fields in the serialized structure like kho_vmalloc in
-memfd_luo_ser which also has feature header, So its length is variable.
-Hence it should be added as a pointer and should be allocated in the
-same area just after the parent ser structure which will be of
-fhdr->size size and this size is preserved across kexec which will be
-used during deserialization.
-
-
-
->
->> + *
->> + * Writing and reading:
->> + *
->> + * kho_ser_size(), kho_ser_init(), kho_ser_set_required() and
->> + * kho_ser_set_optional() (and the clear variants) use the values this
->> + * kernel registered with DECLARE_KHO_SER(), so they describe this
->> + * kernel's layout and are used when serializing.
->> + *
->> + * A reader of handed-over data uses only the incoming header:
->> + * kho_ser_validate(), kho_ser_hdr_size(), kho_ser_payload(),
->> + * kho_ser_has_required(), kho_ser_has_optional() and fhdr->size, so
->> + * it follows the layout of the kernel that wrote the data. On data
->> + * this kernel serialized, these give the same result.
->> + *
->> + * Use DECLARE_KHO_SER_HDR(name, *fhdr) (or const
->> + * DECLARE_KHO_SER_HDR(name, *fhdr)) to document which registered
->> + * structure a feature header pointer belongs to while verifying at
->> + * compile time that the structure is registered with DECLARE_KHO_SER().
->> + */
+>> +	vmalloc_ser = kho_ser_payload(fhdr, kho_vmalloc);
 >> +
->> +#ifndef _LINUX_KHO_ABI_FEATURE_H
->> +#define _LINUX_KHO_ABI_FEATURE_H
->> +
->> +#include <linux/build_bug.h>
->> +#include <linux/err.h>
->> +#include <linux/errno.h>
->> +#include <linux/math.h>
->> +#include <linux/string.h>
->> +#include <linux/types.h>
->> +
->> +/**
->> + * struct kho_ser_hdr - Header for serialized data structures in KHO.
->> + * @size:        Total size in bytes (header + flags + payload).
->> + * @nr_required: Number of required features known to the source kernel.
->> + * @nr_optional: Number of optional features known to the source kernel.
->> + * @flags:       Bitmask of present features (required, then optional).
->> + */
->> +struct kho_ser_hdr {
->> +	__u32 size;
->> +	__u16 nr_required;
->> +	__u16 nr_optional;
->> +	__aligned_u64 flags[];
->> +};
+>>  	flags = vmalloc_flags_to_kho(vm->flags);
+>>  	order = get_vm_area_page_order(vm);
+>> +	vmalloc_ser->order = order;
 >
-> Nit: why __u32 and so on? This isn't a uAPI header.
+> Nit: Why is this moving around? Seems like a stray change.
+>
+> Also, renaming preservation to vmalloc_ser adds a lot of noise to your
+> diff. Perhaps keep it as-is for now?
 
-Yes, Received the same feedback by Pasha. I will update it. Thanks
+I tried to make it clear that each structure is serialized individually.
+like every *_ser comes with a hdr.
 
->
->> +
->> +static_assert(sizeof(struct kho_ser_hdr) == 8);
->> +static_assert(__alignof__(struct kho_ser_hdr) == 8);
->> +
->> +#define KHO_SER_NR_FLAGS(nr_required, nr_optional) \
->> +	DIV_ROUND_UP((__u32)(nr_required) + (__u32)(nr_optional), 64)
->
-> That's not number of flags, that the number of bits in the bitmap.
-> Reading KHO_SER_NR_FLAGS() would make me think this is just nr_required
-> + nr_optional.
-
-I could think three name
-
-KHO_SER_FLAGS_SIZE
-KHO_SER_FLAGS_LEN
-KHO_SER_FLAGS_WORDS
-
-which one is more clearer?
-
->
->> +
->> +/**
->> + * kho_ser_hdr_size - Calculate header size in bytes including flags.
->> + * @fhdr: Pointer to the serialization header.
->> + *
->> + * Return: Size of the header and flags array in bytes.
->> + */
->> +static inline size_t kho_ser_hdr_size(const struct kho_ser_hdr *fhdr)
->> +{
->> +	return sizeof(*fhdr) + sizeof(__u64) *
->> +		KHO_SER_NR_FLAGS(fhdr->nr_required, fhdr->nr_optional);
->> +}
->> +
->> +/**
->> + * kho_ser_set_required - Mark a required feature present in the payload.
->> + * @fhdr:  Pointer to the serialization header.
->> + * @feat: Required feature index to set.
->> + */
->> +static inline void kho_ser_set_required(struct kho_ser_hdr *fhdr, unsigned int feat)
->> +{
->> +	if (feat < fhdr->nr_required)
->> +		fhdr->flags[feat / 64] |= 1ULL << (feat % 64);
->
-> fhdr->flags[BIT_ULL_WORD(bit)] |= BIT_ULL_MASK(bit);
->
-> Is way more readable.
->
-> Also,
->
-> using the below avoids repeating this incantation multiple times.
->
-> static inline void __kho_ser_set_bit(struct kho_ser_hdr *fhdr, unsigned int bit)
-> {
-> 	fhdr->flags[BIT_ULL_WORD(bit)] |= BIT_ULL_MASK(bit);
-> }
->
-> static inline bool __kho_ser_test_bit(const struct kho_ser_hdr *fhdr, unsigned int bit)
-> {
-> 	return fhdr->flags[BIT_ULL_WORD(bit)] & BIT_ULL_MASK(bit);
-> }
->
-
-Yes it is more clean, Will update it thanks.
-
->> +}
->> +
->> +/**
->> + * kho_ser_clear_required - Clear a required feature in the payload.
->> + * @fhdr:  Pointer to the serialization header.
->> + * @feat: Required feature index to clear.
->> + */
->> +static inline void kho_ser_clear_required(struct kho_ser_hdr *fhdr, unsigned int feat)
->> +{
->> +	if (feat < fhdr->nr_required)
->> +		fhdr->flags[feat / 64] &= ~(1ULL << (feat % 64));
->> +}
->> +
->> +/**
->> + * kho_ser_set_optional - Mark an optional feature present in the payload.
->> + * @fhdr:  Pointer to the serialization header.
->> + * @feat: Optional feature index to set.
->> + */
->> +static inline void kho_ser_set_optional(struct kho_ser_hdr *fhdr, unsigned int feat)
->> +{
->> +	if (feat < fhdr->nr_optional) {
->> +		unsigned int bit = (unsigned int)fhdr->nr_required + feat;
->> +
->> +		fhdr->flags[bit / 64] |= 1ULL << (bit % 64);
->> +	}
->> +}
->> +
->> +/**
->> + * kho_ser_clear_optional - Clear an optional feature in the payload.
->> + * @fhdr:  Pointer to the serialization header.
->> + * @feat: Optional feature index to clear.
->> + */
->> +static inline void kho_ser_clear_optional(struct kho_ser_hdr *fhdr, unsigned int feat)
->> +{
->> +	if (feat < fhdr->nr_optional) {
->> +		unsigned int bit = (unsigned int)fhdr->nr_required + feat;
->> +
->> +		fhdr->flags[bit / 64] &= ~(1ULL << (bit % 64));
->> +	}
->> +}
->> +
->> +/**
->> + * kho_ser_has_required - Check if a required feature is present in the payload.
->> + * @fhdr:  Pointer to the serialization header.
->> + * @feat: Required feature index to check.
->> + *
->> + * Return: True if the feature is present, false otherwise or if the index
->> + *         exceeds the header's known required feature count.
->> + */
->> +static inline bool kho_ser_has_required(const struct kho_ser_hdr *fhdr,
->> +					unsigned int feat)
->> +{
->> +	if (feat >= fhdr->nr_required)
->> +		return false;
->> +	return !!(fhdr->flags[feat / 64] & (1ULL << (feat % 64)));
->> +}
->> +
->> +/**
->> + * kho_ser_has_optional - Check if an optional feature is present in the payload.
->> + * @fhdr:  Pointer to the serialization header.
->> + * @feat: Optional feature index to check.
->> + *
->> + * Return: True if the feature is present, false otherwise or if the index
->> + *         exceeds the header's known optional feature count.
->> + */
->> +static inline bool kho_ser_has_optional(const struct kho_ser_hdr *fhdr,
->> +					unsigned int feat)
->> +{
->> +	unsigned int bit;
->> +
->> +	if (feat >= fhdr->nr_optional)
->> +		return false;
->> +	bit = (unsigned int)fhdr->nr_required + feat;
->> +	return !!(fhdr->flags[bit / 64] & (1ULL << (bit % 64)));
->> +}
->> +
->> +/**
->> + * __kho_ser_init - Initialize a serialization header and flags.
->> + * @fhdr:          Pointer to the memory for the serialization header.
->> + * @payload_size: Size of the payload structure in bytes.
->> + * @nr_required:  Number of required features known by the caller.
->> + * @nr_optional:  Number of optional features known by the caller.
->> + */
->> +static inline void __kho_ser_init(struct kho_ser_hdr *fhdr, __u32 payload_size,
->> +				  __u16 nr_required, __u16 nr_optional)
->
-> I really dislike all the __u32, __u16 and so on. This isn't uAPI code,
-> so should use plain u32, u16 and so on.
-
-Agreed and will update it.
-
->
->> +{
->> +	__u32 nr_flags = KHO_SER_NR_FLAGS(nr_required, nr_optional);
->
-> flags_size or something like that. nr_flags reads like number of
-> _actual_ flags.
-
-Yes, as mentioned above, I could think of flags_size, flags_len or
-flags_words.
-
-which one looks more clear?
-
->
->> +
->> +	fhdr->size = sizeof(*fhdr) + sizeof(__u64) * nr_flags + payload_size;
->> +	fhdr->nr_required = nr_required;
->> +	fhdr->nr_optional = nr_optional;
->> +	memset(fhdr->flags, 0, sizeof(__u64) * nr_flags);
->> +}
->> +
->> +/**
->> + * __kho_ser_payload - Return pointer to the payload following the header.
->> + * @fhdr: Pointer to the serialization header.
->> + *
->> + * Return: Pointer to payload memory immediately after the flags array.
->> + */
->> +static inline void *__kho_ser_payload(const struct kho_ser_hdr *fhdr)
->> +{
->> +	return (void *)((const char *)fhdr + kho_ser_hdr_size(fhdr));
->
-> return (void *)fhdr + kho_ser_hdr_size();
->
-> does the same thing and is simpler.
-Yeah, Will update it.
-
->
->> +}
->> +
->> +/**
->> + * __kho_ser_validate - Validate an incoming header against target capabilities.
->> + * @fhdr:                Pointer to the serialization header.
->> + * @target_nr_required: Number of required features supported by the target.
->> + *
->> + * Checks that the source did not set any required feature bits that the target
->> + * kernel does not support (index >= @target_nr_required).
->> + *
->> + * Return: 0 if all required features are supported, or -EOPNOTSUPP on failure.
->> + */
->> +static inline int __kho_ser_validate(const struct kho_ser_hdr *fhdr,
->> +				     __u16 target_nr_required)
->> +{
->> +	unsigned int i;
->> +
->> +	for (i = target_nr_required; i < fhdr->nr_required; i++) {
->> +		if (fhdr->flags[i / 64] & (1ULL << (i % 64)))
->
-> Same here, this incantation should go away.
-
-Yes, Agreed above. Thanks
-
->
->> +			return -EOPNOTSUPP;
->> +	}
->> +
->> +	return 0;
->> +}
->> +
->> +/**
->> + * DECLARE_KHO_SER - Register a serialized payload structure with KHO.
->> + * @name:         Structure tag name (e.g. luo_ser).
->> + * @payload_size: Compile-time expected size of struct @name in bytes.
->> + * @nr_required:  Total number of defined required features.
->> + * @nr_optional:  Total number of defined optional features.
->> + *
->> + * Size and 8-byte alignment are asserted under CONFIG_64BIT: KHO and LUO are
->> + * 64-bit only, while !CONFIG_KEXEC_HANDOVER stubs pull ABI headers into
->> + * 32-bit builds where u64 has 4-byte or 2-byte alignment.
->> + */
->> +#define DECLARE_KHO_SER(name, payload_size, nr_required, nr_optional)	\
->> +	static_assert(!IS_ENABLED(CONFIG_64BIT) ||			\
->> +		      sizeof(struct name) == (payload_size),		\
->> +		      "struct " #name " size mismatch");		\
->> +	static_assert(!IS_ENABLED(CONFIG_64BIT) ||			\
->> +		      __alignof__(struct name) == 8,			\
->> +		      "struct " #name " must be 8-byte aligned");	\
->> +	extern struct kho_ser_hdr __kho_ser_hdr_##name;			\
->> +	enum {								\
->> +		__KHO_SER_SIZE_##name = (payload_size),			\
->> +		__KHO_SER_NR_REQUIRED_##name = (nr_required),		\
->> +		__KHO_SER_NR_OPTIONAL_##name = (nr_optional),		\
->> +	}
->
-> Yeah, I agree with Pasha and Chris. Plain types are much better.
->
-Yes, agreed. Will remove it and use a proper variable name with a
-comment instead.
-
-
-Thanks for reviewing it.
-~Tarun
-
+>>  
+>>  	chunk = new_vmalloc_chunk(NULL);
+>>  	if (!chunk)
+>>  		return -ENOMEM;
+>> -	KHOSER_STORE_PTR(preservation->first, chunk);
+>> +	KHOSER_STORE_PTR(vmalloc_ser->first, chunk);
+>>  
+>>  	nr_contig_pages = (1 << order);
+>>  	for (int i = 0; i < vm->nr_pages; i += nr_contig_pages) {
 > [...]
 >
 > -- 
