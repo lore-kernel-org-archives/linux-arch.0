@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796059236;
-	b=DWoti6Isa6KvFzADfyvRAc4FiYz6OPNuw74vqs0rvuCPEJwago9fa/nIAoGBpBSAAGVx
-	 DtXvHtZB6vsbsl/vJJNCInRiBrYcLrQpt1curGnsAwNisB6gT8qWK5D/1quINthmCODsj
-	 Ld5e3jRlm/yCRRY90kIAcsDfKoMT8D+rQDwLZm99chfed/aGvDWWhLn8M7pfZovVXT9SI
-	 yyGvxJ9An8pOjjjQ4qRYSpLM5xrWPt4tusqkcduLL1RHyXWaek63NuYDPeuE4NyofnK+N
-	 jv+URNujgEnnOO21lifitypNlHEemk+JR9dbb8j0j1lNuhuvVxBSxHtgzW6Vf7NKM9w==
+	t=1796059246;
+	b=qSkhSiKTBWqhG64MoJGoD56K8eMpSCeqACdBKJloAf9zalHo3KhW96w+a9zRUU56kBwc
+	 zB12k5q9C1ZPagy1CA5KfqrGkVI2Tp2BHVclC5KzuJX70IKRs0DrjpRJSoBHX3iAsjIQU
+	 WELXfT3d0OkrplQfGPrIw3PgHaFuBGEQT6o3q96b2bbFxHZ7otpMs0Ckb+1hNE5O6Zj4d
+	 mCOa3AnJWmb27dKJ8jth8BJ5PkJiMBuLA201tGL+hnznE5vcxxTt0xFXV3H2D4aTx8qaG
+	 aYIsfa1R1e/bDPCDbN2NxJw3FInSEOzx6rQ/PG7DNovRkM7sFE/RxVKO8cpyXvwo/rg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796059236;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796059246;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=HLNvHrR0Fpj6ftr47GYXDwUrEMv6CUTbezLhLSAnnFs=;
-	b=iDXg1OCgl4BpkdkUpwu2HTPBtK99mrNOHhp7osMB4yW8oAj7XPzcIosdvdbj8msPNxG0
-	 e0pFucumWBPb13gCaaM6JW5kCZtD3dRhdZkRrRHen1VsjSsjB4wtynzuQ+C9F6rJ7x7nl
-	 j5SwCuKZXK2Y+F4+OBk9z+FNWPIdwu9aUcpMJehSTCeRLLtrUdHNUHEYZvInaUmRueApR
-	 ep249cVvIM8lKUv/f4f5c69z9jyupubK6fxYMRS3G/Qki1wDpDdpkgry1nnZCIe4vTLXJ
-	 EpLqnOPpM7UmJvdi+PiolX7WbzEisHSGhh2RBZL4qFY85ZcCnp8d2Ld86RjShwv6weg==
+	bh=jLsMKeXy5f8m29maBRTPf/rXymBgI6fozfGJSdFHqI4=;
+	b=CTiZqZbOwosmzb1qcCI+3eiSW24ALAzQFKCNXM+assLB/ig+/iffhVl5tlV7uqN8ITRV
+	 3o31xZiTgbX9udPtuA6viPMEOI+VPuTb3cgc4pkQCeNANHlToXuPH7+yeMDDsKCAUyIYB
+	 a+Z6ICsfI18ELPs1WYT3SaHYOC38D6MX9Pw1wQpijj3LI/hoaKKXde02kT9Hf+R0+1j9a
+	 yEJV/HdNOIjs71kIcfPIUFzVTDpjGNNEX0i6oOlHWaXNj4vT9tVNZApbvniMIcTHVz0RX
+	 GdupRZ7n73oOHtzt/26J9a3Xm07NVcdFZRzNFvWeFr3VRi8SNt+3UUA170gPXQ8AZeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=bLeJOXP8;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=G6d8HFDB;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 458E3606A338;
-	Mon, 30 Nov 2026 17:20:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 458E3606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E124A606A327;
+	Mon, 30 Nov 2026 17:20:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E124A606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=bLeJOXP8
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=G6d8HFDB
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id E8DAD1655;
-	Mon, 30 Nov 2026 09:20:32 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 89554169C;
+	Mon, 30 Nov 2026 09:20:42 -0800 (PST)
 Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id CCE8F3F86F;
-	Mon, 30 Nov 2026 09:20:26 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id CFDFE3F86F;
+	Mon, 30 Nov 2026 09:20:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796059235; bh=QYmfwdLe215hLGuFdCj5safJ8gxdq3zlW1ht1LiurFo=;
+	t=1796059245; bh=h8uFJoFN4sPze3ooOsYh9QfWjCYGi3MCja1R4RKgRz8=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=bLeJOXP8BcySCffbcHL4UQfjG3jdSOJR7acDU0e3KQwTVQVSIEWSGbpv4+eCrq2jP
-	 BIQgHSbQGVPZLrlCbn2Rb+oZ+RFpS/CWD4PBWa+jl4jFSIXg8DhIYVDpkOlFwQjL1x
-	 pzA6OVwDBB6zax0Ai5mL3LIRisJO/xvRk1IulBdU=
+	b=G6d8HFDB3miA5Rk+eXu7QtPtvGgRQeiah9sRUlsmsk4p7NpcXvLtUcVaf4D6ozOon
+	 s2R88Skwu8G0Im4IOqLNZxj5DtCIujCl2K3RFTDOdLImxyqDBppmWCmr3fF/Dpgjm/
+	 3VTfeUVp0ToWAG+isAm5VVxNTotOJt9p98rBQAkI=
 From: Yeoreum Yun <yeoreum.yun@arm.com>
-Date: Mon, 30 Nov 2026 17:18:41 +0000
-Subject: [PATCH v3 08/20] loongarch: kvm: remove stack copy address of pXd
- in pXd_offset()
+Date: Mon, 30 Nov 2026 17:18:42 +0000
+Subject: [PATCH v3 09/20] riscv: kvm: remove stack copy address of pXd in
+ pXd_offset()
 X-Mailing-List: linux-arch@vger.kernel.org
 List-Id: <linux-arch.vger.kernel.org>
 List-Post: <mailto:linux-arch@vger.kernel.org>
@@ -58,7 +58,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-dummy_ptxp3-v3-8-456081a8ed0e@arm.com>
+Message-Id: <20261130-dummy_ptxp3-v3-9-456081a8ed0e@arm.com>
 References: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
 In-Reply-To: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
 To: Russell King <linux@armlinux.org.uk>, 
@@ -91,41 +91,41 @@ Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
  kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org, 
  linux-openrisc@vger.kernel.org, Yeoreum Yun <yeoreum.yun@arm.com>
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2052; i=yeoreum.yun@arm.com;
- h=from:subject:message-id; bh=QYmfwdLe215hLGuFdCj5safJ8gxdq3zlW1ht1LiurFo=;
- b=owEB7QES/pANAwAKAW3Vw9FaxTEzAcsmYgBrDa/5c3KPaaRwn+2xd1+5YpMjbWpGtBz4PlZ14
- 9WZybvRJJ6JAbMEAAEKAB0WIQQtg+CS3QUzuFh1pJ1t1cPRWsUxMwUCaw2v+QAKCRBt1cPRWsUx
- M+sHC/oCjmxeFGn6FqLQDQvGjSrZbeaeHhC06aHDX62jAQk+7NxrlrMSw1DCNFoD1KDTCg/0Z/o
- 3nKwu2OS6XQrYVHoXQP71EWjjmucdmAMtQdiddG/D9D9QEnnHFDB124lu910z6PPneVg/TCTfpv
- 2ry0xF1gKTZ52yNFh7Qwi0pGUDOmJHAWXnB6QAqF3JZcHy3wHKpofyAsAQvovsOioCy+uoXsj52
- r5LcTHUcBPHONZSakkpgRc15QiOWyKnZwwByyenlK59PYI/H9iguGrPTIKat30hFia4i48z/dWm
- 41wJp3gBXyRA7D7x4lof1Q55vJVnBrqOHeOc7kJQkzfEvjpAwyURyQzajnuv5sQjWWWYmoNmpLR
- ZGhod2MABytvhAQgaDy2ZS0/ZKSGufuv73hiydYwxldI9+JuIC817h7X/Wif1N607r5/M/9lrdQ
- oKgH/NYev6Sn3cXo2Ypz9MkygfBkUVN9vitgs6iPk2m9dpeMHpuqTnqPPQRwslE3fTD5U=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2080; i=yeoreum.yun@arm.com;
+ h=from:subject:message-id; bh=h8uFJoFN4sPze3ooOsYh9QfWjCYGi3MCja1R4RKgRz8=;
+ b=owEB7QES/pANAwAKAW3Vw9FaxTEzAcsmYgBrDa/5/gszXNCoM9KU5123VLymKvCw4Ybm5mLew
+ 5jdDoUzLy+JAbMEAAEKAB0WIQQtg+CS3QUzuFh1pJ1t1cPRWsUxMwUCaw2v+QAKCRBt1cPRWsUx
+ My4QC/442RwZnIj2CcIoucJeNd6WW1YYDxgHBCvCg0Id2q9zSSyqNcXxYLRe4RKIQxJz9p6loDy
+ Y1luLlFAODFOe/KdqDoUflO5/q+AurFvCOsXiTt3pWFkrApDzJ/2wKJTEXqSRWwepy3slOCTkWF
+ UMzezwkJ5fzJNzsVsLcn1pqLk5ALpcp5oohw5oX6KUeYQIJVMv1uiHiWQs+NPFYSLT8CckZux9p
+ hhxJlbEMvxQ/YXLgwIOWj0T3hTZxmsYZ+yVKvnKSGik3QCaISDw5lidbSmfhRPRWNF91NU+wMok
+ KXb+bQ1CmknHvNd6hAwi5Kj9tPVVSI5o6TOzthCk8bttToxtJMxu6AMJxsZDpICNOm4T/2zRel9
+ Qa/Ji35usD+kskzncKeumNbg7Zs7zkEgPhFZ8nQkDPz3F9k3S4Vzpl3EPqSW5WNgUk8zjTFpXYO
+ Xtj48FQ44b4SFYl2QcohmDaIjfoMs/HApgXsZ0tbE2f0VT3WVrkVuqbY3RALXXTexD+is=
 X-Developer-Key: i=yeoreum.yun@arm.com; a=openpgp;
  fpr=2D83E092DD0533B85875A49D6DD5C3D15AC53133
 
 The behaviour of pXdp_get() will change with generic compile-time folded
-page tables. To prepare for that,  rework host_pfn_mapping_level() to avoid
+page tables. To prepare for that, rework get_hva_mapping_size() to avoid
 use of a stack copy of a pXd and pass it as argument to pXd_offset() so that
 the folded entries value is ignored.
 
-Replace direct uses of stack-based pXd values with pXd_offset_lockless().
-And there should be no functional change.
+Replace direct uses of stack-based pXd values with pXd_offset_lockless()
+and there should be no functional change.
 
 Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Yeoreum Yun <yeoreum.yun@arm.com>
 ---
- arch/loongarch/kvm/mmu.c | 20 ++++++++++++--------
+ arch/riscv/kvm/mmu.c | 20 ++++++++++++--------
  1 file changed, 12 insertions(+), 8 deletions(-)
 
-diff --git a/arch/loongarch/kvm/mmu.c b/arch/loongarch/kvm/mmu.c
-index 64fddd9f0ada1..ab0a06b73e8d3 100644
---- a/arch/loongarch/kvm/mmu.c
-+++ b/arch/loongarch/kvm/mmu.c
-@@ -679,10 +679,10 @@ static int host_pfn_mapping_level(struct kvm *kvm, gfn_t gfn,
- 	int level = 0;
- 	unsigned long hva;
+diff --git a/arch/riscv/kvm/mmu.c b/arch/riscv/kvm/mmu.c
+index 738d9ee1eac9d..5d5225f006ee5 100644
+--- a/arch/riscv/kvm/mmu.c
++++ b/arch/riscv/kvm/mmu.c
+@@ -450,10 +450,10 @@ static int get_hva_mapping_size(struct kvm *kvm,
+ {
+ 	int size = PAGE_SIZE;
  	unsigned long flags;
 -	pgd_t pgd;
 -	p4d_t p4d;
@@ -137,8 +137,8 @@ index 64fddd9f0ada1..ab0a06b73e8d3 100644
 +	pmd_t *pmdp, pmd;
  
  	/*
- 	 * Note, using the already-retrieved memslot and __gfn_to_hva_memslot()
-@@ -708,19 +708,23 @@ static int host_pfn_mapping_level(struct kvm *kvm, gfn_t gfn,
+ 	 * Disable IRQs to prevent concurrent tear down of host page tables,
+@@ -469,15 +469,18 @@ static int get_hva_mapping_size(struct kvm *kvm,
  	 * value) and then p*d_offset() walks into the target huge page instead
  	 * of the old page table (sees the new value).
  	 */
@@ -159,6 +159,10 @@ index 64fddd9f0ada1..ab0a06b73e8d3 100644
 +	pud = pudp_get(pudp);
  	if (pud_none(pud) || !pud_present(pud))
  		goto out;
+ 
+@@ -486,7 +489,8 @@ static int get_hva_mapping_size(struct kvm *kvm,
+ 		goto out;
+ 	}
  
 -	pmd = pmdp_get(pmd_offset(&pud, hva));
 +	pmdp = pmd_offset_lockless(pudp, pud, hva);
