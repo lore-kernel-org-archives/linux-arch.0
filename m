@@ -1,85 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796022094;
-	b=k3ZHVSPuUKlzM6ED1OWF6+gS/aNrhYGhxwlOLCPxJN8MQxa5XK7rpdWvUinCEo9C5WVF
-	 Ry0jiGBEnkbcFJSBiuECYn/NYRt5weNw2YcTKWQ3YuT2p1BTrcVlgTC1wYqTzTTbBfUI3
-	 TMK2vtlxftfPCXrLsgtHVnYm0HpdxFtx3goLuCGpuXzXqPZ8/6O81bpNUfnA24wT4XMHF
-	 zhz15OtufZTDLlGhJbSHwVndP6RPS/BGnuvPJC8dCnHSmoYY0s2Gl0dEC6whdJqFDEikw
-	 u7LZiM6w2vzLkgLv+4EuJ8qXS7jFcL2FrXiOhUvjKD2sqTOewCl8yQLt2pb4BO2axOA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796022094;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ARUbyOW6oDdqHU2Am5c0RFGp7MqPYOgntEFcH1qv1Yw=;
-	b=E0chqKawBftDWdY5VboJNu15wuVlef0bcvcqfrxmcvKMeTP2lJxYSTv5I5JriNvPbS+H
-	 d3IRSMHRzzjW6BOrlfe8I3iRYwqVXoO0z928G6zvYWO/g9tzqbbEr0ehHXZ6HAuyv/wTg
-	 BU3W1BIxEhyQ62Jc5FGpT/nV2n6PpvZk/F4P/7euIsZg3qeVq5+mHdHVKRf4dDymMo6O7
-	 pRzJtrqsOb5Po0wTIZLmju0rvehQVPpFwcrVWFdZCy+WW7l5KpjaLzR2p816nVjOxnpf8
-	 9vrGNg46HmVuf+25PzsUtW5uDvrFhNL+z2Uw/TFiKDZqalxiJhWwOd9/E5IepFBTGgQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XNhK8fkn;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796025251;
+	b=Q55Mid+FAmOSuKip4Thp4S69U2OMtQ8e9iRsDR8lzwBfd1xF7BKalIxdXGzOpi0R8gAn
+	 TVlpm4EWmwchXrsbHwINXgZIPNUp6QLGwT/LBV9P3l0++ouZcTt/eMG3p+Q+EgFo2xkKn
+	 4wHm9fZ6bMqDE3YuZLoiFfkkqbhP4gS+SDMBOdtkeACGrqn42jgRlf7gqhg4BCaSLgwE4
+	 NpO40FN8AnDwo4pLMfXfRdUm18sWfUhoI7dHq3j7x4exdTnGfBs3NHxxpauGz1gOV+4W4
+	 JE7iv09/F0xqYdA0MooFGsUGOeTJBZC3mq32s4pucfXFbW4vEbW2LQTRrvYonyuePZw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796025251;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:References:MIME-Version:In-Reply-To:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=eEPl5XB3JJsUWBw4XqAhaXYX5Y2zI9OlgcniC/5v3PY=;
+	b=Guws+zv9jvOX1/PbrTQszaeuKjLglj+DtHMCpx5yOWqn1uekeg5Mqqmd1U+aa1qWVZgH
+	 7CUkbsJ5XrAXx3rca17APZvWZXuJrDs6yNyRDKqUknKHhcPexcGo59LHsDYmGmygv6W9T
+	 XLllA1tiKT/UrBg/PpUzpl5PtEYRFfRMSYLBk/8f029+HvNwjyai0P+HqQR5A0R4t5cVO
+	 KiEsLNuxuRokRSXCBxxJET/m/utd1TZijDD73PikYPmPCayPk4lKVvncUwSnMAlKzWv/p
+	 f2yR0rL3xisDxvxvtzqTY73siZGUuF66GTd4VqjwnJXhUWBBSpx8A45iCkIEceyHBAg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=Hh9LJIL3;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.53
+Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 4CC49606A31C;
-	Mon, 30 Nov 2026 07:01:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 641C1606A320
+	for <linux-arch@vger.kernel.org>; Mon, 30 Nov 2026 07:54:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 641C1606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XNhK8fkn
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 04F4D1F00897;
-	Mon, 30 Nov 2026 07:01:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796022093;
-	bh=ARUbyOW6oDdqHU2Am5c0RFGp7MqPYOgntEFcH1qv1Yw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=XNhK8fknodkDoaWHtAWMGTItoqk+iQFMoqsmWDgo+W3ZvtiZRlxJOS7aSY/7qdynm
-	 RsEkDvyrPkkni4CK0wNz6Auat3YDshdAMx3R43cJXuB/St02BDpqnqy9QQhoWpr0l4
-	 XaLUwL5hhrJ6QaWObuQWTkbOHI9khxsqI/Q38nG67Atrfjbq63jENyaWWR0iv6D0X3
-	 iAD9DYlFnmg4rWhKg0BKNYvJYJQ4cuWbzwt50oAYw2Vntka/bfwQWaZ1mFB2vdPy+F
-	 qoslJXYaKj/1z7TGD0X8h3Y6iZAPmu8SXl7+1tpqpjEY5P3oEXmk9ATxJPDE24aEy4
-	 dDuUckzaaZWHg==
-Date: Mon, 30 Nov 2026 09:01:29 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
-	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-mm@kvack.org, linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Christian Brauner <brauner@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	Hugh Dickins <hughd@google.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jeff Layton <jlayton@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>, Kees Cook <kees@kernel.org>,
-	KP Singh <kpsingh@kernel.org>,
-	Lennart Poettering <lennart@poettering.net>,
-	Matt Bobrowski <matt@bobrowski.net>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Neal Gompa <neal@gompa.dev>, Oleg Nesterov <oleg@redhat.com>,
-	Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v8 28/29] selftests/userland: Add userland test suite
-Message-ID: <aw0fSTHHo9vMYyEH@kernel.org>
-References: <20261128235808.2369970-1-jarkko@kernel.org>
- <20261128235808.2369970-29-jarkko@kernel.org>
- <awzSm7-0rV-fR9bx@kernel.org>
- <awzh6QL5y30wmTHr@kernel.org>
- <aw0cgk4LT71qxZj1@kernel.org>
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=Hh9LJIL3
+Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c51a14bd405so644057366b.2
+        for <linux-arch@vger.kernel.org>; Sun, 29 Nov 2026 23:54:09 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796025248; cv=none;
+        d=google.com; s=arc-20260327;
+        b=hflJqK56lFz8gTu6RxqecAUg4/Qy791Ad12wRF/3BFSOqCSGnDGxKv8R0YK0kq9NgN
+         PGromhTPyTAyEUf+j1R/pNell/3gvbk8GqKt0a/V8tkgmhJBx9TVQCCtOrwRdvc137zy
+         DbiNkuwuhEQggQEUuGzco36l4tSRNxXWt9OOBRNp2OfxlX7Rstca2xiniIVYqoXa1OQn
+         Q69vZPOF8cQmMQldVTcmmjOMcEv2fOn1ueMPeUjSIViDvpGBj9wHa2YTbDGasjD8jPrV
+         58wrE5S9H9MiYfggxGNV1/QmJPDu5am5C7J+tP3pkVEA3vcn40RJcNFp6Y1FxwiXgDBp
+         nkjg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:in-reply-to:mime-version:references
+         :from:dkim-signature;
+        bh=eEPl5XB3JJsUWBw4XqAhaXYX5Y2zI9OlgcniC/5v3PY=;
+        fh=r4+v/PbdpSjZzqdkWPJ1QSekUzuhVmUG7/opNHSsXsY=;
+        b=PMG0JNBn992SUrP1y28cAG0vXSkV5lUfiyni5gNIAJjdHj/vxNDHvRsvY/WeQyWtG+
+         AIxXhI2vvrFlRkldJaVyhu1jY1ujg6Y8sR2sAZpiA04g9WLyC0g3Ewi+GkQBFR5vjetQ
+         m2egSYgF0RzLU3z6/obEHOdLv3GC9CpL5vLjAfhCnwzDmFXS0DBeJGD76WGuL15sQSj1
+         iCgS6Ef5/kvpJOrSO1ai9p3Nj/a00p/fz9E/qC2Jp0+dNV0UZunGklqHWx9MD6Weim+d
+         LQplglgX2bqzvtxHg2ex1+P2VHj0dWqBOrqFAI6zNorgglGtonm2j3VIjQ0d4NcYYYLe
+         6kLA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1796025248; x=1796630048; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:in-reply-to:mime-version
+         :references:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=eEPl5XB3JJsUWBw4XqAhaXYX5Y2zI9OlgcniC/5v3PY=;
+        b=Hh9LJIL3G1ZYtQXPttlTi8IX1/vTdnlZFKrlTxXq8klc0PgMSe73SHizDpqV0VUhUT
+         YjS1t6JN7eQYWUXL95VP89ZlfHnzq9H1gfdJ8eX2twiKWD2Xqd2xYqOs0VylpKFPkzwm
+         rcu//YJiV89G0ZS16Rt0WS25DQMcQtSVCo5safTIzUXo0f8UbJrJ8fjKFVmxuIbTysoL
+         ODD5yq5f97m3uuGgpkyY9yQy6HZUqKaIr7mYA1J72YEKmrU9lb7sRgsZ4mdJBk+5LQt9
+         h6CFMrPIZwRYevNDb32/Wwaic+esNcX8u+jSYl+nio9LUPKcWd8gB4TSw1gHx5b8v2dn
+         fR2Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796025248; x=1796630048;
+        h=content-type:cc:to:subject:message-id:date:in-reply-to:mime-version
+         :references:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=eEPl5XB3JJsUWBw4XqAhaXYX5Y2zI9OlgcniC/5v3PY=;
+        b=H9Fvlb5ChX+C9DMr6i6mCXFuuwABDYQWh0clBrKMfey1TnHgy85Sasjbjk7KkegxBb
+         F+UZOXPZMgLCvMRijKBZQft7uQNZtpqMRqHQJlhNAVO8a2jnwF7bOXQkJhfNAv48k3qp
+         WCXYeF6VDtIbn4ZZb4C+kx8DSuAXusuPINviQs9F+WIrlqxDwH+5+JgAXpsC4rJJtlR1
+         QkMPMDxsEzLuzVL+iBE8jqsfYSQz2cIPechvjL0pSr4sBXiFPUc1P7iipuSQtmJCMNJG
+         qh0C7BSPJ/1RJScVnQlJvJPiIF8CgyhF3lpWHiL5N45oXwWw/9MJmPE67HfZ6ceyZbTr
+         4XAg==
+X-Forwarded-Encrypted: i=1; AL+hErGucl84GMhfAb77LxSFC62CfksRNXtmbygzH+//+fbtEmXxsT3UALinydd6Rb+77MQmAoOqKh+tohhj@vger.kernel.org
+X-Gm-Message-State: APuU4Z9yx3UAr7qwOvONcNV9lbyPtVKcL5ryYOn/F91B6tAkYEVjT8xu
+	+hmPppfhWoK3frO6jgxT9NwFdaDsLvdQIG6L6SEvtPCV/VlQplkhw7V2BidC1eVMYOQ13jR6hrI
+	SfC7cFh7s1DAnPc+2PZSQRhrs71DCvP5eGpCGxX7o1g==
+X-Gm-Gg: AZFdTZerNJmcNcT2KpDYrt7H8MBJA/3Zt7HnPUNu0TJZvr96xz50Ri2Ua8RQhn4GSw6
+	NYMgR8T/zydSjNr2X2+Go3GXQj3N+kf3qoyMcthvpq/gcDZnkaaJ+YT1K1GNYpDW9di4nPLgEsv
+	mU7SX5ftV4pgdwJbvRkYa7fGdiRWDDr29IhUiI7Y1fCgoEujJrnkOxtILZ14gCkdv/LkaIf6Ox7
+	RlOfFWooWDSy8mModNH+fpKg4X5MD1fvEttTnoTCcQGiKwrAyuL12FwH4AKpQ4b/E1wT8veepgi
+	RIzGr6nseliLic/gnLgmKr76g6xvBQ/6AUH4egcfsYJbWn9rTo5mFUQM8c3BxzCaMkxxNJiYhke
+	J5kErFYo8PM0hPD4/ZIcKz5kd0XtK/AFT/w==
+X-Received: by 2002:a17:907:a805:b0:c52:1547:76ae with SMTP id
+ a640c23a62f3a-c521547775cmr56793866b.33.1796025248385; Sun, 29 Nov 2026
+ 23:54:08 -0800 (PST)
+Received: from 180860089026 named unknown by gmailapi.google.com with
+ HTTPREST; Mon, 30 Nov 2026 07:54:07 +0000
+From: adureghello@baylibre.com
+References: <20261123131101.639643-1-shingekinocore@gmail.com>
 X-Mailing-List: linux-arch@vger.kernel.org
 List-Id: <linux-arch.vger.kernel.org>
 List-Post: <mailto:linux-arch@vger.kernel.org>
@@ -89,124 +107,172 @@ List-Unsubscribe: <mailto:linux-arch+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arch+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <aw0cgk4LT71qxZj1@kernel.org>
+In-Reply-To: <20261123131101.639643-1-shingekinocore@gmail.com>
+Date: Mon, 30 Nov 2026 07:54:07 +0000
+X-Gm-Features: Aa3M54qRSobt0xopZZKDEdEYQgOnBb7LwRHB71SOhTS1FwALwrmM7_CMQutbmDY
+Message-ID: <CALSJ-wBL_LXxmEYouPNbvCyEuG5ShtaZX4LgOpPam8HiVV2XNA@mail.gmail.com>
+Subject: Re: [PATCH] m68k: coldfire: Use the builtin fls() and __fls() on
+ ISA_A+ and ISA_C
+To: Tzu-Ching Yang <shingekinocore@gmail.com>
+Cc: Greg Ungerer <gerg@linux-m68k.org>, Geert Uytterhoeven <geert@linux-m68k.org>, 
+	linux-m68k@lists.linux-m68k.org, 
+	Jean-Michel Hautbois <jeanmichel.hautbois@yoseli.org>, Yury Norov <yury.norov@gmail.com>, 
+	Rasmus Villemoes <linux@rasmusvillemoes.dk>, Arnd Bergmann <arnd@arndb.de>, linux-arch@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Mon, Nov 30, 2026 at 08:49:42AM +0200, Jarkko Sakkinen wrote:
-> On Mon, Nov 30, 2026 at 04:39:42AM +0200, Jarkko Sakkinen wrote:
-> > On Mon, Nov 30, 2026 at 03:34:23AM +0200, Jarkko Sakkinen wrote:
-> > > On Sun, Nov 29, 2026 at 01:58:07AM +0200, Jarkko Sakkinen wrote:
-> > > > Verify the userland_open() control object, namespace sharing,
-> > > > mount-namespace configuration, waitid(P_USERLAND), pidfd_send_signal(),
-> > > > and userns_set_idmap() uAPI and security invariants across privileged,
-> > > > unprivileged, SCM_RIGHTS delegation, and edge-case scenarios.
-> > > > 
-> > > > Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
-> > > 
-> > > 
-> > > At https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd-test.git/:
-> > > 
-> > > 	$ make
-> > > 	  make help                 Show this help
-> > > 	  make list                 List available defconfigs
-> > > 	  make download             Prime the download cache
-> > > 	  make sdk                  Build and cache SDK toolchains
-> > > 	  make configure            Force <BOARD> configuration
-> > > 	  make savedefconfig        Save minimal <BOARD> defconfig
-> > > 	  make linux-update-defconfig Save minimal <BOARD> kernel defconfig
-> > > 	  make build                Incrementally build <BOARD> (FORCE=1 to run again)
-> > > 	  make userland             Build <BOARD> with userland trees (FORCE=1 to run again)
-> > > 	  make ssh                  Open an SSH session to <BOARD>
-> > > 	  make burn                 Write existing image to DEVICE (does not build)
-> > > 	  make clean                Remove build artifacts
-> > > 	  make clean-sdk            Remove cached SDK toolchains
-> > > 	  make lint                 Run linters
-> > > 
-> > > "userland" target builds a a hybrid ISO containing a bootc/composefs
-> > > based OS build, and having Userland-patched Linux, SystemD, Bubblewrap
-> > > and Podman. My kernel testing suite has developed into  a Silverblue'ish
-> > > environment because I needed something like that for testing lockdown
-> > > hibernate patches.
-> > > 
-> > > Here's virsh hosted "tpmdd_amd64.iso" built with "make userland
-> > > BOARD=tpmdd_amd64" running the kselftest:
-> > > 
-> > > 	TAP version 13
-> > > 	1..1
-> > > 	kselftest: Running tests in userland
-> > > 	# timeout set to 45
-> > > 	# selftests: userland: test_smoke.sh
-> > > 	# TAP version 13
-> > > 	# 1..17
-> > > 	# ok 1 UserlandUapiTest.test_cell_broadcast_kill
-> > > 	# ok 2 UserlandUapiTest.test_cell_lifecycle_exec_and_hot_mount
-> > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-> > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-> > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-> > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-> > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-> > > 	# ok 4 UserlandUapiTest.test_concurrent_bootstrap
-> > > 	# ok 5 UserlandUapiTest.test_create_flags
-> > > 	# ok 6 UserlandUapiTest.test_get_nsfd
-> > > 	# # UserlandUapiTest.test_landlock_namespace_use: Landlock not enabled
-> > > 	# ok 7 UserlandUapiTest.test_landlock_namespace_use # SKIP
-> > > 	# ok 8 UserlandUapiTest.test_mount_and_fsconfig_validation
-> > > 	# ok 9 UserlandUapiTest.test_pivot_root_and_standalone_mntns_hot_mount
-> > > 	# ok 10 UserlandUapiTest.test_proc_submount_and_nested_namespaces
-> > > 	# ok 11 UserlandUapiTest.test_send_signal_and_kill_on_close
-> > > 	# ok 12 UserlandUapiTest.test_setns_owner_vs_foreign
-> > > 	# ok 13 UserlandUapiTest.test_share_nsfd
-> > > 	# ok 14 UserlandUapiTest.test_unprivileged_without_entering_userns
-> > > 	# ok 15 UserlandUapiTest.test_userns_set_idmap
-> > > 	# ok 16 UserlandUapiTest.test_userns_set_idmap_delegation
-> > > 	# ok 17 UserlandUapiTest.test_wait_poll_and_clone_dead
-> > > 	# # 1 skipped test(s) detected. Consider enabling relevant config options to improve coverage.
-> > > 	# # Totals: pass:16 fail:0 xfail:0 xpass:0 skip:1 error:0
-> > > 	ok 1 selftests: userland: test_smoke.sh
-> > > 	# Totals: pass:1 fail:0 xfail:0 xpass:0 skip:0 error:0
-> > > 
-> > > Yes, I should "CONFIG_LANDLOCK=y". It's the next thing on the list.
-> > > 
-> > > Generally I plan to make it model based stochastic test with seed
-> > > printed at start so that failures can be replayed.
-> > > 
-> > > I've used model based testing lately very successfully in my Landstrip
-> > > stateless parametric agent sandbox (compatible with Anthtropic's policy
-> > > format): https://github.com/landstrip/landstrip
-> > > 
-> > > It feels like right way to go so that the syscall interface can be
-> > > actually stressed.
-> > 
-> > It's also "crypto-ready" architecture. I.e. given that entities are
-> > inspired by confidential computing workloads, there's a clean staging
-> > phase, and that provides integration points for having cryptograhic
-> > measurement, if that is ever wanted. Obviously, that would be still
-> > non-trivial problem but architecture is doing best effort on helping
-> > to resolve it.
-> 
-> This could be useful actually in lockdown-hibernate. It could have
-> more zeroing host OS state mode as long as boostrap can decrypt
-> the container after powering up back from S4.
-> 
-> Unconsidered idea, and partly off-topic but had to write this down
-> as lockdown-hibernate is active review process.
-> 
-> I.e., possibly in addition to PCR 5 trampoline, it should have
-> "container mode".
+Hi Tzu-Ching,
 
-In container-S4-wakeup the same trampoline would be used but I'm
-thinking could you only sign a critical portion of the RAM and
-forget rest and wake up rest of the state from a container.
+it works on mcf54415/stanmrk2 board.
 
-Might be a bad idea but highlights how important it would be for a
-container abstraction to be relatively opaque object so that other
-things like authentication and power management have also room for
-consideration.
+Tested-by: Angelo Dureghello <adureghello@baylibre.com>
 
-I think where the design is going wrong all the time is to consider this
-as Linux namespaces feature while container is actually more like "soft
-arch" and the feature that I've been doing can be imagined as "soft
-kexec".
+With your patch
+Loading Environment from SPIFlash... SF: Detected is25lp128 with page
+size 256 Bytes, erase size 4 KiB, total 16 MiB
+OK
+In:    uart@fc060000
+Out:   uart@fc060000
+Err:   uart@fc060000
+Hit any key to stop autoboot: 0
+3117512 bytes read in 528 ms (5.6 MiB/s)
+789901 bytes read in 140 ms (5.4 MiB/s)
+## Booting kernel from Legacy Image at 42000000 ...
+   Image Name:   mainline kernel
+   Created:      2026-11-30   7:36:30 UTC
+   Image Type:   M68K Linux Kernel Image (uncompressed)
+   Data Size:    3117448 Bytes = 3 MiB
+   Load Address: 40001000
+   Entry Point:  40001000
+   Verifying Checksum ... OK
 
-Br, Jarkko
+
+Without the patch
+Loading Environment from SPIFlash... SF: Detected is25lp128 with page
+size 256 Bytes, erase size 4 KiB, total 16 MiB
+OK
+In:    uart@fc060000
+Out:   uart@fc060000
+Err:   uart@fc060000
+Hit any key to stop autoboot: 0
+3125704 bytes read in 530 ms (5.6 MiB/s)
+789901 bytes read in 140 ms (5.4 MiB/s)
+## Booting kernel from Legacy Image at 42000000 ...
+   Image Name:   mainline kernel
+   Created:      2026-11-30   7:38:38 UTC
+   Image Type:   M68K Linux Kernel Image (uncompressed)
+   Data Size:    3125640 Bytes = 3 MiB
+   Load Address: 40001000
+   Entry Point:  40001000
+   Verifying Checksum ... OK
+
+@Greg:
+
+i am currently working on:
+- dma global pool on mcf54415 + MMU, right now seems working,
+- edma and dspi changes to be tested depending on global pool.
+
+Working all over your last readX/writeX changes (including your edma
+and dspi changes).
+So got some patches ready, but still have the dspi tx timeout issue
+to solve.
+
+Regards,
+angelo
+
+On Mon, Nov 23, 2026 at 09:11:01PM +0800, Tzu-Ching Yang wrote:
+> Let fls() and __fls() use the ff1 instruction on ColdFire ISA_A+ and
+> ISA_C cores instead of the generic binary search in C, as __ffs() and
+> ffs() already do. GCC emits ff1 for __builtin_clz() on exactly the cores
+> for which it defines __mcfisaaplus__ or __mcfisac__, the macros that
+> already select the ff1 versions of __ffs() and ffs(), so no new
+> condition is needed. Commit a6260ef84103 ("m68knommu: add ffs and __ffs
+> plattform which support ISA A+ or ISA C") added the ff1 versions of
+> __ffs() and ffs() in 2008 and kept the generic fls(); the generic
+> __fls() followed in 2009.
+>
+> Use the asm-generic builtin versions of fls() and __fls() when
+> __mcfisaaplus__ or __mcfisac__ is defined, and keep the generic C
+> versions for ISA_A, ISA_B and 68000. The bitrev/ff1 asm of __ffs() and
+> ffs() stays, as this asm is shorter than the code GCC generates for
+> the builtin versions of __ffs() and ffs().
+>
+> With GCC 12 to 16, fls() shrinks from 28 instructions to 8 or 9 and
+> __fls() from 24 to 6. With GCC 8 to 16, the functions of each ISA_A+ or
+> ISA_C defconfig kernel shrink in total by at least 8676 and at most
+> 13266 bytes (scripts/bloat-o-meter -t), depending on the defconfig and
+> the compiler. In lib/find_bit.c, only _find_last_bit() changes, from 55
+> to 35 instructions for m5208evb with GCC 16.
+>
+> fls(0) still returns 0, and __fls() still returns unsigned int.
+> __fls(0), which is undefined, now returns ~0 instead of 0. For other
+> CPUs, the preprocessed source changes only in its line numbers.
+>
+> Suggested-by: Arnd Bergmann <arnd@arndb.de>
+> Link: https://lore.kernel.org/all/dbb44e92-0bc5-449d-9e43-1f93362aa6c3@app.fastmail.com/
+> Signed-off-by: Tzu-Ching Yang <shingekinocore@gmail.com>
+> ---
+> I have no ColdFire hardware. On QEMU mcf5208evb (ISA_A+), the ffs and
+> bitops KUnit tests pass before and after with GCC 8.3 to 16.2. In
+> find_bit_benchmark on that machine, with the bitmaps drawn from a fixed
+> seed so that the kernels before and after use the same bitmaps, and the
+> executed instructions counted by a TCG plugin, find_last_bit goes from
+> 52.3 to 38.3 instructions per iteration on the random bitmap with GCC
+> 16, and bitmap_find_next_zero_area_off, which calls find_last_bit(),
+> from 3302 to 2864; the tests of the other helpers do not change. The
+> ISA_C kernels were only built, as QEMU has no ISA_C machine.
+>
+> Under QEMU user mode, with the kernel's flags for -mcpu=5208, 532x and
+> 54455 and each GCC at -O2 and -Os, old and new fls(), __fls() and
+> fls64() agree on all 2^32 inputs (fls64() in either 32-bit half)
+> except the undefined __fls(0).
+>
+> The seven ISA_A+ and ISA_C defconfigs (m5208evb, m5235evb, m5275evb,
+> m5282evb, m5329evb, m54418evb and stmark2) were built with GCC 8.3 to
+> 16.2 before and after, with the same .config before and after. A W=1
+> build of these seven and of twenty other ColdFire and m68k defconfigs,
+> each with at least GCC 8.3, 12.5 and 16.2, has no new warning.
+>
+> The new out-of-line fls() for m5208evb with GCC 16.2:
+>
+> 	movel %sp@(4),%d0
+> 	tstl %d0
+> 	beqs 1f
+> 	movel %d0,%d1
+> 	ff1 %d1
+> 	moveq #32,%d0
+> 	subl %d1,%d0
+> 1:	rts
+>
+> Against v7.4-rc1; also applies to the m68knommu and m68k for-next
+> branches and to next-20261113.
+>
+>  arch/m68k/include/asm/bitops.h | 5 +++--
+>  1 file changed, 3 insertions(+), 2 deletions(-)
+>
+> diff --git a/arch/m68k/include/asm/bitops.h b/arch/m68k/include/asm/bitops.h
+> index e9639e48c6c3c..81923a9fa4494 100644
+> --- a/arch/m68k/include/asm/bitops.h
+> +++ b/arch/m68k/include/asm/bitops.h
+> @@ -506,13 +506,14 @@ static inline __attribute_const__ int ffs(int x)
+>  	return __ffs(x) + 1;
+>  }
+>
+> +#include <asm-generic/bitops/builtin-fls.h>
+> +#include <asm-generic/bitops/builtin-__fls.h>
+>  #else
+>  #include <asm-generic/bitops/ffs.h>
+>  #include <asm-generic/bitops/__ffs.h>
+> -#endif
+> -
+>  #include <asm-generic/bitops/fls.h>
+>  #include <asm-generic/bitops/__fls.h>
+> +#endif
+>
+>  #else
+>
+>
+> base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+> --
+> 2.34.1
+>
