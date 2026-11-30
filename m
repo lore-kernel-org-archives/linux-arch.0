@@ -1,97 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796037578;
-	b=h66H0m97rM4cUACT2CFT7cwf0r0LMezepFisIf3xvSprtIbd2nQwdbGjeALZV3rcMMHh
-	 Kes3VBz7A61DLsW63sdqXmZgk+mGR5wbw3+QvwU7dMqZeOfEoXBy/NSRHhq0mdkZ1sWVK
-	 Rr2T29Oi1+HIGf6cP5MZnheJpNn1n58ppCQ//DLhDfrV8tr5OXSGkRcduzq56l/jszQFO
-	 98HQSuBToUw0TbcDgTREAQy+i2rB1LbHNbhFY2QA5gydQzqzKWadpmOpWZBlWDQvaD91O
-	 tl54LjKpyDWLDiC9JG6CuI/r1/z9fSJy1fIBkJT77mshR7Zeo3Lo51pi3TGZUWGBTZQ==
+	t=1796040857;
+	b=oMV1smvLMSZvLLh40WUKsRUg5gyuBr4pm0zrG3dDcexpYjEnwNw1umW3CJAYThBR/ps5
+	 flJiKB8mHmCzugd5BDfEwJys88kdHPVumCD8Go0HpSu21NOYjrdjxjqIbVZh+Lcm47iPD
+	 RdbiCjfW9SPGbWoEoAzfue9KHN5CJP0wN6JcMZ8eQ7zDQLRATD8wbS6I3qaAsOKNoA+2a
+	 AYpnWQLFNqAmrtdt9u9+DcadqLFMxOmcPUzQFe+gk3wYbrY9qxwRByGbrca7Rgk0JZNzq
+	 SkMxsOaRXCal9sgOF0bSXg70T16I462ToJ6jPXOsj/iNVXm1hLw1YAsCPvIMJINJRTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796037578;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=p7Y1DyV/kqbUizIYGmYMaLKFuXDHQS8eT4F2KcCSr2Q=;
-	b=v/sNJ7C/mcncxWryCaf/e2GoSaGse4N7eIKgdUjkZGayejl7fBuCOrEeSYeyViR/FPsh
-	 sp/rX1xQXf3MWgKAgJaezjRx3yA5wUt3gRaIg8r5Gda/gk/4nB4YbEVdafCMa9dWbkMwP
-	 KAbRZBW7BB+K5yn/pEfrKCDPjSX414q/tZGWYDz9miq+i3waYzqWpv6wwdy+J1by92WlI
-	 9IE7gnTR8GPB/Q9txe68Z/DS1m5yEzqQRxnNsKuUSx6zc3KNbFO+0zyK9XFoAV+nu0AiG
-	 QcXov1nTEs9EXeo3273lBMIgZGIODfqaAKNqyOakhJzc1EGKtkO8ZaK2sytTUWNGNuw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796040857;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=mDvZeiqqOJYzrS51nc8sVlHDvZLifx7LRZp6gaQ/e9Q=;
+	b=QBeDsp+9nY2rmTp+5rGjpC2wpK+IoNwtvXV69yxcSNv0ORLr4Zagls2jJbEsMZea5lmE
+	 KqwMo68BWpwvCAJkGSwJcOgnIPDGIMC06+m/1fxLLD4ZNDNKyahWrBSP9Mtw5MgOIPIvh
+	 +FtZWjEaYcYzHqltrkObcFLJZMy0THmK2z63vGuQrvGvBHy3FdgUomqcmTkakfCrccSPX
+	 fcXVbHJlTQ+M+J5CvvgSEIBw0dcWAUYPQb1QkjsiCtOoeVdd1haHLS9bmnUSmHTQJ996L
+	 xnF3++ggD3JQ+WY3hcvS1zqrc0qVatA86iJKRpv4rxPF0dyOJH28DbV8515qgkgp8/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=VomwTzKO;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3D1FA606A335;
-	Mon, 30 Nov 2026 11:19:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D1FA606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rm8TrEIF;
+	arc=none smtp.remote-ip=209.85.210.182
+Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94273606A325
+	for <linux-arch@vger.kernel.org>; Mon, 30 Nov 2026 12:14:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94273606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=VomwTzKO
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id CA2711691;
-	Mon, 30 Nov 2026 03:19:32 -0800 (PST)
-Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 3766A3F86F;
-	Mon, 30 Nov 2026 03:19:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796037575; bh=FHz9TzexS7b1JesroGotDL2fwEiG/DgFhwJzUINF25o=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=VomwTzKOlLNr87M+zHTd2j8tR780i09lFu6fZDR9+QSiS3NiBwOSUyxZuZly4udBM
-	 iN2HnPVUFaRWZxFAEsi3THSIbwdx/nIF4PqM7vOeTdAdF8+AKQNGX6GsNOxkHd15Er
-	 hRW516ochssZeju7Ill66Da8jZ6J6IY9YjTZZJWY=
-Date: Mon, 30 Nov 2026 11:19:25 +0000
-From: Yeoreum Yun <yeoreum.yun@arm.com>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Yeoreum Yun <yeoreum.yun@arm.com>, Russell King <linux@armlinux.org.uk>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	WANG Xuerui <kernel@xen0n.name>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Barry Song <baohua@kernel.org>,
-	Axel Rasmussen <axelrasmussen@google.com>,
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Hocko <mhocko@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
-	Tianrui Zhao <zhaotianrui@loongson.cn>,
-	Bibo Mao <maobibo@loongson.cn>, Anup Patel <anup@brainfault.org>,
-	Atish Patra <atish.patra@linux.dev>, Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>, Jonas Bonn <jonas@southpole.se>,
-	Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
-	Stafford Horne <shorne@gmail.com>,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	loongarch@lists.linux.dev, linux-mips@vger.kernel.org,
-	linux-arch@vger.kernel.org, linux-mm@kvack.org, kvm@vger.kernel.org,
-	kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org,
-	linux-openrisc@vger.kernel.org
-Subject: Re: [PATCH RESEND v2 07/21] mm/pgtable: define
- (pgd|p4d|pud)_offset_lockless() for folded page tables
-Message-ID: <aw1bvZVSJ9qoXNdM@e129823.arm.com>
-References: <20261102-dummy_ptxp3-v2-0-78840b2ec73c@arm.com>
- <20261102-dummy_ptxp3-v2-7-78840b2ec73c@arm.com>
- <02ddd9ae-a391-4dea-8cee-a66118bbb0a8@kernel.org>
- <aw1AzFgKKoBU6X2u@e129823.arm.com>
- <f61256de-7b63-4de4-bfb7-19308753d4a4@kernel.org>
- <aw1Vnpe8pS_KqwxJ@e129823.arm.com>
- <5941e418-db7a-4dc8-b154-a7b33a2a0fc6@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rm8TrEIF
+Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8b4c8b51b58so6141236b3a.1
+        for <linux-arch@vger.kernel.org>; Mon, 30 Nov 2026 04:14:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796040856; x=1796645656; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=mDvZeiqqOJYzrS51nc8sVlHDvZLifx7LRZp6gaQ/e9Q=;
+        b=rm8TrEIF44/7WxIytEYWqbvfO9RNvnNL6VJ/zsQa1vq9ah7cGJZ1FA06mOxCCkL0EX
+         mLxntucE2VUpyoDzmklFOEv3Nrc2oeosf9INrpg6qWckdEkeetYFzjiDx5piC7mkWAqH
+         pFiDPc0FRkVliDT+M0LVtz3JDcNgSqvW8sTNTkXmJ6L4aA1bmGYoUpN2tNV61DzI4p53
+         cBg9Dg3M4ZWqfQ73c/W4b7+34cbUyfULGhVYiRnGnGh3QuKtYRK26LknC8UO7VMzpKHU
+         cCdhSVAH3DFLPyzkVFunPnx/S3UtbJdAfvFW53yBWJM8rWPDcF7EZ4M0sXzvbzzJk2ay
+         p8Sg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796040856; x=1796645656;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=mDvZeiqqOJYzrS51nc8sVlHDvZLifx7LRZp6gaQ/e9Q=;
+        b=E9KxoD3O+teo8NGU2rzYGFsi0RsvY1UmvIUp99IW/8n46mibEm51olOzffg3E6eglT
+         Df65wYKfLP6KpdUg0TY6tgNkKtRyfGuk4GHoS9/YUYMm/CwxmiZYWxa19XSYAhETpQ2U
+         /vkFtv2c4ajhYcxsUtr4r+DxJjWNGmtjlBK5EpYaq278juTzMn4lN+aPeYXdH3LSDwJa
+         cvowuBMRgHo4l7PKqd3eKZriaZxz7fiGiyosfosZRqE/TC3Hxu/HolxV5fDl0NjetGQi
+         DzWhAtkyrq5LRX70rISwiUMyI2i3bndNzGQb8oKoFmHen8Q59xeSqn1J/OWR3+P1G2/V
+         magQ==
+X-Forwarded-Encrypted: i=1; AL+hErE8bgDTCShjSpJPfijPMBXTT/CCsNxyK5C4ff8V3Y3f5xgcbnIumfbzBNPKmlFuX0mrAQddFWelSbpY@vger.kernel.org
+X-Gm-Message-State: APuU4Z+ZXOVBdYWBGPlQ979tRIV7UBhw0Sp+ERWtwMQIaX7rgU8lf3Xw
+	Efmjhwo8qcUtuDLrypUBt4VeHjrSS9Sw/uVTSVEyHxVkjbCFKdYdmgCE
+X-Gm-Gg: AZFdTZeKQkCyEXNjhtGsRVc3FCfddnRYElXJijbn03VZoLI0zL+M/+VgJ5+hIi/NxZ6
+	fCWIaUYDpaFifTZiDQeil4slBYH3NMEQSjwGOvlDZF2n2GihKBq4UN+WT3ihmRwpkMRABanPf6H
+	gJN4jrRaL7+7MEboBbfjI3PH2RSjx5GIRIHd5+in68Tr0Emuthwa/J6AuyCayjCE0mx1ZSEe1Ym
+	mbTWEvRCAE00tU6odLcxF++N3clCibgM4KmRD2uDFq6ELtV9CKUrY/510nM8bqSzBVK1yJ8wfoa
+	AL/tHORg0xHfq6B7Yis/6DZySPUidwmPHIiu/qZ6rpt9FxSDONQudkjPglSXoZfSxAA969LQL52
+	LP56VuNKVxok4U6bOSZSBQzE8OFR2DwS3kOmJTRwdUA9EMU7LYSh7+CTSn1aUkSnjXDCfk1u99K
+	eebxmlqNvYDXqVgj0n6ea3NEiL7A2qIwUQNd+oS50j0UcKsczqSFITKnu4m8eUjw9Vl3AI1qgUg
+	GXzUZk1K5+l76aCh87I9AbKTifKhulY5tqx3tVk+jHDyr+aKkBKX9b8mKAlFQJf2dehNWI5+VOt
+	4hRMoETY6+Uu7drL9AH2sn6mucbrQ7ikvA==
+X-Received: by 2002:aa7:8882:0:b0:89d:e6e2:b2a6 with SMTP id d2e1a72fcca58-8c87ce33acamr32962389b3a.45.1796040855975;
+        Mon, 30 Nov 2026 04:14:15 -0800 (PST)
+Received: from arm-a100.. ([140.112.28.118])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87344184fsm18062273b3a.35.2026.11.30.04.14.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 04:14:15 -0800 (PST)
+From: Tzu-Ching Yang <shingekinocore@gmail.com>
+To: Angelo Dureghello <adureghello@baylibre.com>
+Cc: Greg Ungerer <gerg@linux-m68k.org>,
+	Geert Uytterhoeven <geert@linux-m68k.org>,
+	linux-m68k@lists.linux-m68k.org,
+	Jean-Michel Hautbois <jeanmichel.hautbois@yoseli.org>,
+	Yury Norov <yury.norov@gmail.com>,
+	Rasmus Villemoes <linux@rasmusvillemoes.dk>,
+	Arnd Bergmann <arnd@arndb.de>,
+	linux-arch@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] m68k: coldfire: Use the builtin fls() and __fls() on ISA_A+ and ISA_C
+Date: Mon, 30 Nov 2026 20:13:59 +0800
+Message-Id: <20261130121359.3686507-1-shingekinocore@gmail.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <CALSJ-wBL_LXxmEYouPNbvCyEuG5ShtaZX4LgOpPam8HiVV2XNA@mail.gmail.com>
+References: <20261123131101.639643-1-shingekinocore@gmail.com> <CALSJ-wBL_LXxmEYouPNbvCyEuG5ShtaZX4LgOpPam8HiVV2XNA@mail.gmail.com>
 X-Mailing-List: linux-arch@vger.kernel.org
 List-Id: <linux-arch.vger.kernel.org>
 List-Post: <mailto:linux-arch@vger.kernel.org>
@@ -101,68 +104,16 @@ List-Unsubscribe: <mailto:linux-arch+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arch+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <5941e418-db7a-4dc8-b154-a7b33a2a0fc6@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-On Mon, Nov 30, 2026 at 12:07:17PM +0100, David Hildenbrand (Arm) wrote:
-> On 11/30/26 11:53, Yeoreum Yun wrote:
-> > On Mon, Nov 30, 2026 at 11:40:18AM +0100, David Hildenbrand (Arm) wrote:
-> >> On 11/30/26 10:24, Yeoreum Yun wrote:
-> >>> Hi David,
-> >>>
-> >>>
-> >>> Thanks. I'll add with
-> >>>
-> >>>   Fixes: d3f7b1bb2049 ("mm/gup: fix gup_fast with dynamic page table folding")
-> >>>
-> >>> where applied pXd_offset_lockless() with stack value in the generic implemenation.
-> >>
-> >> Is this something we want to CC stable and merge early?
-> > 
-> > Agree. But I'm testing build on the latest mm-unstable again.
-> 
-> Please send against mm-core/for-next :)
-> 
-> > After above. I'd like to send the v3 series with below commit message
-> > for this patch:
-> > 
-> >   mm/pgtable: define (pgd|p4d|pud)_offset_lockless() for folded page tables
-> > 
-> >   The default helpers fallback to pud_offset(), passing a pointer to the
-> >   stack value.
-> > 
-> >   Let's provide variants that do exactly what (pgd|p4d|pud)_offset() do,
-> >   but ignore the passed pgd_t/p4d_t/pud_t, consequently not working on a
-> >   pointer to the stack value like the default handlers would.
-> > 
-> >   With this patch, Drop the arm64 custom variant that did that. As it documents:
-> > 
-> >           Note: reusing the original pointer means that it may be
-> >           dereferenced the same (live) page-table entry multiple times.
-> >           This is safe because it is still only loaded once in the
-> >           context of each level and the CPU guarantees same-address
-> >           read-after-read ordering.
-> > 
-> >   Do not document this, as the double read will be removed in the next patch.
-> > 
-> >   Also, this patch fixes the pXd leaf recheck in fast GUP to read the live
-> >   entry rather than a stack copy, ensuring that concurrent mapping changes
-> >   are detected when the pXd level is folded.
-> > 
-> >   Fixes: Fixes: d3f7b1bb2049 ("mm/gup: fix gup_fast with dynamic page table folding")
-> >   Cc: <stable@vger.kernel.org>
-> >   Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-> > 
-> > Or, do you want to post this patch separately first?
-> 
-> Is it possible to move this fix to #1 in the series? then we can easily decide
-> what to do.
+On Mon, 30 Nov 2026, Angelo Dureghello wrote:
+> it works on mcf54415/stanmrk2 board.
+>
+> Tested-by: Angelo Dureghello <adureghello@baylibre.com>
 
-Okay. once checked based on mm-core/for-next, I'll post v3 with above.
+Hi Angelo,
 
-Thanks ;)
+Thank you for testing on ISA_C hardware.
 
--- 
-Sincerely,
-Yeoreum Yun
+Best regards,
+Tzu-Ching
