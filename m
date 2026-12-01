@@ -1,73 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.146
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796120667;
-	b=IWf4KY1B2vDvmYGXs56EnthdHvoebiX9RMANqn7WgMnlEIaKGiuOV4qvNNKxFYrlwEeS
-	 NnnWNVMvHJ2mF+adCzrmaCmALamS0KiBKTEqt9h2DF8uWXfdFMbnr+77LfedFblHXaJ1Q
-	 /60rRXEtRooMLWLOAoSTSfCWuPaVTIXKl2McknvVgZwf62aEU/eOi1dmQSGJFvMnaNqsd
-	 LArhdKNqkUx3bW8EVmo7dtrDBxTYom5r6oZTArTAkrIe3ImBiqddyPtODn+HIcn4l7FmO
-	 QTz23utl/uOkI1YUykYTgyFXVRIyourvNygmlUgL5ATMJ6ia6F3N2n8Ts+FsMmMD5qA==
+	t=1796120715;
+	b=DtN7yUJlJvHWthBmsGz7nIzZJhCPSIVhFAYIToBTnUd2UdTSSmA3ff+6apmCum64Kh0i
+	 85rEF7KjtsG7qHSN5PXsqy43qwI1WF7Lq6l5FpAERXQ+ZLr3YHdFRq7Nx4/wi4jQ5UAnD
+	 Yd5pyhs0+pyovc4jjAfZ6nlQ1PohcSQ+4Ptgs4kC/t01ET04nePnaOR71UC9c/MjSPv2u
+	 xjLNsvkI8s/hE2qYOA7Mv8HJY+EwbHpkTCgfTWM3NT8Ymys06CLjaCHlZ2BtHjlQMTRA0
+	 Sq2VWSGN7JE3nusCCMjhVuXXuzTr3bojS4Tz9+3rRIjWOVvrHy38iQMg6m6Q+GR3szw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796120667;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=oRr17aZFJDdvI/QjhV9DTkDxEi3REY6p+Rp/I9yV2aE=;
-	b=f6l25XTMnU/IKhBJSrxT6IU/2ws7qg3BzDlp/bVnF/SnOXTTXYELBeUFKRhxGYn+aEFo
-	 w3t3ti5ZKruHTIpV80dDsMgVEmlN4yNgak6VCQ7ryo4WuvWf5iwXrZCxVgnGnbhvcmKDo
-	 0oPFfufaCNpxlbIYmo134HrogCUy0vWGlWBkEG8eG1zZIxYRDfb8VM7e2U6XWizd7fTZb
-	 qtvIHshLXvBt7x1wX+S9xEh+wEWvMmwLP20bd1lHJZhvgpG3CUsSD8SofIUeomKPZBt/P
-	 g501zxY3mtGntVUIEyqegNV1tszlhwkzdvU5mSi7cJGonYi4jYXpBva4Zcjj+SmmqRA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796120715;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=aaibx5SNI4QtF1PpvC7o79RAcj5fVBtxVnwowIWDd5w=;
+	b=kayizDqn/bfgWrlGPldxr9TsrHgQ2VXkFrlqXwgm2wrUkv/U4ZfJUY4e9SsON2h55acy
+	 WDBEh+imgYZNQKWxJRs0GoR+I7DsttTW1GtIAdEFKMDp4gYakL159/7mMougfuokiwRs7
+	 huNoeALnynteWxNgp2Y4sbmLC+1wc4zDR2gKIflC099dyt/EXvnpWceneD2F7xsZWpsa7
+	 ssfpDLqRK6S60FJ9+lUr1bCd1Tm6PKptWsXn1xfSZsq7i7A5rsLnneCSad9e0kTUsmk2K
+	 C4lIDDLn9wlVZiRc/EKeEAS7R/22f1qS0nw/Y3OXHCqhq1fq+noXkVmyp126G4Mv4dw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=xiaopeng.com;
-	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=JLdFzHSx;
-	arc=none smtp.remote-ip=115.124.28.146
-Received: from out28-146.mail.aliyun.com (out28-146.mail.aliyun.com [115.124.28.146])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F33B6I04;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 723D0606A33C;
-	Tue,  1 Dec 2026 10:24:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 723D0606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAE9B606A32D;
+	Tue,  1 Dec 2026 10:25:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=JLdFzHSx
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xiaopeng.com; s=default;
-	t=1796120657; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=oRr17aZFJDdvI/QjhV9DTkDxEi3REY6p+Rp/I9yV2aE=;
-	b=JLdFzHSxDQ3/lIZIbyIlHPkHxDZq062AryKoLYP5W7d2pgFlafAtkICPoJKj8ZK3kakGoPj/4YiFnIfQNlF26rYCRqn6/oeNQuVssw6dMWvxitRYtaDpp7GFOWjAa8r5m7u6vwqgyVVEK/pPuEvHeDLeHum2qbY09XD0KrEnTWo=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.04593988|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.017189-0.00105674-0.981754;FP=3227547530761424334|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034254;MF=fangxy@xiaopeng.com;NM=1;PH=DS;RN=19;RT=19;SR=0;TI=SMTPD_---.kE4ydDa_1796120654;
-Received: from localhost.localdomain(mailfrom:fangxy@xiaopeng.com fp:SMTPD_---.kE4ydDa_1796120654 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Tue, 01 Dec 2026 18:24:15 +0800
-From: Fang Xieyan <fangxy@xiaopeng.com>
-To: Andy Lutomirski <luto@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Vincenzo Frascino <vincenzo.frascino@arm.com>,
-	x86@kernel.org
-Cc: Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Arnd Bergmann <arnd@arndb.de>,
-	=?UTF-8?q?Thomas=20Wei=C3=9Fschuh?= <linux@weissschuh.net>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	WANG Xuerui <kernel@xen0n.name>,
-	Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>,
-	Alexandre Ghiti <alex@ghiti.fr>,
-	linux-arch@vger.kernel.org,
-	linux-riscv@lists.infradead.org,
-	loongarch@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH 2/5] x86/vdso: Drop redundant kernel header includes
-Date: Tue,  1 Dec 2026 18:24:07 +0800
-Message-ID: <20261201102410.44071-3-fangxy@xiaopeng.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261201102410.44071-1-fangxy@xiaopeng.com>
-References: <20261201102410.44071-1-fangxy@xiaopeng.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F33B6I04
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2FBA01F008A0;
+	Tue,  1 Dec 2026 10:25:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796120715;
+	bh=aaibx5SNI4QtF1PpvC7o79RAcj5fVBtxVnwowIWDd5w=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=F33B6I04sPo+V6EGY9DY92wBvUF3ypJh7yS7onYr4QT5sIbHCrhXpAPrd13k7eXm2
+	 N2dwwAjl2PqKljgfXRKzPOTQ8iAZVBSiZfYrhtUevGslgwBDs5jA3zWP4jSAXg+3Z+
+	 PkMN8MaoY5JxX0j0qhpmBNDbgJM36Yxv70phmvHzY1cytLaME7A5WqwLzFaFe9SWpi
+	 7y9kpEOzqE2QjJKRnqVdAvFNiZCw0UbdhRez/PzkMLr29IGwKLYcCBHvp96eOcFYFD
+	 dz8joERcsK5cANQZPdM7XwzhWlu8AuM6XOD8pNNlRRO5YLqgywn1l6VDFhd6OZC36Q
+	 t8XmS9MFVLu6A==
+Message-ID: <c4cfeb12-d96c-4e91-b952-e6074d9163bc@kernel.org>
+Date: Tue, 1 Dec 2026 11:24:57 +0100
 X-Mailing-List: linux-arch@vger.kernel.org
 List-Id: <linux-arch.vger.kernel.org>
 List-Post: <mailto:linux-arch@vger.kernel.org>
@@ -77,124 +51,104 @@ List-Unsubscribe: <mailto:linux-arch+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arch+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 00/20] mm: change behavior of pXdp_get()/pXd_page() in
+ compile-time folded pgtable
+To: Yeoreum Yun <yeoreum.yun@arm.com>, Russell King <linux@armlinux.org.uk>,
+ Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>,
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
+ Arnd Bergmann <arnd@arndb.de>, Andrew Morton <akpm@linux-foundation.org>,
+ Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Barry Song <baohua@kernel.org>,
+ Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>,
+ Wei Xu <weixugc@google.com>, Johannes Weiner <hannes@cmpxchg.org>,
+ Michal Hocko <mhocko@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
+ Tianrui Zhao <zhaotianrui@loongson.cn>, Bibo Mao <maobibo@loongson.cn>,
+ Anup Patel <anup@brainfault.org>, Atish Patra <atish.patra@linux.dev>,
+ Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+ Dave Hansen <dave.hansen@linux.intel.com>, Andy Lutomirski
+ <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+ Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+ Borislav Petkov <bp@alien8.de>, x86@kernel.org,
+ "H. Peter Anvin" <hpa@zytor.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
+ Jonas Bonn <jonas@southpole.se>,
+ Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
+ Stafford Horne <shorne@gmail.com>
+Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ loongarch@lists.linux.dev, linux-mips@vger.kernel.org,
+ linux-arch@vger.kernel.org, linux-mm@kvack.org, kvm@vger.kernel.org,
+ kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org,
+ linux-openrisc@vger.kernel.org, stable@vger.kernel.org,
+ Sohil Mehta <sohil.mehta@intel.com>
+References: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Preparation for switching the sanctioned include/vdso headers over to a
-self-contained <vdso/types.h>.
+On 11/30/26 18:18, Yeoreum Yun wrote:
+> Using ptep_get() and its counterparts in common code is suboptimal on
+> kernel configurations with generic compile-time folded page tables.
+> By default, ptep_get() and its friends expands to READ_ONCE(),
+> forcing the compiler to emit a load even when the value is not used afterwards.
 
-The x86 vDSO sources include <linux/time.h>, <linux/kernel.h> and
-<linux/types.h> even though everything they need comes from the vdso
-headers they also include. Drop those redundant includes.
+I'll throw this into a topic branch today to get this into -next. I think there
+should currently not be any conflicts with stuff in -next.
 
-<linux/kernel.h> in vgetcpu.c was not purely redundant: the
-<asm/segment.h> it also includes uses X86_FEATURE_RDPID in
-vdso_read_cpunode() and relies on its includer to provide
-<asm/cpufeatures.h>, so replace it with that header there.
+Let me see ...
 
-Likewise drop the redundant <uapi/linux/time.h> includes from vgtod.h
-and asm/vdso/gettimeofday.h: the clock IDs are already provided via
-vdso/datapage.h and the includes that follow them.
+I'd appreciate more arch review.
 
-One include had to be made explicit rather than dropped: on 32-bit
-builds asm/div64.h provides an mul_u32_u32() implementation that must
-take precedence over the generic fallback in vdso/math64.h. Previously
-<linux/time.h> pulled asm/div64.h in before lib/vdso/gettimeofday.c
-reaches vdso/math64.h, so the x86 implementation won. Include
-<asm/div64.h> directly in vclock_gettime.c to keep that ordering
-instead of relying on the kernel header chain.
-
-No functional change intended.
-
-Signed-off-by: Fang Xieyan <fangxy@xiaopeng.com>
----
-Build-tested on x86_64 defconfig (CONFIG_IA32_EMULATION=y, with
-CONFIG_X86_X32_ABI) and native i386 defconfig at this commit: bzImage
-builds with 0 errors, keeping the series bisectable.  On i386, the
-resulting vdso32 vclock_gettime.o is size-identical to the unpatched
-baseline with matching per-function sizes, and the -E -dD dump of the
-translation unit shows the mul_u32_u32() macro being defined right at
-the asm/div64.h implementation, confirming the x86 one is in effect.
-
- arch/x86/entry/vdso/common/vclock_gettime.c | 10 +++++++---
- arch/x86/entry/vdso/common/vgetcpu.c        |  2 +-
- arch/x86/entry/vdso/vdso64/vgetrandom.c     |  2 --
- arch/x86/include/asm/vdso/gettimeofday.h    |  1 -
- arch/x86/include/asm/vgtod.h                |  2 --
- 5 files changed, 8 insertions(+), 9 deletions(-)
-
-diff --git a/arch/x86/entry/vdso/common/vclock_gettime.c b/arch/x86/entry/vdso/common/vclock_gettime.c
-index 304dbd1f9db4..edef05f26d59 100644
---- a/arch/x86/entry/vdso/common/vclock_gettime.c
-+++ b/arch/x86/entry/vdso/common/vclock_gettime.c
-@@ -8,10 +8,14 @@
-  * 32 Bit compat layer by Stefani Seibold <stefani@seibold.net>
-  *  sponsored by Rohde & Schwarz GmbH & Co. KG Munich/Germany
-  */
--#include <linux/time.h>
--#include <linux/kernel.h>
--#include <linux/types.h>
- #include <vdso/gettime.h>
-+/*
-+ * Include asm/div64.h before the generic mul_u32_u32() fallback that
-+ * vdso/math64.h provides on 32-bit builds, so the x86 implementation
-+ * keeps taking effect; dropping <linux/time.h> used to lose that
-+ * include ordering.
-+ */
-+#include <asm/div64.h>
- 
- #include "lib/vdso/gettimeofday.c"
- 
-diff --git a/arch/x86/entry/vdso/common/vgetcpu.c b/arch/x86/entry/vdso/common/vgetcpu.c
-index 6381b472b7c5..6990491e0e48 100644
---- a/arch/x86/entry/vdso/common/vgetcpu.c
-+++ b/arch/x86/entry/vdso/common/vgetcpu.c
-@@ -5,7 +5,7 @@
-  * Fast user context implementation of getcpu()
-  */
- 
--#include <linux/kernel.h>
-+#include <asm/cpufeatures.h>
- #include <asm/segment.h>
- #include <vdso/processor.h>
- 
-diff --git a/arch/x86/entry/vdso/vdso64/vgetrandom.c b/arch/x86/entry/vdso/vdso64/vgetrandom.c
-index 6a95d36b12d9..b7154e1b7c60 100644
---- a/arch/x86/entry/vdso/vdso64/vgetrandom.c
-+++ b/arch/x86/entry/vdso/vdso64/vgetrandom.c
-@@ -2,8 +2,6 @@
- /*
-  * Copyright (C) 2022-2024 Jason A. Donenfeld <Jason@zx2c4.com>. All Rights Reserved.
-  */
--#include <linux/types.h>
--
- #include "lib/vdso/getrandom.c"
- 
- ssize_t __vdso_getrandom(void *buffer, size_t len, unsigned int flags, void *opaque_state, size_t opaque_len)
-diff --git a/arch/x86/include/asm/vdso/gettimeofday.h b/arch/x86/include/asm/vdso/gettimeofday.h
-index 3cf214cc4a75..73794aecefdc 100644
---- a/arch/x86/include/asm/vdso/gettimeofday.h
-+++ b/arch/x86/include/asm/vdso/gettimeofday.h
-@@ -12,7 +12,6 @@
- 
- #ifndef __ASSEMBLER__
- 
--#include <uapi/linux/time.h>
- #include <asm/vgtod.h>
- #include <asm/unistd.h>
- #include <asm/msr.h>
-diff --git a/arch/x86/include/asm/vgtod.h b/arch/x86/include/asm/vgtod.h
-index a0ce291abcae..5db3e1bc8b76 100644
---- a/arch/x86/include/asm/vgtod.h
-+++ b/arch/x86/include/asm/vgtod.h
-@@ -12,8 +12,6 @@
- #include <vdso/datapage.h>
- #include <vdso/helpers.h>
- 
--#include <uapi/linux/time.h>
--
- #endif /* CONFIG_GENERIC_GETTIMEOFDAY */
- 
- #endif /* _ASM_X86_VGTOD_H */
 -- 
-2.50.1
+Cheers,
 
+David
