@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796144904;
-	b=xjW4dbVVzvcZ8FjhQKxKJdAeplJN8TNIka39iuxiA8XpoZ7W77VYXCeZ4JX9MEIwySGA
-	 J1hlVoq4sis8sX5MlOA2Zacd5DZGXfDcYQbXtG89EFZ1YXm4ggPWKVmUIps79eZiZbfzy
-	 H6CPtO7c+PZAEesesPzsVWYgGmGfMDu1KLpzFVelqx/zA6/Z66U4q2f/emv54YOuwOAbh
-	 PQGXDbJ9MpQL6qODn0vzQYcQoQqXX2XrizAR8Pghc8w7dE8sQl3mMKSfF8pQcj80/axdx
-	 j1jwygDpq+V8sIyMCAxaXJortQKbGmIwwtR7H6Ni4rhVesBknIGBiFeobFuK4fsUnOA==
+	t=1796144912;
+	b=SkWLBQJ47OsRXbZIxYzGnCNCHfuU8sW3IehLbcj58CwOYceNSd/gCh+EGNDi8JZANFID
+	 KJPaFJTwIG/LI4vnJOW/01kNN1UZJBXd43dR6i6X3yhkvGxDW322vSW9Ia8oDUNxHhbgE
+	 eDo+1GM8xMBsBqQiJfrSoYeeyXrtgPmCTBMFI9PTy8Q3sOiir5tnLqWpW4v5zMnKfCExA
+	 Wj1A4WuHubuUcnnlEaJMTs6FJVynmpxUo8bRRFyCtPnaKRgj8iUi+FBQoE0zM/hbKF1lA
+	 8rCfHWkGAHaYAJ2U3okMa8hJctp5tG2z45UAILfVuvin1JE8CtdgezqlfqCqyBsH6tw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796144904;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796144912;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=WJKXydm3RcZqe2swptu8gjbuaO5y1v2wEvf20UDfTsg=;
-	b=oyZMrC8a1XWXgs0jqEDlzJgFSrSbUUc2bNTdHXdRF0hdLHX+DRzoHETcTI5x4ZTGNNxS
-	 07YNEPrPNzK+ES+smSqViLdDHiZ7AEN0MCiEbHAnFVSQS5X7EcWdzf4iYDxcjUArtwI0v
-	 qzsAiMa47fthk4dfXE+6WI4ycDHgoOBaizRjTwAVtzJ03Tnjm1MJTDcSaI+tdzbLQI0Ni
-	 ZysJRJdk9+JZdQeP+LSPk/EIsGN69W/sh9uCnqaK9evmy4FPJXwpRnvrOkwRYPot+zUQH
-	 RyiRcctmys6t8UErBVADF5F7rYuW4xFfrdti5CMPtf7RMFWHSxcVAocdxxKjmwuuLFQ==
+	bh=BuVFL8emapuquS/eniv92oFYsPTXwlPGhTFRZzxcPHA=;
+	b=DM/zXlRzGi2eiBAJ7aq/jeJdKP+D2HCY17zV++L63vshS/fAfsTLqfSM0W1NB527BDOW
+	 ZPj+7xWL2nVZU17AT1PriikDFaezhdm2Lb7qcmDA8NjLDTgwbzIg7MUFrGoCkQ0ULmkxO
+	 oDRBx7PraOhROR+bCn5ddj9KDOovYfCk6QKcqkVGC/vPf1zFa1ctkkuT7Nu9FdYER6lQO
+	 FRRfE0bts22XQKDZ7CtmcWSDkarVrtZHG08hTGugjPpiPIdnfGKHC+vm3elRx4LX+az8m
+	 bCHMLPuM3rY1KOR96z5Gz3ia8uo0LDF6yv5R2mzP82KrV/zhjBX/m+PUyKsXeZO5fXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=enNFmfva;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=DlFAnRPz;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id AD772606A320;
-	Tue,  1 Dec 2026 17:08:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD772606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 72040606A330;
+	Tue,  1 Dec 2026 17:08:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72040606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=enNFmfva
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=DlFAnRPz
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 422D71BC0;
-	Tue,  1 Dec 2026 09:08:20 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 047F81BB2;
+	Tue,  1 Dec 2026 09:08:27 -0800 (PST)
 Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 9E1F43F7D8;
-	Tue,  1 Dec 2026 09:08:16 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 5EB843F7D8;
+	Tue,  1 Dec 2026 09:08:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796144903; bh=lhgzLbwcXpI+isaWkTv9eT0oLI8tcMV5RkIve7EUEww=;
+	t=1796144909; bh=RmHl4BJrNMzQpK2HJVnbL7FMw6i+U8A85QUt1jDefmA=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=enNFmfvamhTUgzyEzVjW95bpGZb0WRX1PXP7JirWoYBCgoXLvzReXCakOZR3NT1mF
-	 QmcStUyS4oJ6Ad9isJGw7glL0MmhPiXGePOqa9Lz9+/079Re9UPS9JOvyV4e2lIgkG
-	 AMONtEwF0GCmCNHiiifBrh/xVcT1Ube0a1cQ1/Gw=
+	b=DlFAnRPzjTpcS+1jt+NjyY3lxKPYXzbdBs0fQMuWf5bHnyRG37RJPfHx2q6jTEuzF
+	 KXNZZFNqv6C1ZqI6akK8/F/KxFNdlFXcY5p9h3Hk6ylFqGKKHGl7uXJU2VZqLVDDuH
+	 yEHTmIQSsrxVn+7pIjMFsfSoCyf7ecIxiEphGCeY=
 From: Yeoreum Yun <yeoreum.yun@arm.com>
-Date: Tue, 01 Dec 2026 17:07:11 +0000
-Subject: [PATCH v4 09/20] RISC-V: KVM: Don't pass stack copies of pXd to
- pXd_offset()
+Date: Tue, 01 Dec 2026 17:07:12 +0000
+Subject: [PATCH v4 10/20] RISC-V: mm: use proper set_pXd() for generic
+ compile-time folded patable in vmalloc_fault()
 X-Mailing-List: linux-arch@vger.kernel.org
 List-Id: <linux-arch.vger.kernel.org>
 List-Post: <mailto:linux-arch@vger.kernel.org>
@@ -58,7 +58,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-dummy_ptxp3-v4-9-9dec1da6a49a@arm.com>
+Message-Id: <20261201-dummy_ptxp3-v4-10-9dec1da6a49a@arm.com>
 References: <20261201-dummy_ptxp3-v4-0-9dec1da6a49a@arm.com>
 In-Reply-To: <20261201-dummy_ptxp3-v4-0-9dec1da6a49a@arm.com>
 To: Russell King <linux@armlinux.org.uk>, 
@@ -92,87 +92,143 @@ Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
  linux-openrisc@vger.kernel.org, Muhammad Usama Anjum <usama.anjum@arm.com>, 
  Yeoreum Yun <yeoreum.yun@arm.com>
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2213; i=yeoreum.yun@arm.com;
- h=from:subject:message-id; bh=lhgzLbwcXpI+isaWkTv9eT0oLI8tcMV5RkIve7EUEww=;
- b=owEB7QES/pANAwAKAW3Vw9FaxTEzAcsmYgBrDv6+JytxXXV4wI3Q677tsXIQ+4QaG9+F7uLNj
- agc+CaiMHeJAbMEAAEKAB0WIQQtg+CS3QUzuFh1pJ1t1cPRWsUxMwUCaw7+vgAKCRBt1cPRWsUx
- M20LC/9oVNKlpANgy64GgKBjyZ5H/PXRiZYq88AS9xUbbcZkPSmxaR+Iz0bW8hT7iZHTHq4U+zQ
- baZ0Xuif22gcw9XA+RVQwtcSjW9s8CBe/qkRN7iNi1QEB9vpZWtNdez8kFQbCTDHYvcLzsmpk0a
- XuuDlyFO53cwoxeVyFPRQcoSusjcz6jCrNwFg/59y8gPSd8AA1jz1SgAD2f0dNBT5NDOxws+Abo
- bbpxDX4deYm1oHgJd4CtLOe4/iCS+UGVUZJ0dF2Osvg3KOqBhEXPQjL3Y27ohrwFxsiDUKC/o1w
- lWZhj1WZ5y4qECAUv++x7VGijXWPZHPKKoajEkki+7DO8zbUC6CgARNMWPyCX9/Shfv1gcA4BPH
- ttROsQyjjwUhPoSs6rWNMlhzlQsKyv84sPlw3VI1fP7M8jKbaHPRBRTw6/iazpoTTJ96SS6pOtB
- sXBqGt83Fvw2TrKqfrbGLmYeWCJuCkpN19P55mPySMKcxctD2M5f4tzQpkwQxOj65E4p8=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3896; i=yeoreum.yun@arm.com;
+ h=from:subject:message-id; bh=RmHl4BJrNMzQpK2HJVnbL7FMw6i+U8A85QUt1jDefmA=;
+ b=owEB7QES/pANAwAKAW3Vw9FaxTEzAcsmYgBrDv6+zxlw98HoxRNAGuTzUBWD1DCQVX60iCL88
+ THFEwcbRxCJAbMEAAEKAB0WIQQtg+CS3QUzuFh1pJ1t1cPRWsUxMwUCaw7+vgAKCRBt1cPRWsUx
+ M40ZC/0cDiupg9MzvY/dcXcfVEQh7gcXK2vCn4PIh++SkLQsNPlFz5leD31hB/jXHkggajwRyYF
+ hi20+PfKGqFL6GXSNDNhtLEIEBBOLBVduwFWRWfevVQiFJo82WQZPN4+Ld3eMpekF1zP0DjsXkR
+ lftXnIh/vpO5M88dZmwQDxQkC1EFe/STcAE8ru/uoMvIubaRoW9fvZtVLOZ2xR6A1vtIMBLI4Js
+ Yf+f0X+z/zxNmYzLDnid836OxMfVrj5ZBDvQTXvAXOOvv8lsNKy6CIGgn4ixiU3LlB+eKMowZfE
+ Pl7R+n6lQ15YTN9VBNOGi5nFXAackVwH75ibljXoJYUK2UAAur0UH4NBkVykmhv2G5XWMJbSkwb
+ 2jVIZ7uN6/0CJ8gO6/UP0XZm92Nd7lw9W6t8R1GjO6+Jm0yKUGgX1pm8XExoE5sE41K2iukuq+5
+ 5FrgXy6xPad5h6qaUS5bu7TDqKrzXgLjxH/H6UQfOWi22eqYafvh3oYHw/0JSVphKvkzs=
 X-Developer-Key: i=yeoreum.yun@arm.com; a=openpgp;
  fpr=2D83E092DD0533B85875A49D6DD5C3D15AC53133
 
 The behaviour of pXdp_get() will change with generic compile-time folded
-page tables. To prepare for that, rework get_hva_mapping_size() to avoid
-passing the address of a stack copy of a pXd to pXd_offset(), so that
-the folded entries' value is ignored.
+page tables, making it invalid to use set_pXd() with the result of
+pXdp_get(). Instead, the appropriate first-level set_pXd() must be paired
+with the corresponding pXdp_get().
 
-Replace these uses of stack-based pXd values with pXd_offset_lockless().
+Therefore, call the appropriate set_pXd() for generic compile-time folded
+page tables so that vmalloc_fault() continues to handle folded entries
+correctly when checking pXd_present().
+
 There should be no functional change.
+
+Since most architectures use a similar pattern to handle vmalloc fault
+by syncing the faulted entry, it would be worth cleaning this up by
+introducing a common helper in the near future.
 
 Link: [1] https://lore.kernel.org/all/0019d675-ce3d-4a5c-89ed-f126c45145c9@kernel.org/
 Tested-by: Muhammad Usama Anjum <usama.anjum@arm.com>
-Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Yeoreum Yun <yeoreum.yun@arm.com>
 ---
- arch/riscv/kvm/mmu.c | 20 ++++++++++++--------
- 1 file changed, 12 insertions(+), 8 deletions(-)
+ arch/riscv/mm/fault.c | 52 ++++++++++++++++++++++++++++++++-------------------
+ 1 file changed, 33 insertions(+), 19 deletions(-)
 
-diff --git a/arch/riscv/kvm/mmu.c b/arch/riscv/kvm/mmu.c
-index 738d9ee1eac9d..5d5225f006ee5 100644
---- a/arch/riscv/kvm/mmu.c
-+++ b/arch/riscv/kvm/mmu.c
-@@ -450,10 +450,10 @@ static int get_hva_mapping_size(struct kvm *kvm,
+diff --git a/arch/riscv/mm/fault.c b/arch/riscv/mm/fault.c
+index 04ed6f8acae4f..b2bcaf10d13f1 100644
+--- a/arch/riscv/mm/fault.c
++++ b/arch/riscv/mm/fault.c
+@@ -167,14 +167,16 @@ bad_area(struct pt_regs *regs, struct mm_struct *mm, int code,
+ 
+ static inline void vmalloc_fault(struct pt_regs *regs, int code, unsigned long addr)
  {
- 	int size = PAGE_SIZE;
- 	unsigned long flags;
--	pgd_t pgd;
--	p4d_t p4d;
--	pud_t pud;
--	pmd_t pmd;
-+	pgd_t *pgdp, pgd;
-+	p4d_t *p4dp, p4d;
-+	pud_t *pudp, pud;
-+	pmd_t *pmdp, pmd;
+-	pgd_t *pgd, *pgd_k;
+-	pud_t *pud_k;
+-	p4d_t *p4d_k;
+-	pmd_t *pmd_k;
+-	pte_t *pte_k;
++	pgd_t *pgdp_k, *pgdp, pgd_k;
++	p4d_t *p4dp_k, *p4dp;
++	pud_t *pudp_k, *pudp, pud_k;
++	pmd_t *pmdp_k, *pmdp, pmd_k;
++	pte_t *ptep_k;
+ 	int index;
+ 	unsigned long pfn;
  
- 	/*
- 	 * Disable IRQs to prevent concurrent tear down of host page tables,
-@@ -469,15 +469,18 @@ static int get_hva_mapping_size(struct kvm *kvm,
- 	 * value) and then p*d_offset() walks into the target huge page instead
- 	 * of the old page table (sees the new value).
++	BUILD_BUG_ON(CONFIG_PGTABLE_LEVELS != 5 && CONFIG_PGTABLE_LEVELS != 2);
++
+ 	/* User mode accesses just cause a SIGSEGV */
+ 	if (user_mode(regs))
+ 		return do_trap(regs, SIGSEGV, code, addr);
+@@ -189,39 +191,51 @@ static inline void vmalloc_fault(struct pt_regs *regs, int code, unsigned long a
  	 */
--	pgd = pgdp_get(pgd_offset(kvm->mm, hva));
-+	pgdp = pgd_offset(kvm->mm, hva);
-+	pgd = pgdp_get(pgdp);
- 	if (pgd_none(pgd))
- 		goto out;
+ 	index = pgd_index(addr);
+ 	pfn = csr_read(CSR_SATP) & SATP_PPN;
+-	pgd = (pgd_t *)pfn_to_virt(pfn) + index;
+-	pgd_k = init_mm.pgd + index;
  
--	p4d = p4dp_get(p4d_offset(&pgd, hva));
-+	p4dp = p4d_offset_lockless(pgdp, pgd, hva);
-+	p4d = p4dp_get(p4dp);
- 	if (p4d_none(p4d) || !p4d_present(p4d))
- 		goto out;
+-	if (!pgd_present(pgdp_get(pgd_k))) {
++	pgdp = (pgd_t *)pfn_to_virt(pfn) + index;
++	pgdp_k = init_mm.pgd + index;
++
++	pgd_k = pgdp_get(pgdp_k);
++	if (!pgd_present(pgd_k)) {
+ 		no_context(regs, addr);
+ 		return;
+ 	}
+-	set_pgd(pgd, pgdp_get(pgd_k));
++	if (CONFIG_PGTABLE_LEVELS == 5)
++		set_pgd(pgdp, pgd_k);
  
--	pud = pudp_get(pud_offset(&p4d, hva));
-+	pudp = pud_offset_lockless(p4dp, p4d, hva);
-+	pud = pudp_get(pudp);
- 	if (pud_none(pud) || !pud_present(pud))
- 		goto out;
- 
-@@ -486,7 +489,8 @@ static int get_hva_mapping_size(struct kvm *kvm,
- 		goto out;
+-	p4d_k = p4d_offset(pgd_k, addr);
+-	if (!p4d_present(p4dp_get(p4d_k))) {
++	p4dp = p4d_offset(pgdp, addr);
++	p4dp_k = p4d_offset(pgdp_k, addr);
++	if (!p4d_present(p4dp_get(p4dp_k))) {
+ 		no_context(regs, addr);
+ 		return;
  	}
  
--	pmd = pmdp_get(pmd_offset(&pud, hva));
-+	pmdp = pmd_offset_lockless(pudp, pud, hva);
-+	pmd = pmdp_get(pmdp);
- 	if (pmd_none(pmd) || !pmd_present(pmd))
- 		goto out;
+-	pud_k = pud_offset(p4d_k, addr);
+-	if (!pud_present(pudp_get(pud_k))) {
++	pudp = pud_offset(p4dp, addr);
++	pudp_k = pud_offset(p4dp_k, addr);
++
++	pud_k = pudp_get(pudp_k);
++	if (!pud_present(pud_k)) {
+ 		no_context(regs, addr);
+ 		return;
+ 	}
+-	if (pud_leaf(pudp_get(pud_k)))
++	if (pud_leaf(pud_k))
+ 		goto flush_tlb;
  
+ 	/*
+ 	 * Since the vmalloc area is global, it is unnecessary
+ 	 * to copy individual PTEs
+ 	 */
+-	pmd_k = pmd_offset(pud_k, addr);
+-	if (!pmd_present(pmdp_get(pmd_k))) {
++	pmdp = pmd_offset(pudp, addr);
++	pmdp_k = pmd_offset(pudp_k, addr);
++
++	pmd_k = pmdp_get(pmdp_k);
++	if (!pmd_present(pmd_k)) {
+ 		no_context(regs, addr);
+ 		return;
+ 	}
+-	if (pmd_leaf(pmdp_get(pmd_k)))
++	if (CONFIG_PGTABLE_LEVELS == 2)
++		set_pmd(pmdp, pmd_k);
++	if (pmd_leaf(pmd_k))
+ 		goto flush_tlb;
+ 
+ 	/*
+@@ -230,8 +244,8 @@ static inline void vmalloc_fault(struct pt_regs *regs, int code, unsigned long a
+ 	 * addresses. If we don't do this, this will just
+ 	 * silently loop forever.
+ 	 */
+-	pte_k = pte_offset_kernel(pmd_k, addr);
+-	if (!pte_present(ptep_get(pte_k))) {
++	ptep_k = pte_offset_kernel(pmdp_k, addr);
++	if (!pte_present(ptep_get(ptep_k))) {
+ 		no_context(regs, addr);
+ 		return;
+ 	}
 
 -- 
 2.43.0
