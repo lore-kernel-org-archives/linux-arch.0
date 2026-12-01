@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796144924;
-	b=Ys9FVVSkI8YlkQ9u1TFT/CZxp5zegq5S75x6DsSaiOOFGzmDSJomzexuMid8Gn2rDNsW
-	 04bdSekNb7QtZKmyO0zIvog4cX+yVmcrvv3QIDIR+VCk7S+nhr8C9Xymntj6KFJVjoVLm
-	 /NGwMoU+HW+1hR/ezEjhISpTvOq94vDUEEDLKSa+0bJY/u9CDHM0tgRNsp4ZHwSEgSrhz
-	 uZ3cYB3A+bA9ShTsR/o8OwRMvXZmmdQF8wX9e7Q/h0+ktDj9BFODShBE9lxCMB2wlg8sQ
-	 xGSjJusy1wUmBlZGnvUJ4iUoKvWUk0Vlb13d+CkfNUXAYrxZClAIe2S0/tBDmwmBReA==
+	t=1796144931;
+	b=c99/bpnnspygMyA2pJ1BGt5kWvoez7XuMJk4FTEaAJSr/0ov7cCOk9hBAeoq9sOosF7y
+	 jkS8x0yPB1zLsHWN7AjTFp6LWkESQMzeu+58Ypw86YexMn8A9w6nLHEo2F+y8Fja5COo2
+	 0cEAqMCjW5af2dOKSCdEHOuPEY8eFdeHieB3+bjj0RM4DlvKgz4Tbmh03TZvLwSnD3frO
+	 3U1meq56sbkA62+junuMJyNJfP7zDSCFMPHtJSKUGwV9eWKuW0WTIiXZ0S9PU4OjWmAv+
+	 i5YX5RVFfOB0AzsSOtAVeS8nq3uxnHaUfiQ49TQI1PVIoWTdGdfJkPEOM2VGtlfoIUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796144924;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796144931;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=Z94jyIatJbUxKetxB2KWUaHKurH5kI9wx2MfzQQvpxI=;
-	b=K669MmrvDpdE3dBMDk8kI5xsSQJDUqrK8PDXk5OzcJqSySGSqZX1hJjDTw9cYtobh3KV
-	 W7pk6D6dprILteKxCLyOs44RUUoiw1LfnTdyfGEU9Pj22drZljZNAGrFurivgF5c1Mr0m
-	 F2xafep4CR+cFOZUcedbVbSUm0QoANPqnbvg1Myt4gFm1ehT8WnnlESHlK1KnXlKDL6tR
-	 s6lFov0HnSbWtTr5glCjDgRCJ4FbRTULVEztdKWnkHa0mUR6FGRX7VRRIQvHuvHOPnNG5
-	 dmZ79Ydc0gY4XQW96Q0LGP1M9kLCSJul2ctdRJheSQaZim8im+HQl1GUXouSEBjL1wQ==
+	bh=/agqu0GgUlytCY8Ns/j1PFhbPtJTUXxDKgeihgGRYVc=;
+	b=SbZ24Pp2mOvy9UDmHnniXkvHYZd236Pl3sBHKbtdM2uBHscokA01HDb166atos4kAQMn
+	 n7eQF25bbPXFO1p7hbkgl5bblaF5LFnGjr1KgDNpHXSNFDuFvLQN3vUzZsJoPDlloIF0S
+	 AzcZyMooYvnTMnAjtbXzUpD7gr1hBvr5XFDxxSs54oWpxG+dWD7GYE/a/5hqFLvUKSiNO
+	 pRk8OM40VuxHsyky5TpxxhImbvN9g5CHbOdPHOFUCPUQUJnJWSmOrbtMinhn3YcK0qwDc
+	 CreC2mcMfuCqVANyZraaAPi0LgwrJ7Gev8kcm1S2gOuU+NePaIF1i70onZuNj+kVRJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="XxK/hIJ7";
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=I0yGdOdS;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B1BC9606A68A;
-	Tue,  1 Dec 2026 17:08:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1BC9606A68A
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A0CB8606A320;
+	Tue,  1 Dec 2026 17:08:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0CB8606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=XxK/hIJ7
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=I0yGdOdS
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 77A961BD0;
-	Tue,  1 Dec 2026 09:08:40 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 3854B1BC0;
+	Tue,  1 Dec 2026 09:08:47 -0800 (PST)
 Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id D2E943F7D8;
-	Tue,  1 Dec 2026 09:08:36 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 926EB3F7D8;
+	Tue,  1 Dec 2026 09:08:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796144923; bh=qSJQxzHkixbdq6St4Be3yM3L4n74qbg57E4/2a5xhZg=;
+	t=1796144930; bh=CS7S4qyDEY/ym2/jNhqB1KEfzImwEZdl1mbLKXxYkQ8=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=XxK/hIJ79AZg8gSmHpDnV4idn9v+7A91ZGJDzMN1sRKSkPdBR+EdgsBlPBH3tKgG7
-	 yxEuOjQa6Hy7TU6+53znZCkyRRpkI80/q0ij1JT2dEk2RY9nhvApzuPwnJtfGrb9Fq
-	 elNqD0/9ZqwGffS5qZhqtID/WCYUtQryYvKz891o=
+	b=I0yGdOdSRNtYt3zSBTl2x80BWKArq+oYYkjctUibkV60dJKfnHSbL3sFiSK7bu750
+	 XuqEDcCidpFiZShBrCmV7fPBaYUZiNmH8kzcB1yjjuyT4XcFSwVwSo7cxShnppwMct
+	 rNnPROPHFRg5unBQzFT06HVRnSwm3wQeVYGTjtBQ=
 From: Yeoreum Yun <yeoreum.yun@arm.com>
-Date: Tue, 01 Dec 2026 17:07:14 +0000
-Subject: [PATCH v4 12/20] x86/mm: Introduce helper for checking direct map
- 1G page support
+Date: Tue, 01 Dec 2026 17:07:15 +0000
+Subject: [PATCH v4 13/20] x86/mm: Use pgtable_level enum in
+ effective_prot_pXd()
 X-Mailing-List: linux-arch@vger.kernel.org
 List-Id: <linux-arch.vger.kernel.org>
 List-Post: <mailto:linux-arch@vger.kernel.org>
@@ -58,7 +58,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-dummy_ptxp3-v4-12-9dec1da6a49a@arm.com>
+Message-Id: <20261201-dummy_ptxp3-v4-13-9dec1da6a49a@arm.com>
 References: <20261201-dummy_ptxp3-v4-0-9dec1da6a49a@arm.com>
 In-Reply-To: <20261201-dummy_ptxp3-v4-0-9dec1da6a49a@arm.com>
 To: Russell King <linux@armlinux.org.uk>, 
@@ -89,169 +89,94 @@ Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
  loongarch@lists.linux.dev, linux-mips@vger.kernel.org, 
  linux-arch@vger.kernel.org, linux-mm@kvack.org, kvm@vger.kernel.org, 
  kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org, 
- linux-openrisc@vger.kernel.org, Yeoreum Yun <yeoreum.yun@arm.com>, 
- Sohil Mehta <sohil.mehta@intel.com>
+ linux-openrisc@vger.kernel.org, Muhammad Usama Anjum <usama.anjum@arm.com>, 
+ Yeoreum Yun <yeoreum.yun@arm.com>
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5702; i=yeoreum.yun@arm.com;
- h=from:subject:message-id; bh=xWKuWcKxuW0z77I3JIGtcwNbzRIXs9So/F7l94g5/Ns=;
- b=owEB7QES/pANAwAKAW3Vw9FaxTEzAcsmYgBrDv6/SQThuPN0UMnrdWInvS+5R2a34wpzpQ0sL
- z2oSTZqXvWJAbMEAAEKAB0WIQQtg+CS3QUzuFh1pJ1t1cPRWsUxMwUCaw7+vwAKCRBt1cPRWsUx
- M9oJC/9tL7jBISbXP0iCe5q/73h3Iqc+TVNZm+LeU0jn/Vfeai1Kyf6oQunL5GgN0yiLBCs05fz
- EcJovb0O1DDGs5+p2nYriWFM4TA/kUGj7zVem9wTuhoDou3PQjGvodI+s98bEJspjzV8SGXWrsh
- CTdgSHijc9f619wTZaFsU0wUA/yItzZN5mBIFHDqY8YIqUXMrPDYvSPqCCdiN0qsFt79DuMYrdB
- gc5qZSjZAlOkHOMhkDAQSILOK/HjX19NsvKGz7g2ThAnEvn/3Na3D2vt0r3X4/U7QZViRzkIyhR
- 3dI1DDr7zmuBBdPi6dMjabQ1rHB61+2effjGs5f+BbY9d8sAnZIHxlgFIuyPXbsvj0OT//DDYAL
- hQS4GtE7mjiww2rlOryMeh/dlvtaPgTwrwuCUZCAqu5xS/j+4n8f5dMl8IWPmHwympozxwvLx7F
- oOwZ9Oqt8rxDjGhMX4O9FYNudxNOY99Al/BsEZ9Ew3BNTxwChMyCus9sVg0FzzfmgtEC0=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2640; i=yeoreum.yun@arm.com;
+ h=from:subject:message-id; bh=CS7S4qyDEY/ym2/jNhqB1KEfzImwEZdl1mbLKXxYkQ8=;
+ b=owEB7QES/pANAwAKAW3Vw9FaxTEzAcsmYgBrDv7A79ZYuoF7R0KrxXEnMxqK5rwgj0BBwSrgZ
+ 5OpuFrpCNiJAbMEAAEKAB0WIQQtg+CS3QUzuFh1pJ1t1cPRWsUxMwUCaw7+wAAKCRBt1cPRWsUx
+ M2TODADUeeLbdb8YsKX/gzQd7Y6kbLS7V3e8l7RmxlUgALCGJRnVPRZ0Ybmcdsy/drQX2qafnuS
+ PeVNz4CzhxktS1jlfpAVBkPVIbSlV0ltRtI2px40mDb/LqxkNtpjTE6tH4wUUCiAjX6HamU1EHY
+ 4WGOTZIJt4jxB+CO1wBFXqC7+68I+5VFcwylGYpeIN8qONzOOk6ZqB5k7DDz2Gu/yo+ccOwcs+l
+ ibjAWjpS46I40A5/flaAWFTSn5TmBzVwA0ThXbsheYAb5t99Cwu5O5eFzSuWxaipghE4aIWG3V+
+ /kjZ+FH59ENHjaOG4W8P+x6xZa16StYJNoXKhpNXUr+W2Gg13lI474Nr/0T3Gws78mS/3rxvl/o
+ APejGMgWuCef2sGdjaXHVfMwYei1RJ2oxA44vXBmY+OeNPXWkjwI4Ubp/kcmc7q+akMrY+iY4Wp
+ CVrN59sbd1gihktHGWmK4mCCwRh3cm2NzjM7EvRtUo0r45D4Ab6uhDdOozs2vjzJRxq/U=
 X-Developer-Key: i=yeoreum.yun@arm.com; a=openpgp;
  fpr=2D83E092DD0533B85875A49D6DD5C3D15AC53133
 
-From: Dave Hansen <dave.hansen@linux.intel.com>
+Instead of using hard-coded integers in effective_prot_pXd(), use the
+page-table level enum so that architecture code does not need to know
+the numeric value of each page-table level, while also providing type
+safety.
 
-There is an existing variable (direct_gbpages) that says whether the
-kernel can and should use 1G pages in the direct map. It is driven
-by a bunch of other machinery. At least:
+This also prepares for using generic MM helpers, mm_first_pgtable_level()
+which use symbolic names for page-table levels rather than integers.
 
- 1. Hardware support for 1G pages
- 2. Kconfig support for 1G direct mappings
- 3. Kernel command line overrides
-
-Most code just checks the 'direct_gbpages' variable itself.  But there
-are cases where 1G mappings are compile-time disabled (via
-X86_DIRECT_GBPAGES) and 'direct_gbpages' is always 0. Unfortunately,
-that constraint is invisible to the compiler.
-
-This opacity has been historically functionally harmless; it only
-leaves a bit of dead code. But, there are plans to tigthen up the
-compile-time checks around folded page table levels. The build will
-break if that dead code appears reachable to the compiler. Making
-the compile-time config visible to the compiler fixes the build.
-
-Add a helper to replace 'direct_gbpages' checks. Check the Kconfig
-option and base CPU support before looking at the variable.
-
-This lets the compiler optimize things better, especially
-collapse_pud_page() where most of the function can now be optimized
-out when the PUD level is folded.
-
-Notes:
-
-Use boot_cpu_has() instead of cpu_feature_enabled(). There's no
-required/disabled features for 1G pages themselves
-(X86_DIRECT_GBPAGES is for kernel mappings only) and the
-static_cpu_has() infrastructure is just gets in the compiler's way.
-
-This makes 64-bit build marginally larger (20 bytes in one compile)
-and 32-bit builds less marginally _smaller_ (~700 bytes).
+There should be no functional change.
 
 Link: [1] https://lore.kernel.org/all/0019d675-ce3d-4a5c-89ed-f126c45145c9@kernel.org/
-Link: [2] https://lore.kernel.org/all/20260902-dummy_ptxp3-v3-15-5d8f5b17c25c@arm.com/
-Tested-by: Yeoreum Yun <yeoreum.yun@arm.com>
-Reviewed-by: Yeoreum Yun <yeoreum.yun@arm.com>
-Reviewed-by: Sohil Mehta <sohil.mehta@intel.com>
-Signed-off-by: Dave Hansen <dave.hansen@linux.intel.com>
+Tested-by: Muhammad Usama Anjum <usama.anjum@arm.com>
+Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
+Acked-by: Dave Hansen <dave.hansen@linux.intel.com>
+Signed-off-by: Yeoreum Yun <yeoreum.yun@arm.com>
 ---
- arch/x86/include/asm/pgtable.h     | 14 ++++++++++++++
- arch/x86/kernel/cpu/common.c       |  2 +-
- arch/x86/kernel/machine_kexec_64.c |  2 +-
- arch/x86/mm/init.c                 |  2 +-
- arch/x86/mm/pat/set_memory.c       |  6 +++---
- 5 files changed, 20 insertions(+), 6 deletions(-)
+ arch/x86/mm/dump_pagetables.c | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/arch/x86/include/asm/pgtable.h b/arch/x86/include/asm/pgtable.h
-index 000fc6c1ca37c..a277082121878 100644
---- a/arch/x86/include/asm/pgtable.h
-+++ b/arch/x86/include/asm/pgtable.h
-@@ -1167,6 +1167,20 @@ static inline int pgd_none(pgd_t pgd)
- #ifndef __ASSEMBLER__
- 
- extern int direct_gbpages;
-+static inline bool direct_gbpages_enabled(void)
-+{
-+	/* Check the direct map config option: */
-+	if (!IS_ENABLED(CONFIG_X86_DIRECT_GBPAGES))
-+		return false;
-+
-+	/* Check the CPU feature: */
-+	if (!boot_cpu_has(X86_FEATURE_GBPAGES))
-+		return false;
-+
-+	/* Check the command-line and early setup variable: */
-+	return direct_gbpages;
-+}
-+
- void init_mem_mapping(void);
- void early_alloc_pgt_buf(void);
- void __init poking_init(void);
-diff --git a/arch/x86/kernel/cpu/common.c b/arch/x86/kernel/cpu/common.c
-index 7e4eb704fe704..6e843a68bb46e 100644
---- a/arch/x86/kernel/cpu/common.c
-+++ b/arch/x86/kernel/cpu/common.c
-@@ -2656,7 +2656,7 @@ void __init arch_cpu_finalize_init(void)
- 		 * Right now we don't do that with gbpages because there seems
- 		 * very little benefit for that case.
- 		 */
--		if (!direct_gbpages)
-+		if (!direct_gbpages_enabled())
- 			set_memory_4k((unsigned long)__va(0), 1);
- 	} else {
- 		fpu__init_check_bugs();
-diff --git a/arch/x86/kernel/machine_kexec_64.c b/arch/x86/kernel/machine_kexec_64.c
-index c3f4a389992da..0da0e89f2611a 100644
---- a/arch/x86/kernel/machine_kexec_64.c
-+++ b/arch/x86/kernel/machine_kexec_64.c
-@@ -257,7 +257,7 @@ static int init_pgtable(struct kimage *image, unsigned long control_page)
- 		info.kernpg_flag |= _PAGE_ENC;
- 	}
- 
--	if (direct_gbpages)
-+	if (direct_gbpages_enabled())
- 		info.direct_gbpages = true;
- 
- 	for (i = 0; i < nr_pfn_mapped; i++) {
-diff --git a/arch/x86/mm/init.c b/arch/x86/mm/init.c
-index 079f8c7e9e3cd..f0f4a06584c61 100644
---- a/arch/x86/mm/init.c
-+++ b/arch/x86/mm/init.c
-@@ -251,7 +251,7 @@ static void __init probe_page_size_mask(void)
- 		__default_kernel_pte_mask &= ~_PAGE_GLOBAL;
- 
- 	/* Enable 1 GB linear kernel mappings if available: */
--	if (direct_gbpages && boot_cpu_has(X86_FEATURE_GBPAGES)) {
-+	if (direct_gbpages_enabled()) {
- 		printk(KERN_INFO "Using GB pages for direct mapping\n");
- 		page_size_mask |= 1 << PG_LEVEL_1G;
- 	} else {
-diff --git a/arch/x86/mm/pat/set_memory.c b/arch/x86/mm/pat/set_memory.c
-index b1d5c5a0ffb41..f27811e6e00bd 100644
---- a/arch/x86/mm/pat/set_memory.c
-+++ b/arch/x86/mm/pat/set_memory.c
-@@ -130,7 +130,7 @@ void arch_report_meminfo(struct seq_file *m)
- 	seq_printf(m, "DirectMap4M:    %8lu kB\n",
- 			direct_pages_count[PG_LEVEL_2M] << 12);
- #endif
--	if (direct_gbpages)
-+	if (direct_gbpages_enabled())
- 		seq_printf(m, "DirectMap1G:    %8lu kB\n",
- 			direct_pages_count[PG_LEVEL_1G] << 20);
+diff --git a/arch/x86/mm/dump_pagetables.c b/arch/x86/mm/dump_pagetables.c
+index 2afa7a23340e9..a18a61e732c3d 100644
+--- a/arch/x86/mm/dump_pagetables.c
++++ b/arch/x86/mm/dump_pagetables.c
+@@ -248,13 +248,13 @@ static void note_wx(struct pg_state *st, unsigned long addr)
+ 		  (void *)st->start_address);
  }
-@@ -1355,7 +1355,7 @@ static int collapse_pud_page(pud_t *pud, unsigned long addr,
- 	pmd_t *pmd, first;
- 	int i;
  
--	if (!direct_gbpages)
-+	if (!direct_gbpages_enabled())
- 		return 0;
+-static void effective_prot(struct ptdump_state *pt_st, int level, u64 val)
++static void effective_prot(struct ptdump_state *pt_st, enum pgtable_level level, u64 val)
+ {
+ 	struct pg_state *st = container_of(pt_st, struct pg_state, ptdump);
+ 	pgprotval_t prot = val & PTE_FLAGS_MASK;
+ 	pgprotval_t effective;
  
- 	addr &= PUD_MASK;
-@@ -1737,7 +1737,7 @@ static int populate_pud(struct cpa_data *cpa, unsigned long start, p4d_t *p4d,
- 	/*
- 	 * Map everything starting from the Gb boundary, possibly with 1G pages
- 	 */
--	while (boot_cpu_has(X86_FEATURE_GBPAGES) && end - start >= PUD_SIZE) {
-+	while (direct_gbpages_enabled() && end - start >= PUD_SIZE) {
- 		set_pud(pud, pud_mkhuge(pfn_pud(cpa->pfn,
- 				   canon_pgprot(pud_pgprot))));
+-	if (level > 0) {
++	if (level > PGTABLE_LEVEL_PGD) {
+ 		pgprotval_t higher_prot = st->prot_levels[level - 1];
+ 
+ 		effective = (higher_prot & prot & (_PAGE_USER | _PAGE_RW)) |
+@@ -268,27 +268,27 @@ static void effective_prot(struct ptdump_state *pt_st, int level, u64 val)
+ 
+ static void effective_prot_pte(struct ptdump_state *st, pte_t pte)
+ {
+-	effective_prot(st, 4, pte_val(pte));
++	effective_prot(st, PGTABLE_LEVEL_PTE, pte_val(pte));
+ }
+ 
+ static void effective_prot_pmd(struct ptdump_state *st, pmd_t pmd)
+ {
+-	effective_prot(st, 3, pmd_val(pmd));
++	effective_prot(st, PGTABLE_LEVEL_PMD, pmd_val(pmd));
+ }
+ 
+ static void effective_prot_pud(struct ptdump_state *st, pud_t pud)
+ {
+-	effective_prot(st, 2, pud_val(pud));
++	effective_prot(st, PGTABLE_LEVEL_PUD, pud_val(pud));
+ }
+ 
+ static void effective_prot_p4d(struct ptdump_state *st, p4d_t p4d)
+ {
+-	effective_prot(st, 1, p4d_val(p4d));
++	effective_prot(st, PGTABLE_LEVEL_P4D, p4d_val(p4d));
+ }
+ 
+ static void effective_prot_pgd(struct ptdump_state *st, pgd_t pgd)
+ {
+-	effective_prot(st, 0, pgd_val(pgd));
++	effective_prot(st, PGTABLE_LEVEL_PGD, pgd_val(pgd));
+ }
+ 
  
 
 -- 
