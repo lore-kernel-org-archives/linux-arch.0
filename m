@@ -1,113 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796153393;
-	b=L8MnBXrS75vyqEd3hyxI/jZpXrI3OLPZXVas2AE7TaKpiwQ2b0SlzLHB6Mj8mfgvurlf
-	 gcItHd8yVW89HKKP3o/Ni74XUkcnSRLQofLTAzJcVqVF818wfP3cmPlMTgLV6EqROW2Qo
-	 u3i+yY+KxbuO4zrE/GSpPwXnAvTg/3F9GD9dumlpGO/Zd2FQcLFnKYOGa3Efdfpc714HE
-	 nU+S5A4QmyvSnEPSvRFp+t6tr4tzI7mrbwJ4XMy6k62mWgvJbCGBz1bi17sVdIdhA6ooh
-	 V7LLaEsRK7caNjZU4twiT7+/KllMmWjw9Mb2X8B4ahAhcS/LHXyILNErqWzwB2erFUw==
+	t=1796153804;
+	b=kmJvDAIIXubKTda3xEd4WabmXzzBldyydDPLdSAAUw/pCO/VCMkh0x6X1Tmg3pOp9d8Z
+	 ofAaaoP/Fu1hFO0h41gIIMxzubNG9HGXc8EFSYcanHLIjUT/91vnsZOQFPIVYYDXD14KK
+	 JHnwFcKA4scG9v7VlHwDF2h4J4VxBRuBwP5Y6xfnmoXYnNdfmFpohADCdNEY/2KRE815X
+	 taTn43rdHA6s5k7YpipDvAeKgAomblpAVSx6E0oD6joJe75pHR8dmObC6BGuEmD6HOijp
+	 Z7YZeHAaB6YrSmD7bWUu3UvgTlQTcmYxq7j5nOtl2dhcT92UPml5FwR4Lwy0KeFhgXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796153393;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=KJrcDNy9lf99MCMp3Vg7r+Q2gCjYwF2jExXylRFNa78=;
-	b=CJNVaU1e3D1RD8VzGFmlVshKD43JcW3NVgy/9e4lURxW+9nTrlLQf2hrps+na4wJVsrk
-	 ggBCnVUz2mu+kkBfKTmyDYyyq+sWZwSmSXi12BjTHfbyYYrBepCYfVpFeONC1oB7eLL4s
-	 yrHq5ho0qNcw8u0GbvXJRujqDvP99VWkhxGI+5Pzu2eDyDengqZP622BKgvByy/NBOCDP
-	 yxeEVN/lION7EpYyzkie4s7i2ml99BiHnId+CHat2/f+eP5SYwt2VOOpneg3MQTez6mvq
-	 uDWu5kRZiTSJtlJCMIggxXLic3X2EQ3S/o/zz4Np8qDjSSy6ANjj+tyihy7ZWcoqiqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796153804;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=omn53Vu7VOFMH865Lv8+8JT5Fg/Q08DZ1IXOmh2xbhY=;
+	b=Th31hOqXkfKleoPUOSrUF+8TZUk93oiqggq8xnirqKULEQOSrw1DRq3KWoFqdSjYHI24
+	 +Pc8KAnj0VQwu07FIw7VYAJrCO4xt498ZnoL27KIbVCkPz+WS7bzy+cuyeTDtqF+mUdHg
+	 DEw8pnDhzUS0auOme3Bw7TkjR5sGjDxzBs4RpmwIYwS+bu+8cePQNQfRMw6ZT2lSbYfZ/
+	 3ozpOc03AJcE+no39ukdjRLQo6C+uifNFcQjBcJQioNzDs7rHXgKxOsO/pgaX3k370Alb
+	 1yKSY7UjgloBnV2xPASZ9hW5eoDEHgbbFf/wHCEICwRWNRo7394PMC/ak5LD7Y6OPtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nIOGfXSv;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dchswWOY;
+	arc=none smtp.remote-ip=198.175.65.11
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 2EE3C606A320;
-	Tue,  1 Dec 2026 19:29:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF2D3606A320;
+	Tue,  1 Dec 2026 19:36:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF2D3606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nIOGfXSv
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 435A31F00893;
-	Tue,  1 Dec 2026 19:29:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796153393;
-	bh=KJrcDNy9lf99MCMp3Vg7r+Q2gCjYwF2jExXylRFNa78=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=nIOGfXSvxbAr+KJUQtHdmNpfYtwtzzcwguAq9P0p5A2x5PGrxvokqmRntRRXjat92
-	 CKbHtye0kyWJRbtxnl51vwNrrfKXN2/3Iav2JIBHULNrEBXjbddcdXwvLkeL/VlnNb
-	 /Xbn/uYDAuDkrcf/Y1lo0q0mXjK/6fJxs3m0HXexpmAtm09AGfipNWeERr5qI9olSh
-	 6irfUDORffcFzptgsxAh4WJDqEHZhKUqh4c1mRKh8AntuTgAXRDKf7zATfRjdpyfQY
-	 MDYurt2iLLszomJqV9wz0+Okyh9+37r4EjiO72l/srTiHCILbTGpJ8MbPQDolPuMfI
-	 ED9TCcojKnR6g==
-Date: Tue, 1 Dec 2026 21:29:49 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
-	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
-	linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Ben Segall <bsegall@google.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	David Hildenbrand <david@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Hugh Dickins <hughd@google.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
-	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	KP Singh <kpsingh@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Lennart Poettering <lennart@poettering.net>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
-	Michal Hocko <mhocko@suse.com>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
-	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v9 28/29] selftests/nsexec: Add nsexec test suite
-Message-ID: <aw8gLX1GWGqcUI7h@kernel.org>
-References: <20261201031002.593830-1-jarkko@kernel.org>
- <20261201031002.593830-29-jarkko@kernel.org>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dchswWOY
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796153804; x=1827689804;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=omn53Vu7VOFMH865Lv8+8JT5Fg/Q08DZ1IXOmh2xbhY=;
+  b=dchswWOY0JdqpOWZkF3ONRdQzQgCbot1g8TENeDy3jxww9ngNXlSSXb6
+   h8hKYGT4NcHVBQ5oNJ8PlZErwDU3AYMZFKd4zvmu07xuZC+DBHZfOzhSd
+   5DpqMUYiQKi3vHk6QjOffew3ne1Rm1onZG4hA7aCOHPW0abHtsyCyjesO
+   0phiNwlo7IP6Kl+bpdZREKoaRCXEVTzJlUAYeEG7vlcYu87gbPJaqFgPt
+   xgZ/gTj+/4XA+MVp61EhXyK9p04d+PUPxUjzB4t9vmRgwroSi+xQdKeWi
+   ZCr2Mcl6JiO7klrdUsUJ8KUY/XVKmV8nJheguCuEBbf+kh5LkUXaoO2Vu
+   w==;
+X-CSE-ConnectionGUID: Q0drMFrwQkSucB6VSjkZng==
+X-CSE-MsgGUID: /DN98lglRNy4YQtCJpWXGA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4944745"
+X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
+   d="scan'208";a="4944745"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 11:36:43 -0800
+X-CSE-ConnectionGUID: QfXIuWg7Rf6iB8D/7RLJSA==
+X-CSE-MsgGUID: DTDYLRjPShqxDi43RW7bOg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
+   d="scan'208";a="13305407"
+Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
+  by orviesa002.jf.intel.com with ESMTP; 01 Dec 2026 11:36:37 -0800
+Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xYTeT-00000001djR-38CQ;
+	Tue, 01 Dec 2026 19:36:33 +0000
+Date: Wed, 2 Dec 2026 03:36:30 +0800
+From: kernel test robot <lkp@intel.com>
+To: Song Liu <song@kernel.org>, linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org, live-patching@vger.kernel.org,
+	linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linuxppc-dev@lists.ozlabs.org, linux-riscv@lists.infradead.org,
+	bpf@vger.kernel.org
+Cc: oe-kbuild-all@lists.linux.dev, rostedt@goodmis.org, mhiramat@kernel.org,
+	mark.rutland@arm.com, peterz@infradead.org, tglx@kernel.org,
+	frederic@kernel.org, paulmck@kernel.org, catalin.marinas@arm.com,
+	will@kernel.org, maddy@linux.ibm.com, mpe@ellerman.id.au,
+	npiggin@gmail.com, chleroy@kernel.org, pjw@kernel.org,
+	palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr,
+	ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org,
+	ojeda@kernel.org, kernel-team@meta.com
+Subject: Re: [PATCH v3 22/22] compiler_types: Move notrace from inline to
+ __always_inline
+Message-ID: <20261202033105.e8mULFe5-lkp@intel.com>
+References: <20261201042201.3199928-23-song@kernel.org>
 X-Mailing-List: linux-arch@vger.kernel.org
 List-Id: <linux-arch.vger.kernel.org>
 List-Post: <mailto:linux-arch@vger.kernel.org>
@@ -119,46 +95,76 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261201031002.593830-29-jarkko@kernel.org>
+In-Reply-To: <20261201042201.3199928-23-song@kernel.org>
 
-On Tue, Dec 01, 2026 at 05:10:00AM +0200, Jarkko Sakkinen wrote:
-> Add a model-based stochastic kselftest suite for nsexec_open(),
-> NSEXEC_GET_NSFD, NSEXEC_SHARE_NSFD, waitid(P_NSEXEC),
-> pidfd_send_signal(), userns_set_idmap(), FSCONFIG_SET_NSEXEC,
-> MOVE_MOUNT_T_MNTNS, CLONE_INTO_NSEXEC, and Landlock namespace
-> mediation.
-> 
-> Drive lifecycle, ID-mapping, mount-tree, multi-cell supervisor, and
-> Landlock scenarios from a seeded choice stream against a reference uAPI
-> oracle. Each case is a pure function of the seed, scenario, and case
-> index, and shrinking is bounded by attempt count, so NSEXEC_SEED and
-> NSEXEC_CASE replay both a failure and its minimal trace.
-> 
-> Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+Hi Song,
 
-I'm dropping this if there ever will be a new patch version (no need
-for new for the time being, it's as good as it gets for PoC).
+kernel test robot noticed the following build errors:
 
-What I'm doing now instead is a separate project called ucellsd. It's a
-daemon with libucells + seccomp_unotify runner. ucellsd traps directly
-Cells kernel uAPI and offloads the syscalls to the daemon.
+[auto build test ERROR on fe6ff8d5d675c01793b9f051d16055dd4aa75244]
 
-The daemon provides both stock kernel and nsexec code paths for the
-sake of enabling tri-comparative testing.
+url:    https://github.com/intel-lab-lkp/linux/commits/Song-Liu/x86-paravirt-Mark-native-pv_ops-helpers-notrace/20261130-202140
+base:   fe6ff8d5d675c01793b9f051d16055dd4aa75244
+patch link:    https://lore.kernel.org/r/20261201042201.3199928-23-song%40kernel.org
+patch subject: [PATCH v3 22/22] compiler_types: Move notrace from inline to __always_inline
+config: powerpc-randconfig-1000-20261201 (https://download.01.org/0day-ci/archive/20261202/20261202033105.e8mULFe5-lkp@intel.com/config)
+compiler: powerpc-linux-gcc (GCC) 12.5.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261202/20261202033105.e8mULFe5-lkp@intel.com/reproduce)
 
-This way can leave this patch set as it is while at the same time having
-tools for testing issues reported for Cells patch set against my
-implementation.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261202033105.e8mULFe5-lkp@intel.com/
 
-The other option is to let this just rot, which would be viable if I had
-to take extra length maintaining this but with the new daemon I can
-gradually improve with a low effort.
+All error/warnings (new ones prefixed by >>):
 
-For the sake of full transparency I'll also write down the lore links of
-addressed issues and add them to the next version of this patch set;
-just in case if there would be a next version.
+   In file included from arch/powerpc/boot/../../../lib/decompress_unxz.c:242,
+                    from arch/powerpc/boot/decompress.c:37:
+>> arch/powerpc/boot/../../../lib/xz/xz_dec_lzma2.c:511:24: error: expected ';' before 'void'
+     511 | static __always_inline void rc_normalize(struct rc_dec *rc)
+         |                        ^~~~
+>> arch/powerpc/boot/../../../lib/xz/xz_dec_lzma2.c:530:24: error: expected ';' before 'int'
+     530 | static __always_inline int rc_bit(struct rc_dec *rc, uint16_t *prob)
+         |                        ^~~
+   In file included from <command-line>:
+>> include/linux/compiler_attributes.h:59:83: error: unknown type name 'notrace'
+      59 | #define __always_inline                 inline __attribute__((__always_inline__)) notrace
+         |                                                                                   ^~~~~~~
+   arch/powerpc/boot/../../../lib/xz/xz_dec_lzma2.c:552:8: note: in expansion of macro '__always_inline'
+     552 | static __always_inline uint32_t rc_bittree(struct rc_dec *rc,
+         |        ^~~~~~~~~~~~~~~
+>> arch/powerpc/boot/../../../lib/xz/xz_dec_lzma2.c:552:33: error: expected '=', ',', ';', 'asm' or '__attribute__' before 'rc_bittree'
+     552 | static __always_inline uint32_t rc_bittree(struct rc_dec *rc,
+         |                                 ^~~~~~~~~~
+   arch/powerpc/boot/../../../lib/xz/xz_dec_lzma2.c:568:24: error: expected ';' before 'void'
+     568 | static __always_inline void rc_bittree_reverse(struct rc_dec *rc,
+         |                        ^~~~
+   arch/powerpc/boot/../../../lib/xz/xz_dec_lzma2.c: In function 'lzma_literal':
+>> arch/powerpc/boot/../../../lib/xz/xz_dec_lzma2.c:626:26: warning: implicit declaration of function 'rc_bittree'; did you mean 'rc_bit'? [-Wimplicit-function-declaration]
+     626 |                 symbol = rc_bittree(&s->rc, probs, 0x100);
+         |                          ^~~~~~~~~~
+         |                          rc_bit
 
-It's an asymmetric advantage but on fair grounds as it inherits from the
-author-chosen complexity and fluidity properties.
 
-Br, Jarkko
+vim +/notrace +59 include/linux/compiler_attributes.h
+
+    45	
+    46	/*
+    47	 * Note: users of __always_inline currently do not write "inline" themselves,
+    48	 * which seems to be required by gcc to apply the attribute according
+    49	 * to its docs (and also "warning: always_inline function might not be
+    50	 * inlinable [-Wattributes]" is emitted).
+    51	 *
+    52	 * The compiler still emits an out-of-line copy of an __always_inline function
+    53	 * when its address is taken or when it has external linkage. These functions
+    54	 * are often used by code that must not be traced, so mark them notrace.
+    55	 *
+    56	 *   gcc: https://gcc.gnu.org/onlinedocs/gcc/Common-Function-Attributes.html#index-always_005finline-function-attribute
+    57	 * clang: mentioned
+    58	 */
+  > 59	#define __always_inline                 inline __attribute__((__always_inline__)) notrace
+    60	
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
