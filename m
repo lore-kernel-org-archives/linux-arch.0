@@ -1,53 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796139935;
-	b=do0BRrajXqtu6B1+4CoBcfFBH4y6QVZcJJqWPSFH68IzX0lLGaTf4buTGrZmJXAcZLST
-	 tQ5OHZSdw1i0UA/blQtzdOOw2bsFl6qPwZzpnK1Up5zfhTe1n1I4fQSC0qGHvxCW5FdeC
-	 ywfJUrTcWcTYrnJI0ghewdoU20ipHlUnq9Bxeh0k8jENhDGjJHMp84A1TExlnhAG69Mge
-	 r2MqZH+CcqvDaYKQ7qseFvjArm7mzUoNG2AFpEWe6V58K/roEP6g6dyCCCHQRg0ohgw6O
-	 pmUVSrw8k8julmJl9sygnXYjk9oFnpuCKZtiRiElk5ZrucACwpqw3p09XtCtAid8fZQ==
+	t=1796140941;
+	b=2WEbixIhV0ttyt1PI5ergNaMufk62VTYADJeUJtH51epZ3NN+4bqhGze8H0dt9NQnTJu
+	 8OPeyHKoNjalt2j0TP34ZaXKWUI2+VkYo3cpCZ79VtIZsmkkvdgaLX48oYwL0Q1NKkXwE
+	 zqThZVZFyV1RVUfmErafEftXqlGTEcsthMyTiEd760sIUXpIq/uHANOH3mbKbBKfNf/0a
+	 xWxuI1RLMLrac3StuDyN0josOiKZrXTlnjKySE4Dgsaj+OrG+jkTWPxMQYCTnE26GY13M
+	 3BoWy78rcXLTXkhcBVTU/pj13J4KnNf2yExqEqu+qYJjCQAfe+yUyWMutUakegXpr5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796139935;
-	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=/frlHG0+qCCcPheGsDGnAmLuwT1uNAEU0HLvCL7J9fw=;
-	b=YiGI/AL2zyCXIl8yitRTDtXyyrCnS8ehoU5rB/ZFDiuK7icGAbLE4cfb+YKFJkEORgxh
-	 /8AJn6KVye4qnqLdO2joSRj/PtOH1mXEzhBNVPeFG+xjdgZLavzWRYvytZR/+Yoacp8Fg
-	 3aUr5wngkZSNR4M0SEGduQgnSkwhzaxaNOKt2vzHyGNnTzhxVgLXzLTMtmVS784fgLCr+
-	 j7UlcJfDVq7IovRuQeRk3U7I3iJO6GuV32gKcuPHG/5ebBHM7Asd+Ub64tOjUjXpokvSo
-	 CtK5vJjdD3iuWLiKhvZM2t9YX7DQ5lkdnmaLVsBmHZqgdKUPFEcTTOFWeAunAmku6vw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796140941;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=7ude6lmNse0MaIZbQav85CIwQlfTQUxH3V5HMVHJmv4=;
+	b=yNLC+gDWJdTGuzBm+mSy6w3/5fo9406OmawVs+An8I/itHy1RomJheAGBpJyHHn6tfPv
+	 bOCJP6bb7TZFT9ie400Yvtt4pJHTNwlXBjh1pPhzNytLLYfzIE6XTtVMKArnWuEbntLRl
+	 bzYma39Ks8ngZ53x3YM2xpjvKkAZN5/RoaXEU9LmCx+z9Bc1I4iINVfm4LqJKnkfLlesH
+	 FHxQDwjS0RSqOnpmXFRU95TPsAhljHaBrUVAscGOx3ZoeAveN+EjkuSIT3eUkSSn6ONJD
+	 86A7edTnWT0B36tIv+I4F3YQZ4V7g1demuoZSB9DFpnZTD6GrfbpWiWEq82YezhNycA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kVUs0406;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0BB0606A31A;
-	Tue,  1 Dec 2026 15:45:34 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="R/xGwC8E";
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4333B606A320;
+	Tue,  1 Dec 2026 16:02:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4333B606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kVUs0406
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E28461F00893;
-	Tue,  1 Dec 2026 15:45:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796139934;
-	bh=/frlHG0+qCCcPheGsDGnAmLuwT1uNAEU0HLvCL7J9fw=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=kVUs0406bejcPPp+v0fkh20LNNWh1jBy17d3IShC8gTqDuqUm/aYqM6fwtpsjErS7
-	 QPlt5PElB6sVTqSO2l75gCwhWRHEPIKk3UIS54oN89S6kNZiX65D2pwjNd36Rx9egC
-	 377y0XIJI/EG3W3lQkhIx5yME883R51gYwFIiQbhbzrQPseZpVlMJ7XGRQe/Np4Zre
-	 1Ed/PcchV8e1e6+HhWBaOc5+7vuM+awOLaV1XuJ/OKqWGAM7Em6XMbrhV4Z8r4pJqR
-	 28sC5Wpq3QAv/92H1LJkkKr5AVZBmjvKz7alMt9+QfXbw1XbwDcaRHy+pdJIguWrIt
-	 osx0GJUeEe0IQ==
-Date: Tue, 01 Dec 2026 05:45:33 -1000
-Message-ID: <b9ac3c605d744707ebf12e14ce07223f@kernel.org>
-From: Tejun Heo <tj@kernel.org>
-To: Cheng-Yang Chou <yphbchou0911@gmail.com>
-Cc: sched-ext@lists.linux.dev, David Vernet <void@manifault.com>, Andrea Righi <arighi@nvidia.com>, Changwoo Min <changwoo@igalia.com>, linux-mm@kvack.org, Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, Ching-Chun Huang <jserv@ccns.ncku.edu.tw>, Chia-Ping Tsai <chia7712@gmail.com>, Dave Hansen <dave.hansen@linux.intel.com>, Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, "H . Peter Anvin" <hpa@zytor.com>, x86@kernel.org, Arnd Bergmann <arnd@arndb.de>, linux-arch@vger.kernel.org, chengyang.chou@mediatek.com
-Subject: Re: [PATCH v2 mm and sched_ext/for-7.5 2/2] sched_ext/idle: Skip nodes without CPUs
-In-Reply-To: <20261201091829.16311-3-yphbchou0911@gmail.com>
-References: <20261201091829.16311-1-yphbchou0911@gmail.com> <20261201091829.16311-3-yphbchou0911@gmail.com>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=R/xGwC8E
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id CB7741516;
+	Tue,  1 Dec 2026 08:02:17 -0800 (PST)
+Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id EE02C3F7D8;
+	Tue,  1 Dec 2026 08:02:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796140940; bh=bbp7sskDUjNg3C9jHp5jh/aQ+dDhf8tOZPdPZRi/8Ak=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=R/xGwC8E8eJM2y7Y8w4+r9nTY7pxGrqRzMNFsEp88VyGat3mCs1DAPMslacXVhm+Z
+	 DqM24cQmP92ObT//LJzdruzWLmDfKuzKoEmNlH7MCjhClBxIOKkQ7svxLAfoKzSZpG
+	 UFlrYqKBd7wbeQ7QEwnr8gS3jcWkd4DJkDv5VPn4=
+Date: Tue, 1 Dec 2026 16:02:10 +0000
+From: Yeoreum Yun <yeoreum.yun@arm.com>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Russell King <linux@armlinux.org.uk>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	WANG Xuerui <kernel@xen0n.name>,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Barry Song <baohua@kernel.org>,
+	Axel Rasmussen <axelrasmussen@google.com>,
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Michal Hocko <mhocko@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
+	Tianrui Zhao <zhaotianrui@loongson.cn>,
+	Bibo Mao <maobibo@loongson.cn>, Anup Patel <anup@brainfault.org>,
+	Atish Patra <atish.patra@linux.dev>, Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>, Jonas Bonn <jonas@southpole.se>,
+	Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
+	Stafford Horne <shorne@gmail.com>,
+	Yeoreum Yun <yeoreum.yun@arm.com>,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	loongarch@lists.linux.dev, linux-mips@vger.kernel.org,
+	linux-arch@vger.kernel.org, linux-mm@kvack.org, kvm@vger.kernel.org,
+	kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org,
+	linux-openrisc@vger.kernel.org, stable@vger.kernel.org,
+	Sohil Mehta <sohil.mehta@intel.com>
+Subject: Re: [PATCH v3 00/20] mm: change behavior of pXdp_get()/pXd_page() in
+ compile-time folded pgtable
+Message-ID: <aw7vglplVBXCCZ6b@e129823.arm.com>
+References: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
+ <179612937612.21767.14588433831450071031.b4-ty@b4>
 X-Mailing-List: linux-arch@vger.kernel.org
 List-Id: <linux-arch.vger.kernel.org>
 List-Post: <mailto:linux-arch@vger.kernel.org>
@@ -58,12 +99,36 @@ List-Owner: <mailto:linux-arch+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+In-Reply-To: <179612937612.21767.14588433831450071031.b4-ty@b4>
 
-Applied 2 to sched_ext/for-7.5 with the benchmark paragraph dropped from
-the description as the numbers depend on patch 1.
+On Tue, Dec 01, 2026 at 01:52:22PM +0100, David Hildenbrand (Arm) wrote:
+> On Mon, 30 Nov 2026 17:18:33 +0000, Yeoreum Yun wrote:
+> > Using ptep_get() and its counterparts in common code is suboptimal on
+> > kernel configurations with generic compile-time folded page tables.
+> > By default, ptep_get() and its friends expands to READ_ONCE(),
+> > forcing the compiler to emit a load even when the value is not used afterwards.
+> > 
+> > This issue was recently reported by Christophe Leroy [1] for ppc32
+> > preventing futher code conversion to ptep_get()/pmdp_get()/... helper
+> > and the same behavior can also be observed on arm64 when built with
+> > 2- or 3-level page tables
+> > 
+> > [...]
+> 
+> I fixed up all things I reported (commit messages, cover letter in merge
+> commit, smaller fixups) and pushed it to a topic branch to give it
+> some exposure in -next.
+> 
+> Levi, it would be good to send an official v4. You can see all the fixed
+> up commits on the branch below.
 
-Thanks.
+I see. I'll respin with your comment and post soon.
 
---
-tejun
+Thanks!
+
+[...]
+
+-- 
+Sincerely,
+Yeoreum Yun
