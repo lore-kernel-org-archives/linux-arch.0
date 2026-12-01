@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796094654;
-	b=mU2hISCF22BkMw77xdDv0fl3P8gLmVyHAujnxWYC0L4BbprTyex6nolbN/OAxAZ0C69H
-	 g3uN7qC2J5LdMaZEUhlpMwVLX7L067MDE1G5MeWlW+Kh8mnWviGlB77DusllN05me0YOT
-	 DJ82NxVo/+GHFRNwECzBurf5QFThepUA/1HvVhY33HpM1QI1LiaGtamQYl9I0LwJzlnOq
-	 v4Uf1gel74eoYExAYFV7q/MhaEA+3IJ6jC/Y/j5Wv2k8DcNWyOPkYcsswp7iz/Vm1rDeV
-	 TQRB9aKyVa/REpXuGMh95lSe0EeQ8nKZnzZcr6GF+453WeJ0Xj0R3qBdc7HsjTcqTdQ==
+	t=1796094659;
+	b=qw76tVTZP0/tN3yu0dy+mzYHDuzit/qdSPaxQxROoxin9kt+LpoqlQ06UGCdtstbZJdy
+	 nO7JG1uXz+7ZrNWg9F+GVppjtGPhphgt3jPsv45wg3oAeznRfqVKOLA7D847MJ0zd9XaU
+	 8jkeIn9Ki6dAlyzKKjRW3z85omDTNroLbRsSlSyF18Sz2LaMaA12JAB+sZvS//bvNNr8Z
+	 Y16qIEsg66imzkpSmo+xJroWPIN35TlGE4VNKtyDP0sHQ7MPL8fQDLU5QxHrEdwp5qu5m
+	 X/6Pd0PGey/OCXREQTL19GRV/mnb87w3Ys/SknFv5Kl66lbqKfrHO6pumtC7Fre+7hg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796094654;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796094659;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=LRHW7KrdJm+gSovgiGxVgPV1JxEhlGgGanpdp7fC2h8=;
-	b=HyfHJ6lUNaGnQjkOAiBbxAH42L2URpcVrm0Df45JDR1XsZoOsflopL87MSnTWQABcDPp
-	 B5KDy+VXuYFQTE9OIiXgW7YZtgXtrE1V5hMYfXGDEq/A8Ua/bcbPbUj9Z0h09MIqFSitp
-	 Xzw51O7tQ1tDX8gVsJfLv5GzfknPoPCGE8HYk0yrO2Ko599loaWZRCkInmaQpjtrb1ejr
-	 7eB1Hnsf29s+wZL6n+jDApScBTS3ioXmI0YID4dqTnYg5eU9lpNP8WALcHxMnwh/pIy8n
-	 sJUEYSY15xZ7Wz8ASuKAP2uS20A8CzZOPdHfPbTmZpaTYJxCuw7NXnI0g4OvoN6ZlaQ==
+	bh=ON9vx1MJh0DM1YoyV8gKOEXGyV2iR5C6cQRc3aAEHeY=;
+	b=2OAVLGAYVPxsAcn8D1aa+b94BGyRjLCppMZlxGBs8V8KjvpROx0IUavBF/Mq1UKPaW97
+	 MX5xyvizzTnQ9gr1fFqygTYBmFcN0ee86KkU/wlVG58HtWVIJMPb7zQ3POK42WKtWbSXC
+	 6DByVn0KQCpbL6JKRXH7zxWQpdVLXcnwXrgz/k3/mQVuA13T1qEK9TKcz2zNIv5Ru8TYE
+	 JkUmKjAf+aJ/3L1cYrUfCgyuM4PTfdW/nOKclUHuuiODtKlWykKvcPYWl96JjY5g01JZF
+	 yNywKuXQ6u16jCmXnJWEl82krDXHPwfsnbTdu98fEuUjV59SN0EkdOCD3rZPJSHA5Fg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=beBOVXyV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hhBV639z;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id F1795606A320;
-	Tue,  1 Dec 2026 03:10:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id A94CE606A325;
+	Tue,  1 Dec 2026 03:10:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=beBOVXyV
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id C27E31F0089A;
-	Tue,  1 Dec 2026 03:10:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hhBV639z
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 621331F00936;
+	Tue,  1 Dec 2026 03:10:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796094653;
-	bh=LRHW7KrdJm+gSovgiGxVgPV1JxEhlGgGanpdp7fC2h8=;
+	s=k20260515; t=1796094658;
+	bh=ON9vx1MJh0DM1YoyV8gKOEXGyV2iR5C6cQRc3aAEHeY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=beBOVXyVmuFk7xqnHMrn3pVifniEWpBJxw722vooefm1gpTFJJGTe1gXBNpwqaZ1J
-	 NuRRqCTKnb/AlpUGcvQqhOCyvZmGfjpURlrKdi8l74qW3xWlHjV1R2yY2w0rJ3KUD5
-	 rVPFBR+hPyhjJv6pYYgdIz6HBMmEXq25pOqY5UJniE0hA2JIxM55y8ei+m6KYZ+GG+
-	 1ZKeZTqmmNX6JLyLbZ25c2Gld6PBxVqtnCjVmQfJlk+YwkY+R50bIwl0wXlz17ql24
-	 rI9ozPvCNEIbdS2pZ5oJnPiJCy3cONCC/q+yBHObw9SHXZkolrYooxy0y/r9naOHYE
-	 KU19oI4Jj9QWA==
+	b=hhBV639zSJbqmVtgtYujMQi5oE3mIXLkK3Rl+lhJ9pxAvAvZA5tP3KcR1KkQkIrzH
+	 B6KHCYpI3vI7MLg1xyj/QQw3H3JKW7R1ZWePDmEmDnPe1HVWDEfQ/s7N7ina492eQw
+	 Dkv2Q2Z5pPlM9tH1tW9hdO7vCYeU/nhhs8ErWVTN1rgYP+NuERKcaaPK3Zrj+2ej0o
+	 dt+tdvD7RxuKkGSdWDgc5nEgLyzpCkAkjHxKW+1+EJcZZw3w8pMFxPutfYrmLIVmhS
+	 9yYDg1vSMVEkTWsG5rC9Cin6zsDadpCD0pJAk2CHpEVoMSbUoEek1I94BG6tMNAPu/
+	 h6Yw4dG3vBt4g==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -117,9 +117,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Vincent Guittot <vincent.guittot@linaro.org>,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v9 07/29] security: Pass flags to security_move_mount()
-Date: Tue,  1 Dec 2026 05:09:39 +0200
-Message-ID: <20261201031002.593830-8-jarkko@kernel.org>
+Subject: [RFC PATCH v9 08/29] mount: Support MOVE_MOUNT_CLONE with MOVE_MOUNT_T_MNTNS
+Date: Tue,  1 Dec 2026 05:09:40 +0200
+Message-ID: <20261201031002.593830-9-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261201031002.593830-1-jarkko@kernel.org>
 References: <20261201031002.593830-1-jarkko@kernel.org>
@@ -134,161 +134,214 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Pass the MOVE_MOUNT_* flags from move_mount() to security_move_mount()
-and the move_mount LSM hook so security modules can distinguish mount
-operations that carry behavioral flags such as cloning versus moving.
+Unprivileged container managers cannot use open_tree(OPEN_TREE_CLONE) in
+the host mount namespace because it requires may_mount() against the
+caller's current mount namespace rather than the destination namespace.
+
+Add MOVE_MOUNT_CLONE for use with MOVE_MOUNT_T_MNTNS so move_mount() can
+recursively loopback-clone a path from the caller's mount namespace
+directly into the target mount namespace file descriptor. Authorize the
+operation against CAP_SYS_ADMIN in target_mnt_ns->user_ns, apply
+CL_SLAVE | CL_COPY_UNBINDABLE | CL_LOCK_SOURCE when crossing into a
+foreign user namespace, and lock cross-user-namespace cloned subtrees
+with MNT_LOCKED inside attach_recursive_mnt().
 
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- fs/namespace.c                | 9 +++++----
- include/linux/lsm_hook_defs.h | 2 +-
- include/linux/security.h      | 6 ++++--
- security/apparmor/lsm.c       | 2 +-
- security/landlock/fs.c        | 3 ++-
- security/security.c           | 7 ++++---
- security/selinux/hooks.c      | 2 +-
- 7 files changed, 18 insertions(+), 13 deletions(-)
+ fs/namespace.c             | 93 ++++++++++++++++++++++++++++++--------
+ include/uapi/linux/mount.h |  3 +-
+ 2 files changed, 75 insertions(+), 21 deletions(-)
 
 diff --git a/fs/namespace.c b/fs/namespace.c
-index 8eea00d1dbdb..fadc4c3b1fb2 100644
+index fadc4c3b1fb2..535a22f59e73 100644
 --- a/fs/namespace.c
 +++ b/fs/namespace.c
-@@ -4782,12 +4782,13 @@ SYSCALL_DEFINE3(fsmount, int, fs_fd, unsigned int, flags,
- 
- static inline int vfs_move_mount(const struct path *from_path,
- 				 const struct path *to_path,
-+				 unsigned int flags,
- 				 enum mnt_tree_flags_t mflags,
- 				 struct mnt_namespace *target_mnt_ns)
- {
- 	int ret;
- 
--	ret = security_move_mount(from_path, to_path);
-+	ret = security_move_mount(from_path, to_path, flags);
- 	if (ret)
- 		return ret;
- 
-@@ -4909,8 +4910,8 @@ static int move_mount_mntns(int from_dfd, const char __user *from_pathname,
- 	if (ret)
- 		return ret;
- 
--	return vfs_move_mount(&from_path, &to_path, mflags | MNT_TREE_MNTNS,
--			      target_mnt_ns);
-+	return vfs_move_mount(&from_path, &to_path, flags,
-+			      mflags | MNT_TREE_MNTNS, target_mnt_ns);
- }
- 
- /*
-@@ -4980,7 +4981,7 @@ SYSCALL_DEFINE5(move_mount,
- 	if (ret)
- 		return ret;
- 
--	return vfs_move_mount(&from_path, &to_path, mflags, NULL);
-+	return vfs_move_mount(&from_path, &to_path, flags, mflags, NULL);
- }
- 
- /*
-diff --git a/include/linux/lsm_hook_defs.h b/include/linux/lsm_hook_defs.h
-index 87d9d06710cb..005a350681c3 100644
---- a/include/linux/lsm_hook_defs.h
-+++ b/include/linux/lsm_hook_defs.h
-@@ -80,7 +80,7 @@ LSM_HOOK(int, 0, sb_clone_mnt_opts, const struct super_block *oldsb,
- 	 struct super_block *newsb, unsigned long kern_flags,
- 	 unsigned long *set_kern_flags)
- LSM_HOOK(int, 0, move_mount, const struct path *from_path,
--	 const struct path *to_path)
-+	 const struct path *to_path, unsigned int flags)
- LSM_HOOK(int, -EOPNOTSUPP, dentry_init_security, struct dentry *dentry,
- 	 int mode, const struct qstr *name, const char **xattr_name,
- 	 struct lsm_context *cp)
-diff --git a/include/linux/security.h b/include/linux/security.h
-index 40831fab5470..9c8f8da83251 100644
---- a/include/linux/security.h
-+++ b/include/linux/security.h
-@@ -387,7 +387,8 @@ int security_sb_clone_mnt_opts(const struct super_block *oldsb,
- 				struct super_block *newsb,
- 				unsigned long kern_flags,
- 				unsigned long *set_kern_flags);
--int security_move_mount(const struct path *from_path, const struct path *to_path);
-+int security_move_mount(const struct path *from_path,
-+			const struct path *to_path, unsigned int flags);
- int security_dentry_init_security(struct dentry *dentry, int mode,
- 				  const struct qstr *name,
- 				  const char **xattr_name,
-@@ -858,7 +859,8 @@ static inline int security_sb_clone_mnt_opts(const struct super_block *oldsb,
- }
- 
- static inline int security_move_mount(const struct path *from_path,
--				      const struct path *to_path)
-+				      const struct path *to_path,
-+				      unsigned int flags)
- {
- 	return 0;
- }
-diff --git a/security/apparmor/lsm.c b/security/apparmor/lsm.c
-index eaebc3c60c5a..aefa71bc1cd2 100644
---- a/security/apparmor/lsm.c
-+++ b/security/apparmor/lsm.c
-@@ -742,7 +742,7 @@ static int apparmor_sb_mount(const char *dev_name, const struct path *path,
- }
- 
- static int apparmor_move_mount(const struct path *from_path,
--			       const struct path *to_path)
-+			       const struct path *to_path, unsigned int flags)
- {
- 	struct aa_label *label;
- 	int error = 0;
-diff --git a/security/landlock/fs.c b/security/landlock/fs.c
-index 2ab67bcad198..32d882a79001 100644
---- a/security/landlock/fs.c
-+++ b/security/landlock/fs.c
-@@ -1547,7 +1547,8 @@ static int hook_sb_mount(const char *const dev_name,
- }
- 
- static int hook_move_mount(const struct path *const from_path,
--			   const struct path *const to_path)
-+			   const struct path *const to_path,
-+			   unsigned int flags)
- {
- 	size_t handle_layer;
- 	const struct landlock_cred_security *const subject =
-diff --git a/security/security.c b/security/security.c
-index 4727b8347fc4..b4d60dcf4880 100644
---- a/security/security.c
-+++ b/security/security.c
-@@ -1185,15 +1185,16 @@ EXPORT_SYMBOL(security_sb_clone_mnt_opts);
-  * security_move_mount() - Check permissions for moving a mount
-  * @from_path: source mount point
-  * @to_path: destination mount point
-+ * @flags: MOVE_MOUNT_* flags
-  *
-- * Check permission before a mount is moved.
-+ * Check permission before a mount is moved or cloned.
-  *
-  * Return: Returns 0 if permission is granted.
-  */
- int security_move_mount(const struct path *from_path,
--			const struct path *to_path)
-+			const struct path *to_path, unsigned int flags)
- {
--	return call_int_hook(move_mount, from_path, to_path);
-+	return call_int_hook(move_mount, from_path, to_path, flags);
- }
+@@ -2577,6 +2577,7 @@ enum mnt_tree_flags_t {
+ 	MNT_TREE_PROPAGATION = BIT(1),
+ 	MNT_TREE_MNTNS = BIT(2),
+ 	MNT_TREE_MNTNS_INIT = BIT(3),
++	MNT_TREE_CLONE = BIT(4),
+ };
  
  /**
-diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
-index 6c4c64d6e904..67079105e9de 100644
---- a/security/selinux/hooks.c
-+++ b/security/selinux/hooks.c
-@@ -2833,7 +2833,7 @@ static int selinux_mount(const char *dev_name,
+@@ -3810,31 +3811,28 @@ static int do_move_mount(const struct path *old_path,
+ {
+ 	struct mount *old = real_mount(old_path->mnt);
+ 	struct user_namespace *src_user_ns = NULL;
++	struct mount *cloned = NULL;
+ 	struct mnt_namespace *dest_mnt_ns;
+ 	int err;
+ 	bool beneath = flags & MNT_TREE_BENEATH;
+ 
+-	if (!path_mounted(old_path))
++	if (!(flags & MNT_TREE_CLONE) && !path_mounted(old_path))
+ 		return -EINVAL;
+ 
+ 	if (d_is_dir(new_path->dentry) != d_is_dir(old_path->dentry))
+ 		return -EINVAL;
+ 
++	if ((flags & MNT_TREE_CLONE) &&
++	    mnt_ns_loop_target(old_path->dentry, target_mnt_ns))
++		return -EINVAL;
++
+ 	LOCK_MOUNT_MAYBE_BENEATH(mp, new_path, beneath);
+ 	if (IS_ERR(mp.parent))
+ 		return PTR_ERR(mp.parent);
+ 
+ 	if (flags & MNT_TREE_MNTNS) {
+-		u64 seq;
+-
+-		if (!anon_ns_root(old) || old->mnt_ns == mp.parent->mnt_ns ||
+-		    mp.parent->mnt_ns != target_mnt_ns)
+-			return -EINVAL;
+-		seq = old->mnt_ns->seq_origin;
+-		if (seq && seq != target_mnt_ns->ns.ns_id &&
+-		    seq != current->nsproxy->mnt_ns->ns.ns_id)
++		if (mp.parent->mnt_ns != target_mnt_ns)
+ 			return -EINVAL;
+-		src_user_ns = old->mnt_ns->user_ns;
+ 		if (flags & MNT_TREE_MNTNS_INIT) {
+ 			if (mp.parent != target_mnt_ns->root)
+ 				return -EBUSY;
+@@ -3847,6 +3845,38 @@ static int do_move_mount(const struct path *old_path,
+ 			if (m == target_mnt_ns->root)
+ 				return beneath ? -EINVAL : -EBUSY;
+ 		}
++		if (flags & MNT_TREE_CLONE) {
++			unsigned int copy_flags;
++
++			if (!check_mnt(old) || old->mnt_ns == target_mnt_ns ||
++			    (old->mnt.mnt_sb->s_flags & SB_NOUSER))
++				return -EINVAL;
++			src_user_ns = old->mnt_ns->user_ns;
++			if (!in_userns(target_mnt_ns->user_ns, src_user_ns))
++				copy_flags = CL_SLAVE | CL_COPY_UNBINDABLE |
++					     CL_LOCK_SOURCE;
++			else
++				copy_flags = CL_COPY_MNT_NS_FILE;
++			cloned = __do_loopback(old_path, true, copy_flags);
++			if (IS_ERR(cloned))
++				return PTR_ERR(cloned);
++			old = cloned;
++			if (d_is_symlink(old->mnt.mnt_root)) {
++				err = -EINVAL;
++				goto out_cloned;
++			}
++		} else {
++			u64 seq;
++
++			if (!anon_ns_root(old) ||
++			    old->mnt_ns == mp.parent->mnt_ns)
++				return -EINVAL;
++			seq = old->mnt_ns->seq_origin;
++			if (seq && seq != target_mnt_ns->ns.ns_id &&
++			    seq != current->nsproxy->mnt_ns->ns.ns_id)
++				return -EINVAL;
++			src_user_ns = old->mnt_ns->user_ns;
++		}
+ 	} else if (check_mnt(old)) {
+ 		/* if the source is in our namespace... */
+ 		/* ... it should be detachable from parent */
+@@ -3886,23 +3916,36 @@ static int do_move_mount(const struct path *old_path,
+ 			over = mp.parent->overmount;
+ 		err = can_move_mount_beneath(old, over, &mp);
+ 		if (err)
+-			return err;
++			goto out_cloned;
+ 	}
+ 
+ 	/*
+ 	 * Don't move a mount tree containing unbindable mounts to a destination
+ 	 * mount which is shared.
+ 	 */
+-	if (IS_MNT_SHARED(mp.parent) && tree_contains_unbindable(old))
+-		return -EINVAL;
++	if (IS_MNT_SHARED(mp.parent) && tree_contains_unbindable(old)) {
++		err = -EINVAL;
++		goto out_cloned;
++	}
+ 	dest_mnt_ns = is_anon_ns(mp.parent->mnt_ns) ?
+ 		      current->nsproxy->mnt_ns : mp.parent->mnt_ns;
+-	if (!check_for_nsfs_mounts(old, dest_mnt_ns))
+-		return -ELOOP;
+-	if (mount_is_ancestor(old, mp.parent))
+-		return -ELOOP;
++	if (!check_for_nsfs_mounts(old, dest_mnt_ns)) {
++		err = -ELOOP;
++		goto out_cloned;
++	}
++	if (mount_is_ancestor(old, mp.parent)) {
++		err = -ELOOP;
++		goto out_cloned;
++	}
+ 
+-	return attach_recursive_mnt(old, &mp, src_user_ns);
++	err = attach_recursive_mnt(old, &mp, src_user_ns);
++out_cloned:
++	if (err && cloned) {
++		lock_mount_hash();
++		umount_tree(cloned, UMOUNT_SYNC);
++		unlock_mount_hash();
++	}
++	return err;
  }
  
- static int selinux_move_mount(const struct path *from_path,
--			      const struct path *to_path)
-+			      const struct path *to_path, unsigned int flags)
- {
- 	const struct cred *cred = current_cred();
+ static int do_move_mount_old(const struct path *path, const char *old_name)
+@@ -4829,8 +4872,8 @@ static int lookup_move_mount_from(int from_dfd,
+ /**
+  * DOC: MOVE_MOUNT_T_MNTNS
+  *
+- * ``MOVE_MOUNT_T_MNTNS`` installs detached anonymous mount trees into a target
+- * mount namespace ``nsfs`` file descriptor supplied as ``to_dfd``:
++ * ``MOVE_MOUNT_T_MNTNS`` installs mount trees into a target mount namespace
++ * ``nsfs`` file descriptor supplied as ``to_dfd``:
+  *
+  * 1. ``to_pathname`` of ``"/"`` attaches the initial root mount onto the
+  *    ``nullfs`` root of an empty mount namespace at most once.
+@@ -4838,6 +4881,11 @@ static int lookup_move_mount_from(int from_dfd,
+  * 2. Relative ``to_pathname`` values resolve beneath the live root of the
+  *    target mount namespace.
+  *
++ * 3. Combining ``MOVE_MOUNT_CLONE`` with ``MOVE_MOUNT_T_MNTNS`` recursively
++ *    loopback-clones ``from_pathname`` from the caller's mount namespace into
++ *    ``to_dfd`` without requiring ``OPEN_TREE_CLONE`` or ``may_mount()`` in
++ *    the caller's own mount namespace.
++ *
+  * Capability is checked against ``CAP_SYS_ADMIN`` in the target mount
+  * namespace's owning user namespace, and source trees crossing user namespace
+  * boundaries are locked with ``MNT_LOCKED`` and locked mount flags.
+@@ -4939,12 +4987,17 @@ SYSCALL_DEFINE5(move_mount,
+ 	if (flags & ~MOVE_MOUNT__MASK)
+ 		return -EINVAL;
  
++	if ((flags & MOVE_MOUNT_CLONE) && !(flags & MOVE_MOUNT_T_MNTNS))
++		return -EINVAL;
++
+ 	if ((flags & (MOVE_MOUNT_BENEATH | MOVE_MOUNT_SET_GROUP)) ==
+ 	    (MOVE_MOUNT_BENEATH | MOVE_MOUNT_SET_GROUP))
+ 		return -EINVAL;
+ 
+ 	if (flags & MOVE_MOUNT_SET_GROUP)	mflags |= MNT_TREE_PROPAGATION;
+ 	if (flags & MOVE_MOUNT_BENEATH)		mflags |= MNT_TREE_BENEATH;
++	if (flags & MOVE_MOUNT_CLONE)
++		mflags |= MNT_TREE_CLONE;
+ 
+ 	if (unlikely(flags & MOVE_MOUNT_T_MNTNS)) {
+ 		if (flags & (MOVE_MOUNT_T_EMPTY_PATH | MOVE_MOUNT_SET_GROUP))
+diff --git a/include/uapi/linux/mount.h b/include/uapi/linux/mount.h
+index 7d413418426a..cb4f7175db02 100644
+--- a/include/uapi/linux/mount.h
++++ b/include/uapi/linux/mount.h
+@@ -78,7 +78,8 @@
+ #define MOVE_MOUNT_T_MNTNS		0x00000080 /* Resolve to_dfd as mntns fd */
+ #define MOVE_MOUNT_SET_GROUP		0x00000100 /* Set sharing group instead */
+ #define MOVE_MOUNT_BENEATH		0x00000200 /* Mount beneath top mount */
+-#define MOVE_MOUNT__MASK		0x000003f7
++#define MOVE_MOUNT_CLONE		0x00000400 /* Recursively clone from path */
++#define MOVE_MOUNT__MASK		0x000007f7
+ 
+ /*
+  * fsopen() flags.
 -- 
 2.47.3
 
