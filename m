@@ -1,47 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796120163;
-	b=I26gglLMY9sjktCduZoZDYa1yg6DTszKqBk33BM7GVHO2r3BUF+iwAMInDJCOERjkOiw
-	 0zim02pgsiXDez7k/D5nq5dP81H1fMLdwxDlSsbJzy8aiORx3gnB8iQ1vF0f6NUpOTSlJ
-	 SNymAEUGy3jdmrlyKlg7QMskA1EkvO27B3lceMMFar9hm9/lImLskm7k7rPuObbJAzLaU
-	 9SwmeA2pgLuOjXgHTJXBIaC4jvWXHgJJJlyWYy1iJoP7uM0OvwPyWcb6PwY+795/EMgwK
-	 aDxsvL0kIC9n2C3BJrsUpwXFxPDuO0LdnLyu+CbvKzZMACB5c0cRhMsChKggIdJVvDg==
+	t=1796120660;
+	b=CPoSkLsbq38aFciXrVpQHtaJd0xxk49j+mdpIWrdlHxq+LMCmG8WhaSPJxM8xwQUZUtc
+	 Gg3dDYNvxSAfszTa45mRlEKZHwEoZEb/dFpj5IAtzqfD5KD8lZtmX3JJH7qO784DYdttU
+	 Lnq/ZlmzlEIUDaw1tFsQEkBs8t69giRgkLBL6gsnQ0NzEWSaHBVGa9k78WUPDQIDPrIP/
+	 gJm5U5YIMg1wObi+qfZMtVIG6Ic/bmXlMAwxi8yMX/RpATyJIIDtrKk6tbnnQXflE1CAU
+	 qxDo/MjWt6fYumQfKL8mpJdWeaqG4TWyChyrICsu6B1c+mw3nURap/XJ05sVguO/67w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796120163;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=vONvuugebVp7X6rPcM92fcO62eROntGcyZ05xEDe2Fk=;
-	b=f4cfBtz+wCHo0St6jAwcRaAY0+lewnyEOZiHu8PUXCB6yfel0tQQq45Mz5Qn+oWdCPoT
-	 5xeKknisF0yRCjS1hXRlJJDLpJ6TymOrjsv1sc8xKHcAar4p7fYPd98LkdY0Ng8cTQ7XP
-	 6lh4qsm2SDi6Kp0oya0K1GTBz+HfEhnGMFbpn81E6DdHeQ2IlZHeZ2WYcVfn9erS4wqw8
-	 N5paMy3ugyTTkGmgGB7H+hBa4ld21Mvq14FJ1sA0Aidwt3RurI69Ip14UL7yL08Xtam1i
-	 n5fOVZyNN4O6ql002Cc1xY6rzSzJddN0K0/JYmRtuUGRhQKYZW39wT9sIJIy9GuMmzg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796120660;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=JZa718OfETH/B9Zgcj/B49GF6RBCTAG/nzdZ8fGFOQs=;
+	b=DspXWoOgUQIZgWUJdHjapBX5mEXrz1FkeRz5GUtXFiPC0nsq1YaeOu8P0L1PV3+peK/b
+	 OO3/WCjvu2YIkjt0zeMyWmaKhUFEcLZ9npQALP4wNqiS7DvChwMDBL03fBfw1G8vdy3yK
+	 rH0PCb5teNctZou60w1sH3XS7ZMFiZuxpFeur/RT+yqwbcLm+RRW7ViKjv1KqAxGdYX+W
+	 5Sd7iAEtqqSkkzhUVXqw+jxaqbQPX8ZuQcs+eo3/u36jaCmfFvlJlTS2s19dXe1u3DLHR
+	 Vs3R9CgXnnXxO2HntSRQU4Kvd7Vlk4gQ9sdq+VVXsHflfyIt36c/4b/EEXYqWNJftCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IN9eoFH+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=xiaopeng.com;
+	spf=pass smtp.mailfrom=xiaopeng.com;
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=OIOjFUB+;
+	arc=none smtp.remote-ip=115.124.28.4
+Received: from out28-4.mail.aliyun.com (out28-4.mail.aliyun.com [115.124.28.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B768606A325;
-	Tue,  1 Dec 2026 10:16:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90831606A31A;
+	Tue,  1 Dec 2026 10:24:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90831606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IN9eoFH+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CDBCF1F00897;
-	Tue,  1 Dec 2026 10:15:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796120162;
-	bh=vONvuugebVp7X6rPcM92fcO62eROntGcyZ05xEDe2Fk=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=IN9eoFH+ssnnGDuaz2tLGEUFpqgWLmrRwvTTmmHpIv9usWtI6Y5YWnsriA74GBXbX
-	 jDAplb0NeOGn+E1xTL5jA659pe7YkR+XYXSGM3j1Jd3esKWZmMTCtv8Hfpa8aMNeZx
-	 lNEayFOC7vhGekL2HmnEkd09QtqcGU3qW5QLswM16BWJqfB+rTH/jrrDrDFzyCK6JC
-	 EGvWwR79eZS7KmAFKezRDTj2aG+g1UMLboKdzZZGPOOZ8Xnb5ovHzo23L6Jiq1QYwt
-	 HoQMqbXIYqT5Nx+KBGrA1gH/47OtvXnZMT2K3CZ5xxD8WjIgCX/bFtXHs88pxP9aVb
-	 4uvLGF7pZolig==
-Message-ID: <acea09c3-2f31-44d6-bd42-5a5acdce255a@kernel.org>
-Date: Tue, 1 Dec 2026 11:15:46 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=OIOjFUB+
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=xiaopeng.com; s=default;
+	t=1796120655; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=JZa718OfETH/B9Zgcj/B49GF6RBCTAG/nzdZ8fGFOQs=;
+	b=OIOjFUB+0MOXebYAYs4gDO6RIcVFkD+X3an5uzhS034Yo+U21LgmnKlIC4dr9JnZB6+BgEJSAwrKkN0cUk5dxkhWSUNiDdmgvTWCN8C5M1VTspvHtSPnFYY4kFxVrY3xw/JuPc93i2BJe9uYIYYhdbBTguX+2RZg9hsyLhYlZes=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.04437435|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.0128017-0.000717129-0.986481;FP=17857667371572416402|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033068002237;MF=fangxy@xiaopeng.com;NM=1;PH=DS;RN=19;RT=19;SR=0;TI=SMTPD_---.kE4ydBy_1796120652;
+Received: from localhost.localdomain(mailfrom:fangxy@xiaopeng.com fp:SMTPD_---.kE4ydBy_1796120652 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Tue, 01 Dec 2026 18:24:14 +0800
+From: Fang Xieyan <fangxy@xiaopeng.com>
+To: Andy Lutomirski <luto@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Vincenzo Frascino <vincenzo.frascino@arm.com>,
+	x86@kernel.org
+Cc: Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Arnd Bergmann <arnd@arndb.de>,
+	=?UTF-8?q?Thomas=20Wei=C3=9Fschuh?= <linux@weissschuh.net>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	WANG Xuerui <kernel@xen0n.name>,
+	Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	linux-arch@vger.kernel.org,
+	linux-riscv@lists.infradead.org,
+	loongarch@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [RFC PATCH 1/5] vdso: Provide a sanitized subset of UAPI types
+Date: Tue,  1 Dec 2026 18:24:06 +0800
+Message-ID: <20261201102410.44071-2-fangxy@xiaopeng.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261201102410.44071-1-fangxy@xiaopeng.com>
+References: <20261201102410.44071-1-fangxy@xiaopeng.com>
 X-Mailing-List: linux-arch@vger.kernel.org
 List-Id: <linux-arch.vger.kernel.org>
 List-Post: <mailto:linux-arch@vger.kernel.org>
@@ -51,110 +77,180 @@ List-Unsubscribe: <mailto:linux-arch+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arch+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RESEND v2 13/21] x86/mm: Introduce helper for checking
- direct map 1G page support
-To: Dave Hansen <dave.hansen@intel.com>, Yeoreum Yun <yeoreum.yun@arm.com>,
- Russell King <linux@armlinux.org.uk>, Huacai Chen <chenhuacai@kernel.org>,
- WANG Xuerui <kernel@xen0n.name>,
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
- Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
- Arnd Bergmann <arnd@arndb.de>, Andrew Morton <akpm@linux-foundation.org>,
- Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>,
- Shakeel Butt <shakeel.butt@linux.dev>, Barry Song <baohua@kernel.org>,
- Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>,
- Wei Xu <weixugc@google.com>, Johannes Weiner <hannes@cmpxchg.org>,
- Michal Hocko <mhocko@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
- Tianrui Zhao <zhaotianrui@loongson.cn>, Bibo Mao <maobibo@loongson.cn>,
- Anup Patel <anup@brainfault.org>, Atish Patra <atish.patra@linux.dev>,
- Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
- Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
- Dave Hansen <dave.hansen@linux.intel.com>, Andy Lutomirski
- <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
- Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
- Borislav Petkov <bp@alien8.de>, x86@kernel.org,
- "H. Peter Anvin" <hpa@zytor.com>, "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
- Jonas Bonn <jonas@southpole.se>,
- Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
- Stafford Horne <shorne@gmail.com>
-Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- loongarch@lists.linux.dev, linux-mips@vger.kernel.org,
- linux-arch@vger.kernel.org, linux-mm@kvack.org, kvm@vger.kernel.org,
- kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org,
- linux-openrisc@vger.kernel.org, Sohil Mehta <sohil.mehta@intel.com>
-References: <20261102-dummy_ptxp3-v2-0-78840b2ec73c@arm.com>
- <20261102-dummy_ptxp3-v2-13-78840b2ec73c@arm.com>
- <ce9dec8d-add9-497e-b5fb-047937fe1af8@intel.com>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <ce9dec8d-add9-497e-b5fb-047937fe1af8@intel.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 11/30/26 18:05, Dave Hansen wrote:
-> On 11/2/26 03:21, Yeoreum Yun wrote:
->> Add a helper to replace 'direct_gbpages' checks. Check the Kconfig
->> option and base CPU support before looking at the variable.
->>
->> This lets the compiler optimize things better, especially
->> collapse_pud_page() where most of the function can now be optimized
->> out when the PUD level is folded.
-> 
-> BTW... Looking at this, I think I'd be happy to just apply it to
-> tip/x86/mm and merge it by itself. Probably patch 14 too.
-> 
-> Holler if that would be useful to you.
+The sanctioned include/vdso headers pull in <linux/types.h> and the UAPI
+time headers. When building the kernel, those headers resolve to the
+kernel-internal include/linux and include/asm-generic variants, so vDSO
+code ends up depending on kernel-internal headers such as
+include/asm-generic/bitsperlong.h, even though vDSO code is supposed to
+use only the include/vdso/ headers.
 
-I'll throw in v3 into -next today and see what falls out. Apparently so far no
-conflicts :)
+Add include/vdso/types.h providing a self-contained sanitized subset of
+the types that vDSO code shares: the basic integer types with their
+plain u8..u64 aliases and bool (mirroring asm-generic/int-ll64.h and
+linux/types.h), size_t/ssize_t (from the compiler, so they always match
+the target C ABI), the legacy time types (mirroring
+asm-generic/posix_types.h) and the clock IDs (mirroring
+uapi/linux/time.h). The header includes nothing itself, so consumers get
+the types without pulling in any kernel-internal header.
 
+Architecture overridable types follow the UAPI convention instead of
+being hardcoded: __kernel_long_t carries the UAPI macro sentinel, so an
+architecture that defines it before including this header keeps
+precedence, the way x86 does for x32 in the UAPI; no vDSO build needs
+that today. __kernel_old_time_t follows __kernel_long_t, mirroring the
+generic UAPI, which provides no separate override for it.
+__kernel_suseconds_t is not mirrored at all: no vDSO code refers to the
+type name (sparc64 overrides it with 'int' in its UAPI), it only
+appears inside struct __kernel_old_timeval.
+
+The time structs (struct __kernel_timespec, struct __kernel_old_timeval
+and struct timezone) are intentionally not mirrored yet: the vDSO build
+still reaches the UAPI time headers through other kernel headers (e.g.
+asm/msr.h -> linux/percpu.h -> linux/time64.h), so defining them here
+would conflict. They continue to come from the UAPI headers until those
+remaining dependencies are isolated in follow-up work.
+
+The new header has no users yet and there is no functional change.
+
+Signed-off-by: Fang Xieyan <fangxy@xiaopeng.com>
+---
+The new header has no users yet, so this patch alone cannot affect any
+build; the x86_64 and arm64 builds in this series verify the consumers.
+A clang -fsyntax-only sparc64 probe that mirrors the include sequence of
+arch/sparc/vdso/vclock_gettime.c (<linux/compiler.h>, <linux/types.h>,
+<vdso/types.h>) compiles cleanly; hardcoding __kernel_suseconds_t as
+long instead fails there with the expected 'long' vs 'int' typedef
+conflict, which is why the type is not mirrored.
+The __kernel_long_t guard is inert in the current tree: no vDSO build
+installs an override (the x86 x32 vDSO objects are objcopy'd from the
+-m64 ones, and no vDSO .cmd file in the x86 or i386 object trees uses
+-mx32, while under __KERNEL__ the x86 uapi posix_types layer is not
+visible), so it only preserves the UAPI convention for a future
+override.
+checkpatch --strict reports 0 errors (the new-typedef and _Bool
+CamelCase warnings are inherent false positives for a types header).
+
+ include/vdso/types.h | 109 +++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 109 insertions(+)
+ create mode 100644 include/vdso/types.h
+
+diff --git a/include/vdso/types.h b/include/vdso/types.h
+new file mode 100644
+index 000000000000..9afaaf22688e
+--- /dev/null
++++ b/include/vdso/types.h
+@@ -0,0 +1,109 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++#ifndef _VDSO_TYPES_H
++#define _VDSO_TYPES_H
++
++#ifndef __ASSEMBLER__
++
++/*
++ * Sanitized subset of the UAPI types for vDSO code.
++ *
++ * The definitions below mirror the UAPI integer and time types
++ * (asm-generic/int-ll64.h, asm-generic/posix_types.h and the clock IDs
++ * from linux/time.h) plus the plain u8..u64 aliases and bool from the
++ * kernel-internal type headers, but they are provided here without
++ * including any of those headers: when building the kernel, those
++ * headers resolve to the kernel-internal include/linux and
++ * include/asm-generic variants, which vDSO code must not depend on.
++ *
++ * The time structs (struct __kernel_timespec, struct __kernel_old_timeval
++ * and struct timezone) are not mirrored here: the vDSO build still pulls
++ * in the UAPI time headers through other kernel headers, so defining them
++ * here would conflict. They continue to come from the UAPI headers until
++ * those remaining dependencies are isolated.
++ *
++ * Keep this header self-contained and in sync with the UAPI ABI.
++ */
++
++typedef __signed__ char __s8;
++typedef unsigned char __u8;
++
++typedef __signed__ short __s16;
++typedef unsigned short __u16;
++
++typedef __signed__ int __s32;
++typedef unsigned int __u32;
++
++typedef __signed__ long long __s64;
++typedef unsigned long long __u64;
++
++typedef __s8 s8;
++typedef __u8 u8;
++typedef __s16 s16;
++typedef __u16 u16;
++typedef __s32 s32;
++typedef __u32 u32;
++typedef __s64 s64;
++typedef __u64 u64;
++
++typedef _Bool bool;
++
++/*
++ * size_t and ssize_t come from the compiler rather than mirroring
++ * __kernel_size_t/__kernel_ssize_t, so they always match the target
++ * C ABI, including 32-bit vDSO variants built inside 64-bit kernels.
++ */
++typedef __SIZE_TYPE__ size_t;
++typedef __PTRDIFF_TYPE__ ssize_t;
++
++typedef int __kernel_clockid_t;
++typedef __kernel_clockid_t clockid_t;
++
++typedef long long __kernel_time64_t;
++
++/*
++ * Mirror the generic UAPI definitions, which derive from
++ * __kernel_long_t. That type is architecture overridable in the UAPI,
++ * where a macro sentinel guards it so that an architecture can define
++ * the type ahead of the generic one, as x86 does for x32. The same
++ * guard is kept here, although no vDSO build overrides the type today.
++ * __kernel_old_time_t simply follows __kernel_long_t; the UAPI has no
++ * separate override for it. __kernel_suseconds_t is deliberately not
++ * mirrored: no vDSO code refers to the type name, it only appears
++ * inside struct __kernel_old_timeval, which still comes from the UAPI
++ * headers (sparc64 overrides it with 'int').
++ */
++#ifndef __kernel_long_t
++typedef long __kernel_long_t;
++#endif
++
++typedef __kernel_long_t __kernel_old_time_t;
++
++/*
++ * Clock IDs, mirroring include/uapi/linux/time.h.
++ */
++#define CLOCK_REALTIME			0
++#define CLOCK_MONOTONIC			1
++#define CLOCK_PROCESS_CPUTIME_ID	2
++#define CLOCK_THREAD_CPUTIME_ID		3
++#define CLOCK_MONOTONIC_RAW		4
++#define CLOCK_REALTIME_COARSE		5
++#define CLOCK_MONOTONIC_COARSE		6
++#define CLOCK_BOOTTIME			7
++#define CLOCK_REALTIME_ALARM		8
++#define CLOCK_BOOTTIME_ALARM		9
++/*
++ * The driver implementing this got removed. The clock ID is kept as a
++ * place holder. Do not reuse!
++ */
++#define CLOCK_SGI_CYCLE			10
++#define CLOCK_TAI			11
++
++#define MAX_CLOCKS			16
++
++#define CLOCK_AUX			MAX_CLOCKS
++#define MAX_AUX_CLOCKS			8
++#define CLOCK_AUX_LAST			(CLOCK_AUX + MAX_AUX_CLOCKS - 1)
++
++#endif /* __ASSEMBLER__ */
++
++#endif /* _VDSO_TYPES_H */
 -- 
-Cheers,
+2.50.1
 
-David
