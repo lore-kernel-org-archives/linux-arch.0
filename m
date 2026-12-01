@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796119968;
-	b=bOlxNF51hNPu0sjtZWuR5J+16Ug9Sv+omAkq7fPi6DBMklpDatXaJjElgCQ49SdkLdWv
-	 Vlw5OWxQC12EB5JWfXgpAtX8wnjjHsKyVxhC4G895lzGO4Cv3rE6a59sMolUsiBzIlFv0
-	 ssnsx+OfgiSJX2avQaSJj456QQCrLUhSCJsaTIw5X6guoVXgVUASN4305+Cfk/l4ELOl2
-	 o3NHw09AWAnhwqM7vIOfsYnmpGCM59fj8zy8AVXuiAWe0+EbKGHQFi+WR8grf4L/hFsYk
-	 0Lsu/nfHHRpyvelq25ydG/h/Z7gUzEoAwYwsRWPOga3/vr1vsyqKw4lAXv7FL/OI7ug==
+	t=1796120163;
+	b=I26gglLMY9sjktCduZoZDYa1yg6DTszKqBk33BM7GVHO2r3BUF+iwAMInDJCOERjkOiw
+	 0zim02pgsiXDez7k/D5nq5dP81H1fMLdwxDlSsbJzy8aiORx3gnB8iQ1vF0f6NUpOTSlJ
+	 SNymAEUGy3jdmrlyKlg7QMskA1EkvO27B3lceMMFar9hm9/lImLskm7k7rPuObbJAzLaU
+	 9SwmeA2pgLuOjXgHTJXBIaC4jvWXHgJJJlyWYy1iJoP7uM0OvwPyWcb6PwY+795/EMgwK
+	 aDxsvL0kIC9n2C3BJrsUpwXFxPDuO0LdnLyu+CbvKzZMACB5c0cRhMsChKggIdJVvDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796119968;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796120163;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=cJWv8rzLol9or5PcO4EUN5DUE0m+KaS7HIHsCJVT52I=;
-	b=gQ3U1CT32xvDN5GsTaGfPM4O/+Pm6zn9jh+yyo4mY1Eh3kYv9CHyNmAzsNcj2P3EG70J
-	 QsmPEKS0sCTKhvj4koLToL0qv5vpNpfyDa7Z2Nici7D52WC6qtkXIRMrlQAGtAdZ7kYUQ
-	 9Rp9K5ldcheY5qzecOGjc9shLlRfA1FED/6ZjYH7Mi0mXncJKodggAAUmoifBk51nLi18
-	 oyxECkKIpQSTetgwVcfagKB9CN3/fKBQxv5jMM6xBoY1n4+U3joRW8pnttvuJCg4lRmiD
-	 8Bfze5tMOHBuftc2N8DKuN23i4iYeTnOaD1Pw3+Ti7xbMgMmAI3laZW2+kuzgJdpLOw==
+	bh=vONvuugebVp7X6rPcM92fcO62eROntGcyZ05xEDe2Fk=;
+	b=f4cfBtz+wCHo0St6jAwcRaAY0+lewnyEOZiHu8PUXCB6yfel0tQQq45Mz5Qn+oWdCPoT
+	 5xeKknisF0yRCjS1hXRlJJDLpJ6TymOrjsv1sc8xKHcAar4p7fYPd98LkdY0Ng8cTQ7XP
+	 6lh4qsm2SDi6Kp0oya0K1GTBz+HfEhnGMFbpn81E6DdHeQ2IlZHeZ2WYcVfn9erS4wqw8
+	 N5paMy3ugyTTkGmgGB7H+hBa4ld21Mvq14FJ1sA0Aidwt3RurI69Ip14UL7yL08Xtam1i
+	 n5fOVZyNN4O6ql002Cc1xY6rzSzJddN0K0/JYmRtuUGRhQKYZW39wT9sIJIy9GuMmzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="npQSeu/U";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IN9eoFH+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84928606A31A;
-	Tue,  1 Dec 2026 10:12:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B768606A325;
+	Tue,  1 Dec 2026 10:16:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=npQSeu/U
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 081421F00893;
-	Tue,  1 Dec 2026 10:12:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IN9eoFH+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CDBCF1F00897;
+	Tue,  1 Dec 2026 10:15:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796119967;
-	bh=cJWv8rzLol9or5PcO4EUN5DUE0m+KaS7HIHsCJVT52I=;
+	s=k20260515; t=1796120162;
+	bh=vONvuugebVp7X6rPcM92fcO62eROntGcyZ05xEDe2Fk=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=npQSeu/UGDr2GtTLgurTyyK0b6CpTgGy9qw60tVDcqVgaXJZve5OXTXpid/wDhLWY
-	 L4+0MJTB7vkNJvfcHSc3dukbb6lDE0s6CxNQKbXtmjvnoV6Qj9seIYpTN2Nx67TlvU
-	 ExUrUfbO6u/hOLTBUOtJ+CaxKkC1OuSfGwDwS5FsfN5ailWabnv8rU4d+JlzTpMTiM
-	 h8NlXFZbYGkSzHrlK7bedFjKh0w/7KihjjLzPGJSqNkIk+HxoxB/jQ4edkpE1c04uf
-	 VYaApHPDbpagmAnbETV5FUYS+cT3msmdDrOf/tyUCPAOv4s/ml7zBs1x32lUCjCcIk
-	 ezlPWdFvuHUdg==
-Message-ID: <613d6203-e28c-4a00-bb47-cb1a41ee2029@kernel.org>
-Date: Tue, 1 Dec 2026 11:12:29 +0100
+	b=IN9eoFH+ssnnGDuaz2tLGEUFpqgWLmrRwvTTmmHpIv9usWtI6Y5YWnsriA74GBXbX
+	 jDAplb0NeOGn+E1xTL5jA659pe7YkR+XYXSGM3j1Jd3esKWZmMTCtv8Hfpa8aMNeZx
+	 lNEayFOC7vhGekL2HmnEkd09QtqcGU3qW5QLswM16BWJqfB+rTH/jrrDrDFzyCK6JC
+	 EGvWwR79eZS7KmAFKezRDTj2aG+g1UMLboKdzZZGPOOZ8Xnb5ovHzo23L6Jiq1QYwt
+	 HoQMqbXIYqT5Nx+KBGrA1gH/47OtvXnZMT2K3CZ5xxD8WjIgCX/bFtXHs88pxP9aVb
+	 4uvLGF7pZolig==
+Message-ID: <acea09c3-2f31-44d6-bd42-5a5acdce255a@kernel.org>
+Date: Tue, 1 Dec 2026 11:15:46 +0100
 X-Mailing-List: linux-arch@vger.kernel.org
 List-Id: <linux-arch.vger.kernel.org>
 List-Post: <mailto:linux-arch@vger.kernel.org>
@@ -52,25 +52,25 @@ List-Owner: <mailto:linux-arch+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 00/20] mm: change behavior of pXdp_get()/pXd_page() in
- compile-time folded pgtable
-To: Andrew Morton <akpm@linux-foundation.org>,
- Yeoreum Yun <yeoreum.yun@arm.com>
-Cc: Russell King <linux@armlinux.org.uk>, Huacai Chen
- <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>,
+Subject: Re: [PATCH RESEND v2 13/21] x86/mm: Introduce helper for checking
+ direct map 1G page support
+To: Dave Hansen <dave.hansen@intel.com>, Yeoreum Yun <yeoreum.yun@arm.com>,
+ Russell King <linux@armlinux.org.uk>, Huacai Chen <chenhuacai@kernel.org>,
+ WANG Xuerui <kernel@xen0n.name>,
  Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
  Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
- Arnd Bergmann <arnd@arndb.de>, Kairui Song <kasong@tencent.com>,
- Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>,
- Barry Song <baohua@kernel.org>, Axel Rasmussen <axelrasmussen@google.com>,
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
- Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>,
- Lorenzo Stoakes <ljs@kernel.org>, Tianrui Zhao <zhaotianrui@loongson.cn>,
- Bibo Mao <maobibo@loongson.cn>, Anup Patel <anup@brainfault.org>,
- Atish Patra <atish.patra@linux.dev>, Paul Walmsley <pjw@kernel.org>,
- Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>,
- Alexandre Ghiti <alex@ghiti.fr>, Dave Hansen <dave.hansen@linux.intel.com>,
- Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+ Arnd Bergmann <arnd@arndb.de>, Andrew Morton <akpm@linux-foundation.org>,
+ Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Barry Song <baohua@kernel.org>,
+ Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>,
+ Wei Xu <weixugc@google.com>, Johannes Weiner <hannes@cmpxchg.org>,
+ Michal Hocko <mhocko@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
+ Tianrui Zhao <zhaotianrui@loongson.cn>, Bibo Mao <maobibo@loongson.cn>,
+ Anup Patel <anup@brainfault.org>, Atish Patra <atish.patra@linux.dev>,
+ Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+ Dave Hansen <dave.hansen@linux.intel.com>, Andy Lutomirski
+ <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
  Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
  Borislav Petkov <bp@alien8.de>, x86@kernel.org,
  "H. Peter Anvin" <hpa@zytor.com>, "Liam R. Howlett" <liam@infradead.org>,
@@ -78,14 +78,15 @@ Cc: Russell King <linux@armlinux.org.uk>, Huacai Chen
  Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
  Jonas Bonn <jonas@southpole.se>,
  Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
- Stafford Horne <shorne@gmail.com>, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org, loongarch@lists.linux.dev,
- linux-mips@vger.kernel.org, linux-arch@vger.kernel.org, linux-mm@kvack.org,
- kvm@vger.kernel.org, kvm-riscv@lists.infradead.org,
- linux-riscv@lists.infradead.org, linux-openrisc@vger.kernel.org,
- stable@vger.kernel.org, Sohil Mehta <sohil.mehta@intel.com>
-References: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
- <20261130160513.b6c6fc2c27f764dc2dd96ee0@linux-foundation.org>
+ Stafford Horne <shorne@gmail.com>
+Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ loongarch@lists.linux.dev, linux-mips@vger.kernel.org,
+ linux-arch@vger.kernel.org, linux-mm@kvack.org, kvm@vger.kernel.org,
+ kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org,
+ linux-openrisc@vger.kernel.org, Sohil Mehta <sohil.mehta@intel.com>
+References: <20261102-dummy_ptxp3-v2-0-78840b2ec73c@arm.com>
+ <20261102-dummy_ptxp3-v2-13-78840b2ec73c@arm.com>
+ <ce9dec8d-add9-497e-b5fb-047937fe1af8@intel.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -132,53 +133,26 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261130160513.b6c6fc2c27f764dc2dd96ee0@linux-foundation.org>
+In-Reply-To: <ce9dec8d-add9-497e-b5fb-047937fe1af8@intel.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 12/1/26 01:05, Andrew Morton wrote:
-> On Mon, 30 Nov 2026 17:18:33 +0000 Yeoreum Yun <yeoreum.yun@arm.com> wrote:
-> 
->> Using ptep_get() and its counterparts in common code is suboptimal on
->> kernel configurations with generic compile-time folded page tables.
->> By default, ptep_get() and its friends expands to READ_ONCE(),
->> forcing the compiler to emit a load even when the value is not used afterwards.
+On 11/30/26 18:05, Dave Hansen wrote:
+> On 11/2/26 03:21, Yeoreum Yun wrote:
+>> Add a helper to replace 'direct_gbpages' checks. Check the Kconfig
+>> option and base CPU support before looking at the variable.
 >>
+>> This lets the compiler optimize things better, especially
+>> collapse_pud_page() where most of the function can now be optimized
+>> out when the PUD level is folded.
 > 
-> lazy drive-by comment:
+> BTW... Looking at this, I think I'd be happy to just apply it to
+> tip/x86/mm and merge it by itself. Probably patch 14 too.
 > 
->>  Documentation/mm/page_tables.rst            | 84 +++++++++++++++++++++++++----
->>  arch/arm/include/asm/page-nommu.h           |  4 +-
->>  arch/arm/include/asm/pgtable-2level-types.h | 20 +++++--
->>  arch/arm/include/asm/pgtable.h              |  2 -
->>  arch/arm64/include/asm/pgtable.h            | 23 --------
->>  arch/loongarch/include/asm/pgtable.h        |  2 +
->>  arch/loongarch/kvm/mmu.c                    | 20 ++++---
->>  arch/mips/include/asm/pgtable.h             |  2 +
->>  arch/openrisc/include/asm/pgtable.h         |  3 --
->>  arch/riscv/kvm/mmu.c                        | 20 ++++---
->>  arch/riscv/mm/fault.c                       | 52 +++++++++++-------
->>  arch/x86/include/asm/pgtable.h              | 14 +++++
->>  arch/x86/kernel/cpu/common.c                |  2 +-
->>  arch/x86/kernel/machine_kexec_64.c          |  2 +-
->>  arch/x86/mm/dump_pagetables.c               | 18 ++++---
->>  arch/x86/mm/init.c                          |  2 +-
->>  arch/x86/mm/pat/set_memory.c                |  6 +--
->>  include/asm-generic/pgtable-nop4d.h         | 54 +++++++++++++++----
->>  include/asm-generic/pgtable-nopmd.h         | 54 +++++++++++++++----
->>  include/asm-generic/pgtable-nopud.h         | 56 +++++++++++++++----
->>  include/linux/pgtable.h                     | 69 +++++++++++++++++-------
->>  21 files changed, 369 insertions(+), 140 deletions(-)
-> 
-> afaict, this series is an unquantified speed/.text improvement?  That's
-> a lot of churn!  What actual benefit are we getting from it?
+> Holler if that would be useful to you.
 
-This is one relevant bit in the description above:
-
-"This issue was recently reported by Christophe Leroy [1] for ppc32
-preventing futher code conversion to ptep_get()/pmdp_get()/... helper
-and the same behavior can also be observed on arm64 when built with
-2- or 3-level page tables"
+I'll throw in v3 into -next today and see what falls out. Apparently so far no
+conflicts :)
 
 -- 
 Cheers,
