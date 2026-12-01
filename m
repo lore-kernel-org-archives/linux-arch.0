@@ -1,63 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796062707;
-	b=OaBCwDzwL6VLxl2P40ki2e8ShdnSe8ciaIbb6A9WgAlwbPgOE6V6gFLJuVCNf8VU5tbz
-	 IPEuyHcW8m0yM19UKLpuoLMUB3zfJAMl5YwUyr3fzxFAHkdr0kse81zePv9R9quWvKFr5
-	 5ZQPwiJJh74Q7ynUo3ex5C2mq2XZ8JRL2bfL4Z5Z9DaVxB7caxwech4rM9DPjLiwj0FC9
-	 N9MSR4KfGnIcALKiWwZwqYwAh2RbUFDAGdjQ4izauRSpVwtwDi/Ae494Z06hNW1emgpb6
-	 pAodM9TTLJRzOtz2+m2VgiVGEb4URsiaDOyTHXck456XdWj8/vxyRE5mHkFFpuaT3GA==
+	t=1796083516;
+	b=JRSSlwqKz09hEJK5NsA6kCCb+o0s7nDKnFnc+xX+Yb2u7CLJ2hwZLRBNoUe7TuXqiqXv
+	 wAXCRYD74LXZ8tkH7LlfkA6xPaoYqBmIE+ZSyh1Q2/j8b5NGo/uOJVk5PCIHz84GCMhQr
+	 FZaAn1UTIEhby7nQhRmudp1cNCNzJkUa3DWP2mI5HswKgUHSAfTc/gd4qaNdV7K4O61hU
+	 Owr9yFLHpYuorP1UaZTUTUkRbjKu5B/TPCwU7kEthn0raVSiCGqx0vir5vS9erIyZ8aus
+	 h/NTLTUxV6Zp6vl7wVsXDEshu+pF027tyUolaIa9AOj5P5HqqCduo/Cv2JJlzXU+fow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796062707;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=llQ1sd654RRQfImaiGrcCtwSdBoJdJfoFSrPyR4wYo8=;
-	b=MWg7UlyVA0xS2d2HuiMFoNjguoJVIxFbxBRsTuIFuOc2yuK5zSA3zmycdF0hMd0930n9
-	 mxLDw9Ofcsor4I8ggtxKPOh7h40iOjo62zQbaOE36fteJ/3NnOIFbnoL7QikzujR5QsJQ
-	 vVSRWqAobRJ2Ny4EnoMrLiDR+ksGdkzJj5oDmAJtRCDbxpDCNm3HnfLZpk5ErqFGHvm2/
-	 sYL0h45b7I9t63aG+J4ypjKfAumi64nF3UyNhDBawsAFo1+GYr30NfuRBbj6wUlVyzoT5
-	 89jDs8V4hvhydS33UJqsxBbogKK/KgWKIYHlIUY0TMQPztpPE2kkSE3yConMHgItiYg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796083516;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
+	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=zQ5Otyh6U2C+lHvF4WvNtrxgrYpCMtTM/YmK/Pa2RcI=;
+	b=mDVQD6LS7+yR4sGVvPdbNq5IQ2FquSEkXSMqcw5mIwbGMfF2dccYFV36+GRRLQ4ytGCj
+	 Rz36IUK/ZPSCY5vHUBby60zehQg9YYf3EeUScRxrZMMbhTGSMjT/x7jQTvppvKdE9BTSm
+	 wDuwrvbCi2zqsWgoKFTTAptYeNgA1Fd0Uk7Drcllz9ZTCJHh+p/YNO9qgcajvQHvSWBQJ
+	 sesX6Y34W73QPlLBTIz7qftBHlB47XgINjhN6PYIA1KDirnIntTxC5XhL6iskysvhSqzI
+	 3fdbX5VFAw49sZLF83dbF191U/Tqtlp1ySK77WzEdAN7l/Arv1gy5ey7NfvUvT0Axug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="DAxv/KRe";
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=uuyZhaz7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77F09606A31C;
-	Mon, 30 Nov 2026 18:18:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3039606A31A;
+	Tue,  1 Dec 2026 00:05:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DAxv/KRe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E0851F000C1;
-	Mon, 30 Nov 2026 18:18:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796062707;
-	bh=llQ1sd654RRQfImaiGrcCtwSdBoJdJfoFSrPyR4wYo8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=DAxv/KReleaSC5KKgTdNIujRevYsumcCuC87Bme56Z4EEInoCn8goP2ZEy4gWh7JJ
-	 M8CuBcjK9LU8COvyshPnxhsbydNOHAryaDiQKYd6ymlbMxHgQEkxsKbFj+Bff9ZotT
-	 gTirvJqQVsTUpSKRWeslWr/GFxFTBCfivGEG+ohNBFtR81gpuArIja8ZbADxRY2AVA
-	 fjAwkmjEE+nlmItnZdXEDTyXb+edOXBxw/a/lC07XsWeY9VMTHThWLQITXFHWpVH39
-	 lX02zshpjtMQSmu5jzcQ9kg9KTAhlqLjuhuGmZkGXf7yg5axwucknV2vtkTx3jW8YS
-	 oW12zxmT3uolw==
-Date: Mon, 30 Nov 2026 18:18:18 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Hirotaka Yamagata <hiro@pisnp.net>, 
-	Andrew Morton <akpm@linux-foundation.org>, linux-api@vger.kernel.org, 
-	"Liam R. Howlett" <liam@infradead.org>, Chris Li <chrisl@kernel.org>, Kairui Song <kasong@tencent.com>, 
-	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, 
-	Arnd Bergmann <arnd@arndb.de>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
-	linux-fsdevel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, linux-arch@vger.kernel.org, 
-	cgroups@vger.kernel.org, John Stultz <jstultz@google.com>, 
-	Minchan Kim <minchan@kernel.org>, Alexandre Marciano Gimenez <raging@google.com>, 
-	Tatsuyuki Ishi <ishitatsuyuki@google.com>
-Subject: Re: [RFC PATCH v1 0/4] mm: port MADV_VOLATILE and MADV_NONVOLATILE
- to v7.3-rc1
-Message-ID: <aw2h55kj_h0uC7UA@gremlin>
-References: <20261130083407.2669584-1-hiro@pisnp.net>
- <fe03a116-276d-4871-9a0e-fa4e47f4ff53@kernel.org>
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=uuyZhaz7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0698F1F00893;
+	Tue,  1 Dec 2026 00:05:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1796083515;
+	bh=zQ5Otyh6U2C+lHvF4WvNtrxgrYpCMtTM/YmK/Pa2RcI=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=uuyZhaz7UK2PWyxpPfk/9n2yeuc8OeP4bznLYOmsFpFhaBDftlmRpXAwsk4eqPmom
+	 VGT+B9jXbjQnJbcbMCKX9ujfMGxf96wqR/UxVtvYF0FIieeYrGyCbP7QAYgazJuJaf
+	 2oXDKceG6XecAdt02XBGpKYGrbX5hO+joNSyuD4A=
+Date: Mon, 30 Nov 2026 16:05:13 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: Yeoreum Yun <yeoreum.yun@arm.com>
+Cc: Russell King <linux@armlinux.org.uk>, Huacai Chen
+ <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>, Thomas
+ Bogendoerfer <tsbogend@alpha.franken.de>, Catalin Marinas
+ <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, Arnd Bergmann
+ <arnd@arndb.de>, Kairui Song <kasong@tencent.com>, Qi Zheng
+ <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, Barry Song
+ <baohua@kernel.org>, Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie
+ <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Johannes Weiner
+ <hannes@cmpxchg.org>, David Hildenbrand <david@kernel.org>, Michal Hocko
+ <mhocko@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, Tianrui Zhao
+ <zhaotianrui@loongson.cn>, Bibo Mao <maobibo@loongson.cn>, Anup Patel
+ <anup@brainfault.org>, Atish Patra <atish.patra@linux.dev>, Paul Walmsley
+ <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou
+ <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, Dave Hansen
+ <dave.hansen@linux.intel.com>, Andy Lutomirski <luto@kernel.org>, Peter
+ Zijlstra <peterz@infradead.org>, Thomas Gleixner <tglx@kernel.org>, Ingo
+ Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, x86@kernel.org,
+ "H. Peter Anvin" <hpa@zytor.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Suren
+ Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, Jonas
+ Bonn <jonas@southpole.se>, Stefan Kristiansson
+ <stefan.kristiansson@saunalahti.fi>, Stafford Horne <shorne@gmail.com>,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ loongarch@lists.linux.dev, linux-mips@vger.kernel.org,
+ linux-arch@vger.kernel.org, linux-mm@kvack.org, kvm@vger.kernel.org,
+ kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org,
+ linux-openrisc@vger.kernel.org, stable@vger.kernel.org, Sohil Mehta
+ <sohil.mehta@intel.com>
+Subject: Re: [PATCH v3 00/20] mm: change behavior of pXdp_get()/pXd_page()
+ in compile-time folded pgtable
+Message-Id: <20261130160513.b6c6fc2c27f764dc2dd96ee0@linux-foundation.org>
+In-Reply-To: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
+References: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-arch@vger.kernel.org
 List-Id: <linux-arch.vger.kernel.org>
 List-Post: <mailto:linux-arch@vger.kernel.org>
@@ -66,55 +82,42 @@ List-Subscribe: <mailto:linux-arch+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-arch+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arch+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <fe03a116-276d-4871-9a0e-fa4e47f4ff53@kernel.org>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Mon, Nov 30, 2026 at 11:39:45AM +0100, David Hildenbrand (Arm) wrote:
-> On 11/30/26 09:34, Hirotaka Yamagata wrote:
->
-> Hi,
->
-> > This RFC series revives and modernizes the volatile ranges patchset
-> > originally proposed by John Stultz and Minchan Kim [1].
-> >
-> > Volatile ranges allow userspace caches holding regenerable data (such as
-> > decoded image bitmaps or other private caches) to mark private anonymous
-> > memory as safe for the kernel to discard under memory pressure,
-> > bypassing swap. Such ranges are marked via madvise(MADV_VOLATILE).
-> > Before reusing the buffer, userspace calls madvise(MADV_NONVOLATILE),
-> > which unmarks the range and returns 1 if any pages in the range were
-> > purged while volatile (or 0 if all pages remained intact).
->
-> We have MAP_DROPPABLE nowadays, I don't think we want more of that.
+On Mon, 30 Nov 2026 17:18:33 +0000 Yeoreum Yun <yeoreum.yun@arm.com> wrote:
 
-Yes exactly.
+> Using ptep_get() and its counterparts in common code is suboptimal on
+> kernel configurations with generic compile-time folded page tables.
+> By default, ptep_get() and its friends expands to READ_ONCE(),
+> forcing the compiler to emit a load even when the value is not used afterwards.
+> 
 
-And also absolutely no to this pattern of:
+lazy drive-by comment:
 
-1. Create an unnecessary new file for something
-2. Redirect an MADV_xxx to that file, maybe some hooks
-3. ???
-4. the control of what the MADV_xxx does sits outside of madvise now.
+>  Documentation/mm/page_tables.rst            | 84 +++++++++++++++++++++++++----
+>  arch/arm/include/asm/page-nommu.h           |  4 +-
+>  arch/arm/include/asm/pgtable-2level-types.h | 20 +++++--
+>  arch/arm/include/asm/pgtable.h              |  2 -
+>  arch/arm64/include/asm/pgtable.h            | 23 --------
+>  arch/loongarch/include/asm/pgtable.h        |  2 +
+>  arch/loongarch/kvm/mmu.c                    | 20 ++++---
+>  arch/mips/include/asm/pgtable.h             |  2 +
+>  arch/openrisc/include/asm/pgtable.h         |  3 --
+>  arch/riscv/kvm/mmu.c                        | 20 ++++---
+>  arch/riscv/mm/fault.c                       | 52 +++++++++++-------
+>  arch/x86/include/asm/pgtable.h              | 14 +++++
+>  arch/x86/kernel/cpu/common.c                |  2 +-
+>  arch/x86/kernel/machine_kexec_64.c          |  2 +-
+>  arch/x86/mm/dump_pagetables.c               | 18 ++++---
+>  arch/x86/mm/init.c                          |  2 +-
+>  arch/x86/mm/pat/set_memory.c                |  6 +--
+>  include/asm-generic/pgtable-nop4d.h         | 54 +++++++++++++++----
+>  include/asm-generic/pgtable-nopmd.h         | 54 +++++++++++++++----
+>  include/asm-generic/pgtable-nopud.h         | 56 +++++++++++++++----
+>  include/linux/pgtable.h                     | 69 +++++++++++++++++-------
+>  21 files changed, 369 insertions(+), 140 deletions(-)
 
->
-> >
-> > Unlike MADV_FREE, which silently zero-fills dropped pages on re-access,
-> > calling MADV_NONVOLATILE before reuse gives userspace deterministic
-> > notification of whether cached data was lost without having to touch
-> > every page.
->
-> We do have userfaultfd missing faults + rwp (read-write-protection). Can't we
-> build something based on that instead?
->
-> We currently disable uffd with MAP_DROPPABLE, but maybe there could be a use
-> case for it. Of course, you can also build it based on MADV_FREE instead.
-
-Well we'd need to have a compelling reason to combine the two I think :P
-
-But in general agree with - check to see what tooling there is already before
-making a big, invasive change to mm.
-
---
-Cheers, Lorenzo
+afaict, this series is an unquantified speed/.text improvement?  That's
+a lot of churn!  What actual benefit are we getting from it?
