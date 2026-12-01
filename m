@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796099152;
-	b=Dbw8aXrmocJrpbxpoMvi54UWov2GRPypU5gzm4zX2xpdv/WC5x5Bmaa7vi2zJw2RPXs5
-	 ocnt4e4JarB0VFqmwBSWq2+vNx98kxRejcqSj1EkFwsZFb85BpDVBf0O4cnZ0oM87Z0vp
-	 oizQb45zLVU9mQO5rfBSCkk5r/2Y23TU6BltygRqEdDWM6gJcGjEJJeoRIGtUjK+KCI1w
-	 eWvZx79kg3zEtkc58CfzqP64+TrSuh9vsTG822w8bbw5wjisxlRM1pLn78/WrhvKmLtV1
-	 ox+7bLejKWePfqiuFcpyLdU8dHCYCsFOgrHEMx8jJyNtmGZMIk9eqGC6vwH6XAbdmlQ==
+	t=1796099169;
+	b=sytHZGWFxZ/JLNsQ1l40RizzuPgXNYvM2mDBgTz5zAlRKyIV9sr+OIOgZVWItkdWAsja
+	 KEjBtIRWrtxb6gfD+r3hAGL+8IL21YMZ26fGLIlgQWpMBLT/fJCnF2IpcF/1WuQvSpefU
+	 yn8ZWiUXP/Sb8HhRBCQW+I3P1Ohd5lwq25cnpbFDDG+1j9pvqAcAfWru5Zlh6gGbueLL8
+	 wsCA/jLpgIiCQqGNqkWX0k+Esj5yeLHOCbSGj5HCRGyZvbVFOcI+n1sAgGOB+LcBK14b6
+	 FXVgmVqBVA8kCIZhKuAUfVaeYVZ8eqNnrMCSuZWWEPQEu4pMvM+U8222Ty6p+/UNLWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796099152;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796099169;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=omNodo3OqaII5cJsQOJ4BFSEOZn25YNScoYmPNtWZ0o=;
-	b=VaLB26z3jCwLqUYweLD26KZDpeLyFTX6Fi8N1k9Ax4puqvqbinb4/D1SjlUrEc76Mv6Q
-	 B6QAOybGrVgIWX/irIVse42DmUU82B9xNA8ieXcMU8/e77UugZQ/eUWqqBqn4on7AVILB
-	 XN1ghwvGDR5gifbC4hIejJp/nKyNfdnlPB6SJh61kJRGQemeYkTMy0LrzV2s4Au9uL7Dt
-	 ajYDXj7hK02lr+jk2yRCRGXeqroEjrkUDxZoYu+Jipa3W3plQukKEfYUg7NAsfopElk0Q
-	 3j8JNrn5qnzWr9mdk9OWXXEp9W8lNQvbNeXwjGdGWFkx8Jx45TZqjxqJBLdGJhllO7Q==
+	bh=I+lKjXDBr5E04ix4I0XeVVlzftppHLg0sMgoagmTcZY=;
+	b=V65psW1Fte2sZjn41s9Ktwr+JzT0ku3rlhdPwYMNNemGyaPdsClcEE5DtEMAXoc1EWbu
+	 paA/AWvOEB9IdenAasRD6ISwfqEf+ULPz7hNFDPOGIlGAiuKTXR0QrmS11Autl5irW0Pk
+	 k0cix/20nihid+shT0MvVUWIUXBu8hG3O8eJx8AYIxmJfcMRT779JeOJ5UMioy/V+A1Fh
+	 KB8o4AkNHuIFRc/BIbZDDT3XhSYp1/VB+nEcu02nuHvU0ocDKpe1eN/V9udmLGQcKjZ6S
+	 vdmuqw4VHmB5TMhmNduXcLUgBL71/Ho2XpPVZS+N1puveOnRgGwNM0H2hNPZqC7iixw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mtPYVG9g;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PRGsyQW3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44F26606A31A;
-	Tue,  1 Dec 2026 04:25:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 294DB606A329;
+	Tue,  1 Dec 2026 04:26:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mtPYVG9g
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A7E31F00934;
-	Tue,  1 Dec 2026 04:25:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PRGsyQW3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1EBF91F0089C;
+	Tue,  1 Dec 2026 04:25:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796099151;
-	bh=omNodo3OqaII5cJsQOJ4BFSEOZn25YNScoYmPNtWZ0o=;
+	s=k20260515; t=1796099168;
+	bh=I+lKjXDBr5E04ix4I0XeVVlzftppHLg0sMgoagmTcZY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mtPYVG9g915nwnxvZdfY5ZFQ+BbM0bZ1zvfjGc+R0mXfq3guIZc/QfOSJwCN1pGyF
-	 LRaC3cPpBgYheBygx1ycj51+Tu/ov2qIln8J6RO564R346rP/zdyWIUtCCeujaaWpf
-	 H8clpyJpOE6ijuifJ5LPPEcd/SY5O/GpRSGXfXwZGpUKwTZhRNrhK3O5s7BNidDRua
-	 5CSZAVFTXz5cOn6AVIb3IIUatmFyxkzOCHi6bSTFDpC63qdyijrxRX2T+viEDrHV7O
-	 jm9E6A+nRKeet5FRB2x7lYSoudeX8CWc08l7xDdQ666yYvG5zHlBveZ/sYuHQOgxNY
-	 QYdap94GetlCg==
+	b=PRGsyQW3p1/mqKL/DKICBmNU7Tvsl5Z6gwsj//MO35Sm6ZGLieKu2XxtPqxiMKxQp
+	 dusUh58nYBRhgRrGlgDwh0GiVXpeSUqJBfnDog6hn73+g8ACrXZw3Q/ETVGMRasbT3
+	 t+IHFBcB4WgnH3MeQMJwAXEpUm5cF3ltPE/xG7Yj54nEsevRs4Z6J95UI9Ip2wI/1F
+	 ReJkyO2ZLYMPwr7q+9ZtK+aj8dEX/3rs0dLTJbmTR/ESA/A34ZfnalMgCEcmRzh/2j
+	 KAwTa/SV9gRQvcQioSBpCTv3SGsWoQbIOdWTpRLI95E79uSNj9yDBxow5lb8ox6EX4
+	 3YwP5srNKeaRQ==
 From: Song Liu <song@kernel.org>
 To: linux-kernel@vger.kernel.org,
 	linux-trace-kernel@vger.kernel.org,
@@ -71,9 +71,9 @@ Cc: rostedt@goodmis.org,
 	ojeda@kernel.org,
 	kernel-team@meta.com,
 	Song Liu <song@kernel.org>
-Subject: [PATCH v3 12/22] tracing: Mark the tracing_gen_ctx helpers notrace
-Date: Mon, 30 Nov 2026 20:21:51 -0800
-Message-ID: <20261201042201.3199928-13-song@kernel.org>
+Subject: [PATCH v3 13/22] ktime: Mark ktime_to_ns() notrace
+Date: Mon, 30 Nov 2026 20:21:52 -0800
+Message-ID: <20261201042201.3199928-14-song@kernel.org>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <20261201042201.3199928-1-song@kernel.org>
 References: <20261201042201.3199928-1-song@kernel.org>
@@ -88,50 +88,33 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-tracing_gen_ctx(), tracing_gen_ctx_flags() and tracing_gen_ctx_dec()
-are called by ftrace callbacks before they take any recursion
-protection, for example function_test_events_call() in
-kernel/trace/trace_events.c, which is built with -pg when
-CONFIG_FUNCTION_SELF_TRACING=y. They are plain inline functions, so an
-out-of-line copy is untraced only because inline implies notrace.
+The NMI safe accessors used as trace clocks, such as
+ktime_get_mono_fast_ns() and ktime_get_boot_fast_ns(), are notrace and
+call ktime_to_ns(). ktime_to_ns() is a plain inline function, so an
+out-of-line copy is untraced only because inline implies notrace, and
+tracing it would recurse through the trace clock.
 
-Mark them notrace explicitly. No functional change.
+Mark it notrace explicitly. No functional change.
 
 Assisted-by: Claude:claude-opus-5
 Signed-off-by: Song Liu <song@kernel.org>
 ---
- include/linux/trace_events.h | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ include/linux/ktime.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/include/linux/trace_events.h b/include/linux/trace_events.h
-index 7a0aa23825de..6ff256b6655c 100644
---- a/include/linux/trace_events.h
-+++ b/include/linux/trace_events.h
-@@ -197,13 +197,13 @@ enum trace_flag_type {
- 	TRACE_FLAG_BH_OFF		= 0x80,
- };
+diff --git a/include/linux/ktime.h b/include/linux/ktime.h
+index f247e564602f..ed56774f68ea 100644
+--- a/include/linux/ktime.h
++++ b/include/linux/ktime.h
+@@ -75,7 +75,7 @@ static inline ktime_t timespec64_to_ktime(struct timespec64 ts)
+ #define ktime_to_timespec64(kt)		ns_to_timespec64((kt))
  
--static inline unsigned int tracing_gen_ctx_flags(unsigned long irqflags)
-+static inline unsigned int notrace tracing_gen_ctx_flags(unsigned long irqflags)
+ /* Convert ktime_t to nanoseconds */
+-static inline s64 ktime_to_ns(const ktime_t kt)
++static inline s64 notrace ktime_to_ns(const ktime_t kt)
  {
- 	unsigned int irq_status = irqs_disabled_flags(irqflags) ?
- 		TRACE_FLAG_IRQS_OFF : 0;
- 	return tracing_gen_ctx_irq_test(irq_status);
+ 	return kt;
  }
--static inline unsigned int tracing_gen_ctx(void)
-+static inline unsigned int notrace tracing_gen_ctx(void)
- {
- 	unsigned long irqflags;
- 
-@@ -211,7 +211,7 @@ static inline unsigned int tracing_gen_ctx(void)
- 	return tracing_gen_ctx_flags(irqflags);
- }
- 
--static inline unsigned int tracing_gen_ctx_dec(void)
-+static inline unsigned int notrace tracing_gen_ctx_dec(void)
- {
- 	unsigned int trace_ctx;
- 
 -- 
 2.53.1-Meta
 
