@@ -1,114 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796154208;
-	b=HvvHo56+BuzKjmQRpwRsaLiwhaRPyLZaZzqeJ56tYZWt6/S5a7vr8VzLJK+MpZYz1Kbm
-	 MhPc4Cne/ksCMfmaJZ8x3pdylS/zy8IdR6Q/s/RpMkU7VBZrxQTyJjTvURk0kgjdrR04e
-	 hlel6z+LxqvzOLoYuXX0hFJAx7sr/a6xHaDFvTGtz/cZUsO/IbdW9W5Q8fIIMPny/FORM
-	 g5TLC/Drl4OwDJz8Jt0E7BhB5yPgLK7Lcbq5FoGTsw4oE1+/J4dl0DgYRiPSCXJIRcDFx
-	 lmRtUpHM+HZbRCoJBfUjA+tjPCZdTRVD2KI0cXoVdQOGgNxgn5nF+kh86hdOYj6RtkQ==
+	t=1796154358;
+	b=LO1lbBAZfK7+EMLwbtpIcQoCw2sbyMOI4pNAbVCYrjEOWv7waWMfAEZ7+VpseCFrqudD
+	 FwLdJAFbwouVuqjSK3DoXY7n70W7NVGXaDcIR3lbk9f4p2MwPuGVwLsNjODUWCibTpG4z
+	 +EbQKfqrRc4MQcnxWCEE73KOytaQcBoOboFL/ZI2HItQsG1yCHjOSZeh3GU3dRLOZ7T9Y
+	 l9BsvkcLNQGKrnChPqyjaNH6N53qvPdQePdS6lEc2czIzqmYsjl483+NQuoEcyC5uDLSw
+	 c0PwF5olkR9cqUntYrCGfUEam9TJM2WTl3jtWd4r6IKpqzOhD3YG0+KrcOTmKWX5vNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796154208;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=JW68l1/5MVOhPxBDlZ9oEshxbkYxqyrFGPb/psZAvio=;
-	b=dgCcqMAukJBkHIkNK8FuZve0+wiCrUuGNODgZ0ebiG3iZQY5vmpVY/A4S1E9ZI1jfR7t
-	 AZHGJwjVIWPQJeAmsjdW9KhVvdKR6GhTCIf7y0YjuMCkzWaOwd4GCpQ6PDPsoA5zFumVx
-	 +6yVvamrhmoTTWTacq34B39aSnc4uA1UCjTmqVb7yDmhfvGgD7ArZh1OyGM4HQoXfKjlV
-	 IYedG2Cxc1YJWxdR4hIvD6+0dGjF9GUpKB615iKa0w35anfzq5XBDelnJ5UhudPw1Zrbu
-	 9B4YwyGm+uhqGP6qhc6qB7CO5u869JNWnzJcPzlXPMSQPC6zVFXjCcDdVak5KC+dF4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796154358;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=6wdXBE+RltHMdT+PJz161w8I7DBIuRjsF8P16qItBGQ=;
+	b=xXRuIEzWuGUJOuD/I8v99dX19fy632SYKpSoYPYmQP93XpWPBzPZNJ6UTpUIc6T44TGD
+	 5BHS3l/9kTAplbYKCNA7NwAmRQ616L47khGJIo97EtoI99FQKjWfjkZIPTL81ob8mkAXb
+	 zVs6KD/4cUSG3nG3lksqgA9wSpWlCbN8K/mFbEAASiXED5Ctd2SB5r5wqiXQV9zdALlJU
+	 kxAMokMTniM54eSjIc3ZGE/cF3g9nWfp7qHL4s400Wg41z370cnC8kcc6S9gN0MSWDzPF
+	 V2kN4HYQaKk2AgKYxqs5Nd3Zy4vICggUgzGOdibWU5le7mLsY/nRAGTiXtkK1vxs5ww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ci7T5sfP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ihdyvUB/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id AAA93606A325;
-	Tue,  1 Dec 2026 19:43:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A949606A337;
+	Tue,  1 Dec 2026 19:45:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ci7T5sfP
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 9CE4E1F00893;
-	Tue,  1 Dec 2026 19:43:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ihdyvUB/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D5E171F000C1;
+	Tue,  1 Dec 2026 19:45:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796154208;
-	bh=JW68l1/5MVOhPxBDlZ9oEshxbkYxqyrFGPb/psZAvio=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Ci7T5sfPTa6llATWE1224ipHnnJrclApYSznYAkJx/ZTTW63pyOypgTNDRLTvxiHa
-	 OONghuVcG4HYI0iM2wIfpJWdVKpKC3bJpCI7JG//bTMMfYZrcimNvEvyEZpXqVGNCD
-	 sq9XdZhS0Nh/OY0dWHxztRb+a1tuJ0uTOAs/yxIuSaLRyPKbpcVR/j3QvgnkPX0PcM
-	 mrCOe/qKGNrsWDVsQw0Jh9pU833Fj660ku4NYOBYmPq9eLQrpW5AxXAXj1ia+5DA2O
-	 wb0v3VI8fplxOgAt2veLOAHQ9WZKHfXPokWv0EOUkaSkMqnn5pzJA+fEgCDBFGZFnC
-	 MCjO0YEyxxa1Q==
-Date: Tue, 1 Dec 2026 21:43:24 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
-	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
-	linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Ben Segall <bsegall@google.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	David Hildenbrand <david@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Hugh Dickins <hughd@google.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
-	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	KP Singh <kpsingh@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Lennart Poettering <lennart@poettering.net>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
-	Michal Hocko <mhocko@suse.com>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
-	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v9 28/29] selftests/nsexec: Add nsexec test suite
-Message-ID: <aw8jXJlRe0KG2NAp@kernel.org>
-References: <20261201031002.593830-1-jarkko@kernel.org>
- <20261201031002.593830-29-jarkko@kernel.org>
- <aw8gLX1GWGqcUI7h@kernel.org>
+	s=k20260515; t=1796154357;
+	bh=6wdXBE+RltHMdT+PJz161w8I7DBIuRjsF8P16qItBGQ=;
+	h=Date:From:To:Cc:Subject:Reply-To:References:In-Reply-To;
+	b=ihdyvUB/4Ec/XVNosMIMacM9Gwce/t15AZs3B9bp649bdpDgOEP4JmtrzfnVjzk8E
+	 v3Mc6JYzJtlGSmWFwAB/ChEYl8QWqAOR1xkOGOwG3PMDguxiRkB5EhxPcPS0iI3+Cp
+	 OfVCP/xEI7Irwe/phn/p183XaqNvOUDmcB5YKqustRsMlifSMlavymdz6aWk+iOIyu
+	 UVqPKHdE9WXDNTlZ+qOAgrj5LetTBzRtw3CgqHHcDr39w0uwpQdY3vj2ODnsFPwlrm
+	 afHEX9L8DjMvv9qsmQWfGr/RnQaLQRz3WuMQ9ygObdWq+hB4o8nBQve+q3g2+7I90O
+	 B7uJF1ugSb46Q==
+Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
+	id 91973CE18FD; Tue,  1 Dec 2026 11:45:57 -0800 (PST)
+Date: Tue, 1 Dec 2026 11:45:57 -0800
+From: "Paul E. McKenney" <paulmck@kernel.org>
+To: Song Liu <song@kernel.org>
+Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+	live-patching@vger.kernel.org, linux-arch@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, linuxppc-dev@lists.ozlabs.org,
+	linux-riscv@lists.infradead.org, bpf@vger.kernel.org,
+	rostedt@goodmis.org, mhiramat@kernel.org, mark.rutland@arm.com,
+	peterz@infradead.org, tglx@kernel.org, frederic@kernel.org,
+	catalin.marinas@arm.com, will@kernel.org, maddy@linux.ibm.com,
+	mpe@ellerman.id.au, npiggin@gmail.com, chleroy@kernel.org,
+	pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu,
+	alex@ghiti.fr, ast@kernel.org, daniel@iogearbox.net,
+	andrii@kernel.org, ojeda@kernel.org, kernel-team@meta.com
+Subject: Re: [PATCH v3 11/22] rcu: Mark the Tiny RCU rcu_is_watching() notrace
+Message-ID: <8ac715bd-da0d-40f6-9bd0-64ab9e35af1f@paulmck-laptop>
+Reply-To: paulmck@kernel.org
+References: <20261201042201.3199928-1-song@kernel.org>
+ <20261201042201.3199928-12-song@kernel.org>
 X-Mailing-List: linux-arch@vger.kernel.org
 List-Id: <linux-arch.vger.kernel.org>
 List-Post: <mailto:linux-arch@vger.kernel.org>
@@ -120,53 +72,38 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <aw8gLX1GWGqcUI7h@kernel.org>
+In-Reply-To: <20261201042201.3199928-12-song@kernel.org>
 
-On Tue, Dec 01, 2026 at 09:29:53PM +0200, Jarkko Sakkinen wrote:
-> On Tue, Dec 01, 2026 at 05:10:00AM +0200, Jarkko Sakkinen wrote:
-> > Add a model-based stochastic kselftest suite for nsexec_open(),
-> > NSEXEC_GET_NSFD, NSEXEC_SHARE_NSFD, waitid(P_NSEXEC),
-> > pidfd_send_signal(), userns_set_idmap(), FSCONFIG_SET_NSEXEC,
-> > MOVE_MOUNT_T_MNTNS, CLONE_INTO_NSEXEC, and Landlock namespace
-> > mediation.
-> > 
-> > Drive lifecycle, ID-mapping, mount-tree, multi-cell supervisor, and
-> > Landlock scenarios from a seeded choice stream against a reference uAPI
-> > oracle. Each case is a pure function of the seed, scenario, and case
-> > index, and shrinking is bounded by attempt count, so NSEXEC_SEED and
-> > NSEXEC_CASE replay both a failure and its minimal trace.
-> > 
-> > Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+On Mon, Nov 30, 2026 at 08:21:50PM -0800, Song Liu wrote:
+> ftrace_test_recursion_trylock() calls rcu_is_watching() before it has
+> taken the recursion lock. The Tree RCU version is a notrace function,
+> but the Tiny RCU version is a plain inline function. An out-of-line copy
+> of it is untraced only because inline implies notrace.
 > 
-> I'm dropping this if there ever will be a new patch version (no need
-> for new for the time being, it's as good as it gets for PoC).
+> Mark it notrace explicitly. No functional change.
 > 
-> What I'm doing now instead is a separate project called ucellsd. It's a
-> daemon with libucells + seccomp_unotify runner. ucellsd traps directly
-> Cells kernel uAPI and offloads the syscalls to the daemon.
-> 
-> The daemon provides both stock kernel and nsexec code paths for the
-> sake of enabling tri-comparative testing.
-> 
-> This way can leave this patch set as it is while at the same time having
-> tools for testing issues reported for Cells patch set against my
-> implementation.
-> 
-> The other option is to let this just rot, which would be viable if I had
-> to take extra length maintaining this but with the new daemon I can
-> gradually improve with a low effort.
-> 
-> For the sake of full transparency I'll also write down the lore links of
-> addressed issues and add them to the next version of this patch set;
-> just in case if there would be a next version.
-> 
-> It's an asymmetric advantage but on fair grounds as it inherits from the
-> author-chosen complexity and fluidity properties.
+> Assisted-by: Claude:claude-opus-5
+> Signed-off-by: Song Liu <song@kernel.org>
 
-I'll also add Cells in-kernel backend. Then it can six-comparative
-testing, which useful even in the case that Cells for whatever reasons
-is the way to go.
+Reviewed-by: Paul E. McKenney <paulmck@kernel.org>
 
-I.e, you can compare Cells against Cells.
-
-Br, Jarkko
+> ---
+>  include/linux/rcutiny.h | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/include/linux/rcutiny.h b/include/linux/rcutiny.h
+> index e56ded733b1b..38a3427de0c7 100644
+> --- a/include/linux/rcutiny.h
+> +++ b/include/linux/rcutiny.h
+> @@ -123,7 +123,7 @@ static inline void rcu_preempt_deferred_qs(struct task_struct *t) { }
+>  void rcu_scheduler_starting(void);
+>  static inline void rcu_end_inkernel_boot(void) { }
+>  static inline bool rcu_inkernel_boot_has_ended(void) { return true; }
+> -static inline bool rcu_is_watching(void) { return true; }
+> +static inline bool notrace rcu_is_watching(void) { return true; }
+>  static inline void rcu_momentary_eqs(void) { }
+>  
+>  /* Avoid RCU read-side critical sections leaking across. */
+> -- 
+> 2.53.1-Meta
+> 
