@@ -1,109 +1,126 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796090019;
-	b=Zi2EmqOtNsoHq4cHXuUBCV3QyozPh6WFv/Hg2O9rQdeF4kw61GtrnjW4mQR4jYHfUDH4
-	 6D4mxI8g/rQA+sM0P03tKgJhcd7JOwmnBMyjtvTJ8TuM5Q/EsFkAKb2s3RQS0Lm5/Ye5A
-	 PzOepqxxc65gg9tLSgy8S2bg8MIHf7Q5py/07NAxAtW6iqK9s6wCM5fJ16HeYMLKh89ny
-	 8pLJOIIYsf/pUPfepCfruR9YchWky8sczUBwGZONjUq45srBP21sQWt4xvOxrdNz+kAdj
-	 FIzqNgVwUqyjX9+/GtRDaGO358zuLXDlewGusW5VawC7KvpFC2jQoYHuygI0JAFnisw==
+	t=1796094623;
+	b=qiqSfhIkAvtuVT7nPBvtPRkGs0CueW/NRhZIn5yCS3fLg94v3lcmcblnluKppQRNjB8B
+	 3iTMLysThPM+rzEgcA0QadtRvX5GdoG9qaUbrdT5JO3nSDheyTDEV0XuXgLuyZv4JlrZr
+	 eX/TEXy4El8d7NonbfD2gxEez15q29NrTtA38WUHaRTS3K2hbyCKqVSg3fC4cAMqUhdn3
+	 pGTqbq+mzAQaUSg4UhFF7ppWMLArKcCPwRQ/1V5gKCG1r1NRpYJOXH2S+/ea5i1OicelB
+	 /fIMqmYYIel5qoL1Lr8W6hf3einRYR7PTn7nId5iOWgOnImHTyyLkBGbte4sWPpxBCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796090019;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=O0ut3ywuOJs4ICCu627QA3+35r4ab5UoNATGBKMbpPU=;
-	b=VeSnFBePoHYJLCQ52RNnOwyD2v4I7vBmfaefkEqIvdtipatlOrZVcByzsaEmr2ksoZ46
-	 I1R7f07D2BArIgPGyT8EVI9jMDKHsgdYyO5H/LbhpgSje8/hPt/LkVBGV8UsRynKTfI/G
-	 ugLJlAgpnKaH3Mo3Ybo9gOj1OG7Uj54XuuKQ87rWlyvfW6++ZD5KtvRJl0zpVKGo52tkO
-	 X51z331bd7dC4pSueo7LS4RO9CovBwGVitrNeGDTlCLeDJCimkRAD4x0+L2stZtJ/SYFA
-	 WOiACE05qN94H088NV7/3CIHVfmJ8tataSa54leepftUAnw46GIA6sTe5G/2OfKz7NQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796094623;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=KtvWorkX0G9YrG9dzUfn0l6wre6C6wBZlfwUzcMbNeI=;
+	b=ue4y9QbE3B8objNdF52Rjmw1VzXg3m+J5813j0iApH4ES2Il1lNve5S4RnWTKrUin56u
+	 meu6+aYa6FRQIpfDhaguc2a+SB/lXub2ZoNJ4+1e5kNmUmd1wkd+DpUzWLpqGDnpIlroJ
+	 4b9nxX5pnWWUqOhgUuem2OWDDxLlhDbFEPbL1n3RI4x86pOa4ZCikR+mlrbG4zv8Senws
+	 oGwp+0RIR65y3lnYjT3ENZ7LHapeCoqRI7ncbQugE1Rwn7seotCunAHO4II4uNKyF+9u0
+	 nyvKkMPzd8BFvrFGVvdZeHdsb3SObUnRA4/Du61dIL82axtLZiZDxLVHfMXg6gC8y9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aNdf1nG6;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ff1FGyJi;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 553C8606A325
-	for <linux-arch@vger.kernel.org>; Tue,  1 Dec 2026 01:53:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 553C8606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 7C146606A320;
+	Tue,  1 Dec 2026 03:10:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aNdf1nG6
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-49d05d51553so76977755e9.2
-        for <linux-arch@vger.kernel.org>; Mon, 30 Nov 2026 17:53:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796090017; x=1796694817; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=O0ut3ywuOJs4ICCu627QA3+35r4ab5UoNATGBKMbpPU=;
-        b=aNdf1nG6S8FmN1DlXZnXItzIwMqL+ZJdAlWRNjq6RtukLRAOmhFd94Ir2HSw1dLrMK
-         Zw0rUtr/Ai2MTVSUHQWEjIXHzFnUgxG4jYdGnksKBvsDBhdt7gvLLbK2vc8tv8NakweN
-         veLQaAmQxBSbLuWZM2RlLSSamgIwt0DgKnEKb6QOmX/5v2QfEia8mCGH5hY0FZbNRyVI
-         /lRD90aEJbev6SdrVCt76nNlndJPb+PCMGIGsllt+91G1HthzGozPHTAH/dS3LeSZiUV
-         zYohEEAGj37w2H/lUNrxCA0SXqJE3fkpeVO7bZsN6ssy8iH7/BB0OK3aYWBSu9qfKYb/
-         b1KQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796090017; x=1796694817;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=O0ut3ywuOJs4ICCu627QA3+35r4ab5UoNATGBKMbpPU=;
-        b=JxLEe5j+UfJNAagwTruGHm6M0pAFGv1jn5FizlDAYDmOYL2Wl5kI0+ohzLE1y5XMMw
-         LspO/PquIMOqgL3e5LbiNNzGKjYEKamDGOfdFELaKU+Pz1fb3Wb6xVg5tsKPZXGmyMtC
-         aGQjjjWnQRJJkJTmq6WAhiLjt8Y3ODqGTaJVl99bAOqDlz2/lzrCs6OKzHnDXpNFk9Nf
-         /OrP6KylBXEMIOg+HU6CBtZqkIQMyCLfaxcYRoLkHRg5FikH2R9nQGqtZHht5mPjHgS3
-         cbgBwxyRwnXuqmTjwiIlvJiviC+Efdb6mKb7PqY5GnTFSP8eR1fX3cFOSacEFypDtkYQ
-         BKzw==
-X-Forwarded-Encrypted: i=1; AL+hErFcVd/Eg5hN3L1OLFUu50kbtmRaEi3LoC6ecefldvlABVNpU0wIBOyZbRNyU4a4fzvbPlMgUv6Kdsa1@vger.kernel.org
-X-Gm-Message-State: APuU4Z9OICPYAo+07AhTSpVgqSBR9hcWS/B5rYUAURJKI9ZHLfXqcpVy
-	e2SCueN0z8WSJKi62w4d0HkTGFKgQJQK4P1cdvSI3KGKtVtXw2ltopPy
-X-Gm-Gg: AZFdTZfWgBvLR/1D97ghmbJBN351PCiypk2Uyn8OXy50asd4xyWKSjs7wJe1GtQH6e8
-	F1UGGh5/rgHafP7XiGrtmWIweEhsDh6RzmzFstR78H/JL07c9zYU+o9uFOYh785jVlWVu46RDP6
-	IkVeOfadVUDk86l2pJYR3dukgKbIez5L/4bEMOTl1ssrI0V18DVAJwdbidGLe0rsPZA3IMYVrng
-	HjmQZUnSNjfCSFQn2rUIZRUQN/r2awom0eljwkwkLls5mHrD98LL/jK27xk7m8YFOrO/ddygT9o
-	/mXMZbnNEyiK/Srp2k1Janed6yRFt6zu/AMKgPGwrooKA+GbmESI/FGvQS9eQoX7dbE37BEgYko
-	RXfB7c4JrnJ09mdt9dRKb2Edqa0Shu5EYB6+wAxk0uCdfVyXnpnNYb/PJALYsjpSjWI5BNBo52m
-	22cIhQVkYZrcJMuPX0HhUzA/moxv96Dbt74ekV05aJb5pEgzuyGnByToEA8lq9yuvDyfN9/zfhp
-	dkdsmk3YYVHRtc74RBzpnnO0aLz42k+zd6TX9864nh5CVA+Ita7vOzMiKV8k1MRl3I/ja+2qxVV
-	+EzsYfiXew/zVaCCPiTlkC5fhKdJqOQ2U24Wsg==
-X-Received: by 2002:a05:600c:a0d:b0:4a1:825a:56fd with SMTP id 5b1f17b1804b1-4bb88826c1fmr683117745e9.32.1796090016510;
-        Mon, 30 Nov 2026 17:53:36 -0800 (PST)
-Received: from NULL.Home.net ([2001:8a0:7280:4000:12d:c3b9:cecc:8966])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884911e3sm1199037055e9.6.2026.11.30.17.53.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 17:53:35 -0800 (PST)
-From: Eric Curtin <ericcurtin17@gmail.com>
-To: linux-arm-kernel@lists.infradead.org
-Cc: Ryan Roberts <ryan.roberts@arm.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Nick Piggin <npiggin@gmail.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ff1FGyJi
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 647801F00893;
+	Tue,  1 Dec 2026 03:10:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796094623;
+	bh=KtvWorkX0G9YrG9dzUfn0l6wre6C6wBZlfwUzcMbNeI=;
+	h=From:To:Cc:Subject:Date;
+	b=ff1FGyJi/LMUDGURyZwSvJq86WABTYYqr6+IO8d9S9PL/WRuht2FY23hsns4Nptw8
+	 p97hqr4leOAUeVTs8KLyscpAZTWR1jNr47OmP7SbdOrNlVh7HYqTWD1jGiol+QFN03
+	 7okxPxxQqE67lRLBkvxpd4BSwk/FgOnRtPG3sPdqDB07l8SZIA6PtBoyn/HsnTUPIo
+	 ZjC3iGuLCbpGobktI31H55NF99nW9ffMw6UwLLk8opWxSn8+5SbaEvCzVB1rtro/KJ
+	 0vomZdJwvwRn6NKBMFNe/lAzqG+wsDnrrszGhiSTgRiCPxGb3DPeWaSB5Qf+Csj7vd
+	 us7m9iU91UJNg==
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: fsdevel@vger.kernel.org
+Cc: Jarkko Sakkinen <jarkko@kernel.org>,
+	bpf@vger.kernel.org,
+	containers@lists.linux.dev,
+	linux-api@vger.kernel.org,
 	linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
 	linux-mm@kvack.org,
-	kvmarm@lists.linux.dev
-Subject: [RFC PATCH v2 30/43] arm64: Support runtime folding of the pmd level
-Date: Tue,  1 Dec 2026 01:52:02 +0000
-Message-ID: <20261201015240.1017259-31-ericcurtin17@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261201015240.1017259-1-ericcurtin17@gmail.com>
-References: <20261201015240.1017259-1-ericcurtin17@gmail.com>
+	linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Ben Segall <bsegall@google.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	David Hildenbrand <david@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	=?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack@google.com>,
+	Hugh Dickins <hughd@google.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Ingo Molnar <mingo@redhat.com>,
+	James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>,
+	Jason Gunthorpe <jgg@nvidia.com>,
+	Jeff Layton <jlayton@kernel.org>,
+	Jiri Olsa <jolsa@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Kees Cook <kees@kernel.org>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	KP Singh <kpsingh@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Lennart Poettering <lennart@poettering.net>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Matt Bobrowski <matt@bobrowski.net>,
+	Mel Gorman <mgorman@suse.de>,
+	Michal Hocko <mhocko@suse.com>,
+	=?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
+	Mike Rapoport <rppt@kernel.org>,
+	Neal Gompa <neal@gompa.dev>,
+	Oleg Nesterov <oleg@redhat.com>,
+	Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Song Liu <song@kernel.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Valentin Schneider <vschneid@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: [RFC PATCH v9 00/29] nsexec: Staged namespace execution
+Date: Tue,  1 Dec 2026 05:09:32 +0200
+Message-ID: <20261201031002.593830-1-jarkko@kernel.org>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-arch@vger.kernel.org
 List-Id: <linux-arch.vger.kernel.org>
 List-Post: <mailto:linux-arch@vger.kernel.org>
@@ -113,388 +130,494 @@ List-Unsubscribe: <mailto:linux-arch+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arch+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Ryan Roberts <ryan.roberts@arm.com>
+MOTIVATION
+==========
 
-For a given VA size the number of translation levels depends on the
-page size, so with boot-time page size selection it is not known until
-boot how many levels are needed. 16K pages with 36-bit VAs and 64K pages
-with 42-bit VAs, for example, need only two levels. The p4d and pud
-levels can already be folded at runtime for the LPA2 fallback paths, and
-the pmd level now needs the same treatment.
+Self-modifying uninitialized state in containers is probably one of the
+biggest security challenges we have at the moment.
 
-Add pgtable_l3_enabled() and use it, as the p4d and pud equivalents are
-used, to make the pud_* helpers, set_pmd(), pmd_offset() and friends,
-pmd_set_fixmap(), pmd_free(), __pmd_free_tlb() and mm_pmd_folded()
-behave as folded when the pmd level is absent. The same check replaces
-__PAGETABLE_PMD_FOLDED and CONFIG_PGTABLE_LEVELS tests in the KVM
-stage-2 VMA size code, the hugetlb size helpers, the fixmap, the KPTI
-level count, free_empty_pmd_table() and the ptdump level fixup. The
-levels check in arch_mm_preinit() uses ptg_pgtable_levels.
+The primitives for namespaces, credentials, and mounts were designed to be
+invoked from inside the process being isolated, one step at a time.
 
-pgtable_l3_enabled() is only the compile-time answer for now, so there
-is no functional change.
+Container runtimes and sandboxes (runc, systemd-nspawn, bubblewrap, etc.)
+approach the problem with a chain of short-lived helper processes, which
+are managed by pausing them behind pipes or socket pairs.
 
-Signed-off-by: Ryan Roberts <ryan.roberts@arm.com>
-Signed-off-by: Eric Curtin <eric.curtin@docker.com>
-(cherry picked from commit 203ac9561f66a4947887e902541b403935c4fa1f)
----
- arch/arm64/include/asm/pgalloc.h |  15 +++-
- arch/arm64/include/asm/pgtable.h | 115 +++++++++++++++++++++++--------
- arch/arm64/include/asm/tlb.h     |   3 +
- arch/arm64/kvm/mmu.c             |   6 +-
- arch/arm64/mm/fixmap.c           |   2 +-
- arch/arm64/mm/hugetlbpage.c      |   9 +--
- arch/arm64/mm/init.c             |   5 +-
- arch/arm64/mm/mmu.c              |   6 +-
- arch/arm64/mm/ptdump.c           |   6 +-
- 9 files changed, 120 insertions(+), 47 deletions(-)
+While this is happening, the parent process does the whole shebang of
+obscure management tasks:
 
-diff --git a/arch/arm64/include/asm/pgalloc.h b/arch/arm64/include/asm/pgalloc.h
-index 1b4509d3382c..c79c7f43234b 100644
---- a/arch/arm64/include/asm/pgalloc.h
-+++ b/arch/arm64/include/asm/pgalloc.h
-@@ -15,6 +15,7 @@
- 
- #define __HAVE_ARCH_PGD_FREE
- #define __HAVE_ARCH_PUD_FREE
-+#define __HAVE_ARCH_PMD_FREE
- #include <asm-generic/pgalloc.h>
- 
- #define PGD_SIZE	(PTRS_PER_PGD * sizeof(pgd_t))
-@@ -23,7 +24,8 @@
- 
- static inline void __pud_populate(pud_t *pudp, phys_addr_t pmdp, pudval_t prot)
- {
--	set_pud(pudp, __pud(__phys_to_pud_val(pmdp) | prot));
-+	if (pgtable_l3_enabled())
-+		set_pud(pudp, __pud(__phys_to_pud_val(pmdp) | prot));
- }
- 
- static inline void pud_populate(struct mm_struct *mm, pud_t *pudp, pmd_t *pmdp)
-@@ -33,6 +35,17 @@ static inline void pud_populate(struct mm_struct *mm, pud_t *pudp, pmd_t *pmdp)
- 	pudval |= (mm == &init_mm) ? PUD_TABLE_UXN : PUD_TABLE_PXN;
- 	__pud_populate(pudp, __pa(pmdp), pudval);
- }
-+
-+static inline void pmd_free(struct mm_struct *mm, pmd_t *pmd)
-+{
-+	struct ptdesc *ptdesc = virt_to_ptdesc(pmd);
-+
-+	if (!pgtable_l3_enabled())
-+		return;
-+
-+	BUG_ON((unsigned long)pmd & (PAGE_SIZE-1));
-+	pagetable_dtor_free(ptdesc);
-+}
- #else
- static inline void __pud_populate(pud_t *pudp, phys_addr_t pmdp, pudval_t prot)
- {
-diff --git a/arch/arm64/include/asm/pgtable.h b/arch/arm64/include/asm/pgtable.h
-index a474c9fb485a..c625fe7f8452 100644
---- a/arch/arm64/include/asm/pgtable.h
-+++ b/arch/arm64/include/asm/pgtable.h
-@@ -760,12 +760,14 @@ static inline int pmd_trans_huge(pmd_t pmd)
- }
- #endif /* CONFIG_TRANSPARENT_HUGEPAGE */
- 
--#if defined(CONFIG_ARM64_64K_PAGES) || CONFIG_PGTABLE_LEVELS < 3
--static inline bool pud_table(pud_t pud) { return true; }
--#else
--#define pud_table(pud)		((pud_val(pud) & PUD_TYPE_MASK) == \
--				 PUD_TYPE_TABLE)
--#endif
-+static inline bool pgtable_l3_enabled(void);
-+
-+static inline bool pud_table(pud_t pud)
-+{
-+	if (PAGE_SIZE == SZ_64K || !pgtable_l3_enabled())
-+		return true;
-+	return (pud_val(pud) & PUD_TYPE_MASK) == PUD_TYPE_TABLE;
-+}
- 
- extern pgd_t swapper_pg_dir[];
- extern pgd_t idmap_pg_dir[];
-@@ -782,12 +784,10 @@ static inline bool in_swapper_pgdir(void *addr)
- 
- static inline void set_pmd(pmd_t *pmdp, pmd_t pmd)
- {
--#ifdef __PAGETABLE_PMD_FOLDED
--	if (in_swapper_pgdir(pmdp)) {
-+	if (!pgtable_l3_enabled() && in_swapper_pgdir(pmdp)) {
- 		set_swapper_pgd((pgd_t *)pmdp, __pgd(pmd_val(pmd)));
- 		return;
- 	}
--#endif /* __PAGETABLE_PMD_FOLDED */
- 
- 	WRITE_ONCE(*pmdp, pmd);
- 
-@@ -824,22 +824,29 @@ static inline unsigned long pmd_page_vaddr(pmd_t pmd)
- 
- #if CONFIG_PGTABLE_LEVELS > 2
- 
--#define pud_none(pud)		(!pud_val(pud))
--#define pud_bad(pud)		((pud_val(pud) & PUD_TYPE_MASK) != \
--				 PUD_TYPE_TABLE)
--#define pud_present(pud)	pte_present(pud_pte(pud))
--#ifndef __PAGETABLE_PMD_FOLDED
-+static __always_inline bool pgtable_l3_enabled(void)
-+{
-+	return true;
-+}
-+
-+static inline bool mm_pmd_folded(const struct mm_struct *mm)
-+{
-+	return !pgtable_l3_enabled();
-+}
-+#define mm_pmd_folded  mm_pmd_folded
-+
-+#define pud_none(pud)		(pgtable_l3_enabled() && !pud_val(pud))
-+#define pud_bad(pud)		(pgtable_l3_enabled() && !pud_table(pud))
-+#define pud_present(pud)	(!pgtable_l3_enabled() || pte_present(pud_pte(pud)))
- #define pud_leaf pud_leaf
- static inline bool pud_leaf(pud_t pud)
- {
--	return pud_present(pud) && !pud_table(pud);
-+	return pgtable_l3_enabled() && pte_present(pud_pte(pud)) &&
-+	       !pud_table(pud);
- }
--#else
--#define pud_leaf(pud)		false
--#endif
--#define pud_valid(pud)		pte_valid(pud_pte(pud))
--#define pud_user(pud)		pte_user(pud_pte(pud))
--#define pud_user_exec(pud)	pte_user_exec(pud_pte(pud))
-+#define pud_valid(pud)		(pgtable_l3_enabled() && pte_valid(pud_pte(pud)))
-+#define pud_user(pud)		(pgtable_l3_enabled() && pte_user(pud_pte(pud)))
-+#define pud_user_exec(pud)	(pgtable_l3_enabled() && pte_user_exec(pud_pte(pud)))
- 
- static inline bool pgtable_l4_enabled(void);
- 
-@@ -858,7 +865,8 @@ static inline void set_pud(pud_t *pudp, pud_t pud)
- 
- static inline void pud_clear(pud_t *pudp)
- {
--	set_pud(pudp, __pud(0));
-+	if (pgtable_l3_enabled())
-+		set_pud(pudp, __pud(0));
- }
- 
- static inline phys_addr_t pud_page_paddr(pud_t pud)
-@@ -866,25 +874,74 @@ static inline phys_addr_t pud_page_paddr(pud_t pud)
- 	return __pud_to_phys(pud);
- }
- 
-+#define pmd_index(addr)		(((addr) >> PMD_SHIFT) & (PTRS_PER_PMD - 1))
-+
-+static inline pmd_t *pud_to_folded_pmd(pud_t *pudp, unsigned long addr)
-+{
-+	return (pmd_t *)pudp;
-+}
-+
- static inline pmd_t *pud_pgtable(pud_t pud)
- {
- 	return (pmd_t *)__va(pud_page_paddr(pud));
- }
- 
--/* Find an entry in the second-level page table. */
--#define pmd_offset_phys(dir, addr)	(pud_page_paddr(READ_ONCE(*(dir))) + pmd_index(addr) * sizeof(pmd_t))
-+static inline phys_addr_t pmd_offset_phys(pud_t *pudp, unsigned long addr)
-+{
-+	BUG_ON(!pgtable_l3_enabled());
- 
--#define pmd_set_fixmap(addr)		((pmd_t *)set_fixmap_offset(FIX_PMD, addr))
--#define pmd_set_fixmap_offset(pud, addr)	pmd_set_fixmap(pmd_offset_phys(pud, addr))
--#define pmd_clear_fixmap()		clear_fixmap(FIX_PMD)
-+	return pud_page_paddr(READ_ONCE(*pudp)) + pmd_index(addr) * sizeof(pmd_t);
-+}
- 
--#define pud_page(pud)			phys_to_page(__pud_to_phys(pud))
-+static inline pmd_t *pmd_offset_lockless(pud_t *pudp, pud_t pud,
-+					 unsigned long addr)
-+{
-+	if (!pgtable_l3_enabled())
-+		return pud_to_folded_pmd(pudp, addr);
-+	return (pmd_t *)__va(pud_page_paddr(pud)) + pmd_index(addr);
-+}
-+#define pmd_offset_lockless pmd_offset_lockless
-+
-+static inline pmd_t *pmd_offset(pud_t *pudp, unsigned long addr)
-+{
-+	return pmd_offset_lockless(pudp, READ_ONCE(*pudp), addr);
-+}
-+#define pmd_offset pmd_offset
-+
-+static inline pmd_t *pmd_set_fixmap(unsigned long addr)
-+{
-+	if (!pgtable_l3_enabled())
-+		return NULL;
-+	return (pmd_t *)set_fixmap_offset(FIX_PMD, addr);
-+}
-+
-+static inline pmd_t *pmd_set_fixmap_offset(pud_t *pudp, unsigned long addr)
-+{
-+	if (!pgtable_l3_enabled())
-+		return pud_to_folded_pmd(pudp, addr);
-+	return pmd_set_fixmap(pmd_offset_phys(pudp, addr));
-+}
-+
-+static inline void pmd_clear_fixmap(void)
-+{
-+	if (pgtable_l3_enabled())
-+		clear_fixmap(FIX_PMD);
-+}
- 
- /* use ONLY for statically allocated translation tables */
--#define pmd_offset_kimg(dir,addr)	((pmd_t *)__phys_to_kimg(pmd_offset_phys((dir), (addr))))
-+static inline pmd_t *pmd_offset_kimg(pud_t *pudp, u64 addr)
-+{
-+	if (!pgtable_l3_enabled())
-+		return pud_to_folded_pmd(pudp, addr);
-+	return (pmd_t *)__phys_to_kimg(pmd_offset_phys(pudp, addr));
-+}
-+
-+#define pud_page(pud)			phys_to_page(__pud_to_phys(pud))
- 
- #else
- 
-+static inline bool pgtable_l3_enabled(void) { return false; }
-+
- #define pud_valid(pud)		false
- #define pud_page_paddr(pud)	({ BUILD_BUG(); 0; })
- #define pud_user_exec(pud)	pud_user(pud) /* Always 0 with folding */
-diff --git a/arch/arm64/include/asm/tlb.h b/arch/arm64/include/asm/tlb.h
-index 751bd57bc3ba..3197ed0702b4 100644
---- a/arch/arm64/include/asm/tlb.h
-+++ b/arch/arm64/include/asm/tlb.h
-@@ -87,6 +87,9 @@ static inline void __pmd_free_tlb(struct mmu_gather *tlb, pmd_t *pmdp,
- {
- 	struct ptdesc *ptdesc = virt_to_ptdesc(pmdp);
- 
-+	if (!pgtable_l3_enabled())
-+		return;
-+
- 	tlb_remove_ptdesc(tlb, ptdesc);
- }
- #endif
-diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
-index c3a5ee486ae8..b15d59ec0bee 100644
---- a/arch/arm64/kvm/mmu.c
-+++ b/arch/arm64/kvm/mmu.c
-@@ -1929,13 +1929,11 @@ static short kvm_s2_resolve_vma_size(const struct kvm_s2_fault_desc *s2fd,
- 		vma_shift = get_vma_page_shift(vma);
- 	}
- 
--#ifndef __PAGETABLE_PMD_FOLDED
--	if (vma_shift == PUD_SHIFT) {
-+	if (pgtable_l3_enabled() && vma_shift == PUD_SHIFT) {
- 		if (!fault_supports_stage2_huge_mapping(s2fd, PUD_SIZE))
- 			vma_shift = PMD_SHIFT;
- 	}
--#endif
--	if (vma_shift == CONT_PMD_SHIFT) {
-+	if (vma_shift == CONT_PMD_SHIFT)
- 		vma_shift = PMD_SHIFT;
- 	if ((vma_shift == PMD_SHIFT &&
- 	     !fault_supports_stage2_huge_mapping(s2fd, PMD_SIZE)) ||
-diff --git a/arch/arm64/mm/fixmap.c b/arch/arm64/mm/fixmap.c
-index 46e08631d08e..0d1c1798e52c 100644
---- a/arch/arm64/mm/fixmap.c
-+++ b/arch/arm64/mm/fixmap.c
-@@ -89,7 +89,7 @@ static void __init early_fixmap_init_pud(p4d_t *p4dp, unsigned long addr,
- 	p4d_t p4d = READ_ONCE(*p4dp);
- 	pud_t *pudp;
- 
--	if (CONFIG_PGTABLE_LEVELS > 3 && !p4d_none(p4d) &&
-+	if (ptg_pgtable_levels > 3 && !p4d_none(p4d) &&
- 	    p4d_page_paddr(p4d) != __pa_symbol(bm_pud)) {
- 		/*
- 		 * We only end up here if the kernel mapping and the fixmap
-diff --git a/arch/arm64/mm/hugetlbpage.c b/arch/arm64/mm/hugetlbpage.c
-index 447e832ad512..efe0f90e041e 100644
---- a/arch/arm64/mm/hugetlbpage.c
-+++ b/arch/arm64/mm/hugetlbpage.c
-@@ -47,10 +47,9 @@ unsigned int arch_hugetlb_cma_order(void)
- 
- static bool __hugetlb_valid_size(unsigned long size)
- {
--#ifndef __PAGETABLE_PMD_FOLDED
--	if (size == PUD_SIZE)
-+	if (pgtable_l3_enabled() && size == PUD_SIZE)
- 		return pud_sect_supported();
--#endif
-+
- 	if (size == CONT_PMD_SIZE || size == PMD_SIZE || size == CONT_PTE_SIZE)
- 		return true;
- 
-@@ -314,10 +313,8 @@ unsigned long hugetlb_mask_last_page(struct hstate *h)
- {
- 	unsigned long hp_size = huge_page_size(h);
- 
--#ifndef __PAGETABLE_PMD_FOLDED
--	if (hp_size == PUD_SIZE && pud_sect_supported())
-+	if (pgtable_l3_enabled() && hp_size == PUD_SIZE && pud_sect_supported())
- 		return PGDIR_SIZE - PUD_SIZE;
--#endif
- 	if (hp_size == CONT_PMD_SIZE)
- 		return PUD_SIZE - CONT_PMD_SIZE;
- 	if (hp_size == PMD_SIZE)
-diff --git a/arch/arm64/mm/init.c b/arch/arm64/mm/init.c
-index f3229c921d9c..e6c15b06dc46 100644
---- a/arch/arm64/mm/init.c
-+++ b/arch/arm64/mm/init.c
-@@ -362,8 +362,9 @@ void __init arch_mm_preinit(void)
- 	 * Selected page table levels should match when derived from
- 	 * scratch using the virtual address range and page size.
- 	 */
--	VM_BUG_ON(ARM64_HW_PGTABLE_LEVELS(CONFIG_ARM64_VA_BITS) !=
--		  CONFIG_PGTABLE_LEVELS);
-+	BUILD_BUG_ON_FIXED_PAGE_SIZE(
-+		ARM64_HW_PGTABLE_LEVELS(CONFIG_ARM64_VA_BITS) !=
-+		ptg_pgtable_levels);
- 
- 	if (PAGE_SIZE >= 16384 && get_num_physpages() <= 128) {
- 		extern int sysctl_overcommit_memory;
-diff --git a/arch/arm64/mm/mmu.c b/arch/arm64/mm/mmu.c
-index 9bc4c0b4b4d5..731633c64557 100644
---- a/arch/arm64/mm/mmu.c
-+++ b/arch/arm64/mm/mmu.c
-@@ -1322,8 +1322,10 @@ static int __init __kpti_install_ng_mappings(void *__unused)
- 
- 	if (levels == 5 && !pgtable_l5_enabled())
- 		levels = 4;
--	else if (levels == 4 && !pgtable_l4_enabled())
-+	if (levels == 4 && !pgtable_l4_enabled())
- 		levels = 3;
-+	if (levels == 3 && !pgtable_l3_enabled())
-+		levels = 2;
- 
- 	remap_fn = (void *)__pa_symbol(idmap_kpti_install_ng_mappings);
- 
-@@ -1726,7 +1728,7 @@ static void free_empty_pmd_table(pud_t *pudp, unsigned long addr,
- 		free_empty_pte_table(pmdp, addr, next, floor, ceiling);
- 	} while (addr = next, addr < end);
- 
--	if (CONFIG_PGTABLE_LEVELS <= 2)
-+	if (!pgtable_l3_enabled())
- 		return;
- 
- 	if (!pgtable_range_aligned(start, end, floor, ceiling, PUD_MASK))
-diff --git a/arch/arm64/mm/ptdump.c b/arch/arm64/mm/ptdump.c
-index 9d9bcb6738f4..6f9ddaa5da7b 100644
---- a/arch/arm64/mm/ptdump.c
-+++ b/arch/arm64/mm/ptdump.c
-@@ -197,8 +197,10 @@ void note_page(struct ptdump_state *pt_st, unsigned long addr, int level,
- 	ptval_t prot = 0;
- 
- 	/* check if the current level has been folded dynamically */
--	if (st->mm && ((level == 1 && mm_p4d_folded(st->mm)) ||
--	    (level == 2 && mm_pud_folded(st->mm))))
-+	if (st->mm &&
-+	    ((level == 1 && mm_p4d_folded(st->mm)) ||
-+	     (level == 2 && mm_pud_folded(st->mm)) ||
-+	     (level == 3 && mm_pmd_folded(st->mm))))
- 		level = 0;
- 
- 	if (level >= 0)
+1. Writes /proc/<pid>/uid_map and /proc/<pid>/gid_map.
+2. Clones the host's entire mount table only to tear it back down with
+   pivot_root() and fork yet again before PID 1 can finally call execve().
+
+   runc has one of the worst-case scenarios in this regard given that the
+   Go runtime is always multi-threaded. This disallows calling
+   unshare(CLONE_NEWUSER | CLONE_NEWNS) or setns(CLONE_NEWUSER) directly
+   from Go. The workaround addressing this is based on a C trampoline.
+
+I.e., packing the cargo happens exactly at the time when the ship is
+lifting the anchor and detaching from the harbor, and with the current
+syscall API there's no common-sense way around this.
+
+For what it is worth, any practical cryptography such as authenticated
+measurement is also not doable, because the primitives can only measure a
+static and immutable target.
+
+OVERVIEW
+========
+
+If the root of the problem is that an isolated process has to assemble its
+own prison from the inside while already running, the natural alternative
+is to invert the sequence: construct the entire execution environment from
+the outside while it is still inert, and only spawn a process once setup
+is complete.
+
+Building on David Howells' earlier work on kernel container objects [1],
+this series introduces nsexec: an anonymous-inode control descriptor that
+splits namespace setup and process execution into distinct build and live
+phases.
+
+Opening an nsexec descriptor allocates a fresh user namespace together
+with a detached set of mount, PID, UTS, IPC, network, cgroup, and time
+namespaces. Crucially, the mount namespace starts completely empty
+(CLONE_EMPTY_MNTNS) rather than cloning the caller's mount table, and no
+task exists inside any of the new namespaces during the build phase
+(NSEXEC_INIT).
+
+Because the caller's own credentials, root directory, and thread group are
+never mutated during construction, even a multi-threaded runtime such as Go
+can drive the entire setup directly over file descriptors without helper
+processes or C trampolines. Rather than introducing a parallel namespace
+API, nsexec plugs into existing descriptor-based syscalls for ID mapping,
+filesystem configuration, mount placement, process creation, waiting, and
+signaling.
+
+[1] https://lwn.net/Articles/780364/
+
+SOLUTION
+========
+
+The standalone primitives at the front of the series (patches 01-09) make
+both user namespaces and mount namespaces configurable via nsfs file
+descriptors without a paused child task, while the remaining patches tie
+them together around the nsexec lifecycle.
+
+1. Allocating namespaces and programming ID maps
+
+A manager begins by calling nsexec_open(), which returns a close-on-exec
+control descriptor in NSEXEC_INIT. While in this build phase, the manager
+can optionally opt individual cgroup, IPC, UTS, network, or time
+namespaces into existing nsfs descriptors via ioctl(NSEXEC_SHARE_NSFD), or
+extract nsfs descriptors for member namespaces via ioctl(NSEXEC_GET_NSFD).
+
+Instead of formatting text into /proc/<pid>/uid_map and gid_map while a
+helper blocks on a pipe, userns_set_idmap() programs UID, GID, and project
+ID extents (along with USERNS_SETGROUPS_ALLOWED) atomically on the user
+namespace descriptor:
+
+    nsexec_fd = nsexec_open(NSEXEC_AUTOKILL);
+    userns_fd = ioctl(nsexec_fd, NSEXEC_GET_NSFD, CLONE_NEWUSER);
+    mntns_fd  = ioctl(nsexec_fd, NSEXEC_GET_NSFD, CLONE_NEWNS);
+
+    struct userns_idmap_extent ext = {
+            .first = 0,
+            .lower_first = 1000,
+            .count = 1,
+    };
+    struct userns_idmap map = {
+            .nr_uid_extents = 1,
+            .nr_gid_extents = 1,
+            .uid_extents = (__u64)(uintptr_t)&ext,
+            .gid_extents = (__u64)(uintptr_t)&ext,
+    };
+
+    userns_set_idmap(userns_fd, &map, sizeof(map), 0);
+
+Parent ID ranges are authorized against the caller of userns_set_idmap(),
+allowing an unprivileged runtime to pass userns_fd over SCM_RIGHTS to a
+privileged mapping helper without keeping an embryonic child alive.
+
+2. Assembling the mount tree without pivot_root()
+
+With ID mappings in place, superblocks can be instantiated directly inside
+the nsexec's user, network, PID (proc), and IPC (mqueue) namespaces by
+binding a mount-API context via FSCONFIG_SET_NSEXEC. Filesystems opt into
+unprivileged delegation with FS_NSEXEC_MOUNT (tmpfs, ramfs, devpts, proc,
+and mqueue) or FS_USERNS_DELEGATABLE.
+
+To populate the empty mount namespace without entering it, move_mount()
+learns two flags: MOVE_MOUNT_T_MNTNS resolves to_dfd as a mount namespace
+descriptor (attaching "/" onto its nullfs root once, and resolving
+relative paths beneath that root thereafter), and MOVE_MOUNT_CLONE
+recursively bind-clones a source tree without requiring OPEN_TREE_CLONE or
+host CAP_SYS_ADMIN:
+
+    fs_fd = fsopen("tmpfs", FSOPEN_CLOEXEC);
+    fsconfig(fs_fd, FSCONFIG_SET_NSEXEC, NULL, NULL, nsexec_fd);
+    fsconfig(fs_fd, FSCONFIG_CMD_CREATE, NULL, NULL, 0);
+    root_fd = fsmount(fs_fd, FSMOUNT_CLOEXEC, 0);
+
+    mkdirat(root_fd, "usr", 0755);
+    move_mount(root_fd, "", mntns_fd, "/",
+               MOVE_MOUNT_F_EMPTY_PATH | MOVE_MOUNT_T_MNTNS);
+    move_mount(AT_FDCWD, "/usr", mntns_fd, "usr",
+               MOVE_MOUNT_T_MNTNS | MOVE_MOUNT_CLONE);
+
+Mounts crossing user namespace boundaries are locked with MNT_LOCKED, and
+LSMs mediate MOVE_MOUNT_CLONE as MS_BIND | MS_REC. The same
+MOVE_MOUNT_T_MNTNS path remains available after boot for live mount
+hotplug, which workloads can observe via fanotify(FAN_MNT_ATTACH) and
+statmount().
+
+3. Spawning PID 1 and supervising the lifecycle
+
+Once "/" has been installed, clone3() with CLONE_INTO_NSEXEC spawns the
+first child directly into the configured environment as PID 1,
+transitioning the descriptor from NSEXEC_INIT through NSEXEC_FORKING to
+NSEXEC_RUNNING:
+
+    struct clone_args args = {
+            .flags = CLONE_INTO_NSEXEC,
+            .nsexec = nsexec_fd,
+    };
+
+    pid = clone3(&args, sizeof(args));
+    if (pid == 0)
+            execve("/sbin/init", argv, envp);
+
+    waitid(P_NSEXEC, nsexec_fd, &info, WEXITED);
+
+Subsequent CLONE_INTO_NSEXEC calls join the running PID namespace directly
+for management or diagnostic sessions. To prevent half-transitioned task
+state, CLONE_VM, CLONE_FILES, CLONE_FS, and CLONE_SIGHAND are rejected;
+when the caller originates outside the target user namespace,
+exec_state->user_ns stays anchored in that outer namespace with
+dumpability reset to suid_dumpable until execve(), blocking member tasks
+from tracing the child or reading /proc/<pid>/{exe,mem,fd}.
+
+At runtime, pidfd_send_signal() broadcasts signals across member thread
+groups, poll() reports EPOLLHUP once PID 1 exits and the PID namespace is
+reaped, and waitid(P_NSEXEC) reads init's exit status without consuming
+it. Dedicated LSM hooks (wired into Landlock and BPF LSM) mediate
+allocation, namespace sharing, process entry, and signaling.
+
+Experimental userspace support with runtime fallback on older kernels is
+maintained for systemd [2], bubblewrap [3], and podman [4], integrated end
+to end in linux-tpmdd-test [5].
+
+[2] https://github.com/jarkkojs/systemd/commits/nsexec
+[3] https://github.com/jarkkojs/bubblewrap/commits/nsexec
+[4] https://github.com/jarkkojs/podman/commits/nsexec
+[5] https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd-test.git/
+
+CHANGES
+=======
+
+v9:
+- The main theme is the refactorization of userland_open() into nsexec()
+  and rewriting the cover letter to be focused on execution rather than
+  data structures, as latter should be only consequence of the former.
+- Rewrite the kselftest as a seed-replayable model-based fuzzer.
+- Rename userland to nsexec across syscalls, ioctls, clone3(), waitid(),
+  fsconfig(), LSM hooks, documentation, selftests, and MAINTAINERS.
+- Rename USERLAND_KILL_ON_CLOSE to NSEXEC_AUTOKILL and drop
+  USERLAND_CLOEXEC in favor of unconditional O_CLOEXEC on nsexec_open().
+- Recheck CAP_SYS_ADMIN on fc->user_ns after ->set_nsexec(), gate
+  FSCONFIG_SET_NSEXEC on CONFIG_NSEXEC, preserve proc and mqueue
+  namespaces on FS_CONTEXT_FOR_RECONFIGURE, and validate proc gid= against
+  fc->user_ns via fsparam_gid().
+- NOTE: Despite the patch set size grows, the feature size does not,
+  which is about 2400 lines added and 260 removed. This patch set is
+  dominated by the Python test suite (for a good reason).
+
+v8:
+- Pass MOVE_MOUNT_* flags to security_move_mount(), mediate
+  MOVE_MOUNT_CLONE as MS_BIND | MS_REC in AppArmor, and enforce Landlock
+  namespace restrictions on userland entry and sharing (Sashiko).
+- Move USERLAND_ALL_FLAGS out of uAPI, rename USERLAND_CLOSE_ON_EXEC to
+  USERLAND_CLOEXEC, drop unused userland_copy(), userland_exit(), and
+  fsconfig_set_userland() code, and reset exec_state->dumpable whenever
+  exec_state->user_ns originates outside the target user namespace
+  (Sashiko, Askar Safin).
+- Fix sys_userns_set_idmap() kernel-doc range syntax and document
+  CLONE_INTO_USERLAND pre-execve() ptrace_may_access() isolation
+  (Sashiko, Askar Safin).
+- Route unshare() and setns() via ctypes for Python 3.9 compatibility,
+  isolate /tmp mount propagation when running as root, and derive the
+  E2BIG buffer size from SC_PAGE_SIZE in selftests/userland (Sashiko).
+
+v7:
+- Move userland_copy() outside tasklist_lock, loop in userland_waitid()
+  across bootstrap retries, defer fsmount() may_mount() on
+  userland_bound contexts, and clean up mount/idmap helpers (Sashiko).
+- Move userland.rst prose into modular kernel-doc comments, document
+  ->set_userland() in mount_api.rst, and harden selftests/userland for
+  x32/i386, CONFIG_TIME_NS=n, and SOCK_SEQPACKET fd passing (Sashiko).
+
+v6:
+- Rename rootns to userland, replace ROOTNS_WAIT and ROOTNS_KILL ioctls
+  with waitid(P_USERLAND) and pidfd_send_signal(), and add
+  USERLAND_SHARE_NSFD plus security_userland_share().
+- Gate FSCONFIG_SET_USERLAND on FS_USERLAND_MOUNT, pass
+  USERNS_SETGROUPS_ALLOWED via syscall flags, bound userns_set_idmap()
+  size to PAGE_SIZE, and tighten mount and pidns checks (Sashiko).
+
+v5:
+- Split standalone fd-based user and mount namespace setup ahead of core
+  control object patches, and add userns_set_idmap() (Andy Lutomirski)
+  plus MOVE_MOUNT_CLONE.
+
+v4:
+- Consolidate control syscalls into an anonymous-inode fd, add LSM hooks
+  and bpf_lsm wiring, disallow CLONE_VM, and rewrite kselftests in
+  Python (Sashiko).
+
+v3:
+- Replace MOVE_MOUNT_T_ROOTNS_ROOT with MOVE_MOUNT_T_MNTNS, add
+  GET_NSFD ioctl, and support unprivileged FSCONFIG_SET_ROOTNS mount
+  configuration (Andy Lutomirski, Sashiko).
+
+v2:
+- Rely on user_namespace ownership for setns() isolation and replace
+  rootns_enter() with clone3() entry (Andy Lutomirski).
+
+VERSIONS
+========
+
+v8: https://lore.kernel.org/linux-fsdevel/20261128235808.2369970-1-jarkko@kernel.org/
+v7: https://lore.kernel.org/linux-fsdevel/20261122193539.3334213-1-jarkko@kernel.org/
+v6: https://lore.kernel.org/linux-fsdevel/20261122011809.2667684-1-jarkko@kernel.org/
+v5: https://lore.kernel.org/linux-fsdevel/20261121000844.1863324-1-jarkko@kernel.org/
+v4: https://lore.kernel.org/linux-fsdevel/20261119224312.1037966-1-jarkko@kernel.org/
+v3: https://lore.kernel.org/linux-fsdevel/20261118193539.240065-1-jarkko@kernel.org/
+v2: https://lore.kernel.org/linux-fsdevel/20261117231352.3816603-1-jarkko@kernel.org/
+v1: https://lore.kernel.org/linux-fsdevel/20261117050841.3289652-1-jarkko@kernel.org/
+
+Cc: bpf@vger.kernel.org
+Cc: containers@lists.linux.dev
+Cc: linux-api@vger.kernel.org
+Cc: linux-arch@vger.kernel.org
+Cc: linux-doc@vger.kernel.org
+Cc: linux-fsdevel@vger.kernel.org
+Cc: linux-integrity@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-kselftest@vger.kernel.org
+Cc: linux-mm@kvack.org
+Cc: linux-security-module@vger.kernel.org
+Cc: Aleksa Sarai <aleksa@amutable.com>
+Cc: Alexander Mikhalitsyn <alex@amutable.com>
+Cc: Alexander Viro <viro@zeniv.linux.org.uk>
+Cc: Alexei Starovoitov <ast@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>
+Cc: Andrii Nakryiko <andrii@kernel.org>
+Cc: Andy Lutomirski <luto@amacapital.net>
+Cc: Arnd Bergmann <arnd@arndb.de>
+Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
+Cc: Ben Segall <bsegall@google.com>
+Cc: Christian Brauner <brauner@kernel.org>
+Cc: Daniel Borkmann <daniel@iogearbox.net>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: David Howells <dhowells@redhat.com>
+Cc: David Woodhouse <dwmw2@infradead.org>
+Cc: Davidlohr Bueso <dave@stgolabs.net>
+Cc: Dietmar Eggemann <dietmar.eggemann@arm.com>
+Cc: Eduard Zingerman <eddyz87@gmail.com>
+Cc: Emil Tsalapatis <emil@etsalapatis.com>
+Cc: Eric Biggers <ebiggers@kernel.org>
+Cc: Georgia Garcia <georgia.garcia@canonical.com>
+Cc: Giuseppe Scrivano <giuseppe@scrivano.org>
+Cc: "Günther Noack" <gnoack@google.com>
+Cc: Hugh Dickins <hughd@google.com>
+Cc: Ihor Solodrai <ihor.solodrai@linux.dev>
+Cc: Ingo Molnar <mingo@redhat.com>
+Cc: James Morris <jmorris@namei.org>
+Cc: Jan Kara <jack@suse.cz>
+Cc: Jason Gunthorpe <jgg@nvidia.com>
+Cc: Jarkko Sakkinen <jarkko@kernel.org>
+Cc: Jeff Layton <jlayton@kernel.org>
+Cc: Jiri Olsa <jolsa@kernel.org>
+Cc: John Johansen <john.johansen@canonical.com>
+Cc: Jonathan Corbet <corbet@lwn.net>
+Cc: Josef Bacik <josef@toxicpanda.com>
+Cc: Juri Lelli <juri.lelli@redhat.com>
+Cc: Kees Cook <kees@kernel.org>
+Cc: K Prateek Nayak <kprateek.nayak@amd.com>
+Cc: KP Singh <kpsingh@kernel.org>
+Cc: Kumar Kartikeya Dwivedi <memxor@gmail.com>
+Cc: Lennart Poettering <lennart@poettering.net>
+Cc: "Liam R. Howlett" <liam@infradead.org>
+Cc: Manfred Spraul <manfred@colorfullife.com>
+Cc: Martin KaFai Lau <martin.lau@linux.dev>
+Cc: Matt Bobrowski <matt@bobrowski.net>
+Cc: Mel Gorman <mgorman@suse.de>
+Cc: Michal Hocko <mhocko@suse.com>
+Cc: "Mickaël Salaün" <mic@digikod.net>
+Cc: Mickaël Salaün <mic@digikod.net>
+Cc: Mike Rapoport <rppt@kernel.org>
+Cc: Neal Gompa <neal@gompa.dev>
+Cc: Oleg Nesterov <oleg@redhat.com>
+Cc: Paul Moore <paul@paul-moore.com>
+Cc: Pavel Tikhomirov <ptikhomirov@virtuozzo.com>
+Cc: Peter Zijlstra <peterz@infradead.org>
+Cc: Randy Dunlap <rdunlap@infradead.org>
+Cc: "Serge E. Hallyn" <serge@hallyn.com>
+Cc: Serge Hallyn <sergeh@kernel.org>
+Cc: Shuah Khan <skhan@linuxfoundation.org>
+Cc: Song Liu <song@kernel.org>
+Cc: Stephen Smalley <stephen.smalley.work@gmail.com>
+Cc: Steven Rostedt <rostedt@goodmis.org>
+Cc: Valentin Schneider <vschneid@redhat.com>
+Cc: Vincent Guittot <vincent.guittot@linaro.org>
+Cc: Yonghong Song <yonghong.song@linux.dev>
+Cc: Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+
+Jarkko Sakkinen (29):
+  userns: Factor out idmap validation and commit helpers
+  userns: Add userns_set_idmap() system call
+  arch: Wire up userns_set_idmap() system call
+  mount: Add mnt_ns_get_root()
+  mount: Enforce mount_too_revealing() for foreign mntns
+  mount: Support MOVE_MOUNT_T_MNTNS in move_mount()
+  security: Pass flags to security_move_mount()
+  mount: Support MOVE_MOUNT_CLONE with MOVE_MOUNT_T_MNTNS
+  apparmor: Mediate MOVE_MOUNT_CLONE as recursive bind
+  userns: Factor out install_user_ns_cred()
+  nsproxy: Expose create_new_namespaces()
+  nsexec: Add core infrastructure
+  nsexec: Track init lifecycle via copy_process() and pid_namespace
+  nsexec: Add nsexec_open() system call
+  nsexec: Add NSEXEC_GET_NSFD ioctl
+  nsexec: Add NSEXEC_SHARE_NSFD ioctl
+  exit: Support P_NSEXEC in waitid()
+  signal: Support nsexec fds in pidfd_send_signal()
+  fork: Support CLONE_INTO_NSEXEC in clone3()
+  fs: Support FSCONFIG_SET_NSEXEC in fsconfig()
+  proc: Implement ->set_nsexec() fs_context operation
+  ipc/mqueue: Implement ->set_nsexec() fs_context operation
+  security: Add nsexec LSM hooks
+  landlock: Enforce namespace use restrictions on nsexec
+  bpf: Register nsexec LSM hooks
+  arch: Wire up nsexec_open() system call
+  docs: Document nsexec uAPI
+  selftests/nsexec: Add nsexec test suite
+  MAINTAINERS: Add entry for NSEXEC
+
+ Documentation/filesystems/mount_api.rst       |   35 +-
+ Documentation/userspace-api/index.rst         |    1 +
+ .../userspace-api/ioctl/ioctl-number.rst      |    1 +
+ Documentation/userspace-api/nsexec.rst        |   77 +
+ MAINTAINERS                                   |   11 +
+ arch/alpha/kernel/syscalls/syscall.tbl        |    2 +
+ arch/arm/tools/syscall.tbl                    |    2 +
+ arch/arm64/tools/syscall_32.tbl               |    2 +
+ arch/m68k/kernel/syscalls/syscall.tbl         |    2 +
+ arch/microblaze/kernel/syscalls/syscall.tbl   |    2 +
+ arch/mips/kernel/syscalls/syscall_n32.tbl     |    2 +
+ arch/mips/kernel/syscalls/syscall_n64.tbl     |    2 +
+ arch/mips/kernel/syscalls/syscall_o32.tbl     |    2 +
+ arch/parisc/kernel/syscalls/syscall.tbl       |    2 +
+ arch/powerpc/kernel/syscalls/syscall.tbl      |    2 +
+ arch/s390/kernel/syscalls/syscall.tbl         |    2 +
+ arch/sh/kernel/syscalls/syscall.tbl           |    2 +
+ arch/sparc/kernel/syscalls/syscall.tbl        |    2 +
+ arch/x86/entry/syscalls/syscall_32.tbl        |    2 +
+ arch/x86/entry/syscalls/syscall_64.tbl        |    2 +
+ arch/xtensa/kernel/syscalls/syscall.tbl       |    2 +
+ fs/devpts/inode.c                             |    8 +-
+ fs/filesystems.c                              |   15 +
+ fs/fs_context.c                               |   21 +-
+ fs/fsopen.c                                   |  131 +-
+ fs/internal.h                                 |    7 +-
+ fs/namespace.c                                |  376 ++-
+ fs/pnode.c                                    |    7 +-
+ fs/pnode.h                                    |    3 +-
+ fs/proc/root.c                                |   61 +-
+ fs/ramfs/inode.c                              |    2 +-
+ include/linux/cred.h                          |    4 +-
+ include/linux/fs.h                            |    1 +
+ include/linux/fs_context.h                    |    6 +
+ include/linux/lsm_hook_defs.h                 |   10 +-
+ include/linux/lsm_hooks.h                     |    3 +
+ include/linux/mnt_namespace.h                 |    2 +
+ include/linux/nsexec.h                        |  136 +
+ include/linux/nsfs.h                          |    1 +
+ include/linux/nsproxy.h                       |    8 +-
+ include/linux/pid_namespace.h                 |    4 +
+ include/linux/sched/task.h                    |    6 +
+ include/linux/security.h                      |   43 +-
+ include/linux/syscalls.h                      |    5 +
+ include/linux/user_namespace.h                |    9 +-
+ include/uapi/asm-generic/unistd.h             |   10 +-
+ include/uapi/linux/mount.h                    |    5 +-
+ include/uapi/linux/nsexec.h                   |   55 +
+ include/uapi/linux/nsfs.h                     |   46 +
+ include/uapi/linux/sched.h                    |    5 +
+ include/uapi/linux/wait.h                     |    1 +
+ init/Kconfig                                  |   10 +
+ ipc/mqueue.c                                  |   28 +-
+ kernel/Makefile                               |    2 +
+ kernel/bpf/bpf_lsm.c                          |   11 +
+ kernel/cred.c                                 |   20 +-
+ kernel/exit.c                                 |    4 +
+ kernel/fork.c                                 |   85 +-
+ kernel/nsexec.c                               |  760 +++++
+ kernel/nsproxy.c                              |   15 +-
+ kernel/pid_namespace.c                        |    2 +
+ kernel/signal.c                               |    4 +
+ kernel/sys_ni.c                               |    4 +
+ kernel/user_namespace.c                       |  459 ++-
+ mm/shmem.c                                    |    5 +-
+ scripts/syscall.tbl                           |    2 +
+ security/apparmor/include/mount.h             |    2 +-
+ security/apparmor/include/path.h              |    1 +
+ security/apparmor/lsm.c                       |    4 +-
+ security/apparmor/mount.c                     |   50 +-
+ security/apparmor/path.c                      |    6 +-
+ security/apparmor/policy_unpack.c             |    6 +-
+ security/landlock/fs.c                        |    3 +-
+ security/landlock/ns.c                        |   63 +-
+ security/lsm_init.c                           |    6 +
+ security/security.c                           |   79 +-
+ security/selinux/hooks.c                      |    2 +-
+ tools/include/uapi/asm-generic/unistd.h       |   10 +-
+ .../perf/arch/arm/entry/syscalls/syscall.tbl  |    2 +
+ .../arch/mips/entry/syscalls/syscall_n64.tbl  |    2 +
+ .../arch/powerpc/entry/syscalls/syscall.tbl   |    2 +
+ .../perf/arch/s390/entry/syscalls/syscall.tbl |    2 +
+ tools/perf/arch/sh/entry/syscalls/syscall.tbl |    2 +
+ .../arch/sparc/entry/syscalls/syscall.tbl     |    2 +
+ .../arch/x86/entry/syscalls/syscall_32.tbl    |    2 +
+ .../arch/x86/entry/syscalls/syscall_64.tbl    |    2 +
+ .../arch/xtensa/entry/syscalls/syscall.tbl    |    2 +
+ tools/scripts/syscall.tbl                     |    2 +
+ tools/testing/selftests/Makefile              |    1 +
+ tools/testing/selftests/nsexec/Makefile       |    7 +
+ tools/testing/selftests/nsexec/cells.py       | 1560 +++++++++
+ tools/testing/selftests/nsexec/config         |   13 +
+ tools/testing/selftests/nsexec/machine.py     |  333 ++
+ tools/testing/selftests/nsexec/oracle.py      |  386 +++
+ tools/testing/selftests/nsexec/selftest.py    | 2887 +++++++++++++++++
+ tools/testing/selftests/nsexec/settings       |    1 +
+ tools/testing/selftests/nsexec/test_smoke.sh  |   11 +
+ 97 files changed, 7745 insertions(+), 265 deletions(-)
+ create mode 100644 Documentation/userspace-api/nsexec.rst
+ create mode 100644 include/linux/nsexec.h
+ create mode 100644 include/uapi/linux/nsexec.h
+ create mode 100644 kernel/nsexec.c
+ create mode 100644 tools/testing/selftests/nsexec/Makefile
+ create mode 100644 tools/testing/selftests/nsexec/cells.py
+ create mode 100644 tools/testing/selftests/nsexec/config
+ create mode 100644 tools/testing/selftests/nsexec/machine.py
+ create mode 100644 tools/testing/selftests/nsexec/oracle.py
+ create mode 100755 tools/testing/selftests/nsexec/selftest.py
+ create mode 100644 tools/testing/selftests/nsexec/settings
+ create mode 100755 tools/testing/selftests/nsexec/test_smoke.sh
+
+
+base-commit: fd7e96c6c90bb18c9b23f2bbfbbde4d89ac6d88a
+--
+2.47.3
+
