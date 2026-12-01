@@ -1,114 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796161024;
-	b=eb6/MoyPA5+2wEOKgTTAA9w6rCMNWZn8404XAUQP4QwqPphE6Y1yt9gn/rFgIQg3j8rJ
-	 21M5wy5jgfRqAV6SAQm1MWesdxM5OeOIXCumc7vfBcdLK+gIete2RKIBpUV69AbeT/rGZ
-	 XI3+BeFLv2lzMN9R4yIXrR2JEDu92d697iErHlboZ7eZxbFwePr93THN81rNcvKtXgCl2
-	 yw+0BQuz+SPuldMhWtaeNRz5SAtNm4S1QboMDYy+CCbfldkfHyzq+oFx8SEZ3VyE9hHCc
-	 5frBhz6nSqgjqshn8BY5Xg/Fi/mVI5OpgyUasHJ3JRiC6VCKEFbWDndtyjH9AZXhh6Q==
+	t=1796161567;
+	b=BG8SMoYQHYImS1c1kwhfSvp7vL8BR2GKlvtbnTElTngoBd9L9MnbkPMcd6zQyjepqSVS
+	 MY6x0xWskl40GzixvcMFSfd3iXOrF4mSfinuoQw72yhVqMRIN9zFwndRMCnN7luX3VwoF
+	 Xp80TS0cJhvg8JXXS0CwG0jwzV73MJxmdb9hhaDwStmxOe/MnSf7csCPT/culbsdvyic6
+	 XJ38Sm/W0qYuDDi2nmINERNcbutljUKSTT1vgV+7QAck95FSn1rRJW6LVuRULnpf5UPXk
+	 ONXyHalsLSmOtP5doayncQ17fVCX2SROyJSKnndk4dzVTChKLXv0+8V/+JAJXeEJ2dA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796161024;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=KVbtsBvSACJL4UoAuppG8TjGJHKXM2a2m5A0O/6LKn8=;
-	b=vKHQtB5XCgeN/bLB4p2hGLaI16skYHt5FbalfB6sfRRntlYB7usHqxy8X9FeeUueoNEK
-	 uoh12zrxiH4AQaMfle16Swbd+5UDF9xbZlfJE7DF6DPpBme4YTvLXDwx42rzCL9vsq++y
-	 HoMD17a8nvFHIejvAc7kMkXfbUj0u8uTUXBZTzNRUiQXCvMAblES0PK9Q2o9js5bNg/lE
-	 sxUgo3E4eYT094pEgd6mAmoXpSWT2qUAH8tDDYNhHuujAzlr2agMwtVmmXh61NDLzTVs1
-	 MGVQAcK3eETA68crpGohTbczVwwldmBh3yQh/wkFTL1yvpPyvgGzKRYj/wwMUOlF1Gw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796161567;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=wUXSBYaUe6vHrh++UBlUPfAhplbrKQAGaYCULaMZXRA=;
+	b=HxDbZIpS8TkW5IdnWeuOv8RwVA2mukJJ27XccZLA1vqAlYp6Zn395irPBntcNeGc0wFG
+	 DFr9vGHJQ9t4AfZ8uc2g04QNzK9iWCIjm+lwtdO0eNgBW7kEr+UaAtirnxxLsumvLsdss
+	 cHTp2GI7Y4Spqq1obRnB2tRoK5S7/veZz3S2n8PTVS/D6PBZe/ruyH2WvzuqnK+yA+/pf
+	 DFibFZrSilfGsqMmda7DGKuzyxocmHR1xM3q6ZVjX4syLbupAsCwtxpchNP0BbJ0faypk
+	 f4w3VhxGcjeaw5J6APHAOMCuCowsBW/XiyqFNsOHzcxrGBQMTS4apqC4AuFfZc8d4/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HiGGhy5Q;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K3fTBgFE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 4433E606A327;
-	Tue,  1 Dec 2026 21:37:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84C4A606A322
+	for <linux-arch@vger.kernel.org>; Tue,  1 Dec 2026 21:46:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HiGGhy5Q
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 08CA51F000C1;
-	Tue,  1 Dec 2026 21:37:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K3fTBgFE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60C861F0089C
+	for <linux-arch@vger.kernel.org>; Tue,  1 Dec 2026 21:46:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796161023;
-	bh=KVbtsBvSACJL4UoAuppG8TjGJHKXM2a2m5A0O/6LKn8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=HiGGhy5QT1rlRKcZqmcniEZdm9Bx60iUlyNKZa7WuV5U4+NUFaLL2Hjvjxg0QK39Z
-	 Lq93BQc3XpQakyLpOLPOBbbwMoNZHZjT7QMdetIUhQrlqz5O2z43tPO7thztjBj8rb
-	 254Gk4T/j/ZUp6LpGSSxsavP0uU1TRnF0ePMUsZ/eTNZUXlqkNzuMlhJJxCEH91Zbi
-	 nbs/pfNUSM3KitFqH/tXERxtIUROS7kuEI3y+c8czRTunH0ukrqbfZ2Qn3PsL/+vmY
-	 UhcX0DadMuWYOTtMFCuaOdYnOIi7mQiyQQEosk5+q2rG/ER2n7NrzBIzwb3W6UFjAT
-	 x7YiVbE+9pUng==
-Date: Tue, 1 Dec 2026 23:36:59 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
-	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
-	linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Ben Segall <bsegall@google.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	David Hildenbrand <david@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Hugh Dickins <hughd@google.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
-	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	KP Singh <kpsingh@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Lennart Poettering <lennart@poettering.net>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
-	Michal Hocko <mhocko@suse.com>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
-	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v9 29/29] MAINTAINERS: Add entry for NSEXEC
-Message-ID: <aw89-6Z7cNQXs_zr@kernel.org>
-References: <20261201031002.593830-1-jarkko@kernel.org>
- <20261201031002.593830-30-jarkko@kernel.org>
- <aw86AMDZZdPft3m3@kernel.org>
+	s=k20260515; t=1796161567;
+	bh=wUXSBYaUe6vHrh++UBlUPfAhplbrKQAGaYCULaMZXRA=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=K3fTBgFEeoiUqz4c5A5Iyko6PMvXI88r0IjL063lm7fued40mbXWdvLqWGi24XEwG
+	 4/BcNKCei3ms8Wjc/Ny+zpVsM7lYP9QzZnC6FDN1Oxtqhjpqf5UP2Apy9TaM6UWDND
+	 tw7yn40vV9Fgm2blws7hSyKPVl6k/u4+lzVQktCC7OHJN4qEQr0BILHivG8uov/MaF
+	 nxIi65ybJpkceVwdMnwN5R4FhfAHzpgp6WEf3u2BpJ9y4CtMSKmCWmm6bZzDoFiAXZ
+	 /4x8BD8E0L7XuHN0GttAKtyd53zGGm/nXSUT8EQuN0O2gs4SYbJduAI3ohSOqF0jrE
+	 4rorD9VQpg78A==
+Received: by mail-qk1-f182.google.com with SMTP id af79cd13be357-94a08e4f95eso552887385a.1
+        for <linux-arch@vger.kernel.org>; Tue, 01 Dec 2026 13:46:07 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHLi51BqvKkUkU0IAW3wFjCxe2QR6IC61MGjRjLOYxWtag0k66MajCUJJgoWaNw3u46oqQbVH2M4CXG@vger.kernel.org
+X-Gm-Message-State: APuU4Z8/WOY8GhIt5tP2hoICNK3I7MWeiBNErNZSd3zFAiBWywJDBp5L
+	ur3OuU97XOtypWcU0n7T54XTHTVzTMws4V2jAP77Cp3qe6aRXPpGZrxtAvlM9PFr6eQjT0zf4WI
+	2mBwbutjPNqnMkGra+UJGB9jK7d0hEK0=
+X-Received: by 2002:a05:620a:448e:b0:949:673f:72b8 with SMTP id
+ af79cd13be357-949bab7c484mr6588776885a.82.1796161566275; Tue, 01 Dec 2026
+ 13:46:06 -0800 (PST)
 X-Mailing-List: linux-arch@vger.kernel.org
 List-Id: <linux-arch.vger.kernel.org>
 List-Post: <mailto:linux-arch@vger.kernel.org>
@@ -118,62 +59,54 @@ List-Unsubscribe: <mailto:linux-arch+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arch+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <aw86AMDZZdPft3m3@kernel.org>
+References: <20261201042201.3199928-1-song@kernel.org> <20261201042201.3199928-2-song@kernel.org>
+ <20261201074353.GB2883950@noisy.programming.kicks-ass.net>
+In-Reply-To: <20261201074353.GB2883950@noisy.programming.kicks-ass.net>
+From: Song Liu <song@kernel.org>
+Date: Tue, 1 Dec 2026 13:45:54 -0800
+X-Gmail-Original-Message-ID: <CAPhsuW5MhbQqfGxrvp9LyT2W6_7C=w5qxDF1y8PiktASztYdzQ@mail.gmail.com>
+X-Gm-Features: Aa3M54r49r9vyLEjdDfWC1tX6EcCpBukCGA9PCKoevK80h8X1fUKb0drYHdd5N4
+Message-ID: <CAPhsuW5MhbQqfGxrvp9LyT2W6_7C=w5qxDF1y8PiktASztYdzQ@mail.gmail.com>
+Subject: Re: [PATCH v3 01/22] x86/paravirt: Mark native pv_ops helpers notrace
+To: Peter Zijlstra <peterz@infradead.org>
+Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+	live-patching@vger.kernel.org, linux-arch@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linuxppc-dev@lists.ozlabs.org, 
+	linux-riscv@lists.infradead.org, bpf@vger.kernel.org, rostedt@goodmis.org, 
+	mhiramat@kernel.org, mark.rutland@arm.com, tglx@kernel.org, 
+	frederic@kernel.org, paulmck@kernel.org, catalin.marinas@arm.com, 
+	will@kernel.org, maddy@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com, 
+	chleroy@kernel.org, pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, 
+	alex@ghiti.fr, ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, 
+	ojeda@kernel.org, kernel-team@meta.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 01, 2026 at 11:20:04PM +0200, Jarkko Sakkinen wrote:
-> On Tue, Dec 01, 2026 at 05:10:01AM +0200, Jarkko Sakkinen wrote:
-> > Record maintainership and mailing list routing for nsexecs across
-> > their uAPI headers, core implementation, documentation, and selftests.
-> > 
-> > Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
-> > ---
-> >  MAINTAINERS | 11 +++++++++++
-> >  1 file changed, 11 insertions(+)
-> > 
-> > diff --git a/MAINTAINERS b/MAINTAINERS
-> > index c72a281a8167..9a856e611796 100644
-> > --- a/MAINTAINERS
-> > +++ b/MAINTAINERS
-> > @@ -19976,6 +19976,17 @@ S:	Maintained
-> >  F:	Documentation/core-api/symbol-namespaces.rst
-> >  F:	scripts/nsdeps
-> >  
-> > +NSEXEC
-> > +M:	David Howells <dhowells@redhat.com>
-> > +M:	Jarkko Sakkinen <jarkko@kernel.org>
-> > +L:	linux-fsdevel@vger.kernel.org
-> > +S:	Maintained
-> > +F:	Documentation/userspace-api/nsexec.rst
-> > +F:	include/linux/nsexec.h
-> > +F:	include/uapi/linux/nsexec.h
-> > +F:	kernel/nsexec.c
-> > +F:	tools/testing/selftests/nsexec/
-> > +
-> >  NTB AMD DRIVER
-> >  M:	Basavaraj Natikar <Basavaraj.Natikar@amd.com>
-> >  M:	Shyam Sundar S K <Shyam-sundar.S-k@amd.com>
-> > -- 
-> > 2.47.3
-> > 
-> > 
-> 
-> This is a technicality; not a goal - as Claude likes to phrase arguments
-> at social media.
-> 
-> I.e., I have no opinion on this at all and any possible outcome is an
-> acceptable outcome on this patch. I'm ready to help but I'm also ready
-> to give space (N/R/M is I guess the tristate here).
+On Tue, Dec 1, 2026 at 12:46=E2=80=AFAM Peter Zijlstra <peterz@infradead.or=
+g> wrote:
+>
+> On Mon, Nov 30, 2026 at 08:21:40PM -0800, Song Liu wrote:
+> > The native implementations of several pv_ops are static inline function=
+s
+> > in headers. pv_ops stores their address, so with CONFIG_PARAVIRT_XXL th=
+e
+> > compiler emits an out-of-line copy of each one, and pv_ops calls go to
+> > that copy. Today these copies are not traced only because the inline
+> > macro implies notrace.
+> >
+> > Some callers of these helpers must not be traced:
+> > restore_processor_state() is notrace and runs during resume,
+> > __switch_to() is __notrace_funcgraph, and arch/x86/kernel/cpu/common.c
+> > and arch/x86/kernel/tsc.c, which call several of them, are built
+> > without -pg.
+> >
+> > Mark these helpers notrace explicitly, like native_write_msr() and
+> > native_write_msr_safe() already are, so they stay untraced if inline no
+> > longer implies notrace. No functional change.
+>
+> I must say.. I hate this with a passion. This is unmaintainable garbage.
 
-And if the patch set won't fly, I'll discard it without second thought.
+For these header files, shall we just s/inline/__always_inline/g?
 
-I can measure this and if the quantitative facts fight against what I've
-been doing, then I can at least fail with a peaceful mind :-) I also
-proactively want to prove myself wrong, and there are odds that of that
-being a legit outcome. That'd be totally fine by me.
-
-The topic is complex enough that I rather trust in measurement than
-arguments (including my own ones).
-
-Br, Jarkko
+Thanks,
+Song
