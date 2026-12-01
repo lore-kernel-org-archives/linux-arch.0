@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796099228;
-	b=A3RrEihcktSbHyWZICCsyPtO+0jENyKHQkaHQzoQd9ixCLI8mdbQHuC+qCHf3mDg7EF/
-	 Te9wkhLZVS6QoLlak0bF07j0c1BjmeFQppU0G50AD2dpnJdJEXMmRYXWF2kEMqENc2xWj
-	 EAiaNBWkPMQKuogu2F2vTVJI+6r2qYl76/e7d7ns4sHdsaIzUBfJgBop2q+A9lUu3hxY2
-	 dJueNIwDyXBgXhzj9bIsqX1AK2KkRO3TDEXD6bLxneqKwAtUXgAKEebzZGuxV3n10kt2z
-	 7860Q4V49F3YANOQHA+Db9eKmeDAVgxFVWieS/s73Wq0Qjfqo3LilReT27HsOyEUuQA==
+	t=1796099246;
+	b=P4Da5Pq+dDrCbhff+RkaZh7UtbvRgXvqPv+5eBR4esheHb16BIdHyxVm021eFgNRTZOC
+	 2ZvybgPON7S2FLoWNqgRSpT2IJ4pCMveRTzHit4odVmR1wBFF//fvIxKpeJ5aboow2m0X
+	 lpvk3qHHGaUGkBwjjHKB72Wi+edVecMrVvI1FGjuXyoqDyO0Pa4A0dEyhVU5/qKGRqbB2
+	 qLnkCEvvUDatpbk06nrmPu/NyijSD0wGxhcgLgUysrumvzml0Lra4aWsSmFL5vQD96E6x
+	 FlG2ap1B1EnKfTj3a5qrwGjm7qwM/j4aBa7WSLfAjwRuM42ays/Ml4Ix9nq8Hh8L69Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796099228;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796099246;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=A2t5iu5t/ovKZpN5dcwwK9F5J8Fu+nquR65gCkL+VN4=;
-	b=0DIu7g94QN6BX9aPL4dzM2WzefuIsjZxWSYoNC6A3sqd+Q/H0UWbsURl9KnozIa5LfKY
-	 B7okvd0ufCd2epGTW1uyQJ/5wWLDOp1cfOx6P6AubDuJ8D32p/sFeNdDlTW7SQizobQQk
-	 +FsCYpL3AbheSATauj2nrUzyo910BgxVMl+ROxKbGRNgu2vHZ+YeuscDPY0F7UX89c9yn
-	 XuxQR8CJf06GvPo3HfrluZI2Nd8JQj/4N1MUhekDu4wIj+mXwNFai8ucNla1WS0DeyeZw
-	 2MPzkDJ0lGpjOt9henRCgq7HDhPkJBcxxUIhUnLes8euf/biyIswmek1UZ64snWZ0uA==
+	bh=yHo7bwQVFZk3ajmXyp5vpgTvjmDHZCfA/18UN0Ans5c=;
+	b=KlbUTMbIAGnSrthGy30LVK04K3ne8kqn7nkmPgxnlHh4CmVUPusZjWp9X33c/WwiAUSG
+	 qc7K93lnzoMZLkSV4voclRvvuDvVuXjUnIb7XEybBtlilZsLXsStEGcK0pdpvkptiGVUp
+	 MWvbCITtkVFNQyxTqS6Ty5dG83SoVIzecNVm7G2+yPY3aKMMxSOlOf8fJTqIljCwiS6R1
+	 ZQZV3yppOWMpkyVXICWjI+y158EmcqfKAr8B2cGC4UTtRoudahkK/bGJeG7bt4jFjOO10
+	 1TCykILl1LmCghX5UkpdaXCConp3i2C7Ff7yQKEm/Ldx1rTGTzL/J02NqLeMLaTg/2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fsausKB+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zn9GDjv7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76F69606A320;
-	Tue,  1 Dec 2026 04:27:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6022C606A31A;
+	Tue,  1 Dec 2026 04:27:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fsausKB+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48B1E1F00926;
-	Tue,  1 Dec 2026 04:26:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zn9GDjv7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A6F01F00898;
+	Tue,  1 Dec 2026 04:27:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796099228;
-	bh=A2t5iu5t/ovKZpN5dcwwK9F5J8Fu+nquR65gCkL+VN4=;
+	s=k20260515; t=1796099245;
+	bh=yHo7bwQVFZk3ajmXyp5vpgTvjmDHZCfA/18UN0Ans5c=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fsausKB+tXcBLx0oLZpTS2OXwBee2l1MKKgRGSBwTIKUqo+OhzLkhca74ACTuK/eu
-	 FsJQv1/QUe1C7WG9KJcUzxpBf/x97yMG1a2ij/D20ey4lH4hdjzWmpEkoYjo83eeXH
-	 bJepsMyLgg7ePjAuw8BhcvpDU92SSU2PeNUjeJprZqbc3eabhllRTCz24MklJS7j2B
-	 vq0djWuP9/47a72QUN8VqHQMCahRpoErVfu2Bfka0qkxzhRblimKnEOLhJgKONRro8
-	 3zG5ah4JrP7sKS6yhzfjzKdjhiDFuQjEFXqdVb6AuQRrkkTX/bazZsuTYGOkxB1iHV
-	 DSI5Dy8RmTUtQ==
+	b=Zn9GDjv7b9WQlEn3Zs1GiIG0I0ZRqmdNm0oKny00SluhbPn10mS8FqXqowZ1oUX/u
+	 eMvWeWJ/mnRGvQ5HVKdYwgWDixjacbiRjBdceI8ODTRukYNgqKx7Mvysxanhcj05U4
+	 hlb5lyuu2h5F9EyYIToBgN4m0oVzAYX12trl5834zCVtrIE7y9QmBSn/s3KYF7z+sH
+	 gbjIrWFzaCMAzRJ72MBztoZUTgwpUn2Xa1YfZjpOYa8HVS2cVkDirzTQNP2YWW2zBq
+	 TOCsPUzhaEQ3TkCDfeSQc0m2dM9SL6TVxnj3EZspYgQ93YKydXPgyAwBco0KRFTDRC
+	 UDcpLCO0e/8OQ==
 From: Song Liu <song@kernel.org>
 To: linux-kernel@vger.kernel.org,
 	linux-trace-kernel@vger.kernel.org,
@@ -71,9 +71,9 @@ Cc: rostedt@goodmis.org,
 	ojeda@kernel.org,
 	kernel-team@meta.com,
 	Song Liu <song@kernel.org>
-Subject: [PATCH v3 16/22] context_tracking: Mark exception_enter() and exception_exit() notrace
-Date: Mon, 30 Nov 2026 20:21:55 -0800
-Message-ID: <20261201042201.3199928-17-song@kernel.org>
+Subject: [PATCH v3 17/22] thread_info: Mark the thread flag helpers notrace
+Date: Mon, 30 Nov 2026 20:21:56 -0800
+Message-ID: <20261201042201.3199928-18-song@kernel.org>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <20261201042201.3199928-1-song@kernel.org>
 References: <20261201042201.3199928-1-song@kernel.org>
@@ -88,46 +88,70 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The tracing code uses preempt_enable_notrace(), which calls
-preempt_schedule_notrace(). Tracing can happen before the kernel has
-left user context, so preempt_schedule_notrace() calls exception_enter()
-to leave it before calling the scheduler. exception_enter() therefore
-runs while RCU may not be watching. exception_enter() and
-exception_exit() are plain inline functions, so an out-of-line copy is
-untraced only because inline implies notrace. With clang, a powerpc
-ppc64le_defconfig build has such a copy of exception_enter(), called
-from preempt_schedule_notrace().
+set_ti_thread_flag(), clear_ti_thread_flag() and the other thread flag
+helpers are plain inline functions. Some idle code uses them while RCU
+is not watching: snooze_loop() on pseries is a cpuidle state without
+CPUIDLE_FLAG_RCU_IDLE, so it runs after cpuidle_enter_state() has called
+ct_cpuidle_enter(), and it sets and clears TIF_POLLING_NRFLAG. With
+clang, a powerpc ppc64le_defconfig build has out-of-line copies of
+set_ti_thread_flag() and clear_ti_thread_flag(), called from
+snooze_loop(). The copies are untraced only because inline implies
+notrace.
 
-Mark them notrace explicitly. No functional change.
+Mark the thread flag helpers notrace explicitly. No functional change.
 
 Assisted-by: Claude:claude-opus-5
 Signed-off-by: Song Liu <song@kernel.org>
 ---
- include/linux/context_tracking.h | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ include/linux/thread_info.h | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/include/linux/context_tracking.h b/include/linux/context_tracking.h
-index af9fe87a0922..0059328995cc 100644
---- a/include/linux/context_tracking.h
-+++ b/include/linux/context_tracking.h
-@@ -48,7 +48,7 @@ static __always_inline void user_exit_irqoff(void)
- 		__ct_user_exit(CT_STATE_USER);
+diff --git a/include/linux/thread_info.h b/include/linux/thread_info.h
+index 307b8390fc67..e62633233cad 100644
+--- a/include/linux/thread_info.h
++++ b/include/linux/thread_info.h
+@@ -99,17 +99,17 @@ static inline long set_restart_fn(struct restart_block *restart,
+  * - pass TIF_xxxx constants to these functions
+  */
+ 
+-static inline void set_ti_thread_flag(struct thread_info *ti, int flag)
++static inline notrace void set_ti_thread_flag(struct thread_info *ti, int flag)
+ {
+ 	set_bit(flag, (unsigned long *)&ti->flags);
  }
  
--static inline enum ctx_state exception_enter(void)
-+static inline enum ctx_state notrace exception_enter(void)
+-static inline void clear_ti_thread_flag(struct thread_info *ti, int flag)
++static inline notrace void clear_ti_thread_flag(struct thread_info *ti, int flag)
  {
- 	enum ctx_state prev_ctx;
- 
-@@ -63,7 +63,7 @@ static inline enum ctx_state exception_enter(void)
- 	return prev_ctx;
+ 	clear_bit(flag, (unsigned long *)&ti->flags);
  }
  
--static inline void exception_exit(enum ctx_state prev_ctx)
-+static inline void notrace exception_exit(enum ctx_state prev_ctx)
+-static inline void update_ti_thread_flag(struct thread_info *ti, int flag,
++static inline notrace void update_ti_thread_flag(struct thread_info *ti, int flag,
+ 					 bool value)
  {
- 	if (!IS_ENABLED(CONFIG_HAVE_CONTEXT_TRACKING_USER_OFFSTACK) &&
- 	    context_tracking_enabled()) {
+ 	if (value)
+@@ -118,17 +118,17 @@ static inline void update_ti_thread_flag(struct thread_info *ti, int flag,
+ 		clear_ti_thread_flag(ti, flag);
+ }
+ 
+-static inline int test_and_set_ti_thread_flag(struct thread_info *ti, int flag)
++static inline notrace int test_and_set_ti_thread_flag(struct thread_info *ti, int flag)
+ {
+ 	return test_and_set_bit(flag, (unsigned long *)&ti->flags);
+ }
+ 
+-static inline int test_and_clear_ti_thread_flag(struct thread_info *ti, int flag)
++static inline notrace int test_and_clear_ti_thread_flag(struct thread_info *ti, int flag)
+ {
+ 	return test_and_clear_bit(flag, (unsigned long *)&ti->flags);
+ }
+ 
+-static inline int test_ti_thread_flag(struct thread_info *ti, int flag)
++static inline notrace int test_ti_thread_flag(struct thread_info *ti, int flag)
+ {
+ 	return test_bit(flag, (unsigned long *)&ti->flags);
+ }
 -- 
 2.53.1-Meta
 
