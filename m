@@ -1,81 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796197960;
-	b=NkcdjLkYQnGkPnmvjP2XmNqU14NpevfEDmJa8oqqB20dJ3cvTAYyfqFmREhhC8K5B8Gj
-	 dVzp+ICMnQE2TqhVlXOc0YCg4YCTxdT1Whl/4yFmF7kyRe0G7tLBd4JqszR+2S8anzfCT
-	 m3pS2t6hZn1hkQVl7bU5H20ksZmkXV2Tmi8Ibc9BR5E5o/zWmGz3mdPhaAhtit7NKZkdN
-	 85X0Nvz6aMUdpVg2I7WcIwXpjt2yxjnkCJG7ej0/nXJbVOh1I+5ay0k20GUG32KY6NpGX
-	 NofJKKqjFvxYCgC5Nuh996n8Bjy6vaNUdbkwDc1MzVIJhZOeZHTJNN+0OkjIbELuHhg==
+	t=1796200373;
+	b=mqVsfPONe8PCKMXD3QH0oYO/u6wsmx5rftlNABXaiA61SFK+scv4/XS3hqfqIwUY1L6T
+	 Bj5Pa694j5vHrgopIOmXVU94xBUrKuEfFqAof7APua/W591dkhEF9fNnX12MAtz6rH+hU
+	 E0jMqvT3Gju+NcEVp8yS9o9/vhXh7fdZE+nSC2VXqxhTWmHR0fmISUgQHMJa2MLnUsFiP
+	 jrkOJDYOfEX52e7Xd2E6KaxygGwFKTbRio8u8exHJQ7q+r9vd9ZhBsu/Jx6uE32csi73d
+	 j4D1Wuum/4iY6YEr7P0IYXYXcuKPTAcYgPgRcRzj5K9ti2ach52OdlnIvipTmjVw2lw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796197960;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=J2Xjt9ceGbc1Gx9SgRmd4yunzXMlFEgBnlK+s6GL9h4=;
-	b=yVZiLkoMxJoRvS83+vVI8r7jXLxcpX1FXIIY3K+W5aIjMxWHRED5HVl0RLkNciOMrJS5
-	 AYbTJqrLDjbwBbOD79pmG8wB1e+JfkdpoNECR2I1F+Prc63A5mL6NKifNlKZMVgoqHCw7
-	 W3Iss9T0M8Jzdw8p0tICTPh3LKokiNcME6anxn4AN+9lSarFp1Sa2Zg7cEuTvMrPK2WI/
-	 bmYnYoXuZM414bnTcz/T9Srsx4b6AWk8U0qpKTAtlbMfaWbNvi8MamMctfGy2nXAYjJgY
-	 5Cckx0Ww3ftsjlVU9vNmHHj6Ac4FNVTEbNTEPAMWiGEr/p2lWBe2X+7/DdQ8QGcUZ3Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796200373;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=kpsSYU0K8zEDXvoeBsIeQZieWyIbBMD35jFmVCJ9P6w=;
+	b=gNBISxbmZ/3K16fg9N0xqjtiQEVqNH7xvmz6zP5iHhNJRwpBtHMDaA8tjHn7zBRZMKxs
+	 o2Ws2+J49aJ6oYqVdQqWEiZOlJBUTmPtexdl9yB8+HpM559r9ebDzostjRprTWe/tK3Ni
+	 HJETGPd9DZH9XuGJtsjI2P1My9dv/1WpyxkVKgdzfdyWo01KvWnyXZQ28s1NUwAbGJt0I
+	 NJvZu4MXgKXq0ON9WauZ/rC3EYjEerFvFK6sZbH0S6vLbUKyM9MMI0suK7epwblv23Z56
+	 9PxIR3Ig3w7hp5yKiBT5omOIgY3mOOmBfxXj6H/fFMUsOykNq/BWZyS5dPw8K8scZRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ZNsVCOS/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--tarunsahu.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="fmqfBAq/";
+	arc=none smtp.remote-ip=209.85.218.71
+Received: from mail-ej1-f71.google.com (mail-ej1-f71.google.com [209.85.218.71])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58432606A31A;
-	Wed,  2 Dec 2026 07:52:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA233606A327
+	for <linux-arch@vger.kernel.org>; Wed,  2 Dec 2026 08:32:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA233606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--tarunsahu.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZNsVCOS/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 143241F00893;
-	Wed,  2 Dec 2026 07:52:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796197960;
-	bh=J2Xjt9ceGbc1Gx9SgRmd4yunzXMlFEgBnlK+s6GL9h4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ZNsVCOS/fMX6btbb7jdhV0ZkaVCiLg2zoaysohkKblSFMSO+O7yam334PwUX5K9pN
-	 2Lb97kroOrCA1mMIqJnZdQZZubeCkHNEmtQdVeC1+3mfabjTrHzhN/pbDHVM95Dk7t
-	 Pv1X/7q3ptX4NZp7o9js1tYp3sUmMN+2OhnKQa9DhPkZKWZzkAKxu2a7mTc0KlZERf
-	 YBipdY/60wdQqBvzHnDzXKgNfUbdiyk/hmrwD7T04tKevgxCwfJrRRqcFutCV+KRc6
-	 FSN7cgrzu0FX1q5HjZAW3RuQw/hvcspBF4qZS++5pvpKJ3H6zMN0n2AAdEJfePFk/o
-	 saR7hPeSFKQdw==
-Date: Wed, 2 Dec 2026 09:52:25 +0200
-From: Mike Rapoport <rppt@kernel.org>
-To: Dave Hansen <dave.hansen@intel.com>
-Cc: linux-mm@kvack.org, Adrian =?utf-8?Q?Barna=C5=9B?= <abarnas@google.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andy Lutomirski <luto@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
-	Borislav Petkov <bp@alien8.de>,
-	Brendan Jackman <brendan.jackman@linux.dev>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	David Hildenbrand <david@kernel.org>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Huacai Chen <chenhuacai@kernel.org>, Ingo Molnar <mingo@kernel.org>,
-	Kevin Brodsky <kevin.brodsky@arm.com>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michal Hocko <mhocko@suse.com>, Palmer Dabbelt <palmer@dabbelt.com>,
-	Paul Walmsley <pjw@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Russell King <linux@armlinux.org.uk>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Vlastimil Babka <vbabka@kernel.org>, Will Deacon <will@kernel.org>,
-	linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org,
-	linux-s390@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
-	loongarch@lists.linux.dev, x86@kernel.org
-Subject: Re: [PATCH RFC v2 00/54] arch, mm: create a generic
- set_memory/change_page_attr core
-Message-ID: <aw_OOQY-VhmbsC1n@kernel.org>
-References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
- <4304e697-55f4-4676-aeb4-4c3cd742972b@intel.com>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=fmqfBAq/
+Received: by mail-ej1-f71.google.com with SMTP id a640c23a62f3a-c508f61e492so933933366b.2
+        for <linux-arch@vger.kernel.org>; Wed, 02 Dec 2026 00:32:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796200371; x=1796805171; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=kpsSYU0K8zEDXvoeBsIeQZieWyIbBMD35jFmVCJ9P6w=;
+        b=fmqfBAq/lFlkNqZZREW87ZRwGNdJ/3opgoQWc0i/4EIs4StZRAidXe+7oEodeeVvOs
+         JDnAfOL9TTsm1CaBNLnWCCOteQiG6CF1ZnjEfLhXzDGLQ//G57qN/g9974LZ+7dQgBBn
+         wE9yt8DOyKpYKxp76jxgZtftEs1pE1tm/ZdhX2DS9yifDTl5ZGKG/IQCaI5pf5wbnmrZ
+         UlE7O6RDfrEYL3U1DuIz0zqvHJC7O2hJZha6uY+HYXSCX7k3Vnkg/3g3a0Z2BeatJS8y
+         6NQdStRWxTMPRU6mksdcdU0NiOavDIPgwWG/XaqYi2EPe0mMQPnoLFZrRP6KPZPGw6uL
+         ikTQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796200371; x=1796805171;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=kpsSYU0K8zEDXvoeBsIeQZieWyIbBMD35jFmVCJ9P6w=;
+        b=NQaIgYrFukDKElrM9wyX8keJQ55lRFS+iBvqF57REEYrDRvfQpEszMOEshujFd7Pxq
+         bXLII8Qaya1CdmxEhdkT8YacNWW2PL4TV4WyxCHMzbcJnEun3ENauQPeK3jmAgfk2K8H
+         VJ8G6Er6UZRdo6v6907LBP/OWzpEgcZa1K9ZWKqZdhr7EriQ2kblQagkycE0B9uHKSQT
+         I6doko7S9MhZluoKYIN4sKtmDjWg06ZbSxOZ207Sz62lzXhXNEvxRfW5oaPMXII28VG2
+         XrrTfgTJuncTgCcxPEa9uvW7IdrB23fxG5I5WdvIObhvg19uh/ZT2J9xoyzX9ptWpTEu
+         NYqA==
+X-Forwarded-Encrypted: i=1; AL+hErFIbXhlGUK4d/wRsiqF5QF2PepZGFrdUVLKllhefEXLHMNz01IJrdyTsbFNZHPX1OOIlpzMPIbDKazj@vger.kernel.org
+X-Gm-Message-State: APuU4Z9EO3ZobYZ59Ghhu/JDShdeN+iwl0HGHBke5XXskEGhOcwdmttO
+	uZL40kv96ZeOB9pqmkJcQz+NJFGL11GKd9yLHoWecDPx+dCZC0iiAzfOkuxTQ33rPBg3SxrV8OH
+	VfPkdeIlO9evI3svIpQ==
+X-Received: from ejq13-n2.prod.google.com ([2002:a17:906:418d:20b0:c50:db6d:bc64])
+ (user=tarunsahu job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:907:6ea8:b0:c51:3bde:bfd0 with SMTP id a640c23a62f3a-c513bdec070mr3323425266b.47.1796200370925;
+ Wed, 02 Dec 2026 00:32:50 -0800 (PST)
+Date: Wed, 02 Dec 2026 08:32:50 +0000
+In-Reply-To: <2vxzcxrrwjsv.fsf@kernel.org>
 X-Mailing-List: linux-arch@vger.kernel.org
 List-Id: <linux-arch.vger.kernel.org>
 List-Post: <mailto:linux-arch@vger.kernel.org>
@@ -84,44 +77,72 @@ List-Subscribe: <mailto:linux-arch+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-arch+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arch+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <4304e697-55f4-4676-aeb4-4c3cd742972b@intel.com>
+Mime-Version: 1.0
+References: <20261110050202.529473-1-tarunsahu@google.com> <20261110050202.529473-9-tarunsahu@google.com>
+ <DMRP21FATCC0.ARAURXWV85JP@google.com> <9huzse13pxhq.fsf@tarunix.c.googlers.com>
+ <2vxzcxrrwjsv.fsf@kernel.org>
+Message-ID: <9huzse0g3wwd.fsf@tarunix.c.googlers.com>
+Subject: Re: [PATCH v4 08/19] kho: block: Add the feature header to blocks
+From: tarunsahu@google.com
+To: Pratyush Yadav <pratyush@kernel.org>
+Cc: David Matlack <dmatlack@google.com>, Pasha Tatashin <pasha.tatashin@soleen.com>, 
+	Mike Rapoport <rppt@kernel.org>, robin.murphy@arm.com, maz@kernel.org, will@kernel.org, 
+	Alexander Graf <graf@amazon.com>, seanjc@google.com, jgg@nvidia.com, loganodell@google.com, 
+	arnd@arndb.de, dwmw2@infradead.org, baolu.lu@linux.intel.com, 
+	Bjorn Helgaas <bhelgaas@google.com>, oupton@kernel.org, alex@shazbot.org, 
+	gle.com@google.com, pbonzini@redhat.com, 
+	Andrew Morton <akpm@linux-foundation.org>, kevin.tian@intel.com, joro@8bytes.org, 
+	kvmarm@lists.linux.dev, linux-pci@vger.kernel.org, 
+	Pratyush Yadav <pratyush@kernel.org>, kexec@lists.infradead.org, kvm@vger.kernel.org, 
+	iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
+	skhawaja@google.com, sagis@google.com, linux-arch@vger.kernel.org, 
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Tue, Dec 01, 2026 at 04:09:55PM -0800, Dave Hansen wrote:
-> On 11/26/26 03:14, Mike Rapoport (Microsoft) wrote:
-> > x86's implementation is the most versatile and most battle tested and as
-> > such it is the best base for the generic implementation: it preserves large
-> > mappings when it can, it splits when it must, it handles the direct map
-> > alias, it serializes against itself and it sanity checks the result. The
-> > others are catching up one bug at a time 😉
-> 
-> This is so sad. It's such a mess. :)
-> 
-> To be honest, I wonder if we should just start fresh. Use the x86
-> implementation to build a nice set of comprehensive tests and then try
-> to build a new, generic set_memory from scratch.
- 
-I hesitated a lot about it.
+Pratyush Yadav <pratyush@kernel.org> writes:
 
-I went with pulling x86 implementation into the core, as rfc v1 did it and
-it was easier to continue from there :)
+> On Sat, Nov 14 2026, tarunsahu@google.com wrote:
+>
+>> "David Matlack" <dmatlack@google.com> writes:
+>>
+>>> On Tue Nov 10, 2026 at 5:01 AM UTC, Tarun Sahu wrote:
+>>>> Precede struct kho_block_header_ser with struct kho_ser_hdr using
+>>>> DECLARE_KHO_SER. Each block in a block set starts with struct
+>>>> kho_ser_hdr followed by struct kho_block_header_ser. Serialized entries
+>>>> start immediately after the header payload at offset fhdr->size.
+>>>
+>>> This adds a feature header to every block in the set, but the layout it
+>>> describes is a property of the whole set: all blocks are written by the
+>>> same kernel with the same header.
+>>>
+>>> Blocks are only ever added and removed at the tail, so the head block
+>>> is stable for the lifetime of the set. I'd put a single set-wide
+>>> header in the first block only, e.g. a struct kho_block_set_ser with
+>>> its own feature header, and keep the per-block header to next and
+>>> count.
+>>>
+>>> entry_size (added in patch 2) is another set-wide property that belongs
+>>> there. All blocks in a set have the same entry size, so recording it in
+>>> every block is redundant, and restore has to check that the copies
+>>> agree.
+>>>
+>>
+>> Yes, adding a ser_hdr to each block_header is unnecessary and also cause
+>> 8 bytes to get added to every block. This can be solved like you said by
+>> adding it only to the first block. But this will make number of entries
+>> in block[0] to be less than blocks 1..N. I am not sure if that is
+>> acceptable but if it can be then we can avoid adding ser_hdr to each
+>> block. Same for entry_size which can be moved to the first block only
+>> like you suggested part of struct kho_block_set_ser.
+>
+> I think it is simpler to do as kho_vmalloc does and just have a separate
+> out-of-band structure to hold all the metadata.
 
-This way we start from something we know already works and in about 40
-small(ish) steps make it into the generic core. 
 
-Also it reduces amount of churn, at least in x86, and makes it easier to
-review for the most picky x86 maintainers ;-P
-
-OTOH, there still gaps from where we want set_memory to be, the most
-important is that a set_memory call leaves a range with mixed protections
-if it fails midway. With a fresh core we can deal with it from day 1.
-
-Starting fresh sounds good to me and I surely can make the next version
-that way.
-
--- 
-Sincerely yours,
-Mike.
+Right, I will implement this in v5. Thanks
+>
+> [...]
+>
+> -- 
+> Regards,
+> Pratyush Yadav
