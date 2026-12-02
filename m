@@ -1,102 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.45
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.41
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796228627;
-	b=LHZBxXbEDErLcJDLi6d1JNJ/YGPcervkcvzUSwAskQw9zCA7cTUdH2FITw2UtxyUVtDS
-	 XyXF7szZyAHD9+YqbaGmHx+kzbRGhFZLs2hM6j1EQdgcUj0lkzXhPcEGEMwh5qleP7ow5
-	 CwVEIKfcE0+FXeQIMo6yklO5ancn6yk6Bu+TkxS0aTJVv/Z1d83GsNvLe7LzRXuIkca4+
-	 I/0NgaHcnmWxqn8t8OvWF9mww981KAfjQNq8qiejWJ1WxEPX5C2Gy++msvZHj+F69aAJr
-	 dFrteHTpK2q34i/ZOdKOH8OlZ0/DGsRTL61iaRYtLz6o7eVVvhq7CwfiSu2nc1ecRLw==
+	t=1796229096;
+	b=A11R1CQX9bcA6h9+OQdl+heum6pGom4saA8sA7b0FN7ns5sllEn0GZPnumyBc3QrRy02
+	 wpIdywfxt0L8/jDJSCdz39IsnbA+RyfY5nXibHHGlC0FFQUDH128SaWTtMJqHhdNOEHMn
+	 mfNxZwtr5kK+c5FP7haJOzBdot+Qcp1F1/X6zoSmQ3Qarwt7dwPhDh0n3yMyfFZLbuWuu
+	 0wi3GG40oiMSpcfh9kc/VTmGWUosHDNFkH7Vex9AgdTbU6wOw5tsz6qFzZuVc3dhUk83d
+	 yqNlhCXBWaOe35yRM2eBRROcPZ+WTr8gFlsJE2o58yBlZvdmHV9PNec6UAzchRd7K9A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796228627;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796229096;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Nvtj0v7+Gzq55mWQPTinxInJ5tOMlCEXKhf1us/IlCM=;
-	b=pt242zfiLz09QAhMoHDPA6bw0aBtT8w+xGYiGMtM4dlkrAp//+SBBA0sbWX94QUZ4C9M
-	 eEDGjQRFj38DfXzjF17ZD4h8Qejxim60BWQ7B8/Ew7aMy4Lu2FOxSbMjlq2VjJEKbGyqd
-	 3ZgyvBgzrZuCebsX13qxE3KW8xWzIvR+AgnSxBZdqUB2rM3h2qV5UE3ue4sCA77C/czdP
-	 Nvo3ZDt8XSf9bs998DHs5pB2R91znDcE1fSvd7Gn9bB/NEHymBX4jAJM/qc1FJZvlF7xZ
-	 Tz+Wlp5Ei3MXhvyo6Lg2+QX+bTgc04kJHAX/kO0KScqTU1zG1HzHKQFvSbAblTT4IoQ==
+	bh=Qfb9HHQowGLzjVeSZ6H7/IYWPjS3QUkBXZL9nttuUck=;
+	b=s7hobZZed0BWeeHM60Tnh8bzZEUlLl2V9FrzCzWWIjFmWXQqwSQRA5EpqBwWRtP+j0Ew
+	 PoxqOlSNLOX+tgCPwFtKtOHIkU5NBLCYy0If4zw4fiOzzh0vA5oRUxZKb88EIJf9fuoKB
+	 kZv041bBAzDC057qUWRuQR3q892E67Rhj0u6wuBFdpVd6Er2gSWFITaJMo4qgTyxGD0/q
+	 avaXTU+25CoZH68jQPJbUE/YmThdTMYDtY72syUSC+xEyNwk8V5unD571+WeFeCxhPD26
+	 YgkOjOvArIDqnYp4wuExEChuOVNAyem5hACxgxMIqDDUAhQ3Ss/41hCodJYPh4Y9kcA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eZQyUo9G;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.45
-Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lYb7vWw5;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.41
+Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D34B4606A329
-	for <linux-arch@vger.kernel.org>; Wed,  2 Dec 2026 16:23:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D34B4606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9508606A330
+	for <linux-arch@vger.kernel.org>; Wed,  2 Dec 2026 16:31:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9508606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eZQyUo9G
-Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c51d016c75dso896900466b.1
-        for <linux-arch@vger.kernel.org>; Wed, 02 Dec 2026 08:23:46 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796228625; cv=none;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lYb7vWw5
+Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c4d581da0aaso1796986066b.2
+        for <linux-arch@vger.kernel.org>; Wed, 02 Dec 2026 08:31:35 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796229094; cv=none;
         d=google.com; s=arc-20260327;
-        b=PZBQygqo/dY9JnO86dkqWhasNUNok6kklEWMrbQ4JozuZBRE5s6IU6OEj9Pwc/Uc/j
-         E3kKFtpgt3W+WctoNfMD3uS/HAM2+MKB/RcEAamu4HQ7P8Bjkom91y43gVKvaPBvDfcW
-         JThgp1NW31mUm4DsHjD1l5JkVu5J5fMEjO89h7JNOJfqP5t9xrLQmz741d8xoeQ88F2r
-         8AxSTGbFl8ZfrtCs85o4MfImyBovm/mMtLvFJcYKzF1CGI4tz8AapCRuLr8vQptDwY0/
-         YemvFWehuvOWOzG/N4N3xmj7ImQf/+pO8OxigyOigxbMWRcYB8O4+LYDntkVFik+8WzF
-         YhaA==
+        b=GFiOB/nmhxoLk0S2OHVuNG9cBi2UdpQS15sPFFAjmWJsoLDdCf5cyG9Ay9Re831hHW
+         MWoOyG5YgJez6Z3z0mz41NXbqr28yKxvMxp2UY8HahePIvaOCPb1+7Srapub9sV//d5j
+         z93wkrnV5rMVlYniv8iYywUntMH9P639NEoTiahsgdoF3zPp32nkS6AjZIKYmuu9sLld
+         t+8zWBZyu5Jeo7k/pQZBknACAO+Gc8Hno2U2mvvh3Leq87v7naON+VEagb52p5/I2BkK
+         ICCKG4HVP8b/7X3kN+keVJ2IlEhY1DgDU1wFrkUQwPN0tnLa//Wdj37NXLDsDttq3X95
+         u/UQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=Nvtj0v7+Gzq55mWQPTinxInJ5tOMlCEXKhf1us/IlCM=;
-        fh=9EnV3c87iIcBeM296zKmmpfoHCyHCDtiWUJwO4F0V2s=;
-        b=J2RAdCcySuvPSJULAkZcG8PsLCp+HwL8zABBOqcJ0u0cW67XDV0dr9Ouvdglh9Z7nH
-         pOeuzc106ylw8qga3WP1/T3nkyGufms9/XrWR89jEL2Sg+zOejlGWcQl2pw5WJVVhg0E
-         CiQIYgFE05jQw7IwUttQfItvjS/A36YxeVSSAZyBedbXL/bPuVzSiTWSLolL97RUb6my
-         8MsX8QW0Xktp5Kn6gJIi3E4Ib6llj4PkjfFAFI1vzlwwY5DE6F3wCx0ztsDhgf19sJgF
-         rQho0GuAbPfbXKg3CMJ74qV4iqvSspgEnwVkIXKCiVCaSukYmLhNnBwRcnOngDqEJ8zp
-         XXSg==;
+        bh=Qfb9HHQowGLzjVeSZ6H7/IYWPjS3QUkBXZL9nttuUck=;
+        fh=X6CeY77dcCQbqi/k+6VAWHQKu9RAM52inN9PYt7GjXU=;
+        b=VjbQotW8y+bXsvau8+SilUFCcWHFd3HryLcII9MJKP/B3JDOa5y7t3Ug1Om52iGRSr
+         C8XfRzx0Xrmry+Sqa/jsRfYJncwI0yNuyk8xm+g8i6DBoTwSiqOoAmzIe7IPAAI91ZWN
+         qT214z1joFJV+pgJDMGQyZ5P+A7Ycdv9V09YmQAvvabO4+ZcRQmaP0WZtrFz8XRNVbz4
+         NfoGWJFJfzX/1i7WvGiprGVjbEd8Ma+ITq7UFqqQNmdrE2ag+2MEEvv9JMZICAPfWlXq
+         VKNVmIln5MV9qmp/1J6+IsQ4xVM/IEsdbjGuMuHRHz8zCwJoayJyZOowiU56B6ONvllS
+         sMlw==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796228625; x=1796833425; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796229094; x=1796833894; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=Nvtj0v7+Gzq55mWQPTinxInJ5tOMlCEXKhf1us/IlCM=;
-        b=eZQyUo9GfF5u/laLG7Sv+uLvbNMgAs+Jy2cSyTDc07Gt0/tb/XTKFocTht3Oi2Jeod
-         RVV4i86qcOm39YPHT00Wu7atP1niklcp7UGN651LFE2z9AMzx4mT4NYoTVxhdg+xEEbn
-         BDxC+FUnbOOKrbZrhB7IO+RMbouA+qAIZvXuVEaLgA0m4I8cbzVz5BRaVdME5pkiTTUI
-         jztlG8XtqK2V0eMYnrOMiJzQnvlKL8+IyzKoVtpog97VkfSMh1gLbbdqmPr0Tn/XSGxZ
-         2li16DyZCoQSsmdmKbHDvpip82y1T4JNKUfTDpVhLpLRnvoqYmAZFNvh1Lujh6EOuO3O
-         JElg==
+        bh=Qfb9HHQowGLzjVeSZ6H7/IYWPjS3QUkBXZL9nttuUck=;
+        b=lYb7vWw5K+us0RpAfin6vDglY5oMTp5H6+xkhFh60bUZAePxeeAvZoR6jVLT11hAwn
+         funNd8FxtVkrP5arMdQ5ZZxrTBGit42JuXyyrKqZRtruKKDGnvNQTne4GNzn46gSLnQG
+         S68JV6Vxvm/bZV3+ZPbqTe4o+axDSiiy4yb14ztAoJG0N7eBwDyTshxoXJZamhWz82xM
+         k9XhnSKBIkGEyu61UliCKgmL20+5FZP+gU11UOSUO+g5SIotlYUDf2FcGhJv4xfxSWEL
+         8B30Tqt+YnpzgXo4yc3hqjgSLkmZ1mK4ov0lHI6ZNNyAMsJ9qogDJAuGI9CAEPTTC3xU
+         prMA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796228625; x=1796833425;
+        d=1e100.net; s=20260707; t=1796229094; x=1796833894;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Nvtj0v7+Gzq55mWQPTinxInJ5tOMlCEXKhf1us/IlCM=;
-        b=250mtvd2dPndoYwxIS3bd1nNGGHwOoSg4Sif18iWCmRjsLAzTpPf8gHST5/qFkylY7
-         tCxcc+h1jFrhl1otRb//jckEpXFoIeXsiU8OjQrF8eszTGiIZkdXOpdWoM48pEZTT16T
-         yzQWPBqtbDLOd40cPGWWLaqVwTvtQ9YnGfHEKNG5yQxKYLKN2+Xd9akK7PLUh2RHysOE
-         Qct5tXJib74UEbPFovxfddn+G7+uf0RXUYUSgSIwsG2dctRRiLKfy1makJueJ6p3eIQm
-         hnXqgdJbhubhqtiM7Nor5y3qKtuyNIh9zlhYXG8uM2KHAorEW0khkV2JEHswR7d7xUHh
-         JDeA==
-X-Forwarded-Encrypted: i=1; AL+hErGlGbv+EGS2OVCOfx35J1WGAzwluecDzhTOV+U37JbP6zCXKDHtBLci4pppkf1ZDn/VE4nbrUA+4sFo@vger.kernel.org
-X-Gm-Message-State: APuU4Z+kSzJrPh6YtH2iZT4Zgv/7SpfhIuSjP7hEbizu6fAu+NWP8mAY
-	7bNkRGXcxZd843MZgvuUTDdgy2pmDlmuUeFzKkRrH0XuFUZPilvBul7O41h2bOmTag8cFvQ2llk
-	mw2CVeBhcgmJzQJBKTu4ijSTYipE5QEaqh5COna4j
-X-Gm-Gg: AZFdTZeDUy4Mx4pDc6917Fu/uYzxF/gHrUt1WeIrqidRx0NzmBfr4+DU28ZLm9LCNje
-	WSryJQXPsqwsq8qxikvq/FIuVNSLlB3r86PzVaGij1KNnxrny6RnsGA9AnOjXcVYwltbWY9MHYo
-	DFJV/ilKzEIQ+9T03HXNGIMZzNBp+Z9h6lxpImV9kRCP20HawWlUTPMume3YfPRcOhVj9acjC7L
-	kK3Oom2YqD2vk62LdAWtcF2ZjziCQbOvw77hZFQRP3KrzJpKXG4l97/RDwit45kp+lnR3h5YEB1
-	H90xRoFyCJ+GVFhAgGYJvS3iJcfZ9up+XT6Pkja2agDqHT/bmcccZtA3PdiWMr6kLjjgZZBYesj
-	Qz8yeZ1iAmx0OzFaWiXL+ZsatP5uy5pvGVgCOU7AXBHW+Jn5lf4JHJJjMg2ynmz4yFXao2CJH/A
-	/8epTFM608F26VcZyfutBC22ChU7oMKEtjSDyuzX+rXhgFlzx1bC/cRVJBVRousS5x3UjmasVUm
-	bhs/GyN
-X-Received: by 2002:a17:906:1d47:b0:c46:8063:220c with SMTP id
- a640c23a62f3a-c513a84df53mr1996816966b.11.1796228624521; Wed, 02 Dec 2026
- 08:23:44 -0800 (PST)
+        bh=Qfb9HHQowGLzjVeSZ6H7/IYWPjS3QUkBXZL9nttuUck=;
+        b=05qw2lZ59uBkQofwSFW74+eKGAypqFfEymMF55+yq+9v3W/cW5CVhB8eSMr2tg6lCV
+         eYxW9VTfA6/Fbs2j2mBIanJuTXQyER+QlsiAKkfScgtx7GjDMTiafTzRbR5nQyiq6OcI
+         i0ANtYGDylgm8x+1OJBrRnKoUZpG4YEU07d9F3aqG2yeBNJHyeEzd/Ms2k6VyZUhckP9
+         p5jZOy4rJ6bU9O9PioZ0V1NdP7Fwj91axlcjjIoj7ggM7F2F2QYznOO/tL/M4G2bPzpu
+         xY4iXehNLpVFiFg1y+e+SYdj3lA/G6D6A941bByr9B3kGFVXngCSf6rDvRkLyiP0ZO7q
+         8d/Q==
+X-Forwarded-Encrypted: i=1; AL+hErHqBxbRmQw7JZO8pwIkLYi+5qsvQTbDuCbqIoJFL3D967XfWQtvWq34m7fI9gZe8iEOHIJb1eA4N/J8@vger.kernel.org
+X-Gm-Message-State: APuU4Z9M+8WOq729FtcFZwMQurknuCfJ+YEmZW4sKu7yTY44XL+GN9TL
+	BZhg9nRYRyv+a0ox8o/CAGedDJ8yC73hQInCn2R61Xe7FhnoPBCcBVKv5SUiukdxK5tNRY3OCpZ
+	ncFgCAxVHwv8ftIJm++VxIdFZ2oG91qc9pRDa4YsS
+X-Gm-Gg: AZFdTZd/wd+L5MHgJMGlN7MEaya1YK6zyTzyB/ZkHTgtXTY3CazmdRX1DQhcjkGUHtp
+	u5xPXOxAPRxOT/I9rMAkbQoUIQa7hCFskATTS3M2efkPmmmiJHhUj5Snaa4BSDeUjgIrlaVUX9n
+	BPAghWwVFnadOs11P+FLF3bpnzDgpaUiCJWD2FX13FozbAZU2x9FtrGCI8rkiZDhwLoF0+4rScM
+	o9x69zfVzb/Msi8KvVLugbN+TYb5JGGFn78Nunjpwmu6gZ+P0vM0m7XlvKKAVsIoyAOdb4xULoo
+	kovJZLMHKKylm+tnEj2N/rXFDv6rkmUmV0Q8xKR8T94IIfSbBQdNN4/8JxEAHZ6g3ZrZb6aFg9K
+	6PUNZXHsoywisn9VFpauTRjwVkA4i9iFaNXJ835i6Ah++kqB4rrhx5uE1HQJ+zOKkuZgBpqyigL
+	NYafwx82KXw0PCwTA9gpySm/EDKRMZLa4AcKwD3zxCPlDHdhSBF1gpxxUik2peIoQJXICpC7Ke8
+	CKR0ygqXqqE0i1EG1lIQmUVFED6Sg==
+X-Received: by 2002:a17:907:3e28:b0:c41:7e99:c6c2 with SMTP id
+ a640c23a62f3a-c513ac99405mr3465982866b.44.1796229093630; Wed, 02 Dec 2026
+ 08:31:33 -0800 (PST)
 X-Mailing-List: linux-arch@vger.kernel.org
 List-Id: <linux-arch.vger.kernel.org>
 List-Post: <mailto:linux-arch@vger.kernel.org>
@@ -107,19 +107,17 @@ List-Owner: <mailto:linux-arch+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 References: <20261202023920.595207-1-jthoughton@google.com>
- <ee6d6795-0966-4349-b982-76c10f6b94d6@kernel.org> <b7a920dc-a150-468b-bee1-1c2c22dd75c5@intel.com>
- <a62ed9dd-743f-46e7-a7f5-05ba1ddc23b5@kernel.org>
-In-Reply-To: <a62ed9dd-743f-46e7-a7f5-05ba1ddc23b5@kernel.org>
+ <20261202023920.595207-13-jthoughton@google.com> <aefad044-af59-4c91-8b38-89237392ef64@kernel.org>
+In-Reply-To: <aefad044-af59-4c91-8b38-89237392ef64@kernel.org>
 From: James Houghton <jthoughton@google.com>
-Date: Wed, 2 Dec 2026 11:23:07 -0500
-X-Gm-Features: Aa3M54rEzvucN-exrgwhQS48oEb8NB6TYWHteVRBx0lM_B4ZxbNrnUKuFgGcF1w
-Message-ID: <CADrL8HWVE7Zj+kFEZbrf16nmmdOONWpobZ7L0KBiD4-AcysFkw@mail.gmail.com>
-Subject: Re: [PATCH v2 00/12] uaccess: Refuse and warn on user accesses when
- current->mm is NULL
+Date: Wed, 2 Dec 2026 11:30:56 -0500
+X-Gm-Features: Aa3M54oQS7w0Heyity9UJMp4S69cBzFqeOLfKo2j1KCm6uehEmXFE-ZtTfarWAc
+Message-ID: <CADrL8HWvH1C954Z7QS+CM1cBdS_xB6=8nfRMkfGZoG=Ly65m9g@mail.gmail.com>
+Subject: Re: [PATCH v2 12/12] uaccess: Refuse and warn on unchecked user
+ accesses without an mm
 To: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-Cc: Dave Hansen <dave.hansen@intel.com>, Andrew Morton <akpm@linux-foundation.org>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Arnd Bergmann <arnd@arndb.de>, 
-	Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>, 
+Cc: Andrew Morton <akpm@linux-foundation.org>, Alexander Viro <viro@zeniv.linux.org.uk>, 
+	Arnd Bergmann <arnd@arndb.de>, Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>, 
 	Jim Mattson <jmattson@google.com>, Jens Axboe <axboe@kernel.dk>, 
 	David Hildenbrand <david@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
 	Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
@@ -143,83 +141,46 @@ Cc: Dave Hansen <dave.hansen@intel.com>, Andrew Morton <akpm@linux-foundation.or
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 2, 2026 at 11:06=E2=80=AFAM Christophe Leroy (CS GROUP)
+On Wed, Dec 2, 2026 at 11:10=E2=80=AFAM Christophe Leroy (CS GROUP)
 <chleroy@kernel.org> wrote:
-> Le 02/12/2026 =C3=A0 16:24, Dave Hansen a =C3=A9crit :
-> > On 12/2/26 07:04, Christophe Leroy (CS GROUP) wrote:
-> >> Also about the masked user access path, the principle of that path is =
-to
-> >> be branch-less, the whole purpose was the remove the test/branch from
-> >> access_ok(). With your new check it is not anymore branch-less
+> Le 02/12/2026 =C3=A0 03:39, James Houghton a =C3=A9crit :
+> > __copy_{from,to}_user() and __copy_{from,to}_user_inatomic() don't call
+> > access_ok(): they rely on the caller having called it earlier. That
+> > earlier check may have happened in a different context, e.g. KVM checks
+> > a guest's memory slots when they are set up, and then accesses them
+> > through __copy_{from,to}_user() from whichever task happens to run the
+> > vCPU, or to tear down the VM. So the check in access_ok() doesn't cover
+> > these accesses.
 > >
-> > Branches themselves are OK. The problem branches are around access
-> > checks because they potentially allow transient execution paths to skip
-> > the checking.
-> >
-> > In this case, the new check forces a return before any accesses happen
-> > or any bounds checks are done. If the new check was incorrectly
-> > speculated, we'd just have transient execution doing what the
-> > *architectural* path is allowed to do today.
-> >
-> > I _think_ that's OK, at least from a spectre v1 perspective. But it
-> > could definitely use some more eyeballs on it.
->
-> Thanks for the explanation.
-
-Hi Christophe, Dave,
-
-Thanks for taking a look! (I didn't know that the masked access
-functions were intended to avoid spectre issues... interesting.)
-
-I am happy to go back to how v1 was doing it, putting the checks in
-the routines that actually do copying (and already have branches). v1
-also added the check in __scoped_user_access_begin(); I won't add that
-one back.
-
-I could put the uaccess_ok() check behind a Kconfig (that perhaps
-depends on CONFIG_DEBUG_VM?). What do you think?
-
-> >
-> > I do agree with you about the code size concerns.
+> > Add uaccess_should_fail(), which combines the NULL current->mm check
+> > with the existing should_fail_usercopy() fault injection, and use it in
+> > place of should_fail_usercopy() in __copy_{from,to}_user() and
+> > __copy_to_user_inatomic(). __copy_from_user_inatomic() never called
+> > should_fail_usercopy(), so only add the NULL mm check there, rather tha=
+n
+> > start injecting failures that some of its callers don't expect, e.g.
+> > __wp_page_copy_user() warns if the copy fails twice.
 > >
 >
-> Behind the code size, my worry is that for a simple get_user() with is
-> more or less a simple memory read, we end up with 3 memory reads because
-> we first need to read paca->__current, then paca->__current->mm
+> Instead, shouldn't we try to get rid of this unchecked user accesses
+> completely ? Linus started already to try and get rid of __get_user()
+> and __put_user() completely. Shouldn't we continue in that direction ?
 
-For what it's worth, I did some text size measurements. :) From the
-(quite long) cover letter:
+Yes! I am working on this (Arnd suggested it too[1]). From the cover letter=
+:
 
-   With defconfig + KVM, patches 10-12 grow vmlinux by +11,702 B (+0.027%)
-   on x86_64 and +65,428 B (+0.15%) on arm64. v1's last patch, which moved
-   he warning out of line, is dropped: it would save ~25 KB of __bug_table
-   on arm64 (but add ~4 KB of text, and ~3 KB overall on x86_64), at the
-   cost of warning only once system-wide, and of fuzzers like syzkaller
-   reporting every such bug as a warning in the same helper, instead of
-   in its caller.
+ - Patch 12 adds the check to the unchecked accessors,
+   __copy_{from,to}_user() and __copy_{from,to}_user_inatomic(), which
+   rely on an access_ok() done beforehand, possibly from a different
+   context. This is the path KVM's guest memory accessors took. I'm
+   preparing a separate series that removes these accessors, as Arnd
+   suggested, after which these checks can go away. I've uploaded a
+   draft here[3].
 
-I did some measurements of v1[1] as well.
+  [3] https://github.com/48ca/linux/tree/no-unchecked-uaccess
 
-                        inline WARN_ON_ONCE()    out-of-line warning
-    x86_64 total       +5,884 B (+0.014%)       +9,714 B (+0.023%)
-    arm64  total      +40,948 B (+0.10%)       +24,609 B (+0.06%)
+The series itself is quite long and touches callers all over the
+kernel. I'd prefer to tackle it after this series. :)
 
-I was quite surprised that v2's text size increase wasn't *that* much
-more than v1's. I'm probably going to go back to v1's approach given
-the feedback I've received so far, so if v1's measurements are also
-concerning, let me know.
-
-> Other point, is current->mm =3D=3D NULL the only problematic situation ? =
-No
-> risk to have ->mm not NULL yet not the right one ? Isn't it this that
-> had to be fixed by commit 2520694e6048 ("KVM: Reject user accesses to
-> guest memory if current->mm !=3D kvm->mm") ?
-
-That's right, current->mm =3D=3D NULL not the only problematic situation;
-current->mm can just be wrong. I don't think there's a good way to
-check that generically. In the KVM case, the current->mm =3D=3D NULL check
-would have found the bug, even though it was *also* possible that
-current->mm could be non-NULL and wrong.
-
-[1] https://lore.kernel.org/all/20261026215226.3713941-11-jthoughton@google=
-.com/
+[1] https://lore.kernel.org/lkml/32fad21b-5bad-4640-97df-ef0f638cd9e9@app.f=
+astmail.com/
