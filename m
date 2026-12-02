@@ -1,79 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796195365;
-	b=kioqoMuQAm1cxRTYqA5wkdmE1cQF2oh1qazcjkRxduGO4W9pk349t7Xy7KDR7Go1+bL2
-	 PHZ3MdRg89YmAUf2z+9OhPbSqFCY+mTRwC6djTyrwNQGMkzQBOUATAKHuY+86ZN0zkIb4
-	 dMQCZpfAc8ztrytASxa1fRM4/uuD7QRTggHpEtKCh1E4g9ROY+5hB3P8IIDawgs7xcqJh
-	 GSnwkHi4L3c5S4X/Glvbo+tOzv7E2rMlYCE0ywVKsTPOCmE6jLH7iAySp+d15VTgZ0bm2
-	 94kIp7sytWgSbTyRvgZIVcnRmD23eh9K0dfp8TD4JaGnLsCB7YcFnQWNLT/5ruv7ipg==
+	b=cbgkLiP19tU9BpkKIZ8799EfIHprWkLV6Eb+9yN0P1ztV2UYcCGpS0bBbYzSo1X6ctYG
+	 lL4ff0a6px58VUHytMsKbyVOLcXG2nJvWAgT0joN5SJp35nWFIgGnLVuHfB7ubNgZMhtt
+	 IYjKhkfGzOe+GyjIsl6lkX7XMbAZSn+8eKodnwcfRcCmGgXmPozS2PkHO3OcUBt8jSlcQ
+	 HIauzLnm62cNz+uNJze8COfRja1pTXolLHxz/8OCkVg3qwz/lWgb9bFdnuGLGqHXPfts4
+	 La/PRcW1ULY1OG0tanN7Ffkr2NsrNICBiGrWHUJxD50BPrpiktNwWd7qHYLo+3V/DYQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796195365;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ufJQugrx74CK5g0zW0ajaUXJFiStUiiBfpls/tHrnLw=;
-	b=wulMemYWSfy6YYO17lLHgmT2y+FdDbM1ffXFww+Lzcs1mR8Ln3DJK53YaZhtv7PGp5cg
-	 f/0oLZBZggHlvHw9FKmkaEs8qNLwYESKBuWD7pTYTGbaE528hifz28B6d4Tj3lf+R3fVQ
-	 0CsoYK8b1svRyqokX2REOadPt4Wysie1yJaja4Jf8Rk2JyKLowqnU5OflNn/p2j7kNntB
-	 98CPT7pQO3ifSi1sBXF46q5L9gsjdIhcl2cENYNQc1lmj6qLMopCTy53esSq20aLkqjnU
-	 w7afRAW8gZxwxyFzppkpWUioW/SiztxGqN/noapriGpa46KmzCn6pKLgFMeHxY6JP8g==
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=PgFrmhpjly00iZNXgUMpUQDQNZjtMC/9+iwXUOWetnk=;
+	b=v/iuPxqbaiQZqDNoy7PlzF1g1lVREIBZyTjvR+RDhnwrzgGEcVxXPiN91kHdB1ZmAYvY
+	 3CdxxuYpP5s/nFDN8Y7xyW4GSwg8N/2wDasHo5yID1Lw72rgcx5bYv6btaW2Le/s7Tzx+
+	 QiJJ/5eNTBPdR0YG1w7CjHsu65D2ohPGbkIXzbZgw5eHJ2HT5hSVOfpF6Ud+Fn2C4peE8
+	 2dD6Y7ZBDl36GWQ5NLMEPKapfJtThxdBlKEO5OGPpDSJH6WTO8rcl9hpM/BZmPjwIABbS
+	 5aw5oLTg1rEXc5hX+WL7uZ6rCZc3hp3N+iJCK0Svlxo4NSJX/KwS5IMUupjZxMR6Bng==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KLtDvOVQ;
-	arc=fail smtp.remote-ip=100.103.45.18
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ft8rOzc6;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30DA7606A322;
-	Wed,  2 Dec 2026 07:09:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30D05606A31A;
+	Wed,  2 Dec 2026 07:09:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KLtDvOVQ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ft8rOzc6
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796195364;
-	b=FsAsACiiReFIUTsQ5vqPhgRjNrkYFXR7CTUvCiK6XFFm6c2NluRLKoE6iQdUUGCSDM6m
-	 Grg3CiD8YjUU4vOYenqbg6mgdo4ePEAOn1tPkRu3r9fNfxqmdn+AKADaZmcx76WPJvvSn
-	 P/BR02vyP6YTS5e+UzaZGU5fmowP1Lx32T5TURT2pPUMSZFHuWltYwxW8BHnjMIqgKabm
-	 aaKV5mvm2CS8C69R8HT15IyY18YbTGtnsfC00eR5563vUa2cz1uVnn5WppUhCSXfaLiB3
-	 u7gBK348KtTFTVopI+Onf9pE62CcOwlctIaqujswGhlpu3LqtNgKI0IAOT+b7Q6+Fdw==
+	b=mm+qcHqXLixa3Jem/+95f0g1cC6/zqsdCNOvtM5LQG/4bRdmQwkEeqALh5Iu0VG25o+0
+	 nwWvVXbRmnKfUSYEU6x4sleT8E5DKlk/4BBycclb3uc69iAAk5SzwOT3DoIHOS1J3vnDx
+	 QAj2qi7BJqyk+ZbTzYGAz0xvVQ5j7YE7XOnF1M5h4QXozpxYSpIolCuL3/gSJPyvyXDDK
+	 7lnbq8qj4wH794O8VUros3dd4FqEPGjdRNIazJej5+wAQrpQiRXUbDAXoaMhJC/dhZ4H5
+	 qTnhY8qTvgKy+7mrfRRr6UUaIKga2Bamt7eKjoslmiUPwU0kEhC+izZIdmCQM50YLzg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796195364;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ufJQugrx74CK5g0zW0ajaUXJFiStUiiBfpls/tHrnLw=;
-	b=tEovtVGCu1W0LJC2e1PPbXq9ZKxpzaXLhnSfvrH6sZwYCX711vtpyKL0+jSMDTBlZKFH
-	 E4Lr6FA8+/E0QyIC6l8FRmOQbfKtsQ5UV/98+4I9rDmgfCe2y77ibyD4wL8PoGWGQgK3e
-	 HGNJZsppPko00yRCPgo6PnaTdYxAjT7Ja+r88X3oHQJUjlPEjLFiXv4LECDlaq/ccu3FF
-	 uqPIgAt/AzPOLjX4RTHkCuHPvvEJ+D+w8Mf14qT+P2zrHWNUyB341whf+bpbsEJomK0KO
-	 kxwxf6LY/BTqL2D9A1fT4VEO6bFymeGTITyJ68UXlzrQgf1jSnSAqBPbuNUK465RqbA==
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=PgFrmhpjly00iZNXgUMpUQDQNZjtMC/9+iwXUOWetnk=;
+	b=JVSN3C2++Cor89AmH6aFY3FhBGousB6rYmOPS42fjptCTNBiAcKLc1ptPtDcnzNzhZyl
+	 +U/nMpQAH508wlCuBltJBhE+oMDjEizjrEJfdpPW5K5vwvwEHJ2ywSWd7TYwHIRYXY7ND
+	 1DbWGZmp5kp3hYJH5PKcTx5k+P5aTXr6z31OyAFLqYIQzjBC9+et3jEANmkKWPJOiYk7o
+	 c3lJxEjkrTyhL6YEGegQTUNSWsqszRzBpY9dVwjzgaWnT1e9tY85AykbtqeuBxUHXPLBv
+	 Yw9jX55UYqT10lqHTF1op9gEQQzU675uQxcnT8wFian0Ky/e7894oOe0oLSqQsvCpwQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1A6CD1F00896;
+	by smtp.kernel.org (Postfix) with ESMTPS id 1394D1F00893;
 	Wed,  2 Dec 2026 07:09:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796195364;
-	bh=ufJQugrx74CK5g0zW0ajaUXJFiStUiiBfpls/tHrnLw=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=KLtDvOVQfIWsZidPQ5vuStQAXPvOAxGhQWMEkCOJWHFgO+7+C3DE1wIbbN6SdwjpC
-	 oY0ki2AmQFLVfbLoHu6vscd8vGz6XRb27/CwZXvsTCq/ICBDVDLfJTqPYA6isVw/te
-	 GCPbZbqfuwKQFNILSCJzrc/m8liEX0SaePGJHxTjaMfgSiiz4dMuIQIBk6jsAhTVUn
-	 7SmoCmi/W3g1Jfdm7h35+pcAQ/Di8o7HYCFIGTGpLEI0Fp8OVu+sbyFYa5fkQ2oYxq
-	 9TDBa7f0yR844NlTmJ954tQVErSBAhDPQE3hdzPFBYGyABfyYzzaJmBCA4JAqnr3VE
-	 I27gTS+pKq9UA==
+	bh=PgFrmhpjly00iZNXgUMpUQDQNZjtMC/9+iwXUOWetnk=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=ft8rOzc6TiPfpIxzxfqHZTxfXBKdSSxokjy0oYrvzi7ghvZUQXpqitGn6BmTFb+tM
+	 pkjkSNSMZMQuaMVOKiXyyAp0D7asmyeRQZiAudu5Rp+y3vCh8lp3vydMzLip5fMpRC
+	 AtbsdOHQylojr/FByDHGvEbtPJhulGdU9l/cckbQXBQ/BFemfzC4amDDOG2DKItrA0
+	 XMk59EewlJOFYLhm9lIhXaS1xEOBi97fABqccj43bGdb1ONLS05ZUF1BlfykERfo+r
+	 YkXxr0XOwgYReYF0gHxSFAkvDUOwSxLo0Q4+zUa4f1QtRs69toNRUePR5Es/3YIxJg
+	 es6MwATyUOhkw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9A4C04F2C2;
+	by lkml.kernel.org (Postfix) with ESMTP id 671D94F2C5;
 	Wed,  2 Dec 2026 07:09:23 +0000 (UTC)
 From: Ishu Brar via B4 Relay <devnull+patches.brar.si@kernel.org>
-Date: Wed, 02 Dec 2026 12:39:17 +0530
-Subject: [PATCH RFC net-next 1/2] af_unix: Add SO_MAX_DGRAM_QLEN for
- per-socket datagram queue length
+Subject: [PATCH RFC net-next 0/2] af_unix: Per-socket datagram queue length
+Date: Wed, 02 Dec 2026 12:39:16 +0530
+Message-Id: <20261202-af-unix-dgram-qlen-v1-0-043723f83d6d@brar.si>
 X-Mailing-List: linux-arch@vger.kernel.org
 List-Id: <linux-arch.vger.kernel.org>
 List-Post: <mailto:linux-arch@vger.kernel.org>
@@ -84,9 +84,11 @@ List-Owner: <mailto:linux-arch+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261202-af-unix-dgram-qlen-v1-1-043723f83d6d@brar.si>
-References: <20261202-af-unix-dgram-qlen-v1-0-043723f83d6d@brar.si>
-In-Reply-To: <20261202-af-unix-dgram-qlen-v1-0-043723f83d6d@brar.si>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMwQrCMBBEf6Xs2YVuoCJeBT/Aq/QQk027oqtNU
+ gmU/rupXgbeMPMWSByFExybBSJ/JMlLK9CuATdaHRjFVwbTmj3VQBtwVinoh2ifOD1YkYiMOxD
+ 5zgWox3fkIOUnvcLlfNo65YzKJUP/H6T5dmeXNzWs6xfAXYTrhwAAAA==
+X-Change-ID: 20261202-af-unix-dgram-qlen-1112c811d5cf
 To: Richard Henderson <richard.henderson@linaro.org>, 
  Matt Turner <mattst88@gmail.com>, Magnus Lindholm <linmag7@gmail.com>, 
  Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
@@ -103,184 +105,71 @@ Cc: linux-alpha@vger.kernel.org, linux-mips@vger.kernel.org,
  linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
  Christian Brauner <brauner@kernel.org>, Ishu Brar <patches@brar.si>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796195361; l=5384;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796195361; l=2316;
  i=patches@brar.si; h=from:subject:message-id;
- bh=EvaeW8mhO0UXmqLNUjFMlUKMNHCi76d7pLL7r3xBah0=;
- b=4Lfu5owOphW6GYSqmHp7n/K3nlCwzQB9rvV1UXprmN3kC3UwMuVolAEGRzHc5yK8rPCiYk5EI
- OfESwQ0Jn2HD25/xrEeqaul04po1931e6Mnl5K7gzNHTmC6AvEzF0Rt
+ bh=T2Shi8WtdEKHnazKETN3xw88HcDUcpx3vXP19Xhbriw=;
+ b=S/pmxqj57+NVNC8tbOon4eSTomq3aPmq+YOnDfzNmtcSiZvP2FAJNAFu65u8RrLPFLBIjgNXP
+ 6wt8QLH45FpC8K4RjPC6WALj9mz70G6dAPef5iqiUnjGTN8c9hSEbHa
 X-Developer-Key: i=patches@brar.si; a=ed25519;
  pk=Ds+E23E3ntzjPzuBDyVRkOouclcNI5k75R+N42yJtCk=
 X-Endpoint-Received: by B4 Relay for patches@brar.si/default with
  auth_id=1189
 X-Original-From: Ishu Brar <patches@brar.si>
 Reply-To: patches@brar.si
-Content-Transfer-Encoding: 7bit
 
-From: Ishu Brar <patches@brar.si>
+Datagram queue length of AF_UNIX socket is copied from
+net.unix.max_dgram_qlen at creation, can't be changed later. journald's
+/dev/log is created by PID 1 before sysctl.d runs, and kept across
+journald restarts, so admin's value never reaches it, all syslog(3)
+callers share one queue, systemd works around it with global sysctl bump
+early in boot [1]. Lennart asked for socket option instead [1], it's
+also KF.71 on UAPI group wishlist [2].
 
-Datagram queue length of AF_UNIX socket is sk_max_ack_backlog, copied
-from net.unix.max_dgram_qlen at creation, can't be changed after,
-listen() is refused on datagram sockets.
+Patch 1 adds SO_MAX_DGRAM_QLEN for SOCK_DGRAM sockets, patch 2 adds
+selftest. Tested in virtme-ng VM (x86_64, clang, PROVE_LOCKING), 6/6
+pass, no lockdep reports, both wakeup cases fail when wake_up call is
+removed.
 
-This hurts long-lived sockets created early in boot, like journald's
-/dev/log. PID 1 creates it before sysctl.d is applied, keeps it across
-journald restarts, so admin's value never reaches it. All syslog(3)
-callers share that queue, when it's full, blocking senders stall,
-non-blocking ones drop messages. Only way today is changing sysctl
-globally before socket is created, which hits every other socket created
-meanwhile too.
+Questions for this RFC:
 
-SO_RCVBUF doesn't help, AF_UNIX datagram sockets never check receiver's
-sk_rcvbuf, so queue length is only limit receiver has.
+1. Permission, going above netns sysctl needs CAP_NET_ADMIN in user ns
+   owning netns, since sysctl can be set there after commit cec16052d5a7
+   ("net: Enable max_dgram_qlen unix sysctl to be configurable by
+   non-init user namespaces"). Or init_user_ns, like SO_RCVBUFFORCE?
 
-Add SO_MAX_DGRAM_QLEN to set it per socket:
+2. Read-back, no getsockopt(), af_unix has no unix_getsockopt() yet, and
+   sock_diag shows sk_max_ack_backlog only for listening sockets. Add
+   one of them?
 
- - SOCK_DGRAM only, -ENOPROTOOPT otherwise.
- - negative value gives -EINVAL, same as sysctl.
- - going above sysctl needs CAP_NET_ADMIN in user ns owning socket's
-   netns, sysctl itself can be set there.
- - same meaning as sysctl, queue is full when it holds more than that
-   many datagrams.
- - lowering keeps what's already queued.
- - raising wakes all senders blocked in sendmsg() or waiting in poll(),
-   no recvmsg() will do it for them.
+SO_RCVBUF is no alternative, AF_UNIX datagram sockets don't check
+receiver's sk_rcvbuf.
 
-sk_max_ack_backlog is now written while senders read it without lock in
-unix_recvq_full_lockless(), so annotate both sides.
+AI was used to write selftest and edit this message
 
-Idea is KF.71 on UAPI group kernel wishlist.
+[1] https://github.com/systemd/systemd/issues/45144
+[2] https://github.com/uapi-group/kernel-features
 
-Link: https://github.com/uapi-group/kernel-features
-Link: https://github.com/systemd/systemd/issues/45144
 Signed-off-by: Ishu Brar <patches@brar.si>
 ---
- arch/alpha/include/uapi/asm/socket.h  |  2 ++
- arch/mips/include/uapi/asm/socket.h   |  2 ++
- arch/parisc/include/uapi/asm/socket.h |  2 ++
- arch/sparc/include/uapi/asm/socket.h  |  2 ++
- include/uapi/asm-generic/socket.h     |  2 ++
- net/unix/af_unix.c                    | 27 ++++++++++++++++++++++++++-
- 6 files changed, 36 insertions(+), 1 deletion(-)
+Ishu Brar (2):
+      af_unix: Add SO_MAX_DGRAM_QLEN for per-socket datagram queue length
+      selftests: af_unix: Add test for SO_MAX_DGRAM_QLEN
 
-diff --git a/arch/alpha/include/uapi/asm/socket.h b/arch/alpha/include/uapi/asm/socket.h
-index 430ef65e51ea..189acf751a66 100644
---- a/arch/alpha/include/uapi/asm/socket.h
-+++ b/arch/alpha/include/uapi/asm/socket.h
-@@ -163,6 +163,8 @@
- 
- #define SO_PASSCRED_THREAD     88
- 
-+#define SO_MAX_DGRAM_QLEN     89
-+
- #if !defined(__KERNEL__)
- 
- #if __BITS_PER_LONG == 64
-diff --git a/arch/mips/include/uapi/asm/socket.h b/arch/mips/include/uapi/asm/socket.h
-index 7e49b24170d2..93e5a056e6d1 100644
---- a/arch/mips/include/uapi/asm/socket.h
-+++ b/arch/mips/include/uapi/asm/socket.h
-@@ -174,6 +174,8 @@
- 
- #define SO_PASSCRED_THREAD     88
- 
-+#define SO_MAX_DGRAM_QLEN     89
-+
- #if !defined(__KERNEL__)
- 
- #if __BITS_PER_LONG == 64
-diff --git a/arch/parisc/include/uapi/asm/socket.h b/arch/parisc/include/uapi/asm/socket.h
-index e414c2397224..f79087bfbf4f 100644
---- a/arch/parisc/include/uapi/asm/socket.h
-+++ b/arch/parisc/include/uapi/asm/socket.h
-@@ -155,6 +155,8 @@
- 
- #define SO_PASSCRED_THREAD	0x4056
- 
-+#define SO_MAX_DGRAM_QLEN	0x4057
-+
- #if !defined(__KERNEL__)
- 
- #if __BITS_PER_LONG == 64
-diff --git a/arch/sparc/include/uapi/asm/socket.h b/arch/sparc/include/uapi/asm/socket.h
-index 9ca7ec9ba450..fee3b12313b7 100644
---- a/arch/sparc/include/uapi/asm/socket.h
-+++ b/arch/sparc/include/uapi/asm/socket.h
-@@ -156,6 +156,8 @@
- 
- #define SO_PASSCRED_THREAD       0x0061
- 
-+#define SO_MAX_DGRAM_QLEN       0x0062
-+
- #if !defined(__KERNEL__)
- 
- 
-diff --git a/include/uapi/asm-generic/socket.h b/include/uapi/asm-generic/socket.h
-index 2e5d9db1c9fa..0b392c252307 100644
---- a/include/uapi/asm-generic/socket.h
-+++ b/include/uapi/asm-generic/socket.h
-@@ -158,6 +158,8 @@
- 
- #define SO_PASSCRED_THREAD	88
- 
-+#define SO_MAX_DGRAM_QLEN	89
-+
- #if !defined(__KERNEL__)
- 
- #if __BITS_PER_LONG == 64 || (defined(__x86_64__) && defined(__ILP32__))
-diff --git a/net/unix/af_unix.c b/net/unix/af_unix.c
-index 53a5553bfb66..2afa958c8e2b 100644
---- a/net/unix/af_unix.c
-+++ b/net/unix/af_unix.c
-@@ -287,7 +287,8 @@ static inline int unix_may_send(struct sock *sk, struct sock *osk)
- 
- static inline int unix_recvq_full_lockless(const struct sock *sk)
- {
--	return skb_queue_len_lockless(&sk->sk_receive_queue) > sk->sk_max_ack_backlog;
-+	return skb_queue_len_lockless(&sk->sk_receive_queue) >
-+	       READ_ONCE(sk->sk_max_ack_backlog);
- }
- 
- struct sock *unix_peer_get(struct sock *s)
-@@ -945,6 +946,7 @@ static bool unix_custom_sockopt(int optname)
- 	switch (optname) {
- 	case SO_INQ:
- 	case SO_RIGHTS_NOTRUNC:
-+	case SO_MAX_DGRAM_QLEN:
- 		return true;
- 	default:
- 		return false;
-@@ -988,6 +990,29 @@ static int unix_setsockopt(struct socket *sock, int level, int optname,
- 		WRITE_ONCE(u->scm_rights_notrunc, val);
- 		break;
- 
-+	case SO_MAX_DGRAM_QLEN: {
-+		struct net *net = sock_net(sk);
-+		u32 old;
-+
-+		if (sk->sk_type != SOCK_DGRAM)
-+			return -ENOPROTOOPT;
-+
-+		if (val < 0)
-+			return -EINVAL;
-+
-+		if (val > READ_ONCE(net->unx.sysctl_max_dgram_qlen) &&
-+		    !sockopt_ns_capable(net->user_ns, CAP_NET_ADMIN))
-+			return -EPERM;
-+
-+		old = READ_ONCE(sk->sk_max_ack_backlog);
-+		WRITE_ONCE(sk->sk_max_ack_backlog, val);
-+
-+		/* Raising frees slots without a read: wake all senders. */
-+		if (val > old)
-+			wake_up_interruptible_all(&u->peer_wait);
-+		break;
-+	}
-+
- 	default:
- 		return -ENOPROTOOPT;
- 	}
+ arch/alpha/include/uapi/asm/socket.h             |   2 +
+ arch/mips/include/uapi/asm/socket.h              |   2 +
+ arch/parisc/include/uapi/asm/socket.h            |   2 +
+ arch/sparc/include/uapi/asm/socket.h             |   2 +
+ include/uapi/asm-generic/socket.h                |   2 +
+ net/unix/af_unix.c                               |  27 ++-
+ tools/testing/selftests/net/af_unix/Makefile     |   1 +
+ tools/testing/selftests/net/af_unix/dgram_qlen.c | 243 +++++++++++++++++++++++
+ 8 files changed, 280 insertions(+), 1 deletion(-)
+---
+base-commit: 0a837a30e55bbea2afb01cf0b3ec0c1d789a73ad
+change-id: 20261202-af-unix-dgram-qlen-1112c811d5cf
 
--- 
-2.56.1
+Best regards,
+--  
+Ishu Brar <patches@brar.si>
 
 
