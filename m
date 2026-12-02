@@ -1,115 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796206125;
-	b=U1RV8k6S4MNfVTddvetpgwTPis5GRr6lh8i0rTSTigEP7cT7877tKbnr/t0F7GFAe5q6
-	 1jQZgoT8yQLe/DIqMgzcpij/ROyAAsYcpWl2kH16xSiIPLZ30dehvd/NJh8iE4muV35oR
-	 xiqmnPoONHrbXhYW+mtIVxQ0mxOhQK9ZMzb7Qw6Pnlx2RBWqs1q0tTDzFqwWPjaEQUsFy
-	 MCF8MnKw/b8jmxKTJ68JkHzGnkdPBmCaKLEoP0UFzGQEBkI6TPRW5r0uMR4I1BWcdZnoH
-	 k22qS65cATjV2WLOpXT9/F9svthwFC38ZwOsuhcrhBLvWCHK6XwyZmPnB0cnZ+xil3w==
+	t=1796206191;
+	b=x6lT5qpQkSgxw/xE9lREddclx8gERJiTRxBd4qrro2Oj5RTvizwLnqxe7fvr+slG86O4
+	 tRyASAcquqVaOOjUsR9XT5qe6qDhXQ8XsHM8ezbLe95pYJT4ANxjejpLdFbOAWlo31ThO
+	 AeXhQxgKKve/Wf/fMdBgrGkRoMD/4JI9LYm2MZCUhvlbBOKRhQ2qY0wxvQM9MlVYKqzj3
+	 dOE6PC++c/fJ2RaRn+fZLDapT1ICAYnteWIy3BKgFQ0J5WX9RBiy1bTlQ9cm5o28uSl6y
+	 QahBL8pBedztHLpWnSdYVRZcyGpNe1pCTOVyp1mwRPArLTZP8FlU4Y8YhHJuT911N8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796206125;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=q2Kvc0IYljwYUznE2KORz9nhVyEdkoeblsjTfxwjcc0=;
-	b=whcs3oPs6TDNX3lXQ/z4yKdouDHNWMxh4LRGqSN8Ehwm5pLOAaTYCCgMT/grwa2Zcqds
-	 /fxbEaYqDtgn1C5UXjX6SOqdKOzr9Vknjdu7OqkocQGklQFQ+e+NZmjFW4HXfC4IIZDF2
-	 8FOUMKUs0t72Im8d/bZGnk5q9lJuGmM0rRsUm9tcdTQqSG+89t49Ocy7ID1DswOVZrV1C
-	 HAxabGcu3IMmK0GWV3GwTRX8vgeYN5j4afek9Wr3L0Wdl4bCuZKl7xXQeokzkJ7PuMW4s
-	 b3Fa+jIzHlwzWCA3fRNPyXwvw67TBtsgCbBYXV6PO/tbX0BvdpglY1zwIl9WLe5KVCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796206191;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=t8Z+wayOPQLbcJqw/Xu5g6iwLjLweFto9BLdkPPkuAc=;
+	b=VWd1EghEGdtnVlVQyFuMP4iea3MXfKypIavpZ9+cUAT+Naom6lgIprrgT+fRjwcJ5nUn
+	 9aj+Z6z1DuQYjJu76z9Vytc2CnvN9pdzNWUJSL+sb6N74alvN0Rt+XXfBUnnwDzNXdE2o
+	 ohS0oQf5YMulmcYweS7IukND7jw931881IWAjJQFxWI+FySLBKZdhjVkE6GoOUSRMHWbW
+	 r1zhyx5Z61op8w9qR+ijJTXtwJ729sCDHHmRl74NolRGgpxwWWpYh8KH797KRhTDb+Aan
+	 YpZ1VfzAaPZk8AtBkZaRuk/SHIls6HqfSYPTIAC/Fux4YNERzCEK2lWcnYTyUQ9O0Ig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m6e1WYA+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=arndb.de;
+	spf=pass smtp.mailfrom=arndb.de;
+	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=q1AxVVe9;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=4nrrLSb8;
+	arc=none smtp.remote-ip=202.12.124.139
+Received: from flow-b4-smtp.messagingengine.com (flow-b4-smtp.messagingengine.com [202.12.124.139])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 90706606A329;
-	Wed,  2 Dec 2026 10:08:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A5DB606A337
+	for <linux-arch@vger.kernel.org>; Wed,  2 Dec 2026 10:09:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A5DB606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m6e1WYA+
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 94DB61F00927;
-	Wed,  2 Dec 2026 10:08:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796206123;
-	bh=q2Kvc0IYljwYUznE2KORz9nhVyEdkoeblsjTfxwjcc0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=m6e1WYA+nnCmAsBsTH2haRhLOVbzxu1YlvQw/o9RK+5QXtvYknkCqtNPo9Y8sQd67
-	 AihOIZyd9qgPucsVftgtmBVXiiAODlhXHOktOzuaaYdGOqbeupIYd5Qhhhx72JNkQi
-	 8582Mb6AI8q6b3O3Wc1qhSAU8AE3jGsZ2er/xsRQ6u0tcefK4QjvpuN9oORwAQuFqS
-	 8EAh2CWS7cFtY4Pe5mNm1dMVA5jvV2GIlNRfLIg9Lr7VKqGOkmaxN7l/KekE+huLT+
-	 X4CIl6Fv5fyO7JCMJR9YlI+3qPibQM/cs1/LgNtbIm9AUA22H3SGPepyCSS/qbkMIv
-	 ewfHq05BbbulA==
-Date: Wed, 2 Dec 2026 12:08:29 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
-	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
-	linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Ben Segall <bsegall@google.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	David Hildenbrand <david@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Hugh Dickins <hughd@google.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
-	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	KP Singh <kpsingh@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Lennart Poettering <lennart@poettering.net>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
-	Michal Hocko <mhocko@suse.com>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
-	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v9 29/29] MAINTAINERS: Add entry for NSEXEC
-Message-ID: <aw_uHbrZwtRzu1s5@kernel.org>
-References: <20261201031002.593830-1-jarkko@kernel.org>
- <20261201031002.593830-30-jarkko@kernel.org>
- <aw86AMDZZdPft3m3@kernel.org>
- <aw89-6Z7cNQXs_zr@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=q1AxVVe9;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=4nrrLSb8
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailflow.stl.internal (Postfix) with ESMTP id 4464713002F3
+	for <linux-arch@vger.kernel.org>; Wed,  2 Dec 2026 05:09:50 -0500 (EST)
+Received: from ams-imap-03 ([10.64.2.23])
+  by ams-compute-02.internal (MEProxy); Wed, 02 Dec 2026 05:09:50 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1796206164;
+	 x=1796213364; bh=t8Z+wayOPQLbcJqw/Xu5g6iwLjLweFto9BLdkPPkuAc=; b=
+	q1AxVVe96BD84yYWLhMuFzeq3owkCMXr9VcNlPHtZHCAyqjlQ+x5M0fm6fRkjHwG
+	Lix+ByxabW96UhZub+PPSeOZDCwJXDLYHi8wBKXrSKk4ctyMlg9m0Dxfxra4GZwr
+	xhc0J6h8VDS/tW+BblAWgiFT07abjsB3wiNjyzKBp9upOdzp5jMf7qagnLwYF4Kd
+	rpyq76TOLsHi68Ea92N1+mMRfWW2CAnItuotyXXIQGW10xZO4faSaAiiHVfBlmSE
+	gWhOjVW8xK1J6CC0oAwr5xK+pqSB1WcQQc7gWS+FK2w6qWTJhqIijAXYEhjOtGsg
+	rmj4UkRBPUaymqrgWG6LAg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796206164; x=
+	1796213364; bh=t8Z+wayOPQLbcJqw/Xu5g6iwLjLweFto9BLdkPPkuAc=; b=4
+	nrrLSb8YG6DOj91NwQRvbBSTCNAEjFwliNjgMIhE1RcL2Yjxm/yZKyi2eeGLMOBu
+	JiL8fTZBmrvO4WSd7VCl0u+/y0DhI3hOOykGbhR4gDE2w/+Vd15+9HW2SLfvyVy/
+	hAtSzzDiCFSvOUP4A+lwTkTg7fHkdd0sMpmsMZ0aXNSx41o3getsOdMPGlyBymi2
+	DpJEdu2U1OBsG2q30mKnao1Gj8NBnOO1wgWS57DiBvS96r2P3QsirsWTs8fK4eXz
+	dYNhryAftlzyD/ti6X07/se9WKSvZrpNcp/vcgPxJpfKa54CuXBcx2gA5bbX7Sr2
+	fCStjXvOpSQmlGgiN5Hxg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=arndb.de a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796206164; d=arndb.de;
+	mf=PGFybmRAYXJuZGIuZGU+;
+	rt=PGxpbnV4LWFyY2hAdmdlci5rZXJuZWwub3JnPg==;
+	s=fm3:rsa-sha256:h6JtM+EkqnmYlLndGqNtHwWetBz9KlgFkc5wE4mKt2J3W6h
+	pTwzmIeEOQsVWHniALRZp02ApQZpo4zN87a+f3SWvZaDBc4j9XNFCqQQd/PwbXkw
+	O8lJWPSc0TQqu+oBH6JKcGD4p9n7UNwB/Mnt18icqMnyOaylv02YP8tzThSVKA+d
+	b8heGRk7GXbHEaw+CD9PBYRWpVEVAHcPpPNX24ifKlMP33ahsce13Yvcadi78XTr
+	53HYAjwTsGLlCY3V9ApfAo2x/vSckvn2pYEs+VRdivqv81opuHwt1JmLnz7IK4KI
+	LAxPSmq59TdaLtOzp2s6vgDsuicYl5j9YJC0+xw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:vHFkDsyOR2Dtyx900QW1K+N2WwfYHNQGAPKqmUM67Yc=:t8Z+wayOPQLbcJqw/Xu5g6iwLjLweFto9BLdkPPkuAc=;
+X-ME-Sender: <xms:SO4Pa7VNBXoIw9BUtqO74Ani-Mapn3q_CNxy_ocbsmI8SleuMPTjRA>
+    <xme:SO4Pa-aHfSxYwWCaCyValD9kkqVuGPcCy21XypWdP315y52zCaMS22ga2N6yZSMOf
+    Dth2zyF2YwtTsfyY-BbbcOi_1y2OUKasee6Y3BgbhBngJeLv3rziSg>
+X-ME-Proxy-Cause: dmFkZTEBPRQlQj8/NcTyATefviJLK1BJYUecF+iRjD1BWu8/0UZg+n1onK3kCGwZcErm6V
+    1MshAAKDexuFfSER3N8v6phyiKEJEb3JtSfLGS5Dq6YewMmj3ci7wOm8Ji+Cao6/qgJLBS
+    XCcIKR3rS2chL3oVS2BwXhxGpEJWOCx4MAW/xeh1KtHBGi9VPDTk0lpHy3Jlcqxckt51HQ
+    7O9rPgot8ZXNkAdZxVFr+Ojg8pcNJq0994N7RJaCnYgytSTAbVw/Ua3mBaKZLfccS9CZK4
+    2BQb0eewh3dZVaU2kNMIqg5B1DOp6oXqbuQb9hcOTuOZiclMkamF+7IVR40Hw7axHTx6Yh
+    kSaWohfyTYvBt8dKOg9g1UcUR7JrjcZJ9ZWHRQKkufFanv6XvCs2cb5PCcgQxKbQLPNQq4
+    6zbu0OJgjUbZdx2Nd4FHeWPn+AYw6kX3yebJdDgkdSgiOHfDhaU+s9MLDitZvveEfNB/1Q
+    bWBwf7kEfZqESE3+zKcrfBArBqeBF6xxqvHcswKTP4+bVwvZbURcya3ojLQ6Vswg2VVgc0
+    wlbEccwifvaO/RWLoC/mMJd9ydcxitIAixkJXxlRS4DCiayvjB5NiyWgpwjNBSWrR5gESK
+    RUWiGrtBefe19Y3PsaCJDSKoUUT9jO6LYFpRSGcDkqslKl1hWaOnVasrWC1g
+X-ME-Proxy: <xmx:T-4PayCBvbBOgKUBLGgLrBnaaZxVKDVOiMJWffOZXxE3fcWZhha-yg>
+    <xmx:T-4Pa6zqpiO6Bk6YCg7aDm2QzXKZahcyxQBy2YaUeYah8jx0CbFtFg>
+    <xmx:T-4Pa-tqQUI0AYbA-v7PJY9RnkcFp3sUv-yH2lf1wf5mFw8PQA2vDQ>
+    <xmx:T-4Pax_SIuSgF46nD9sYV3yv_5MuGjYtRc9q_07glYW9DVYopOuc0g>
+    <xmx:VO4Pax-S1TkaV7sbXIjqzrG_2tEuVlhaO1M4IVpe65kpoDDST74L1vZH>
+Feedback-ID: i56a14606:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 2634E32A0099; Wed,  2 Dec 2026 05:09:12 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-arch@vger.kernel.org
 List-Id: <linux-arch.vger.kernel.org>
 List-Post: <mailto:linux-arch@vger.kernel.org>
@@ -119,47 +115,77 @@ List-Unsubscribe: <mailto:linux-arch+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arch+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <aw89-6Z7cNQXs_zr@kernel.org>
+X-ThreadId: AmQDFjAsjG6s
+Date: Wed, 02 Dec 2026 11:08:41 +0100
+From: "Arnd Bergmann" <arnd@arndb.de>
+To: "James Houghton" <jthoughton@google.com>,
+ "Andrew Morton" <akpm@linux-foundation.org>,
+ "Alexander Viro" <viro@zeniv.linux.org.uk>
+Cc: "Sean Christopherson" <seanjc@google.com>,
+ "Paolo Bonzini" <pbonzini@redhat.com>, "Jim Mattson" <jmattson@google.com>,
+ "Jens Axboe" <axboe@kernel.dk>,
+ "David Hildenbrand (Red Hat)" <david@kernel.org>,
+ "Thomas Gleixner" <tglx@kernel.org>, "Ingo Molnar" <mingo@redhat.com>,
+ "Borislav Petkov" <bp@alien8.de>,
+ "Dave Hansen" <dave.hansen@linux.intel.com>, x86@kernel.org,
+ "Catalin Marinas" <catalin.marinas@arm.com>, "Will Deacon" <will@kernel.org>,
+ "Paul Walmsley" <pjw@kernel.org>, "Palmer Dabbelt" <palmer@dabbelt.com>,
+ "Albert Ou" <aou@eecs.berkeley.edu>,
+ "Madhavan Srinivasan" <maddy@linux.ibm.com>,
+ "Chris Zankel" <chris@zankel.net>, "Max Filippov" <jcmvbkbc@gmail.com>,
+ "Dinh Nguyen" <dinguyen@kernel.org>,
+ "schuster.simon@siemens-energy.com" <schuster.simon@siemens-energy.com>,
+ "David Sterba" <dsterba@suse.com>, "Alexei Starovoitov" <ast@kernel.org>,
+ "Daniel Borkmann" <daniel@iogearbox.net>,
+ "Andrii Nakryiko" <andrii@kernel.org>,
+ "Eduard Zingerman" <eddyz87@gmail.com>,
+ "Kumar Kartikeya Dwivedi" <memxor@gmail.com>,
+ "KP Singh" <kpsingh@kernel.org>, "Matt Bobrowski" <matt@bobrowski.net>,
+ "Peter Zijlstra" <peterz@infradead.org>,
+ "Arnaldo Carvalho de Melo" <acme@kernel.org>,
+ "Namhyung Kim" <namhyung@kernel.org>, "Steven Rostedt" <rostedt@goodmis.org>,
+ "Masami Hiramatsu" <mhiramat@kernel.org>, linux-mm@kvack.org,
+ Linux-Arch <linux-arch@vger.kernel.org>, linux-fsdevel@vger.kernel.org,
+ linux-block@vger.kernel.org, linux-btrfs@vger.kernel.org,
+ bpf@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+ linux-perf-users@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-riscv@lists.infradead.org, linuxppc-dev@lists.ozlabs.org,
+ linux-kernel@vger.kernel.org, kvm@vger.kernel.org, io-uring@vger.kernel.org
+Message-Id: <e7760992-dafb-47f6-8220-dea42bd7157c@app.fastmail.com>
+In-Reply-To: <20261202023920.595207-4-jthoughton@google.com>
+References: <20261202023920.595207-1-jthoughton@google.com>
+ <20261202023920.595207-4-jthoughton@google.com>
+Subject: Re: [PATCH v2 03/12] bpf: Fail sleepable user copy helpers when current->mm is
+ NULL
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 01, 2026 at 11:37:04PM +0200, Jarkko Sakkinen wrote:
-> And if the patch set won't fly, I'll discard it without second thought.
-> 
-> I can measure this and if the quantitative facts fight against what I've
-> been doing, then I can at least fail with a peaceful mind :-) I also
-> proactively want to prove myself wrong, and there are odds that of that
-> being a legit outcome. That'd be totally fine by me.
-> 
-> The topic is complex enough that I rather trust in measurement than
-> arguments (including my own ones).
+On Wed, Dec 2, 2026, at 03:39, James Houghton wrote:
+> Sleepable BPF programs can run on behalf of a kernel thread, or of a
+> task that has already gone through exit_mm(). For example, bpf_wq
+> callbacks always run from a kworker, bpf_task_work callbacks queued late
+> enough run from exit_task_work(), lsm.s programs may be attached to
+> hooks reached from kernel threads or from exit_task_work() (e.g.
+> bpf_lsm_inode_free_security() when the final __fput() of an unlinked
+> file runs from delayed_fput() or from exit_task_work(), or
+> bpf_lsm_bprm_check_security() during a usermode helper's
+> kernel_execve()), and fentry.s programs may be attached to
+> error-injectable functions called from kernel threads (e.g.
+> btrfs_should_cancel_balance() from the btrfs-balance kthread).
+>
+> In such contexts, bpf_copy_from_user(), bpf_copy_from_user_str() and
+> bpf_copy_from_user{,_str}_dynptr() (when reading from the current task)
+> call copy_from_user() or strncpy_from_user() without an mm. That access
+> does not reliably fail: the user half of the address space belongs to
+> whatever mm happens to be lazily loaded, if any, so the program may read
+> another task's memory.
+>
+> As there is no user memory to read from in this case, fail with -EFAULT
+> without attempting the access.
+>
+> Fixes: 07be4c4a3e7a ("bpf: Add bpf_copy_from_user() helper.")
+> Fixes: 65ab5ac4df01 ("bpf: Add bpf_copy_from_user_str kfunc")
+> Fixes: a498ee7576de ("bpf: Implement dynptr copy kfuncs")
+> Signed-off-by: James Houghton <jthoughton@google.com>
 
-I ended up doing a trivial and non-portable wrapper called nsexec-cells,
-and instead of deleting kselftest, I ported it to use Cells uAPI via
-in-kernel syscalls. The commit was renamed as
-
-	"selftests/cells: Add Cells test suite"
-
-The code for kselftest shrunk to about quarter of its old size.
-
-I can run it either with Cells-enabled kernel or, with nsexec-enabled
-kernel by issuing:
-
-	nsexec-cells tools/testing/selftests/nsexec/test_smoke.sh
-
-nsexcel-cells traps Cells syscalls and sysfs using SECCOMP, and
-executes syscalls I introduced and pre-existing syscalls, such as BPF
-LSM shenanigans, which is a sweet spot complement to what I've created.
-
-I've now peaked the source code of Cells a bit but it is not comparable
-to my code.
-
-My code is not specially awesome kernel code but I mean... Cells is just
-across the board quite bad stuff. There's no other way to put it.
-
-It's now so that I finished the job; and Mythos finished the slop.
-
-So we'll wait for it so that we can let it win this artificially mounted
-context :-) Love this reality.
-
-Br, Jarkko
+Reviewed-by: Arnd Bergmann <arnd@arndb.de>
