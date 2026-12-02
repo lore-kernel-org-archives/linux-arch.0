@@ -1,74 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796179180;
-	b=ywyEwF+piPhXTyLrCRTZDigSXgDeKXC+2gKaukX0ObBanLG2i1o1zsHWga9fjpk/qYbp
-	 b80WTNMA0aHXKuGZXLvBVT3FPWhMhJ5jbHAvPcegSfVXIKk3wRBWvOVvFJsRCILjMDeDe
-	 BsLcky8PAXCzOsgkVXc1eXn1YjMtKeJs4vWo7RTlRtLkQfL+qQ7S0paU23HdyldeSr/WR
-	 vyWpm561257I5lyJUfGuk+uIdNAqKEcLXdD2XLy/QxzR+qMHFILNW2TZKLWK9Vv38u10P
-	 SZ9Dgt1c1z2O2WYktwzV+eyps//VyH5NdeYnWHAm561NgfHWyYuGSk6rf/Fj1YzkxAw==
+	t=1796179181;
+	b=LhiWgE80PFdG+ahznjMCrPxOOCf+d5YOplvOIglovVkrqyXNFqrNogN398wEIDtQPtIb
+	 6xGrREfvFtZYS/clfSRXBfIq2AgefeTNQfEQDDvWmelvkBC0Huoydx1E4jeXgQQT6i9qM
+	 9a/eRRDqwy7TGjVXqR4nDphG450+/BUnKdLGnpmJc218v5lMY+yShojmeZj/8lAoN3qgC
+	 gmgIPu5mpMtWa7fuHymPsyRDn4sXy0izGZbk+0JTL8i89AGVxgTSYIDFvZZ6ywzwfEWAf
+	 7oKrzr5t/xJouze9zz9bvq1hIk0+JY4WcbRH5UMFFY4HmLMwQBySKWUTKtFR6VwxnZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796179180;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796179181;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=noHP8aN68sunvxfqocXFOD0nEi7082hmsuoyid6KhcI=;
-	b=xm4dOhQMCx/g5buyNFRYF7KT4jr8wo1ZBmqwi23CJAxkYNUAMGjGS/GtPXk5BIx4ZZNP
-	 OHUaFQlO6OQADEdcPvN1yXQ2w/7jvuV6Nmd0feyGHpZn3R0F91rCnVURK8FcKIzDRkhuW
-	 B6oNRHWu+/UJt2EBYgOaA3QDowgHa/vpIR8ER3kZdcfWqEHWa5vZW/2xtsIFaFgdsLOWa
-	 7/v7cySesFpXtDbo5qyn7WNuPH7TIplYCo+IICmaHeuugx/qznb4FxE1j0nxnYvlY/wKS
-	 Zc+p3f5RS89Oc31AO3RzutTwynBukWutdW+B595Fnwsr5fU5N+ZdD+mfvnRPdb1Beug==
+	bh=xlOBT8x0wV+tgyk9xaufOuV39hP7kLI2luCCt3iyyds=;
+	b=hTGOMBM4TOP4NUcorj1RHmvXYZX7QroXWxXzYTWKSS3IpTDlWerBR7P4fZq4cXtSgs0S
+	 uAabkc2wLl0ZH7nGDt+7DGla8w01fFoWVj6N34lUXOPwvFLvr3vW7h4KCpWsGBVI7JAkB
+	 IX8wYi/PNuVS0NokbtrRxfoePaDMF3HBvEoaQETqOWGAp9/JeohesZnEGIRZzuTeDqTTd
+	 E5JIqGC6fqUEjWc/Ra2EV1UpRAnh+bll7F/sZNI6Y5GFdBnUlad5fcwD6Ol/zsygncHCa
+	 YVC+9JJVywaFuym+nD2MuMFkquIS4X1Rp2FbW/h5U0N+10wGWw0Zh+IVp8PCuHL5GSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--jthoughton.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=agM3AiMd;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="P/9D0smd";
 	arc=none smtp.remote-ip=209.85.214.198
 Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E68F60A261F
-	for <linux-arch@vger.kernel.org>; Wed,  2 Dec 2026 02:39:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E68F60A261F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E80CD60A262A
+	for <linux-arch@vger.kernel.org>; Wed,  2 Dec 2026 02:39:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E80CD60A262A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jthoughton.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=agM3AiMd
-Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f040056fd0so69148015ad.1
-        for <linux-arch@vger.kernel.org>; Tue, 01 Dec 2026 18:39:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=P/9D0smd
+Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f17b9759d2so1442755ad.3
+        for <linux-arch@vger.kernel.org>; Tue, 01 Dec 2026 18:39:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796179179; x=1796783979; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796179180; x=1796783980; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=noHP8aN68sunvxfqocXFOD0nEi7082hmsuoyid6KhcI=;
-        b=agM3AiMdY1xd9Gc4U4h+mk9bEkaCW42K6Y9/n7WmenYxTewin3TwFblRNIB6yRKNCI
-         6TGX/Ko6JGHqT5wt4F4pVpX1uGBzVjG5GFkc2NFK5HefTqoChNYo808iCddbnLKCu4FF
-         lATACToi+wy9B5Q13FKNjCn9/EJnQX5YiZa4qFpfXDY/YrD1l/qSHgl8e5Kk5dy0QIrZ
-         IGfv0R5l/cYJcrP4pKrZzt2DYTXVBOS7eG9HhsX2lef+T/n1u/DjCs3jSggdlr3KwLsU
-         HSrtPjKKjXjtvuwgX579e7o5SJ2J4UbV2hzrP4fh09FID9LSgNuBsLRFcLIV+wFjnt0c
-         0UVg==
+        bh=xlOBT8x0wV+tgyk9xaufOuV39hP7kLI2luCCt3iyyds=;
+        b=P/9D0smdcMG5qWH0lxCMm1TGboDmik5DlgpL2Q+zDVVv4PpAVe2eOmGl0JTk5NzH7q
+         yd4O8bHoqJhi3QQ7DmFBCO9s4czXYrwSbWJDWhEpmR9I3g1u8jlFaKfrH/Xew98Ot8t+
+         jWbvq/6l2S5xqYZmJ6hPUUOUcw5WxyV6SOShvnMrQ1CiAUKMq9ioex8vq8rjPkM8lzEA
+         sfWwcK3sQWXlgCZ6kXYUE1J7vUdriO764+WlojshVREsyPsdYwhfJ4c0ef4HaBQjyISF
+         XLAHmVuc2eo9lpMwjX2OqM+ooGafC2p3eSDCx33Pp3eF9JEfPSK71KGwVY7kVGCZSgDD
+         mQwg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796179179; x=1796783979;
+        d=1e100.net; s=20260707; t=1796179180; x=1796783980;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=noHP8aN68sunvxfqocXFOD0nEi7082hmsuoyid6KhcI=;
-        b=hMBF2k2dDCtqBXKFcc+GKuY2mDHEUTaUGSlX8vE7Qk7xgIrpafaX8rmBcd7ZG6Sb7E
-         sPV3+TMRfdCUBVwJv2gxS+XD7jxWsRn9/MtiHCHGEa/vhc1/74tYUsFCueCmZHKhdXXy
-         dD9RhjsLuensqdqZHLMK+g2acZE+6oZZfcP9eYyAeeEMvyemV1jD04NkHLPADazYVn/9
-         /Z0kiWWWWMR18KF9aFig1sLFFefqqhp1cPoMCBndMHy93HJFW9bEsDDxjFvUy/LRmXuQ
-         LbkTtra6vSWsNa45q5g3A4TOiMcrT6DV6pmePtYYDCsAG6cM+5f84NpsnvPRN9Y268ci
-         Mw6A==
-X-Forwarded-Encrypted: i=1; AL+hErFpYLXkcXHiOwaftscaWqFYG+hDM+9vOL+QjmM/EjYdwiOFV4PtgUDm9r0tYC941gGNIK03Gr1sGyoN@vger.kernel.org
-X-Gm-Message-State: APuU4Z91li6t1GtyYpG8/Oismxv1SP4nI536pGv0nsCNYNDnv835jRXc
-	PwLCGZDD8CwnKrw99kZRo6115eonhuaKv8srzSpjJoopvWcAWJGDtbev93QYRIQ6Rtm1OEvXguo
-	yNgWAtAvXjM7ZVzVu0DJC2Q==
-X-Received: from plco2.prod.google.com ([2002:a17:902:e282:b0:2f1:6daa:948f])
+        bh=xlOBT8x0wV+tgyk9xaufOuV39hP7kLI2luCCt3iyyds=;
+        b=1tiL2AITKXzPJY5O3zo0OlCdXTHwwvAh7lGT4tIGqu5soMcQPSDv6ZOUPC+jPv8twV
+         XZXnbnggdB9foClg6Dtntxh8D6WhfL312iMCTTqjeSvoW8Sp20SYLKJKdKfJK+2VSuON
+         a41QG3LnoMSsLEoD/atAc/KjFkKAzJfRHCjIzTM6hDtPnRwDX7f9ln8qbjhWXU3ChB0R
+         YRfrk+qaxnFcEY2tgO3tbyzR1cV9koy2hoSTJJYFDboAG2jpf0j+inzT/ThyOBsJfD0t
+         lvqhwYoW0RnucrVwDbk/Qtx0NKemLKxeg0VwJgbmkiyoQpoEeDjGTKSUTqquOch8/g7u
+         I8DQ==
+X-Forwarded-Encrypted: i=1; AL+hErGmy6ZRqZyUMAwj+GQtUqCrItIqk9zikV1zDGqpqtiRV0AJM2tvumqGg8OXLpCb8ddz8NO9ZOpPB1/i@vger.kernel.org
+X-Gm-Message-State: APuU4Z9aWa7d6KlwUK7mtvi9pZqm93Z2t1anorZgL4voqDtKSAj8KwJi
+	oBzp1EAbYazPV3gJx/xiAfhEc718iwxiiv8w6hUXc9v6xU0UT3Tgt6+bjtrTzF5o+mYTLbPKWSB
+	Fr+tsJ2yF9qkxdwwcHATR8Q==
+X-Received: from plie7.prod.google.com ([2002:a17:903:3787:b0:2f0:c7c6:ae63])
  (user=jthoughton job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:902:e5c5:b0:2e9:528c:b9ea with SMTP id d9443c01a7336-2f03f18ed69mr305109975ad.11.1796179178435;
- Tue, 01 Dec 2026 18:39:38 -0800 (PST)
-Date: Wed,  2 Dec 2026 02:39:16 +0000
+ 2002:a17:902:e5c5:b0:2ed:a96:8a03 with SMTP id d9443c01a7336-2f03f27e77amr371944505ad.55.1796179179748;
+ Tue, 01 Dec 2026 18:39:39 -0800 (PST)
+Date: Wed,  2 Dec 2026 02:39:17 +0000
 In-Reply-To: <20261202023920.595207-1-jthoughton@google.com>
 X-Mailing-List: linux-arch@vger.kernel.org
 List-Id: <linux-arch.vger.kernel.org>
@@ -81,9 +81,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261202023920.595207-1-jthoughton@google.com>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261202023920.595207-10-jthoughton@google.com>
-Subject: [PATCH v2 09/12] uaccess: Document that the user nofault helpers need
- an mm
+Message-ID: <20261202023920.595207-11-jthoughton@google.com>
+Subject: [PATCH v2 10/12] uaccess: Refuse and warn in access_ok() when
+ current->mm is NULL
 From: James Houghton <jthoughton@google.com>
 To: Andrew Morton <akpm@linux-foundation.org>, Alexander Viro <viro@zeniv.linux.org.uk>, 
 	Arnd Bergmann <arnd@arndb.de>
@@ -111,80 +111,207 @@ Cc: Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>
 	James Houghton <jthoughton@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-The callers of the user nofault helpers (copy_{from,to}_user_nofault(),
-strncpy_from_user_nofault() and strnlen_user_nofault()) that may run in
-any context now check for a NULL current->mm themselves (see the
-previous patches). Document that requirement, so that new callers do
-too.
+Accessing user memory from a task that has no mm is always a bug. This
+can happen from a kernel thread that is not using kthread_use_mm(), or
+from a task that has already gone through exit_mm() (e.g. when the last
+reference to a file is dropped from task_work at exit). KVM has had
+bugs of exactly this kind, and other drivers may have them too.
 
-The remaining callers don't need to, as a NULL mm would be a bug there.
-The next patch makes the uaccess helpers warn in that case.
+Such an access does not reliably fail. The user portion of the address
+space belongs to whatever mm happens to be lazily loaded, if any. If
+the access faults, the fault handler refuses to handle it and the copy
+fails, but if the page is already mapped, the access silently reads or
+writes another task's memory.
 
- - btrfs's tree search ioctl, and vread_iter() through
-   copy_page_to_iter_nofault(), run in process context. They use the
-   nofault helpers only because they can't take page faults there.
- - KVM's steal time update already returns early when current->mm is
-   not the VM's mm.
- - riscv's and powerpc's dumping of user instructions on faults, and the
-   Freescale PCI machine check handler, only access user memory when
-   the faulting context is in user mode.
- - The architectures' perf_callchain_user(), e.g. powerpc's, which is
-   only called by get_perf_callchain(), and only for a user task with
-   an mm.
+Almost every user access calls access_ok() first, so make access_ok()
+refuse the access, and warn, when current->mm is NULL. Callers already
+handle access_ok() failing as an inaccessible user range, so no access
+to user memory takes place. Add uaccess_without_mm() for this, in a new
+<linux/uaccess_mm.h> that <asm-generic/access_ok.h> and the x86 and
+arm64 <asm/uaccess.h> headers include. That way, the generic
+access_ok(), the arm64 and riscv versions and the other inline functions
+in <asm/uaccess.h> can use it, even in files that include
+<asm/uaccess.h> without, or before, <linux/uaccess.h>.
+
+This covers copy_{to,from}_user() where masked user access isn't used,
+user_access_begin() and everything built on it (unsafe_*() accesses,
+check_zeroed_user(), strncpy_from_user(), strnlen_user() and scoped
+user accesses without masking), and get_user(), put_user() and
+clear_user() on the architectures that use access_ok() for them.
+x86's clear_user() calls __access_ok() directly, as access_ok() isn't
+defined yet where it is, so add the check to it explicitly.
+
+__access_ok() stays a pure range check, as it is used by callers that
+may legitimately run without an mm and handle that themselves, e.g.
+copy_from_user_nofault() and x86's copy_from_user_nmi(), which both
+fail when nmi_uaccess_okay() is false.
+
+The callers of the user nofault helpers that may legitimately run
+without an mm check for it first (see the previous patches), so they
+don't trigger the warning, e.g. through copy_to_user_nofault().
+
+Not covered yet are the masked user access paths, which don't call
+access_ok(), and the unchecked accessors such as __copy_from_user(),
+which expect the caller to have called access_ok() earlier, possibly
+from a different context. The next patches add the check to those.
+Also not covered are x86's get_user() and put_user(), which do their
+own range check in assembly, and the few other architecture-specific
+paths that call __access_ok() directly, e.g. on alpha and sparc32.
+
+These checks are only meant for user addresses, so they don't affect
+kernel addresses: e.g. the generic kernel nofault accessors don't use
+access_ok(), so copy_from_kernel_nofault() keeps working from tasks
+without an mm.
 
 Signed-off-by: James Houghton <jthoughton@google.com>
 ---
- mm/maccess.c | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ arch/arm64/include/asm/uaccess.h  |  4 ++++
+ arch/riscv/include/asm/uaccess.h  |  3 ++-
+ arch/x86/include/asm/uaccess_64.h |  4 ++++
+ include/asm-generic/access_ok.h   | 10 +++++++++-
+ include/linux/uaccess.h           |  1 +
+ include/linux/uaccess_mm.h        | 33 +++++++++++++++++++++++++++++++
+ 6 files changed, 53 insertions(+), 2 deletions(-)
+ create mode 100644 include/linux/uaccess_mm.h
 
-diff --git a/mm/maccess.c b/mm/maccess.c
-index 486559d68858..b99a1e465b1c 100644
---- a/mm/maccess.c
-+++ b/mm/maccess.c
-@@ -116,6 +116,10 @@ long strncpy_from_kernel_nofault(char *dst, const void *unsafe_addr, long count)
-  *
-  * Safely read from user address @src to the buffer at @dst. If a kernel fault
-  * happens, handle that and return -EFAULT.
-+ *
-+ * The current task must have an mm. Callers that may run without one, e.g.
-+ * tracing helpers that can run in kernel threads, must check current->mm
-+ * themselves first.
+diff --git a/arch/arm64/include/asm/uaccess.h b/arch/arm64/include/asm/uaccess.h
+index 9f5bd9c69c24..6ce7d0fe3bf9 100644
+--- a/arch/arm64/include/asm/uaccess.h
++++ b/arch/arm64/include/asm/uaccess.h
+@@ -17,6 +17,7 @@
+ #include <linux/bitops.h>
+ #include <linux/kasan-checks.h>
+ #include <linux/string.h>
++#include <linux/uaccess_mm.h>
+ 
+ #include <asm/asm-extable.h>
+ #include <asm/cpufeature.h>
+@@ -37,6 +38,9 @@ static inline int __access_ok(const void __user *ptr, unsigned long size);
   */
- long copy_from_user_nofault(void *dst, const void __user *src, size_t size)
+ static inline int access_ok(const void __user *addr, unsigned long size)
  {
-@@ -145,6 +149,10 @@ EXPORT_SYMBOL_GPL(copy_from_user_nofault);
-  *
-  * Safely write to address @dst from the buffer at @src.  If a kernel fault
-  * happens, handle that and return -EFAULT.
-+ *
-+ * The current task must have an mm. Callers that may run without one, e.g.
-+ * tracing helpers that can run in kernel threads, must check current->mm
-+ * themselves first.
-  */
- long copy_to_user_nofault(void __user *dst, const void *src, size_t size)
++	if (uaccess_without_mm())
++		return 0;
++
+ 	/*
+ 	 * Asynchronous I/O running in a kernel thread does not have the
+ 	 * TIF_TAGGED_ADDR flag of the process owning the mm, so always untag
+diff --git a/arch/riscv/include/asm/uaccess.h b/arch/riscv/include/asm/uaccess.h
+index 5d4ec15584cf..efe4638c7eed 100644
+--- a/arch/riscv/include/asm/uaccess.h
++++ b/arch/riscv/include/asm/uaccess.h
+@@ -39,7 +39,8 @@ static inline unsigned long __untagged_addr_remote(struct mm_struct *mm, unsigne
+ 	(__force __typeof__(addr))__untagged_addr_remote(mm, __addr);		\
+ })
+ 
+-#define access_ok(addr, size) likely(__access_ok(untagged_addr(addr), size))
++#define access_ok(addr, size) \
++	(!uaccess_without_mm() && likely(__access_ok(untagged_addr(addr), size)))
+ #else
+ #define untagged_addr(addr) (addr)
+ #endif
+diff --git a/arch/x86/include/asm/uaccess_64.h b/arch/x86/include/asm/uaccess_64.h
+index 20de34cc9aa6..5ef55e67f112 100644
+--- a/arch/x86/include/asm/uaccess_64.h
++++ b/arch/x86/include/asm/uaccess_64.h
+@@ -8,6 +8,7 @@
+ #include <linux/compiler.h>
+ #include <linux/lockdep.h>
+ #include <linux/kasan-checks.h>
++#include <linux/uaccess_mm.h>
+ #include <asm/alternative.h>
+ #include <asm/cpufeatures.h>
+ #include <asm/page.h>
+@@ -203,6 +204,9 @@ static __always_inline __must_check unsigned long __clear_user(void __user *addr
+ 
+ static __always_inline unsigned long clear_user(void __user *to, unsigned long n)
  {
-@@ -179,6 +187,10 @@ EXPORT_SYMBOL_GPL(copy_to_user_nofault);
-  *
-  * If @count is smaller than the length of the string, copies @count-1 bytes,
-  * sets the last byte of @dst buffer to NUL and returns @count.
++	/* access_ok() isn't defined yet here, so check for an mm explicitly. */
++	if (uaccess_without_mm())
++		return n;
+ 	if (__access_ok(to, n))
+ 		return __clear_user(to, n);
+ 	return n;
+diff --git a/include/asm-generic/access_ok.h b/include/asm-generic/access_ok.h
+index 2866ae61b1cd..d8fdd0691b88 100644
+--- a/include/asm-generic/access_ok.h
++++ b/include/asm-generic/access_ok.h
+@@ -2,6 +2,8 @@
+ #ifndef __ASM_GENERIC_ACCESS_OK_H__
+ #define __ASM_GENERIC_ACCESS_OK_H__
+ 
++#include <linux/uaccess_mm.h>
++
+ /*
+  * Checking whether a pointer is valid for user space access.
+  * These definitions work on most architectures, but overrides can
+@@ -41,8 +43,14 @@ static inline int __access_ok(const void __user *ptr, unsigned long size)
+ }
+ #endif
+ 
++/*
++ * access_ok() also refuses, and warns about, any user access from a task
++ * without an mm, see uaccess_without_mm() in <linux/uaccess_mm.h>.
++ * __access_ok() is only a range check.
++ */
+ #ifndef access_ok
+-#define access_ok(addr, size) likely(__access_ok(addr, size))
++#define access_ok(addr, size) \
++	(!uaccess_without_mm() && likely(__access_ok(addr, size)))
+ #endif
+ 
+ #endif
+diff --git a/include/linux/uaccess.h b/include/linux/uaccess.h
+index 67cdb0a4f583..6801afaabbc7 100644
+--- a/include/linux/uaccess.h
++++ b/include/linux/uaccess.h
+@@ -9,6 +9,7 @@
+ #include <linux/nospec.h>
+ #include <linux/sched.h>
+ #include <linux/ucopysize.h>
++#include <linux/uaccess_mm.h>
+ 
+ #include <asm/uaccess.h>
+ 
+diff --git a/include/linux/uaccess_mm.h b/include/linux/uaccess_mm.h
+new file mode 100644
+index 000000000000..dd22d9e3e587
+--- /dev/null
++++ b/include/linux/uaccess_mm.h
+@@ -0,0 +1,33 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++#ifndef __LINUX_UACCESS_MM_H__
++#define __LINUX_UACCESS_MM_H__
++
++#include <linux/bug.h>
++#include <linux/sched.h>
++
++/*
++ * Return true, and warn, if the current task has no mm, in which case user
++ * memory must not be accessed.
 + *
-+ * The current task must have an mm. Callers that may run without one, e.g.
-+ * tracing helpers that can run in kernel threads, must check current->mm
-+ * themselves first.
-  */
- long strncpy_from_user_nofault(char *dst, const void __user *unsafe_addr,
- 			      long count)
-@@ -217,6 +229,10 @@ long strncpy_from_user_nofault(char *dst, const void __user *unsafe_addr,
-  *
-  * Unlike strnlen_user, this can be used from IRQ handler etc. because
-  * it disables pagefaults.
++ * Accessing user memory without an mm (e.g. from a kernel thread that is not
++ * using kthread_use_mm(), or from a task that has already gone through
++ * exit_mm()) is always a bug: the user portion of the address space belongs to
++ * whatever mm happens to be lazily loaded, if any, so the access could
++ * silently hit another task's memory.
 + *
-+ * The current task must have an mm. Callers that may run without one, e.g.
-+ * tracing helpers that can run in kernel threads, must check current->mm
-+ * themselves first.
-  */
- long strnlen_user_nofault(const void __user *unsafe_addr, long count)
- {
++ * Note that this only catches a missing mm. It cannot catch a valid mm that
++ * isn't the one the caller expects, e.g. when a file's release or ioctl
++ * handlers run in a different process than the one that created it. Code
++ * that keeps user addresses belonging to a specific mm must check
++ * current->mm against that mm itself (see e.g. KVM's kvm->mm checks).
++ *
++ * This is in its own header, rather than in <linux/uaccess.h>, so that
++ * <asm/uaccess.h> can use it in inline functions (e.g. through access_ok())
++ * even when it is included before <linux/uaccess.h>.
++ */
++static __always_inline bool uaccess_without_mm(void)
++{
++	return WARN_ON_ONCE(!current->mm);
++}
++
++#endif /* __LINUX_UACCESS_MM_H__ */
 -- 
 2.56.1.911.g883d8bcb20-goog
 
