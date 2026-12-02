@@ -1,101 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.52
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796204374;
-	b=Se+dGe3r7JxF7MrO+CT2snXj3ikemnHFlN0ywt8DYwPDVHVnxXlxTlHjQh1E60uZMth1
-	 0knYVZlFJPqb/Ex42VZ+Y6LLnIG0r15vPHdpQFNdBidErrropMUrroCrfnnzUPMwUkPPa
-	 Rqf9QRx4jM06qG4yqVLb4g8qaDxg8Pn0ByA2MZNhZLCOOZNKg4hPBiosk95WpWmqT3zF2
-	 TGzBgpx/ldAQs1wwxOE7EPseSYiGHkq4yxOTSkvtdBwcx5wAjk4YezSjMD4toKeapX5PR
-	 A3o21ezcXG+REWWakI4CRTV48uZTGuYoKoOXtoBercN6l1Dpq2a/u3QIopcWP0H04hQ==
+	t=1796204604;
+	b=iYWOsM96spyL4LfpFdK2/OmrxfwC7/T0KMXIWTh/CW41VF11i+6htJ/4Zzf67PepbHEU
+	 7RmHk/jQRrmy9GAuAoM4QbUDY9+fDdJHFf+zoa5YZomgnGY+GzQNWY9zrTJYMtmucisza
+	 w2V8DOHTW/3OdUHyoymDd5ZcOmJhb1MbRYOBj7FbBedBRWbIvfA+SrvIz1EBDLtGj40U8
+	 +v+8jQ5qdseEKtYzcal8B5cQt6AHg0c11xPhDrFpeVpvfozC5U/+v52RQAXiAVbiIwPPr
+	 Vat3VC/BsCNDrjEmbj59SPUTRpgsKhuEeiyflvT7ZYVm8WBwBr6pNjTWQX2JGkTViJw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796204374;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796204604;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=VjPPw4IyWGqgy8gfpKMOWNS4K9CpVwkSaJ1JImxiOow=;
-	b=sZWssqqssCGv8X85C6emRAwzeMeFmznzq5/8MjsBjJ7fkcrhyTyfS1v7LE7TO7SN9+xq
-	 aVJxdRj0h+cYwLWrRPrJ5n6sjKCMBqV8SlF0c7KpSLyGFJShVlKFJ97URYz3JNy4pXWOk
-	 bwE0SWKfvuqEIC57Tu6WW9cCU5U9gnDaih0fOJa6Av6P2S1ohjWFUKhlie10jeqtQ0hOi
-	 gYVjp+1aH+ukwxKH/ez+9bFotR7xMeL/igE7f6zJelSgjXbUaJz8eaqIoNKnZmcWrn076
-	 w2OXj9oimwhWIWyESOIBBgxUO0BUqCstbldIttvq0FtOYf7LzrBUzgrp8uo2c4NXvmQ==
+	bh=1Ir+0bHnBurjXONPdlJilDajkJAWo3QDuYXFOfTZe0Y=;
+	b=oR77c9t6EQ4SAk3Jr2YRlgBlHrt08ChGAuK4L/l0evhnDacoQoN/mSr652Skcsriin5V
+	 5R64JddwlTE76XuccSzlLWJK3Y/FeZ3GY+4T8y8Jgb4Wqgxz3DKDULfWh3kjX17UXxEDY
+	 Yyb9BQSp/OKiw4xYtqjDTvZKqzWKaAG1yNN4xWehJzzgZBk4cwmd1+P4xF3ZClL+scaU6
+	 ImVaJrlgtTPiUG1XUIdU4+6SBoY8rr7fNrYLtWqlDATwhsl9xoVWZbn3jwDtCGvYYxqNv
+	 AeVR6O0p8Gv5Ar/1uq1AK+FcWlgFg6Jl53woWtJhDcs+wueq5P+cv7bht0GbS/cyE0A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uojymVo4;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WRMhYJLU;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68279606A334
-	for <linux-arch@vger.kernel.org>; Wed,  2 Dec 2026 09:39:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68279606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 150A8606A698
+	for <linux-arch@vger.kernel.org>; Wed,  2 Dec 2026 09:43:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 150A8606A698
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uojymVo4
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4a2d6d01ecbso67839935e9.0
-        for <linux-arch@vger.kernel.org>; Wed, 02 Dec 2026 01:39:34 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796204373; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WRMhYJLU
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bb6057b333so65269035e9.3
+        for <linux-arch@vger.kernel.org>; Wed, 02 Dec 2026 01:43:22 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796204601; cv=none;
         d=google.com; s=arc-20260327;
-        b=lUv+rPDe/Q+WclOov/ktc1ssXWtMaHQWCUR4bOyPzN2K7pYmaOiPPS1n+X6wPlJxzT
-         xRzbxUjfFK554BgyK9YiTKKHI05aIeUuUVTPOdDorhLScYs092qz9g3C0UdtBU/eZGGA
-         h3eVJgkWVy64WvFuQxQKY4W2QjzXKTaNZqSN6KLEiesFXyDA5ZXEvUxi4zDfVnls1qZN
-         hhUGjDvt08P9yhdk/vFehL+7lMOPm2m6V30XqOAhZlNTKhZ4v/8viDP3m6CkyHjlqyQy
-         EjZ9uERYXvZqasMEXqXcYLpaifAwoB/hEBwuAhjzFpWBHMm4b9cpVlGM9tmYvyCEtPUT
-         j6WA==
+        b=Sq/1eh5/VPvc04Q98MBiqMESOcFixhNkO4OVMqyCErAbtCl6xeeUz7Dctj5z80GnSw
+         jlrOh5XvNlZJwhEIzp6cCALIrM6LVjJvYkbM5Y23viBHB4tstz7QTV7dCCP9XxlE9LTz
+         AXLAJ29/Qv/Ly5AMhxd1X8Jy4gVhmuBN5tRO5dlg0q+bRaOAiUTU5JCj4YxMXZBiKM+7
+         Q8ADbaOrofchLUKuHcUQwS5h6Iww02GKUDjWQbqY+9nR7wEXsdkZYxUYI+E4Hr8R3nWR
+         85xQp8XkMRx67STg5QcmE/724ZQ4CpyYhrDZYxPm3k91cll0JImXZ2tw4LmqyPT3nMEK
+         xxbQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=VjPPw4IyWGqgy8gfpKMOWNS4K9CpVwkSaJ1JImxiOow=;
-        fh=bX2stTtVJzYd5yo0bGlkI/kmmsRF8ruygnKIqmC/dE8=;
-        b=gMNqIwe3umOhDPJ1i3zDJEJR/zxdMaB19I8FBNACYPQMEHf62eYYo4F5By/qecbTXE
-         BVXv2DVZEZ67nPNAKeN15W9s1Jqu9DHp7n/NxPr5xdk/jesQuKKqd6CfOupZK+I4qrQo
-         137WJm3tOCoLdYArs3QIgoghwh/7v19byvvvEzQLE5UBZAOcXd0T19WDjAAN95PWOpLf
-         GoekIAn9E9IFJWdKqUFhXiesHWQKl5F3+7lnVAVdMPMlkEpUmdP9NOS/iBjtJVo/liCl
-         MleQ5tU6P1dodIxqO1llo58NPErXN131bdZOCGnPJ8QOwUlOQzbihf2SqghW/BB2wXR5
-         Q5hw==;
+        bh=1Ir+0bHnBurjXONPdlJilDajkJAWo3QDuYXFOfTZe0Y=;
+        fh=vtKP37fpY4CjOFrEX12JHo+Pr5UTJYmRU3eKzpDgtHo=;
+        b=keP0+fHtb1dBcDFKtxzlPOvRsYAATMT7SrSsIbBTiwn3WbUjaZK5+L+YIyxRxyuBBS
+         UVzaBYdOO2Q6JcawblijtyBe0+wea792FOEATw40zoDy+kEd/6IxUAopKFfVJMok4rph
+         uwqpIGFHRvn4djEmGcFn2zWBT4HcKElvMPZuAqTVpbfcql13LFAksw9oJ6pdFM9xNox0
+         Dch4fpXye6SCIznx0GjnJ98Qz7LrT8lz8KVdO2bvIHUyEmESG3dkiexJKPJMlgzn5Qqc
+         1zHu3wW2p83TUlwO98kGc54pqMwJ3itlpxyx43nL30n/u2s9+Bwze2D0ms5Oegbddf7e
+         gwEw==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796204373; x=1796809173; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796204601; x=1796809401; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=VjPPw4IyWGqgy8gfpKMOWNS4K9CpVwkSaJ1JImxiOow=;
-        b=uojymVo4Kt66LnFTG1N6/HgtFRK7az7y2RzQgJFTnedufoXciau1ef9QHXwoKPaJ3z
-         rC3wMeEIFjnA6TKsYrt3EUhzN44cPnNbnKjPeJwZjLT8njWLTQ5AhRCjGdA+m3bQm/BE
-         ZN1gEPEC+kn22St2+HLYLHv4TwX2gzkx9+XKa0uB0BWyqiHG0zhsGbmuJAx+UH4m9xTO
-         fceddR+2g2VKaHG9VguffNlTSW1mwk4tpI997YvFx9Nmc9WKRKGfpzZVyYY/7W2hGR0i
-         YkoNcS6jRZSmSVSbmJ6zs1GJLGLJ7r/X6K/opTcFAi+7Qrky6ESIXJT0zeFlaIxmh8eY
-         Ksmg==
+        bh=1Ir+0bHnBurjXONPdlJilDajkJAWo3QDuYXFOfTZe0Y=;
+        b=WRMhYJLUPtaj4hc+uHjZV/TYTzn4SaH0rGCgfATlemRPKeyKchExkrWg9d3ZyDGHyO
+         bXi8LtTOHtN4veFdg0jjIZGmJhJmyPpbXnYmXYck1I9Oeme/GHS/3byrwdm7M6OpZNJr
+         ZiZY3iAWEyLYY2n7KXLSje6SoM6seqUuG2fITbC+/jaji5Dflb5MzCBdu7yC9VW+uH/O
+         kXB4WWOU5Z6MwkkHrybVH+wCdxI1811OugyTvvsQflJGCSvWz7KYj4/pHv9LYXuKMAUJ
+         BOa5CZqR6GO/EIJaNyr8gAB0QneHoWgmoutap5GCA2cAdXnRjP1540+Jggbdw319781G
+         DWfw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796204373; x=1796809173;
+        d=1e100.net; s=20260707; t=1796204601; x=1796809401;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=VjPPw4IyWGqgy8gfpKMOWNS4K9CpVwkSaJ1JImxiOow=;
-        b=hzE8jX/tQk5GPbza+k2Pah0t8a76Z00pNxhwiGPr66NxRNf1yiP8OapzDMkBg83/AJ
-         Sfh0max2vVBLpgk5wKPh/UBECilCPbSQqn2LoY8VR1nFyZxx0+IpUIAB/mbJeQeQ1t6/
-         R9LTy6xKhK+vY5NoAph0Xv8QbYGXS+D0oxOx6bm+8JeofuIN2z/Ht4Kh6y/fjhUQVkIB
-         WW/kn8tRBGIu5/529h9gC+wvvg+3EMN7Jls55UBiX/VPYpJjqVFu9ccvnb0ouuAlyvJh
-         FNfngoC6Evi/hiQGGHFM0MtOCbayX5ZLx5pD88vKZO/r/qhSSV1w5nFg0aDpCX5cwF44
-         0fFw==
-X-Forwarded-Encrypted: i=1; AL+hErGbVl7/gB3L1ZZXFg7yoL429Sg3Lz4qOz3H4z8yF8eT+aw1xQ5UfbPtv0GieB3mwd5ZJ7pXSGP+m9nf@vger.kernel.org
-X-Gm-Message-State: APuU4Z8Hu+O5eByu+WTbvXzCgQySGTqFS7jqtE5Ek27hCZN+64U53HWE
-	SW5KCET5XnkXmYBbZfwYx51sIAQiamlJuqqk3djXsjIwciVl8kKDO7GAP4EN7U03UprgrBN0t18
-	qZLg+w0td6VvWd0EaehNb8475xoc0f3U=
-X-Gm-Gg: AZFdTZfdUk09/gHn0K2jy6OMEqr2/a40GFstpTJpPx+mbGtRJpe+a8zHbwIQUZN+zYq
-	f50HKoRtYZl05+62YKRSMPIZj/Ax0n9epiFkMrF0GQGlIWB5Lr+s0BQdoipvnuuuGmAK2H+1rhQ
-	6Mic/IDdPUmgraJvuCvhMclkuswOfC/0TevuBN2yPTiTpm3VSjjS5L1kOUhzDR1JbFdeSD/adSP
-	zNZ/qJfB81MN7EjhvwsCm62ORIBwNlf0oWduha8PXRTNvf0WPT2txS/Kk/ZzkCBnFsFMNk1XynD
-	V+0UexY5cyv8Ko7wRsiZgTuFPbX+Uau52rofViYsOgtdxL9xsb6i0fTTjzloL2ZWoElTsbMVQFf
-	f7jzgF6ko4cAakKLEVZ7tcgwTbaU0X//rXFsgKeSyi4AvJyVPTb20ZNGyalMNklokRbau2LL4Cp
-	kbulrBXN7bFnzo7ThgSg==
-X-Received: by 2002:a05:600c:674f:b0:4bb:56bb:1196 with SMTP id
- 5b1f17b1804b1-4bb8880fb9bmr758072075e9.23.1796204371714; Wed, 02 Dec 2026
- 01:39:31 -0800 (PST)
+        bh=1Ir+0bHnBurjXONPdlJilDajkJAWo3QDuYXFOfTZe0Y=;
+        b=gJYoUsn6Mkwtv8FGv8a7r6PNfIcQmUySAhhF639CUd6Xebtosrt8Sq/lzahcr5lsnn
+         eAkmzIWdHjEll18DzdZXFIlTevlU0oJT7e2HxYSQsgIZX89xbtjS6uZAwOOJGQUlrL0m
+         BigB5pXn8GvgW/BEg4E5q2BmRxxogAR5smh2Jgp8VahLvYcby8XxH8924uhx3bpcF6Im
+         eMpFYosoGNuJxMe4duXK8WWLsUsvORveG2DCojzAgkA9JSSTOYscrZ4/jY6m1zqySVLY
+         TLeKHbmFMZoYLEYGzsF+Oe6aK6Z30SA5jrJj5SL5AeF+gwRAwaGKtNRUSyyBOAojp1qK
+         8hCA==
+X-Forwarded-Encrypted: i=1; AL+hErH55LJFeSDAnw8IDIaBHjO3n5JHgYtbXo0ySMD2Z+qeqflO9BEAQNzSeWTGcpnz8Ne+nrlnnsyCE2Th@vger.kernel.org
+X-Gm-Message-State: APuU4Z/NVZX8zfouXQVHrlx+THUGscmnOThM8Y/8tsMQOM01k9pdpRZO
+	P/BRxJ13X3M/RxAwpT73zf4/oJBCO6VkHcHFOaO+tVgG4dV0/xdCMcajbJCc/4HVIAuM4JqU5zj
+	PAmn325oDOiwehDQWyrrk9rwPhbaxM+o=
+X-Gm-Gg: AZFdTZe0qmJaRIPWw+x4gEAD4s9fKUL/W4ajMwssN5wTaWeLFZ3oRrmMgi7HugCeirU
+	vk8NzP2RxWy46MsPTI4Julo4ay5OMFM3RiXX3H9ubtEXhgT0Df2X46q6cO3IhWNJV2lsaT257yh
+	Z4kBxWAQwDb6GT6l0ngCR7wQwZUkD6G955KdUfCmB+HhRqtNApOVJarbw0/Hn0XpwmVNGfDclkM
+	AbwveKlo3EbM1pSQQDEDGec/U5/m+a0oZ7nxk/+yB0H+948SwU/TQC3AOHlAlqNMk5Gsv8rKElW
+	AiScVznKjmzKVGmvNZvfyjZ0sa1LJpe9EDPT0dG/sSw5zFLZjc14GLOF79hFCvlITwuv4OmsiXH
+	X0hgV3VNzTKY/HUk3/8On2SP2fERRUTPXxx6CX8+tXov6fiun7OsebBpT6TaMpIUxzzXuVvokUb
+	CCb3npzZQJQFTLx2U8LA==
+X-Received: by 2002:a05:600c:198b:b0:4bb:c483:ec99 with SMTP id
+ 5b1f17b1804b1-4bbc483edcfmr182948635e9.4.1796204600864; Wed, 02 Dec 2026
+ 01:43:20 -0800 (PST)
 X-Mailing-List: linux-arch@vger.kernel.org
 List-Id: <linux-arch.vger.kernel.org>
 List-Post: <mailto:linux-arch@vger.kernel.org>
@@ -105,17 +105,13 @@ List-Unsubscribe: <mailto:linux-arch+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arch+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261123135148.1146372-1-elver@google.com> <CAN_Opa_TKjDAWz8EQaw6ro=joymwurpcy-k_x=q4E6TLt6ZpUQ@mail.gmail.com>
- <CANpmjNNOVD3KVrau5KD4WzqxoMkZZoJCfdPzvjLmZsGy9zXBug@mail.gmail.com>
- <CAN_Opa9zKzSptpNOnCzaW_EK0oT=HDDVoJxy5Q0crM+6b9bR_g@mail.gmail.com>
- <awdlqAbyRyJdSVeG@elver.google.com> <CAN_Opa-Oa1-NiR9bHLkT-Z1pb+JDTj+oTKv_phVitVtwsV1EDA@mail.gmail.com>
- <CANpmjNPdrfXokReaOubYZB9+Q9tgemirCikP068Spn3rj1ACrw@mail.gmail.com>
-In-Reply-To: <CANpmjNPdrfXokReaOubYZB9+Q9tgemirCikP068Spn3rj1ACrw@mail.gmail.com>
+References: <20261127130850.3343364-1-elver@google.com>
+In-Reply-To: <20261127130850.3343364-1-elver@google.com>
 From: KunWu Chan <kunwu.chan@gmail.com>
-Date: Wed, 2 Dec 2026 17:39:19 +0800
-X-Gm-Features: Aa3M54qv8cqgxJtDEjbWBfhh-1u-1X8VinkSu9ml8ojUTrPwo9e6NtgaSbpoJSY
-Message-ID: <CAN_Opa8chz9BJS7zDAWkfFvqVLesSYS8zTzUpP6rtJrQa2nLQQ@mail.gmail.com>
-Subject: Re: [PATCH] kcsan: Detect cross-CPU races on {READ,WRITE}_ONCE_THIS_CPU()
+Date: Wed, 2 Dec 2026 17:43:09 +0800
+X-Gm-Features: Aa3M54oeCDagdXP6xWL2WcPTx0hnZasp3SZlOGApnuOteXic67MmR_qRD_njfak
+Message-ID: <CAN_Opa9r8jMWuSqsY5N+CeCjZwLF1OEsSW3+E8B6ooAYUEmciQ@mail.gmail.com>
+Subject: Re: [PATCH v2] kcsan: Detect cross-CPU races on {READ,WRITE}_ONCE_THIS_CPU()
 To: Marco Elver <elver@google.com>
 Cc: "Paul E. McKenney" <paulmck@kernel.org>, Alexander Potapenko <glider@google.com>, 
 	Boqun Feng <boqun.feng@gmail.com>, kasan-dev@googlegroups.com, 
@@ -125,113 +121,305 @@ Cc: "Paul E. McKenney" <paulmck@kernel.org>, Alexander Potapenko <glider@google.
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Fri, Nov 27, 2026 at 9:09=E2=80=AFPM Marco Elver <elver@google.com> wrot=
+On Fri, Nov 27, 2026 at 9:08=E2=80=AFPM Marco Elver <elver@google.com> wrot=
 e:
 >
-> On Thu, 26 Nov 2026 at 03:58, KunWu Chan <kunwu.chan@gmail.com> wrote:
-> > On Thu, Nov 26, 2026 at 6:48=E2=80=AFAM Marco Elver <elver@google.com> =
-wrote:
-> > > On Wed, Nov 25, 2026 at 05:40PM +0800, KunWu Chan wrote:
-> > > [...]
-> > > > Makes sense to keep the test in both configurations.
-> > > >
-> > > > I reran the three new KUnit cases on next-20261123 with rcutorture
-> > > > disabled, using the same image with interruptible watchers on and
-> > > > off.  Both runs passed all three cases at all seven thread counts
-> > > > (21/21 per run, no skips).
-> > > >
-> > > > With watchers on, I checked the console reports for both remote
-> > > > cases.  The two accesses were on different CPUs in each report.
-> > > > The earlier -EBUSY and remote_read failures did not reproduce.
-> > > > The separate 60-second rcutorture run also completed without any
-> > > > reports involving got_idle_tick or tick_nohz_handler.
-> > > >
-> > > > One question about the IRQ-off path.  A local NMI can still write
-> > > > to the watched address while its KCSAN checks are disabled.  If
-> > > > that changes the sampled value and no other access hits the
-> > > > watchpoint, is an unknown-origin report expected for THIS_CPU?
-> > >
-> > > Yeah, but we can suppress it:
-> >
-> > Thanks, that addresses my NMI concern. The trade-off makes sense
-> > to me.
-> >
-> > >
-> > > diff --git a/kernel/kcsan/core.c b/kernel/kcsan/core.c
-> > > index 51340bf1d4a3..b3e0c2627712 100644
-> > > --- a/kernel/kcsan/core.c
-> > > +++ b/kernel/kcsan/core.c
-> > > @@ -689,7 +689,9 @@ kcsan_setup_watchpoint(const volatile void *ptr, =
-size_t size, int type, unsigned
-> > >                 kcsan_report_known_origin(ptr, size, type, ip,
-> > >                                           value_change, watchpoint - =
-watchpoints,
-> > >                                           old, new, access_mask);
-> > > -       } else if (value_change =3D=3D KCSAN_VALUE_CHANGE_TRUE) {
-> > > +       } else if (value_change =3D=3D KCSAN_VALUE_CHANGE_TRUE &&
-> > > +                  /* May be due to a permitted write from NMI on thi=
-s CPU. */
-> > > +                  !(type & KCSAN_ACCESS_THIS_CPU)) {
-> > >                 /* Inferring a race, since the value should not have =
-changed. */
-> > >
-> > >                 atomic_long_inc(&kcsan_counters[KCSAN_COUNTER_RACES_U=
-NKNOWN_ORIGIN]);
-> > >
-> > >
-> > > The downside is not detecting races with uninstrumented code, but usa=
-ge
-> > > of *_ONCE_THIS_CPU() is still rare, and if someone wants that coverag=
-e
-> > > back, we can think of something better. In general, I find the unknow=
-n-
-> > > origin reports not all that helpful in many cases, so my preference i=
-s
-> > > to just ignore those.
-> > >
-> > > > Tested-by: Kunwu Chan <kunwu.chan@gmail.com>
-> > >
-> > > Below is the complete v2 patch with the unknown-origin suppression.
-> >
-> > I tested v2 on next-20261123. A 60-second rcutorture run with
-> > strict KCSAN completed without any reports involving got_idle_tick
-> > or tick_nohz_handler.
-> >
-> > With rcutorture disabled, I ran the three new KUnit cases twice
-> > with interruptible watchers on and twice with them off.
-> > remote_write and local_noreport passed at all seven thread counts
-> > in all four runs. The remote_read results were:
-> >
-> >   watchers on:  one run passed; threads=3D5 failed in the other
-> >   watchers off: threads=3D4 failed in one run; threads=3D5 and 8
-> >                 failed in the other
-> >
-> > I also saw intermittent remote_read failures on v1 with
-> > rcutorture enabled. Have you seen this in your runs?
+> READ_ONCE_THIS_CPU() and WRITE_ONCE_THIS_CPU() identify accesses to
+> per-CPU data that are intended to race only with other contexts on the
+> same CPU. So far they are plain READ_ONCE() and WRITE_ONCE(): no marked
+> accesses involving them are reported, incl. from other CPUs.
 >
-> I haven't. I suspect it's a flaky test because writers are also racing
-> among each other.
+> Make the new accessors assert exclusivity but ignore same-CPU accesses:
+> READ_ONCE_THIS_CPU() asserts no concurrent writers,
+> WRITE_ONCE_THIS_CPU() asserts no concurrent accesses.
 >
-> > Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
+> For KCSAN to ignore racing accesses from other contexts on the same CPU,
+> introduce KCSAN_ACCESS_THIS_CPU, which makes KCSAN keep interrupts
+> disabled while the watchpoint is set up. A value change without a racing
+> access is not reported for these accesses, since it may be due to a
+> permitted write from an NMI on the same CPU.
 >
-> I'll send a final v2 with the fixes incl. to make test more robust.
-
+> With that, any racing accesses (incl. marked ones) from other CPUs
+> involving READ_ONCE_THIS_CPU() and WRITE_ONCE_THIS_CPU() will be
+> reported as "KCSAN: assert: race ...".
+>
+> Suggested-by: Kunwu Chan <kunwu.chan@gmail.com>
+> Tested-by: Kunwu Chan <kunwu.chan@gmail.com>
+> Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
+> Cc: Thomas Gleixner <tglx@kernel.org>
+> Cc: Paul E. McKenney <paulmck@kernel.org>
+> Signed-off-by: Marco Elver <elver@google.com>
+> ---
+> v2:
+> * Avoid unknown-origin reports from NMI (Kunwu).
+> * Fix flaky test (remote_read) (Kunwu).
+> ---
+>  include/asm-generic/rwonce.h | 22 ++++++--
+>  include/linux/kcsan-checks.h |  1 +
+>  kernel/kcsan/core.c          | 10 +++-
+>  kernel/kcsan/kcsan_test.c    | 99 ++++++++++++++++++++++++++++++++++++
+>  4 files changed, 126 insertions(+), 6 deletions(-)
+>
+> diff --git a/include/asm-generic/rwonce.h b/include/asm-generic/rwonce.h
+> index 3dc65a3310fb..e2d563096738 100644
+> --- a/include/asm-generic/rwonce.h
+> +++ b/include/asm-generic/rwonce.h
+> @@ -66,11 +66,25 @@ do {                                                 =
+                       \
+>   * which are intended to race only with accesses from other execution
+>   * contexts on the same CPU, e.g. task and interrupt context.
+>   *
+> - * For now, these are simple wrappers around READ_ONCE() and
+> - * WRITE_ONCE().
+> + * With KCSAN, concurrent writes (for READ_ONCE_THIS_CPU()) or any concu=
+rrent
+> + * accesses (for WRITE_ONCE_THIS_CPU()) from other CPUs are reported.
+>   */
+> -#define READ_ONCE_THIS_CPU(x)          READ_ONCE(x)
+> -#define WRITE_ONCE_THIS_CPU(x, val)    WRITE_ONCE(x, val)
+> +#define READ_ONCE_THIS_CPU(x)                                          \
+> +({                                                                     \
+> +       auto __tc_p =3D &(x);                                            =
+ \
+> +       kcsan_check_access(__tc_p, sizeof(*__tc_p),                     \
+> +                          KCSAN_ACCESS_ASSERT | KCSAN_ACCESS_THIS_CPU);\
+> +       READ_ONCE(*__tc_p);                                             \
+> +})
+> +
+> +#define WRITE_ONCE_THIS_CPU(x, val)                                    \
+> +do {                                                                   \
+> +       auto __tc_p =3D &(x);                                            =
+ \
+> +       kcsan_check_access(__tc_p, sizeof(*__tc_p),                     \
+> +                          KCSAN_ACCESS_ASSERT | KCSAN_ACCESS_WRITE |   \
+> +                          KCSAN_ACCESS_THIS_CPU);                      \
+> +       WRITE_ONCE(*__tc_p, val);                                       \
+> +} while (0)
+>
+>  static __no_sanitize_or_inline
+>  unsigned long __read_once_word_nocheck(const void *addr)
+> diff --git a/include/linux/kcsan-checks.h b/include/linux/kcsan-checks.h
+> index e135dacaa90f..afe50fe351fa 100644
+> --- a/include/linux/kcsan-checks.h
+> +++ b/include/linux/kcsan-checks.h
+> @@ -20,6 +20,7 @@
+>  /* The following are special, and never due to compiler instrumentation.=
+ */
+>  #define KCSAN_ACCESS_ASSERT    (1 << 3) /* Access is an assertion. */
+>  #define KCSAN_ACCESS_SCOPED    (1 << 4) /* Access is a scoped access. */
+> +#define KCSAN_ACCESS_THIS_CPU  (1 << 5) /* Ignore races from same-CPU ac=
+cesses. */
+>
+>  /*
+>   * __kcsan_*: Always calls into the runtime when KCSAN is enabled. This =
+may be used
+> diff --git a/kernel/kcsan/core.c b/kernel/kcsan/core.c
+> index 26755add7cdb..b3e0c2627712 100644
+> --- a/kernel/kcsan/core.c
+> +++ b/kernel/kcsan/core.c
+> @@ -567,9 +567,13 @@ kcsan_setup_watchpoint(const volatile void *ptr, siz=
+e_t size, int type, unsigned
+>          *      1. Races of the reordered access with interrupts. To avoi=
+d, if
+>          *         the current access is reorder_access, disable interrup=
+ts.
+>          *      2. Avoid races of scoped accesses from nested interrupts =
+(below).
+> +        *
+> +        * Similarly, KCSAN_ACCESS_THIS_CPU accesses may only race with
+> +        * interrupts on the same CPU: disable interrupts, so that only r=
+aces
+> +        * with other CPUs are detected.
+>          */
+>         is_reorder_access =3D find_reorder_access(ctx, ptr, size, type, i=
+p);
+> -       if (is_reorder_access)
+> +       if (is_reorder_access || (type & KCSAN_ACCESS_THIS_CPU))
+>                 interrupt_watcher =3D false;
+>         /*
+>          * Avoid races of scoped accesses from nested interrupts (or sche=
+duler).
+> @@ -685,7 +689,9 @@ kcsan_setup_watchpoint(const volatile void *ptr, size=
+_t size, int type, unsigned
+>                 kcsan_report_known_origin(ptr, size, type, ip,
+>                                           value_change, watchpoint - watc=
+hpoints,
+>                                           old, new, access_mask);
+> -       } else if (value_change =3D=3D KCSAN_VALUE_CHANGE_TRUE) {
+> +       } else if (value_change =3D=3D KCSAN_VALUE_CHANGE_TRUE &&
+> +                  /* May be due to a permitted write from NMI on this CP=
+U. */
+> +                  !(type & KCSAN_ACCESS_THIS_CPU)) {
+>                 /* Inferring a race, since the value should not have chan=
+ged. */
+>
+>                 atomic_long_inc(&kcsan_counters[KCSAN_COUNTER_RACES_UNKNO=
+WN_ORIGIN]);
+> diff --git a/kernel/kcsan/kcsan_test.c b/kernel/kcsan/kcsan_test.c
+> index 1c8853f14dae..1edf9f3539d4 100644
+> --- a/kernel/kcsan/kcsan_test.c
+> +++ b/kernel/kcsan/kcsan_test.c
+> @@ -22,6 +22,7 @@
+>  #include <linux/kcsan-checks.h>
+>  #include <linux/kernel.h>
+>  #include <linux/mutex.h>
+> +#include <linux/percpu.h>
+>  #include <linux/sched.h>
+>  #include <linux/seqlock.h>
+>  #include <linux/spinlock.h>
+> @@ -337,6 +338,7 @@ static struct {
+>         long val[8];
+>  } test_struct;
+>  static long __data_racy test_data_racy;
+> +static DEFINE_PER_CPU(long, test_pcpu_var);
+>  static DEFINE_SEQLOCK(test_seqlock);
+>  static DEFINE_SPINLOCK(test_spinlock);
+>  static DEFINE_MUTEX(test_mutex);
+> @@ -403,6 +405,42 @@ static noinline void test_kernel_assert_access(void)
+>         ASSERT_EXCLUSIVE_ACCESS(test_var);
+>  }
+>
+> +static noinline void test_kernel_read_this_cpu(void)
+> +{
+> +       sink_value(READ_ONCE_THIS_CPU(test_var));
+> +}
+> +
+> +static noinline void test_kernel_write_this_cpu(void)
+> +{
+> +       preempt_disable();
+> +       WRITE_ONCE_THIS_CPU(*this_cpu_ptr(&test_pcpu_var), 42);
+> +       preempt_enable();
+> +}
+> +
+> +/* Plain reads of other CPUs' instances. */
+> +static noinline void test_kernel_read_remote_cpus(void)
+> +{
+> +       int this_cpu =3D get_cpu();
+> +       int cpu;
+> +
+> +       for_each_online_cpu(cpu) {
+> +               if (cpu !=3D this_cpu)
+> +                       sink_value(per_cpu(test_pcpu_var, cpu));
+> +       }
+> +       put_cpu();
+> +}
+> +
+> +static noinline void test_kernel_reset_this_cpu(void)
+> +{
+> +       long *p;
+> +
+> +       preempt_disable();
+> +       p =3D this_cpu_ptr(&test_pcpu_var);
+> +       if (READ_ONCE_THIS_CPU(*p))
+> +               WRITE_ONCE_THIS_CPU(*p, 0);
+> +       preempt_enable();
+> +}
+> +
+>  #define TEST_CHANGE_BITS 0xff00ff00
+>
+>  static noinline void test_kernel_change_bits(void)
+> @@ -1223,6 +1261,64 @@ static void test_assert_exclusive_access_scoped(st=
+ruct kunit *test)
+>         KUNIT_EXPECT_FALSE(test, match_expect_inscope);
+>  }
+>
+> +/* Test that remote writes racing with READ_ONCE_THIS_CPU() are reported=
+. */
+> +__no_kcsan
+> +static void test_this_cpu_remote_write(struct kunit *test)
+> +{
+> +       struct expect_report expect =3D {
+> +               .access =3D {
+> +                       { test_kernel_read_this_cpu, &test_var, sizeof(te=
+st_var), KCSAN_ACCESS_ASSERT },
+> +                       { test_kernel_write_atomic, &test_var, sizeof(tes=
+t_var), KCSAN_ACCESS_WRITE | KCSAN_ACCESS_ATOMIC },
+> +               },
+> +       };
+> +       bool match_expect =3D false;
+> +
+> +       KCSAN_TEST_REQUIRES(test, !IS_ENABLED(CONFIG_KCSAN_IGNORE_ATOMICS=
+));
+> +
+> +       begin_test_checks(test_kernel_read_this_cpu, test_kernel_write_at=
+omic);
+> +       do {
+> +               match_expect =3D report_matches(&expect);
+> +       } while (!end_test_checks(match_expect));
+> +       KUNIT_EXPECT_TRUE(test, match_expect);
+> +}
+> +
+> +/* Test that remote reads racing with WRITE_ONCE_THIS_CPU() are reported=
+. */
+> +__no_kcsan
+> +static void test_this_cpu_remote_read(struct kunit *test)
+> +{
+> +       struct expect_report expect =3D {
+> +               .access =3D {
+> +                       /* Address unchecked: may be any CPU's instance. =
+*/
+> +                       { test_kernel_write_this_cpu, NULL, 0, KCSAN_ACCE=
+SS_ASSERT | KCSAN_ACCESS_WRITE },
+> +                       { test_kernel_read_remote_cpus, NULL, 0, 0 },
+> +               },
+> +       };
+> +       bool match_expect =3D false;
+> +
+> +       begin_test_checks(test_kernel_write_this_cpu, test_kernel_read_re=
+mote_cpus);
+> +       do {
+> +               match_expect =3D report_matches(&expect);
+> +       } while (!end_test_checks(match_expect));
+> +       KUNIT_EXPECT_TRUE(test, match_expect);
+> +}
+> +
+> +/*
+> + * Test that races between task and interrupt on the same CPU's instance=
+ are not
+> + * reported; the test threads' timers access the same per-CPU instance a=
+s the
+> + * interrupted thread. Only meaningful with CONFIG_KCSAN_INTERRUPT_WATCH=
+ER=3Dy.
+> + */
+> +__no_kcsan
+> +static void test_this_cpu_local_noreport(struct kunit *test)
+> +{
+> +       bool match_never =3D false;
+> +
+> +       begin_test_checks(test_kernel_write_this_cpu, test_kernel_reset_t=
+his_cpu);
+> +       do {
+> +               match_never =3D report_available();
+> +       } while (!end_test_checks(match_never));
+> +       KUNIT_EXPECT_FALSE(test, match_never);
+> +}
+> +
+>  /*
+>   * jiffies is special (declared to be volatile) and its accesses are typ=
+ically
+>   * not marked; this test ensures that the compiler nor KCSAN gets confus=
+ed about
+> @@ -1485,6 +1581,9 @@ static struct kunit_case kcsan_test_cases[] =3D {
+>         KCSAN_KUNIT_CASE(test_assert_exclusive_bits_nochange),
+>         KCSAN_KUNIT_CASE(test_assert_exclusive_writer_scoped),
+>         KCSAN_KUNIT_CASE(test_assert_exclusive_access_scoped),
+> +       KCSAN_KUNIT_CASE(test_this_cpu_remote_write),
+> +       KCSAN_KUNIT_CASE(test_this_cpu_remote_read),
+> +       KCSAN_KUNIT_CASE(test_this_cpu_local_noreport),
+>         KCSAN_KUNIT_CASE(test_jiffies_noreport),
+>         KCSAN_KUNIT_CASE(test_seqlock_noreport),
+>         KCSAN_KUNIT_CASE(test_atomic_builtins),
+> --
+> 2.56.1.839.g22a8290db9-goog
+>
 
 Hi Marco,
 
-The writer-vs-writer explanation matches what I saw in the console
-logs -- the old test had all writers on the same global test_var,
-so write/write assert reports dominated.
-
-I ran the reworked test with rcutorture disabled, three times with
-interruptible watchers on and once with them off: all three cases
-passed all seven thread counts in every run, no flakes.  The
-reports now pair the writer and the remote reader on the same
-instance from different CPUs, with no writer-vs-writer noise.
+I posted my v2 test results in the original thread [1].
+My Tested-by applies to this version.
 
 Thanks,
 Kunwu
 
->
-> Thanks,
-> -- Marco
+[1] https://lore.kernel.org/all/CAN_Opa8chz9BJS7zDAWkfFvqVLesSYS8zTzUpP6rtJ=
+rQa2nLQQ@mail.gmail.com/
