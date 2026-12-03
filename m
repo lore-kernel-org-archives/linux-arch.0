@@ -1,110 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796296496;
-	b=nFMprLwpXH8PyGgk59DniwpOzCFfwavJvY5qv8+v4WQjrCEf4dULIWBnbZpDz5PUrNlg
-	 hM2qCmCl5SZRktWuMZ6gYWQTvbypu/X/77xKfMCuIbbfv3235R0l+wXcUvypx6tkSNRQT
-	 /ebZ1AR+/JE0vAeL7PZeBgLCwi7syPkog/B0jGszrcwVh2iQ7L2tUfy3HOgWYJrhQ4KgT
-	 RGZDOoa38elV2dkaKbJ28BrRCD6mQi4BFY+lmv143O8/9896JDfuWACymfdZ8Fg8C+TWo
-	 5nirOj8jc8LAXHPyauU1gDGImr1yyZwKEBlDs6EW1PntsQH3xzf5+parjabdSLJ7QUQ==
+	t=1796296541;
+	b=pJrBw/RJGNow+wi1mv4ox0fgFEigzcfgsjGvBqP2yKHuUdlprdsvNXqtDPjmZie35ZlJ
+	 6MmXQpp3qZVkIjUKqOVZ3HnjUAWUcGt4mBd+qCe16ZPbkqzj50QlukxeAXzsxqrvVu9QB
+	 zKG2ckGD6UPplD94QcWKHSmxtj8ea9h15cG8RWdmGkvdUyLue0yEccb0WuqIfxMmOqCsu
+	 MQsI9tmcJifc+c5aD6QGSXv/uX6yI90zhGrYgTN2F73eRQtUq4KbRzY+GF/maNR4x7Tlw
+	 jyTbx7nxCGylkAwYYLrmTKFC9QZhITH0/2wfI+uU7WXg3z+2LYXATYKl2YUt1P7hoAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796296496;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-Reinject:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=3/cdQHoEWvFKZj6VbUZyGXTzhHRwmHyBdxS+QM9QeJU=;
-	b=oq4i5eTLml42VXSrqLfv2d2OZDggOoLZupRR94N3W5BnlusuiLNlQKw7uWmUE/u2nHv7
-	 3BwpXH5/TYn3to9qvuNUzH5KArCqrUgEkjFDI0QZlttP+Ve2X1J535flY99ETsVKX2s9d
-	 RIQz4myUfEvsWs2orf/9gahnMR+AlSlPOL2xsgSS+wIypuae/njqYlhKe75UPKJGgvZwL
-	 KAYqH2qoIIpuvB7GDb1Zima3di9VjzLGbfbeNifxQv8+sH1gVS/1Z4Ecnw1hD2jxzzz0u
-	 taQQkswhsUxEv5THTVbSJf4aN/ycd1R74GbKpcPNhc7+RskcccAXaQ8YZlD4zTPisnQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796296541;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:User-Agent:MIME-Version:Content-Type;
+	bh=uQOJQDVsAmAQj1jOYhUfnBovhfRhYhEi07GkABlF4qo=;
+	b=su54ktE1fqHWDiZdY0q/DcVj22iQ12pfmJMt7o7Z0ifdGjEzoo7hkbcozMj4IT2/iUxN
+	 af8ODPd1GEE2dhtjMHVYKx/OXHFDAuCluWIBlJxUNWRo6TuBbbDtrUYHYlyro05QxmBPt
+	 6rS4b4NYfzd21czODvx1xDM6R7VZh1JyxCAB1tIOG+k2WnFzYteSPR3Z+s5uc7m6iQD9h
+	 OLhnGswlVaEbnqZ4dzsoKByIdTBYWCHdEd4MMBksUbSWCmINfdK1zf/YV/7aV3IgcQDCE
+	 MfZTZSbXLr6ZEpHIZQhpA0OlY9Uviuwsj7fu6liX2bZPFXjip7zA7yMqW2VwqoBB+6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=CJfF8GaC;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iBFb26v6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 793D4606A322;
-	Thu,  3 Dec 2026 11:14:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 793D4606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01767606A334;
+	Thu,  3 Dec 2026 11:15:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=CJfF8GaC
-Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3AZ1xt1893785;
-	Thu, 3 Dec 2026 11:14:03 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pp1; bh=3/cdQHoEWvFKZj6VbUZyGXTzhHRwmH
-	yBdxS+QM9QeJU=; b=CJfF8GaCFs/P9cD/oT5bBwjn+za+ymOhQiZcwXadw9hKJ2
-	pW8chJojApupenDQFOxsfjc5HyT74UrFXA9vYqpUn0J/WamyDJQzpeGdTHR9hsCt
-	qLLsxcRIKqTMkO8IQKZqTZIWfjrM88VOh9Oc4N2kB49ldbLV9d5104vffYRTZFqs
-	dYa2lqWrRTy7DjKNL/70Xjiy1LIfHQ99tM6e03dhTKL7dTE8mvQItbffI4lynTBC
-	xG7ObrGVLogQQ3W5Y0RFf1jAiMKYqN9cd3mK61cdKbdR8mVsYU2HFWaFpZO3zV+X
-	rSaoznZyIPrQZ4E+zI+Q8+14gr8hL/OsRLTACUQw==
-Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7nchxn0p-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 03 Dec 2026 11:14:02 +0000 (GMT)
-Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3AJSjv3845762;
-	Thu, 3 Dec 2026 11:14:02 GMT
-Received: from smtprelay04.fra02v.mail.ibm.com ([9.218.2.228])
-	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jaajsdw8x-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Thu, 03 Dec 2026 11:14:01 +0000 (GMT)
-Received: from smtpav01.fra02v.mail.ibm.com (smtpav01.fra02v.mail.ibm.com [10.20.54.100])
-	by smtprelay04.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B3BDvoA8323580
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Thu, 3 Dec 2026 11:13:57 GMT
-Received: from smtpav01.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id A02E320043;
-	Thu,  3 Dec 2026 11:13:57 +0000 (GMT)
-Received: from smtpav01.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 31A7820040;
-	Thu,  3 Dec 2026 11:13:57 +0000 (GMT)
-Received: from osiris (unknown [9.68.31.201])
-	by smtpav01.fra02v.mail.ibm.com (Postfix) with ESMTPS;
-	Thu,  3 Dec 2026 11:13:57 +0000 (GMT)
-Date: Thu, 3 Dec 2026 12:13:54 +0100
-From: Heiko Carstens <hca@linux.ibm.com>
-To: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
-Cc: linux-mm@kvack.org, Adrian =?utf-8?Q?Barna=C5=9B?= <abarnas@google.com>,
-        Alexander Gordeev <agordeev@linux.ibm.com>,
-        Andrew Morton <akpm@linux-foundation.org>,
-        Andy Lutomirski <luto@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
-        Borislav Petkov <bp@alien8.de>,
-        Brendan Jackman <brendan.jackman@linux.dev>,
-        Catalin Marinas <catalin.marinas@arm.com>,
-        Dave Hansen <dave.hansen@linux.intel.com>,
-        David Hildenbrand <david@kernel.org>,
-        Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-        Huacai Chen <chenhuacai@kernel.org>, Ingo Molnar <mingo@kernel.org>,
-        Kevin Brodsky <kevin.brodsky@arm.com>,
-        "Liam R. Howlett" <liam@infradead.org>,
-        Lorenzo Stoakes <ljs@kernel.org>,
-        Madhavan Srinivasan <maddy@linux.ibm.com>,
-        Michal Hocko <mhocko@suse.com>, Palmer Dabbelt <palmer@dabbelt.com>,
-        Paul Walmsley <pjw@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
-        Russell King <linux@armlinux.org.uk>,
-        Suren Baghdasaryan <surenb@google.com>,
-        Thomas Gleixner <tglx@kernel.org>, Vasily Gorbik <gor@linux.ibm.com>,
-        Vlastimil Babka <vbabka@kernel.org>, Will Deacon <will@kernel.org>,
-        linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-        linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org,
-        linux-s390@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
-        loongarch@lists.linux.dev, x86@kernel.org
-Subject: Re: [PATCH RFC v2 00/54] arch, mm: create a generic
- set_memory/change_page_attr core
-Message-ID: <20261203111354.77590C3c-hca@linux.ibm.com>
-References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iBFb26v6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D4B61F00898;
+	Thu,  3 Dec 2026 11:15:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796296540;
+	bh=uQOJQDVsAmAQj1jOYhUfnBovhfRhYhEi07GkABlF4qo=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=iBFb26v6WBebih0XRybk1FN2/D7IsiH8setvPUwxk3h7NzQzkO57M01m1VzLIjjAd
+	 c/EZu8sq+OeFuhIU5g52A9Pw777y/W5FJ7BtaWB8xEoZciGlc+4+cnBgI6mAkoibul
+	 jXEHxcyfJeGMor25tf6zYiRSG/HJ5E+m5DW8YUkXBhORds6BpcTD22lkOH4nb+/wxN
+	 PVT3GmEw+QRaHff1I2oj0OEk1ITs7vVoOtIuH8eFpHnLzARIk90pdPWziEdZuF8woP
+	 g9C0qnLItjASn57zQXNpOCp0CmRiNFl5FGkZomU/BCwXl9drW9Lylh4M/Ns1gmSByO
+	 PPpdeSCSB+rfA==
+From: Pratyush Yadav <pratyush@kernel.org>
+To: tarunsahu@google.com
+Cc: Pratyush Yadav <pratyush@kernel.org>,  Pasha Tatashin
+ <pasha.tatashin@soleen.com>,  Mike Rapoport <rppt@kernel.org>,
+  robin.murphy@arm.com,  maz@kernel.org,  will@kernel.org,  David Matlack
+ <dmatlack@google.com>,  Alexander Graf <graf@amazon.com>,
+  seanjc@google.com,  jgg@nvidia.com,  loganodell@google.com,
+  arnd@arndb.de,  dwmw2@infradead.org,  baolu.lu@linux.intel.com,  Bjorn
+ Helgaas <bhelgaas@google.com>,  oupton@kernel.org,  alex@shazbot.org,
+  gle.com@google.com,  pbonzini@redhat.com,  Andrew Morton
+ <akpm@linux-foundation.org>,  kevin.tian@intel.com,  joro@8bytes.org,
+  kvmarm@lists.linux.dev,  linux-pci@vger.kernel.org,
+  kexec@lists.infradead.org,  kvm@vger.kernel.org,  iommu@lists.linux.dev,
+  linux-arm-kernel@lists.infradead.org,  skhawaja@google.com,
+  sagis@google.com,  linux-arch@vger.kernel.org,  linux-mm@kvack.org,
+  linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 05/19] kho: Add feature header for fine-grained ABI
+ compatibility
+In-Reply-To: <9huzjylro1lw.fsf@tarunix.c.googlers.com> (tarunsahu@google.com's
+	message of "Wed, 02 Dec 2026 20:43:07 +0000")
+References: <20261110050202.529473-1-tarunsahu@google.com>
+	<20261110050202.529473-6-tarunsahu@google.com>
+	<2vxzo6bbwlqv.fsf@kernel.org> <9huzse0imhob.fsf@tarunix.c.googlers.com>
+	<2vxz7bhrvrx1.fsf@kernel.org> <9huzjylro1lw.fsf@tarunix.c.googlers.com>
+Date: Thu, 03 Dec 2026 11:15:32 +0000
+Message-ID: <2vxzqzfyty23.fsf@kernel.org>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: linux-arch@vger.kernel.org
 List-Id: <linux-arch.vger.kernel.org>
 List-Post: <mailto:linux-arch@vger.kernel.org>
@@ -114,51 +75,44 @@ List-Unsubscribe: <mailto:linux-arch+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arch+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA0NCBTYWx0ZWRfX9p5DtwnR3q9m
- 07v9DoDAlVVVMd6y/iEtkSQYDGVyJAmGKItiMxeHsMYSHnIcTnUU9bzjXqvKzvgQ4Kfev/5ID6k
- ZUSaslzxtXNaAU2Hmwee6C1x/S1/5tmBPZCQ3tOstPcS7un345DgWlDJoLhkjCDMcWZMIrDMORV
- 2oI9aVH41neejWAH9wBcbyfNSiEAyDFw79eifFA6HfQO7vHyzdzVKR3R46/eB/LDIh9+pUoZ1go
- zqiNStehK6/zo/bzMIgxCFpiXUyBHRROvKZxhgId8sTNKxyP4hKc/lOhIijR5JGfrSEMwkroA6+
- Nx7k1n9rvtTZqbhSTHbETJdvAhE0rm7m6Jnl2198CGCjb+xIjtulAbyV85HNhRVjEoxOwEd2lma
- aPjgt12hmFGhQe9orGcgzjMsfWUTprpDPmF7joPBS4dVE2ni11lyq1p36/6WvaLAAX5I5hlgo8f
- UD54QeyLUJQP7SsDDKw==
-X-Authority-Analysis: v=2.4 cv=Tt5zFzXh c=1 sm=1 tr=0 ts=6b114efb cx=c_pps
- a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=gi9pKw_IaENn80Y67X0A:9
- a=CjuIK1q_8ugA:10
-X-Proofpoint-ORIG-GUID: l3rOYz9QWP68eN7Kcg23TuKhmHyK5HOf
-X-Proofpoint-GUID: 4svuNHnWjtfHs7eHj6udZl5FOSf9ILrQ
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA0NCBTYWx0ZWRfX0/C8h83HMCcY
- s0hXpJa1oNUy1Hqhkr4dehx4JF+tm+APy8JTGg/LBywS1oebMuAD4DN6xgBEuxJn6LYqe8H787d
- uXuii9H7yViAVcSgOkkYN37Sy8JZiXg=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-03_03,2026-12-02_07,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 suspectscore=0 spamscore=0 bulkscore=0 clxscore=1015
- adultscore=0 malwarescore=0 impostorscore=0 lowpriorityscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612030044
+Content-Type: text/plain
 
-On Thu, Nov 26, 2026 at 01:14:13PM +0200, Mike Rapoport (Microsoft) wrote:
-> With the generic CPA core in place it would be possible to:
-> 
-...
-> - enable collapse of large mappings on arm64 with BBML3 and on s390 and let
->   them use EXECMEM_ROX_CACHE
-...
+On Wed, Dec 02 2026, tarunsahu@google.com wrote:
 
-I just sent a series, which (hopefully) adds all the missing bits and
-pieces so s390 can use EXECMEM_ROX_CACHE, and enabled that too.
+> Pratyush Yadav <pratyush@kernel.org> writes:
+>
+>> On Mon, Nov 30 2026, tarunsahu@google.com wrote:
+>>
+>>> Pratyush Yadav <pratyush@kernel.org> writes:
+>> [...]
+>>>>> +#define KHO_SER_NR_FLAGS(nr_required, nr_optional) \
+>>>>> +	DIV_ROUND_UP((__u32)(nr_required) + (__u32)(nr_optional), 64)
+>>>>
+>>>> That's not number of flags, that the number of bits in the bitmap.
+>>>> Reading KHO_SER_NR_FLAGS() would make me think this is just nr_required
+>>>> + nr_optional.
+>>>
+>>> I could think three name
+>>>
+>>> KHO_SER_FLAGS_SIZE
+>>> KHO_SER_FLAGS_LEN
+>>
+>> This one sounds the best to me.
+>
+>
+> Just to be sure, your choice is KHO_SER_FLAGS_LEN, right?
 
-As I understand it you will start (more or less) from scratch?
+Yes.
 
-In any case I would pick up the s390 related patches from your series:
-3, 4, 5, and 45. Depending on your feedback with respect to
-set_memory_rwnx() maybe 46 too.
+>
+> I will wait for others if there are no objections.
+>
+> ~Tarun
+>>
+>>> KHO_SER_FLAGS_WORDS
+>>>
+>>> which one is more clearer?
+
+-- 
+Regards,
+Pratyush Yadav
