@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=96.67.55.147
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796275823;
-	b=tc7PuIeWxRqlvqGhTzGkbbkxxwM9R+obvLRXtO8FLYSn1aHEmPMZFg+oOR4a0J7YZPsB
-	 o/6r1bLD1D91tiCv4k1UcIwKKSqr7QjaS3bzBecxGIPSUIKfkP1pyZq0aB6PZvVYVIHI8
-	 OJ9Lwemvy2N9fHdzDNEm2nol+K6+p43PPQ5NLUzFmQqahHsOdMHuNImM2KneGOcqL+TIB
-	 6MJrOZPyy+En23oir9AA2Y8sa5mx1p0szHX92QTFgFGVFWfuPPxlLWbXOVtcatG1N7ItG
-	 JY4fFj0Ns1w7IKWqes9thObLeX8UP4v2Zh8XxF5hxLi9+Gw6XENqJ+hAeVa8L+0Y5hA==
+	t=1796276001;
+	b=pu+RFyzsIDSy8IBuUh8jrVjUb7+pJYmwKNo8V1JRQxLT8BaSWTKU59cu48QoJ08jNSut
+	 o69qiYpC6x0PdZIq/w1+PIs1m7jugp1X47qAjGVoX+fjawVL9CRRRmm8PMq6UuecqKaTP
+	 01hpGwoWyjoF0i59RzMYmL1JSP+8VYhwFs8lWX5Oh+mhwY89pMIxguEPLAU6C7Lgdd7AF
+	 B6+NvcedBkB+doO5WnatXjWNOZgjOp5lplWiHiMg6pIrfL3u0yDHSPV26hlgyj3S6IZrx
+	 Suh2VuKxScdO3NIlHo/1/xKXvgLNn0d+PG/m/ix2qbZUiVs3um6sql4UFIc8jFGMnMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796275823;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796276001;
 	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
 	 Date:In-Reply-To:References:Autocrypt:Content-Type:
 	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=T/OPc2e5t+KFGHYwHKClcDLCeQLBQG8y0Bb7zA+dJeo=;
-	b=JcfGI67OZsKf3UTABtPrIUaVI32WVhyfozf9S7yFn89Kir8gpnn43AnY4eyFIZ5ZD/R4
-	 u8eVg++1hG8lYBHYKEM1Av99EhGMv6fnCh7mZyCINJ1HyHA7didETDq5iZoanCS9UO34D
-	 uXYN8zZ5DIZ5rvBpPAYbg7NChxQAY53rXd8fSbK3Oa6SjDLh7fW2Iw1+ISmYk6dDacz6/
-	 WBB+p5f6kvf8QjDtD7hDy+wJoizEQTy0e4zhkxQQpoDNd2Lyzpznzuxa3jCwgyUQpl37U
-	 TfdrE7qO1tPFrwfYu0Jlt6eLNTGk9PyDYaOrqd5DkkJ5lEeLtDDoiJCbqtzpRjbtebw==
+	bh=BIVJy+hG/ILxeIOcFSAReKXmt3egbWPhupkM88jDVR4=;
+	b=tpjxvZV7y7klVjxqTVrCOchXZDaG710iTGg9i0rr1o3ohNBRcz/d8afjuO1dOFAxR5ys
+	 hDJWerdg6Gp38AUVNqYOkdl0cuG61XgINo9ndneaf7qak0jfqpoxR2/4NK3zg9pcs8KSE
+	 o87UCUPXEig7tByvvAD+10HfJL6SdJtoGDApBaP32eOc7YEdjVWqOd14V++Qf+Qwlpifu
+	 wu6ohHvGAk8jjH3Ga2twwvS1bi4VoKKuJ/Q+Wcy4aZL4pcRIeKP9ndu5Cja4PfwtOz44h
+	 ATKfSyzROXJnCSSvI5wyxDORf5Ui8gKYTl8kYX90puGcvEL1puH+7MSjm0JG9fUAUvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=surriel.com;
 	spf=pass smtp.mailfrom=surriel.com;
-	dkim=pass header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b="nFEdqKq/";
+	dkim=pass header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b="Wo/hTVR1";
 	arc=none smtp.remote-ip=96.67.55.147
 Received: from shelob.surriel.com (shelob.surriel.com [96.67.55.147])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DC7D606A33A;
-	Thu,  3 Dec 2026 05:30:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DC7D606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65A04606A680;
+	Thu,  3 Dec 2026 05:33:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65A04606A680
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=surriel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=surriel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=nFEdqKq/
+	dkim=pass (2048-bit key) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=Wo/hTVR1
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=surriel.com
 	; s=mail; h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:
 	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:Content-ID:
 	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID; bh=T/OPc2e5t+KFGHYwHKClcDLCeQLBQG8y0Bb7zA+dJeo=; b=nFEdqK
-	q/uS8/sYETDDN2ezngW7e7QkXhl6aBHWgCAuHDUN0Ptm8/iCfubd1lo8xvIDIqyuDK0VRlp+rqXXK
-	K1WS3Qhwi3Zr/c1yDOyo0Qu9sigi5AdYWiVZ1QHFvFeO6H00QFvnx0T2M0glwXWQ0EGOm4RTncvb+
-	keHqkPSVol9fwhbfMjZ7ZBA+V9JcjGsukRmQo53tWiRT60uFbd3Gve223wXzmJFv+u28xaR659rhf
-	hs5Kwdxv8EmUqVD0ylzaX/jPhJxMiit0a6ebLQRHrHZ/XGNMZ0wFZxU2+JeRXy6RhJFzP3xQZ8b5n
-	TPu7Tg5mtQwWtGxA5OkcrHjZYKxg==;
+	:Resent-Message-ID; bh=BIVJy+hG/ILxeIOcFSAReKXmt3egbWPhupkM88jDVR4=; b=Wo/hTV
+	R1fVNIorBWYOVQiPrVLjBEyrAfFrpISHwbCOwKSZ8LhooJtbSpU76iBR8piDW14nZWSlrAui5IsCo
+	hEry4n8YTWts1HJImGb6PZtw6TnfT2BqrLjLD6FaSmMefdH5PQDQ8Az0U32GTunnx5oC0NyzjkUV0
+	ZxTAIne8pXGJiKNmE00SMCEjQbOjuklHeRrDB4Yi75M1mO6fktz1sqfmCLY7QPNfCdlIXEVxI7UQj
+	Fi8kmBcRfTZlkTL+jwMy89Ul2bhEbqZ4cm15HyHHIUzDn6GUUMDlV7cVZtPEfcxj9e/abr+tsBRF7
+	2OwiCvHxv1UUR1arf+C1mSBcP7Bg==;
 Received: from [2601:18c:8100:a0e0:5a47:caff:fe78:8708]
 	by shelob.surriel.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
 	(Exim 4.99.5)
 	(envelope-from <riel@surriel.com>)
-	id 1xYzO7-000000022Cg-0ckN;
-	Thu, 03 Dec 2026 05:29:47 +0000
-Message-ID: <07ae47c3edf6e76e9adad8316ec36e36fb587686.camel@surriel.com>
-Subject: Re: [PATCH RFC v2 02/54] riscv: test for Svnapot in pte_napot()
+	id 1xYzR1-000000022Er-0lan;
+	Thu, 03 Dec 2026 05:32:47 +0000
+Message-ID: <c3c18ce909cc9c16101c073650a7a1c5b779bb79.camel@surriel.com>
+Subject: Re: [PATCH RFC v2 03/54] s390/boot: parse boolean parameters like
+ the kernel
 From: Rik van Riel <riel@surriel.com>
 To: "Mike Rapoport (Microsoft)" <rppt@kernel.org>, linux-mm@kvack.org
 Cc: Adrian =?UTF-8?Q?Barna=C5=9B?= <abarnas@google.com>, Alexander Gordeev	
@@ -72,10 +73,10 @@ Cc: Adrian =?UTF-8?Q?Barna=C5=9B?= <abarnas@google.com>, Alexander Gordeev
 	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
 	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org, 
 	linuxppc-dev@lists.ozlabs.org, loongarch@lists.linux.dev, x86@kernel.org
-Date: Thu, 03 Dec 2026 00:29:46 -0500
-In-Reply-To: <20261126-generic-set-memory-v0-1-v2-2-723f1e33c3d8@kernel.org>
+Date: Thu, 03 Dec 2026 00:32:47 -0500
+In-Reply-To: <20261126-generic-set-memory-v0-1-v2-3-723f1e33c3d8@kernel.org>
 References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
-	 <20261126-generic-set-memory-v0-1-v2-2-723f1e33c3d8@kernel.org>
+	 <20261126-generic-set-memory-v0-1-v2-3-723f1e33c3d8@kernel.org>
 Autocrypt: addr=riel@surriel.com; prefer-encrypt=mutual;
  keydata=mQENBFIt3aUBCADCK0LicyCYyMa0E1lodCDUBf6G+6C5UXKG1jEYwQu49cc/gUBTTk33A
  eo2hjn4JinVaPF3zfZprnKMEGGv4dHvEOCPWiNhlz5RtqH3SKJllq2dpeMS9RqbMvDA36rlJIIo47
@@ -114,32 +115,27 @@ Precedence: list
 MIME-Version: 1.0
 
 On Thu, 2026-11-26 at 13:14 +0200, Mike Rapoport (Microsoft) wrote:
-> pte_napot() tests only bit 63 and relies on its callers to check that
-> the
-> CPU supports Svnapot.
->=20
-> On T-Head CPUs bit 63 is not the NAPOT bit: it is set in the non-
-> cached I/O
-> mappings (_PAGE_IO_THEAD).
->=20
-> pte_pfn() checks has_svnapot() before pte_napot(), but
-> pte_leaf_size() does
-> not. With CONFIG_RISCV_ISA_SVNAPOT=3Dy on T-Head, a page of an I/O
-> mapping
-> looks like a NAPOT block and pte_leaf_size() derives its size from
-> the
-> alignment of its PFN. perf then reports a bogus page size for
-> addresses in
-> I/O mappings.
->=20
-> Check has_svnapot() in pte_napot() so that its callers don't have to,
+> The decompressor has a copy of kstrtobool() that takes only y/n, 1/0
 > and
-> drop the check that became redundant in pte_pfn().
+> on/off. The kernel's kstrtobool() also takes true/false since
+> 0d6ea3ac94ca
+> ("lib/kstrtox.c: add "false"/"true" support to kstrtobool()") and
+> enabled/disabled since ae5b3500856f ("kstrtox: add support for
+> enabled and
+> disabled in kstrtobool()").
 >=20
-> Fixes: e0fe5ab4192c ("riscv: Fix pte_leaf_size() for NAPOT")
-> Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+> The decompressor ignores these values, so "cmma=3Dfalse" leaves CMMA
+> enabled
+> and "prot_virt=3Dtrue" does not enable it.
+>=20
+> Copy kstrtobool() from lib/kstrtox.c.
 
-Acked-by: Rik van Riel <riel@surriel.com>
+Wait, why does this need a copy?
+
+Is there some reason it cannot use the one
+in lib/kstrtox.c?
+
+If so, that reason should probably be documented.
 
 --=20
 All Rights Reversed.
