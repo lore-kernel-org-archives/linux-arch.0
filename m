@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=96.67.55.147
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796312604;
-	b=M1kdOWBRdwWopToAwVWRQKK18UxgTMxJf3QoM73pooWUe4sX3hjfWTwK1QnlAyHnebXy
-	 SkUxFQctmkTtKdYRMMeT87TfQre/65EGky6EdVdbueBKcmJErfNNs+IwETuB986SEDzvj
-	 IoHJK38FBGUKeo+dS+iUp0UL836jNS9yc8lwhcC4HDvAqb/xUDiKlUb5mitdvpfrsl9Hi
-	 jn3OUY7YsLjwdHHgII+Q7lAJkmBIC45gyBoHW756FLYktdeQO5fwpr8EVr9SLjngxAfXt
-	 jVzFDYI/EuYaSUPfQ6Q/5vlB4VclL8/+znWBRaBxbh6L/27diBao6rlyzrCjJnu7qYg==
+	t=1796312621;
+	b=u2u8HhbIeo1ZEycMiSJdI5juNvm4DCOcr8aQmRs1KbY2x5FDHpKocxB5HDQYIK+jXRRJ
+	 C63lfGTBLVY5SvPBXEkithDTlE3q74Icg4a5i+osPfdygE6OVQSg5CG7G4p03LRwrgr+g
+	 WTn5rmh3KZLntCYTN+IU8Mp/vZYynubK2LNRvqmsjahOjytvrMnR66Gnom0BOPyapg08g
+	 6EKr1O3k5RZtbJXjBvnw4MCLCw1POhLRKhwr9KQeg0Q/+UUM/FsH+W7KkcqQpqqr26mYh
+	 dSKUNaqvIV4B6ePK0uh8yXpAmfNNEFggTH1MKGZd5pDWiyME1OXgzbDViP+dQznMCeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796312604;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796312621;
 	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
 	 Date:In-Reply-To:References:Autocrypt:Content-Type:
 	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=4NDGpWVlQuYBs+NkBYV2ysM1OJOQuerFR5/EC/jd2Fw=;
-	b=TiaSCufn0rOEloLXxp9OpyN87Hi4ZM5wDadaB2OZOmDRiC+l7CvrlkJo1n61dY81JXKz
-	 hYR/qCfKE7eO9L1z1Xu/HDSuIjMVRgb73V+Ed2ltDbLUkbRPvlrG3m0TY/SUyPoSD6STu
-	 VtusBibhwhs9uMGZVnmkeiPsnlVj96CkjL3vBQzpNukLCc5T2Xm6oN5GI3dDqDL9D4geB
-	 jwOfQY13NKWxBkIiMxfc/XRo3WVRrNtPhsnQsdjJkKGawFANPpz0BNGt5+mOIcvy/84OP
-	 4DIIdmtMni5+QcTwRFRVZEaE0p++/fssGhAzKtN9Wu1Z+8b+LILI2GV4hn1aVMdVcdw==
+	bh=UXWqfh+LHl45lUPLvB88viG/CJuSMLLUtzbR4ORRvDw=;
+	b=OUsVNpbk14S9gdmbD4NemLElbPRcBuy8ILNvIAWAA+0cd44SIrZKfHAFwQRjGZXiiAbb
+	 Qs+YndYXhdvOJXdHFeaqk1uiIGNUHLHgB9uI5QvNM31C9OQegrLQv4QBQx6btkQQQLtkg
+	 ubE2grN7fy42ay9DymvWDpzGe7IDeqmFxkoZviK6lHUS//8JbcTnJQ6A7G2UY3R7MnWm+
+	 nr3e4GEQICugzpIU6z78CRLbfn+cCxBmK/Kr0VWqIWl182MhodROv9DKAACLI9EKlGEai
+	 U23BSaeDJ3mpCW3yGK2duQL+MzDH94Oug1k9bmqD1OJS7I2P8ZJwkqbNjx23f1y5tRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=surriel.com;
 	spf=pass smtp.mailfrom=surriel.com;
-	dkim=pass header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=fQ0oMTkE;
+	dkim=pass header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=FZ0LYV1C;
 	arc=none smtp.remote-ip=96.67.55.147
 Received: from shelob.surriel.com (shelob.surriel.com [96.67.55.147])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E972B606A322;
-	Thu,  3 Dec 2026 15:43:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E972B606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50B8D606A322;
+	Thu,  3 Dec 2026 15:43:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50B8D606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=surriel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=surriel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=fQ0oMTkE
+	dkim=pass (2048-bit key) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=FZ0LYV1C
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=surriel.com
 	; s=mail; h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:
 	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:Content-ID:
 	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID; bh=4NDGpWVlQuYBs+NkBYV2ysM1OJOQuerFR5/EC/jd2Fw=; b=fQ0oMT
-	kEwNgHoZONOkTxWdE4z85khDs0Y+af50ShgNO8Le5s3RJ5HMZY/WaNItm6ftoAleigu/e7XpHY0Mr
-	ER5y7xOlAZVcYnNLEuZGtw+2vwRISWEXtPWqwg+lPTmBGgfKEQBbNpPkWEk8B1YDtZ+Qe4vF968yC
-	AfwCrX2RkDzSlrebLjTGsyikZd2HEnAxOoMMWLRhCT7GxeUPxS9EPeekAQ/f3b+aLfxZsq83HOS14
-	rUXLTjdq85tmiN8ySqI9nq/tvZ6zBIveZPhJfiTabr/rRS1pOf+i0AhZ3yN9q0tBQ7L9QJ/JLpjHT
-	IsY193OcDogP/+YJ3agyvRrf/dGA==;
+	:Resent-Message-ID; bh=UXWqfh+LHl45lUPLvB88viG/CJuSMLLUtzbR4ORRvDw=; b=FZ0LYV
+	1C/UlC7xW9lzorYcI77FY/aBLKLFG1mzsVJmL9moJUVvA0iIofX8/MH4EtGOOnH6oh7KD4sZYDpZ1
+	Ls0hkn4T4+JC/MzA6ahnClkmYkshnmXyx+GuB/z0HsdzkOr2bvNqLZNuMGpzOg/0xn9kGt494uQVn
+	5c9JOCUnVGOcR0m/neKbVpcRlygyjw0PEKXY09Jd9IAo+o8n3w2TmJu1fk32Ht9n2BN1iTCli2hsJ
+	UiSf/88SnqmCJeVMumuVPrigb89pv44hF2EnEUHazGScTc8B84XGWwaWGSLiUQvu5agqbaaCjmKtr
+	QTesidG6+gp0pWSC0ALVd3E1OIGw==;
 Received: from [2601:18c:8100:a0e0:5a47:caff:fe78:8708]
 	by shelob.surriel.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
 	(Exim 4.99.5)
 	(envelope-from <riel@surriel.com>)
-	id 1xZ8x6-00000002DV5-42cz;
-	Thu, 03 Dec 2026 15:42:32 +0000
-Message-ID: <6f3d0bcde741d73ae63dcb5eda432185ec91dff6.camel@surriel.com>
-Subject: Re: [PATCH RFC v2 06/54] x86/mm/pat: don't count kernel image
- splits as direct map splits
+	id 1xZ8xd-00000002DVm-3LRG;
+	Thu, 03 Dec 2026 15:43:05 +0000
+Message-ID: <0f26316256ec704b910c0d31983b5bc02b314211.camel@surriel.com>
+Subject: Re: [PATCH RFC v2 07/54] x86/mm/pat: drop KERN_WARNING from the
+ WARN() in __cpa_process_fault()
 From: Rik van Riel <riel@surriel.com>
 To: "Mike Rapoport (Microsoft)" <rppt@kernel.org>, linux-mm@kvack.org
 Cc: Adrian =?UTF-8?Q?Barna=C5=9B?= <abarnas@google.com>, Alexander Gordeev	
@@ -73,10 +73,10 @@ Cc: Adrian =?UTF-8?Q?Barna=C5=9B?= <abarnas@google.com>, Alexander Gordeev
 	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
 	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org, 
 	linuxppc-dev@lists.ozlabs.org, loongarch@lists.linux.dev, x86@kernel.org
-Date: Thu, 03 Dec 2026 10:42:32 -0500
-In-Reply-To: <20261126-generic-set-memory-v0-1-v2-6-723f1e33c3d8@kernel.org>
+Date: Thu, 03 Dec 2026 10:43:05 -0500
+In-Reply-To: <20261126-generic-set-memory-v0-1-v2-7-723f1e33c3d8@kernel.org>
 References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
-	 <20261126-generic-set-memory-v0-1-v2-6-723f1e33c3d8@kernel.org>
+	 <20261126-generic-set-memory-v0-1-v2-7-723f1e33c3d8@kernel.org>
 Autocrypt: addr=riel@surriel.com; prefer-encrypt=mutual;
  keydata=mQENBFIt3aUBCADCK0LicyCYyMa0E1lodCDUBf6G+6C5UXKG1jEYwQu49cc/gUBTTk33A
  eo2hjn4JinVaPF3zfZprnKMEGGv4dHvEOCPWiNhlz5RtqH3SKJllq2dpeMS9RqbMvDA36rlJIIo47
@@ -115,28 +115,12 @@ Precedence: list
 MIME-Version: 1.0
 
 On Thu, 2026-11-26 at 13:14 +0200, Mike Rapoport (Microsoft) wrote:
-> The DirectMap lines of /proc/meminfo count only the direct map. The
-> kernel
-> image mapping is never added to them.
+> WARN() prints its message at the warning level, so the KERN_WARNING
+> in the
+> format string is redundant.
 >=20
-> CPA counts a split if virt_addr_valid() accepts the address and its
-> pfn is
-> mapped in the direct map. On 64-bit virt_addr_valid() accepts the
-> kernel
-> image mapping too, and its pfns are in the direct map, so the splits
-> of the
-> kernel image mapping are counted as well.
+> Drop it.
 >=20
-> Such splits can happen when mark_rodata_ro() updates the protections
-> of the
-> kernel image.
->=20
-> Each split of the kernel image mapping moves 2M from DirectMap2M to
-> DirectMap4k, although the direct map does not change.
->=20
-> Count splits and collapses only for addresses in the direct map.
->=20
-> Fixes: 8eb5779f6b9c ("x86, mm: use pfn_range_is_mapped() with CPA")
 > Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 
 Reviewed-by: Rik van Riel <riel@surriel.com>
