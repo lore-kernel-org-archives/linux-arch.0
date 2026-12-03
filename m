@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=96.67.55.147
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796312621;
-	b=u2u8HhbIeo1ZEycMiSJdI5juNvm4DCOcr8aQmRs1KbY2x5FDHpKocxB5HDQYIK+jXRRJ
-	 C63lfGTBLVY5SvPBXEkithDTlE3q74Icg4a5i+osPfdygE6OVQSg5CG7G4p03LRwrgr+g
-	 WTn5rmh3KZLntCYTN+IU8Mp/vZYynubK2LNRvqmsjahOjytvrMnR66Gnom0BOPyapg08g
-	 6EKr1O3k5RZtbJXjBvnw4MCLCw1POhLRKhwr9KQeg0Q/+UUM/FsH+W7KkcqQpqqr26mYh
-	 dSKUNaqvIV4B6ePK0uh8yXpAmfNNEFggTH1MKGZd5pDWiyME1OXgzbDViP+dQznMCeQ==
+	t=1796317485;
+	b=rKGf2iYe8Tpl9izoktwK8t3KyOCvx79ZEh/775KdcQZW5FVLFzA9qUvCpWkcmeSooVY0
+	 73bRUUusVeoxY0/uJpYYh2ZpiVIiTTVbEQ/GWWF66atm//oymN+w+bDqR8A4r5zoZa6QI
+	 PDUc/z0J8OIKGeabiGETx6/H2IAS3s+3FhvxLMESRVyZ20ivAR/Linrc4y7AFFM/T5O7o
+	 Gh2yRMoLZR7jBGSL4EqNdamc0P0ZyVuKuF0gLgHyrBM06HTh8vMDv6d62OQQ1gQVqiemj
+	 KXaet/bDwUQP+lQbKlTjUh9LfNKc9RW/ia3WiVjCmmRUO/qIwh9mkI+kttSZk+o4OjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796312621;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796317485;
 	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
 	 Date:In-Reply-To:References:Autocrypt:Content-Type:
 	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=UXWqfh+LHl45lUPLvB88viG/CJuSMLLUtzbR4ORRvDw=;
-	b=OUsVNpbk14S9gdmbD4NemLElbPRcBuy8ILNvIAWAA+0cd44SIrZKfHAFwQRjGZXiiAbb
-	 Qs+YndYXhdvOJXdHFeaqk1uiIGNUHLHgB9uI5QvNM31C9OQegrLQv4QBQx6btkQQQLtkg
-	 ubE2grN7fy42ay9DymvWDpzGe7IDeqmFxkoZviK6lHUS//8JbcTnJQ6A7G2UY3R7MnWm+
-	 nr3e4GEQICugzpIU6z78CRLbfn+cCxBmK/Kr0VWqIWl182MhodROv9DKAACLI9EKlGEai
-	 U23BSaeDJ3mpCW3yGK2duQL+MzDH94Oug1k9bmqD1OJS7I2P8ZJwkqbNjx23f1y5tRw==
+	bh=SuMtmgbDBiEWEILj0PRyIaU1kW6epcdaPDwwG7muHv8=;
+	b=WMeehGV3lcIV1Gp/k651KK8FThxrtn9420yitDYb3su0XAueo5lgT/7a1wwZPwF+hw/t
+	 yMBahal0+WU49HeckJLTR5fd9QTbfrV9kzad2pSh66FlKEF96ueYMDxPdAH6iCFwdfGf/
+	 Aoiu+OHI0h2WaZ1JXNIsnE8muI2RTmB+z+Ctbz3iM5rBOgAoDG2/7QQFTSY/MsT2dYNWW
+	 sEQiimu+NUb4ADPIkeB74/ywWhfg5e9RrIO352TyRHQZXEbLWPD+sQHNGzOEyp2WKtv14
+	 zEik4YngNErr/4AkiY6dz+ktlllLvvQIjWfPO3JxmC1iD/AVE53tVnbyK8mHYDTm8WA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=surriel.com;
 	spf=pass smtp.mailfrom=surriel.com;
-	dkim=pass header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=FZ0LYV1C;
+	dkim=pass header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=oEePbrHd;
 	arc=none smtp.remote-ip=96.67.55.147
 Received: from shelob.surriel.com (shelob.surriel.com [96.67.55.147])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50B8D606A322;
-	Thu,  3 Dec 2026 15:43:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50B8D606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8321F606A322;
+	Thu,  3 Dec 2026 17:04:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8321F606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=surriel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=surriel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=FZ0LYV1C
+	dkim=pass (2048-bit key) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=oEePbrHd
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=surriel.com
 	; s=mail; h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:
 	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:Content-ID:
 	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID; bh=UXWqfh+LHl45lUPLvB88viG/CJuSMLLUtzbR4ORRvDw=; b=FZ0LYV
-	1C/UlC7xW9lzorYcI77FY/aBLKLFG1mzsVJmL9moJUVvA0iIofX8/MH4EtGOOnH6oh7KD4sZYDpZ1
-	Ls0hkn4T4+JC/MzA6ahnClkmYkshnmXyx+GuB/z0HsdzkOr2bvNqLZNuMGpzOg/0xn9kGt494uQVn
-	5c9JOCUnVGOcR0m/neKbVpcRlygyjw0PEKXY09Jd9IAo+o8n3w2TmJu1fk32Ht9n2BN1iTCli2hsJ
-	UiSf/88SnqmCJeVMumuVPrigb89pv44hF2EnEUHazGScTc8B84XGWwaWGSLiUQvu5agqbaaCjmKtr
-	QTesidG6+gp0pWSC0ALVd3E1OIGw==;
+	:Resent-Message-ID; bh=SuMtmgbDBiEWEILj0PRyIaU1kW6epcdaPDwwG7muHv8=; b=oEePbr
+	HdesqTMZiCPUeTTN1VAFQ58rLZ2ucB9zQuZh5/eJgnspi1+9l0XHPpdmIxMp4hY7IX1ri5BRswFL/
+	iAgw3R3ofOtmvmbejLzfPJQHuBvWiYWPJpgPVczp0IbMnu0XWI91RAdANpzTdWazWWSjMN1lLA7dl
+	0+VndIBWPlslsVOkszcphck7nOB2jFPX1qEEjwlxLUHbrGN9J/plyr4L5kl+nGVpXFKzMFBHDfJJD
+	W4M0ZJzJeo1xIUSgz0pQ4FFaXYfxQYiSTR+b7YVZ6zJBROR0YlD19MNFHAl4alN5LWHc0aHDjlepc
+	PJCkJ5LZxZpgq5XfYARJbl80BwfQ==;
 Received: from [2601:18c:8100:a0e0:5a47:caff:fe78:8708]
 	by shelob.surriel.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
 	(Exim 4.99.5)
 	(envelope-from <riel@surriel.com>)
-	id 1xZ8xd-00000002DVm-3LRG;
-	Thu, 03 Dec 2026 15:43:05 +0000
-Message-ID: <0f26316256ec704b910c0d31983b5bc02b314211.camel@surriel.com>
-Subject: Re: [PATCH RFC v2 07/54] x86/mm/pat: drop KERN_WARNING from the
- WARN() in __cpa_process_fault()
+	id 1xZADg-00000002G5m-1hSZ;
+	Thu, 03 Dec 2026 17:03:44 +0000
+Message-ID: <6e556f9cf8227ecc7b3243fee6e2975299ba991d.camel@surriel.com>
+Subject: Re: [PATCH RFC v2 08/54] x86/mm/pat: fail a split at an unexpected
+ level with -EINVAL
 From: Rik van Riel <riel@surriel.com>
 To: "Mike Rapoport (Microsoft)" <rppt@kernel.org>, linux-mm@kvack.org
 Cc: Adrian =?UTF-8?Q?Barna=C5=9B?= <abarnas@google.com>, Alexander Gordeev	
@@ -73,10 +73,10 @@ Cc: Adrian =?UTF-8?Q?Barna=C5=9B?= <abarnas@google.com>, Alexander Gordeev
 	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
 	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org, 
 	linuxppc-dev@lists.ozlabs.org, loongarch@lists.linux.dev, x86@kernel.org
-Date: Thu, 03 Dec 2026 10:43:05 -0500
-In-Reply-To: <20261126-generic-set-memory-v0-1-v2-7-723f1e33c3d8@kernel.org>
+Date: Thu, 03 Dec 2026 12:03:44 -0500
+In-Reply-To: <20261126-generic-set-memory-v0-1-v2-8-723f1e33c3d8@kernel.org>
 References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
-	 <20261126-generic-set-memory-v0-1-v2-7-723f1e33c3d8@kernel.org>
+	 <20261126-generic-set-memory-v0-1-v2-8-723f1e33c3d8@kernel.org>
 Autocrypt: addr=riel@surriel.com; prefer-encrypt=mutual;
  keydata=mQENBFIt3aUBCADCK0LicyCYyMa0E1lodCDUBf6G+6C5UXKG1jEYwQu49cc/gUBTTk33A
  eo2hjn4JinVaPF3zfZprnKMEGGv4dHvEOCPWiNhlz5RtqH3SKJllq2dpeMS9RqbMvDA36rlJIIo47
@@ -115,14 +115,24 @@ Precedence: list
 MIME-Version: 1.0
 
 On Thu, 2026-11-26 at 13:14 +0200, Mike Rapoport (Microsoft) wrote:
-> WARN() prints its message at the warning level, so the KERN_WARNING
-> in the
-> format string is redundant.
+> __split_large_page() returns 1 when it encounters an unexpected
+> level, or
+> when another CPU split the large page first.
 >=20
-> Drop it.
+> split_large_page() frees the page table and returns 0 in both cases,
+> and
+> __change_page_attr() looks the address up and tries again. For an
+> unexpected level it tries forever.
+>=20
+> Getting there would be a bug, because no mappings ever use P4D
+> leaves.
+> Still, a level CPA cannot split should fail the request rather than
+> loop.
+>=20
+> Return -EINVAL for an unexpected level and pass it up to the caller.
 >=20
 > Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
-
+>=20
 Reviewed-by: Rik van Riel <riel@surriel.com>
 
 --=20
