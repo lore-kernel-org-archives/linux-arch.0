@@ -1,71 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796296541;
-	b=pJrBw/RJGNow+wi1mv4ox0fgFEigzcfgsjGvBqP2yKHuUdlprdsvNXqtDPjmZie35ZlJ
-	 6MmXQpp3qZVkIjUKqOVZ3HnjUAWUcGt4mBd+qCe16ZPbkqzj50QlukxeAXzsxqrvVu9QB
-	 zKG2ckGD6UPplD94QcWKHSmxtj8ea9h15cG8RWdmGkvdUyLue0yEccb0WuqIfxMmOqCsu
-	 MQsI9tmcJifc+c5aD6QGSXv/uX6yI90zhGrYgTN2F73eRQtUq4KbRzY+GF/maNR4x7Tlw
-	 jyTbx7nxCGylkAwYYLrmTKFC9QZhITH0/2wfI+uU7WXg3z+2LYXATYKl2YUt1P7hoAA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796296541;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:User-Agent:MIME-Version:Content-Type;
-	bh=uQOJQDVsAmAQj1jOYhUfnBovhfRhYhEi07GkABlF4qo=;
-	b=su54ktE1fqHWDiZdY0q/DcVj22iQ12pfmJMt7o7Z0ifdGjEzoo7hkbcozMj4IT2/iUxN
-	 af8ODPd1GEE2dhtjMHVYKx/OXHFDAuCluWIBlJxUNWRo6TuBbbDtrUYHYlyro05QxmBPt
-	 6rS4b4NYfzd21czODvx1xDM6R7VZh1JyxCAB1tIOG+k2WnFzYteSPR3Z+s5uc7m6iQD9h
-	 OLhnGswlVaEbnqZ4dzsoKByIdTBYWCHdEd4MMBksUbSWCmINfdK1zf/YV/7aV3IgcQDCE
-	 MfZTZSbXLr6ZEpHIZQhpA0OlY9Uviuwsj7fu6liX2bZPFXjip7zA7yMqW2VwqoBB+6w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iBFb26v6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.45
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796301456;
+	b=JvyinC/79kM2K/LtyHq81COJifwpLqv3i4Sh7YCChgNPm7rFv0rOa6jt+QrM7S/Vvdy1
+	 hnNm0Jo8nd8iK1RBs7NK2TKC74wmh60xD56u1ZkF2DzC+LLjVI90E+1n4q44VOW8pw4HY
+	 6PDs0BbYtZQdCoMuSwFEqV5DPPWlku2ZxxBvrehm2nC8uWwq/nubonLi469afeukXcOHk
+	 oQCoqL8OaPqTO5puA7D1UU51B+TNm+R2ZpW4/WtGXhTLP3PkNwZvSnUt8dB3yyVYUOawa
+	 pwm3ynMpKxSXcbyRqU+RgAmEr2HHIxsI/YtvqwAG4d6XhC8v2Vl1UoyqeOna/SVrdZw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796301456;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=E4IoF+kXJiOwNtMOzXK/1CxoJ+JRYqRAF7v1RoNTQ5s=;
+	b=2G+z/nOoSc0QeH848gXM+4d4360RQ3NwBjwMQEAv69Lc7Qm1ZA4u3hczcf/xycyciLrL
+	 uLXobienE8smBp7oSiiAyG12CZz1d3ag7kY5OVrG+8mdS8tvCuetJ6eSpge+U7Q7adDZ2
+	 oSCsSxuUNW0JTz56WxFSOQ6xyggWY3ONlZCm0iL6SPnTxRmP5GXDFt2gzwpXuEHC6LkVk
+	 7qBYZStHXczx/t3tfB3klmxsybWKx8FHfuJcrSDsKy7terfBLq5ok4aOqnc3oxFZ4gzFb
+	 QajjSyeA7p6PoNWapD5t/YmTcGlVPmjPQdN4uOVeAQNgW9MmLts9OVl9uUNIxFOh2Cg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=Erudtu1E;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.45
+Received: from mail-ot1-f45.google.com (mail-ot1-f45.google.com [209.85.210.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01767606A334;
-	Thu,  3 Dec 2026 11:15:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E7F7606A336
+	for <linux-arch@vger.kernel.org>; Thu,  3 Dec 2026 12:37:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E7F7606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iBFb26v6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D4B61F00898;
-	Thu,  3 Dec 2026 11:15:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796296540;
-	bh=uQOJQDVsAmAQj1jOYhUfnBovhfRhYhEi07GkABlF4qo=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=iBFb26v6WBebih0XRybk1FN2/D7IsiH8setvPUwxk3h7NzQzkO57M01m1VzLIjjAd
-	 c/EZu8sq+OeFuhIU5g52A9Pw777y/W5FJ7BtaWB8xEoZciGlc+4+cnBgI6mAkoibul
-	 jXEHxcyfJeGMor25tf6zYiRSG/HJ5E+m5DW8YUkXBhORds6BpcTD22lkOH4nb+/wxN
-	 PVT3GmEw+QRaHff1I2oj0OEk1ITs7vVoOtIuH8eFpHnLzARIk90pdPWziEdZuF8woP
-	 g9C0qnLItjASn57zQXNpOCp0CmRiNFl5FGkZomU/BCwXl9drW9Lylh4M/Ns1gmSByO
-	 PPpdeSCSB+rfA==
-From: Pratyush Yadav <pratyush@kernel.org>
-To: tarunsahu@google.com
-Cc: Pratyush Yadav <pratyush@kernel.org>,  Pasha Tatashin
- <pasha.tatashin@soleen.com>,  Mike Rapoport <rppt@kernel.org>,
-  robin.murphy@arm.com,  maz@kernel.org,  will@kernel.org,  David Matlack
- <dmatlack@google.com>,  Alexander Graf <graf@amazon.com>,
-  seanjc@google.com,  jgg@nvidia.com,  loganodell@google.com,
-  arnd@arndb.de,  dwmw2@infradead.org,  baolu.lu@linux.intel.com,  Bjorn
- Helgaas <bhelgaas@google.com>,  oupton@kernel.org,  alex@shazbot.org,
-  gle.com@google.com,  pbonzini@redhat.com,  Andrew Morton
- <akpm@linux-foundation.org>,  kevin.tian@intel.com,  joro@8bytes.org,
-  kvmarm@lists.linux.dev,  linux-pci@vger.kernel.org,
-  kexec@lists.infradead.org,  kvm@vger.kernel.org,  iommu@lists.linux.dev,
-  linux-arm-kernel@lists.infradead.org,  skhawaja@google.com,
-  sagis@google.com,  linux-arch@vger.kernel.org,  linux-mm@kvack.org,
-  linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 05/19] kho: Add feature header for fine-grained ABI
- compatibility
-In-Reply-To: <9huzjylro1lw.fsf@tarunix.c.googlers.com> (tarunsahu@google.com's
-	message of "Wed, 02 Dec 2026 20:43:07 +0000")
-References: <20261110050202.529473-1-tarunsahu@google.com>
-	<20261110050202.529473-6-tarunsahu@google.com>
-	<2vxzo6bbwlqv.fsf@kernel.org> <9huzse0imhob.fsf@tarunix.c.googlers.com>
-	<2vxz7bhrvrx1.fsf@kernel.org> <9huzjylro1lw.fsf@tarunix.c.googlers.com>
-Date: Thu, 03 Dec 2026 11:15:32 +0000
-Message-ID: <2vxzqzfyty23.fsf@kernel.org>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=Erudtu1E
+Received: by mail-ot1-f45.google.com with SMTP id 46e09a7af769-8629ef48703so7641540a34.3
+        for <linux-arch@vger.kernel.org>; Thu, 03 Dec 2026 04:37:35 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796301455; cv=none;
+        d=google.com; s=arc-20260327;
+        b=YxDCQf6EXIhzDsBQKRGaQ6EbRXyCzuZYilGADmEGSNKJhTM8wFOTdX2Om0tgFxHN+V
+         uSRl1HNMM3dbvioyqq1yZ/PKc9XKfaVvcYcUxnA/6YCq0b2LlU+8fLGAwocXfgNY4j5F
+         og2uOtNlu5OMFreuyvjrVBCCW54hJVZlW311gRYusH+Y55gPhNM7Tqg95W/ulIS8chns
+         yOCf8eKWpsbJoKv0+8mIdyHj1KMZhjqMhtXLR26U2bGqWiZJRgcYPiblb2CAMDIrVbt6
+         fzgMJDxhMfau2pGDhl8npBWA2/ks28rhBmCcKRe3AAkqxX5k0f7E7HwHJsq66GeADygJ
+         LWIg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=E4IoF+kXJiOwNtMOzXK/1CxoJ+JRYqRAF7v1RoNTQ5s=;
+        fh=MaarKqriXJa2hTyjA6ZzZKpI0tym+VvHtYy5u67jZE0=;
+        b=a0+87tym3xpvJ6i5rO/uWygEUDSuF8rE/Dr1/DujM8vIeFaNj2JhrLAZEB/oMeFrNZ
+         Q0hYm0BTQB6ETP3fCOL+6UutLVFpXBldWa20375azalyo41OJ9B+jdzSrmVNiNFNqnzH
+         RrIcYk1dLwCbwxdr6wxFJ0ChJd/3LHVLRZw1jvwNXty1ryd3B0HIj4GEBlJQMpYa0LAt
+         08/9vSKynCTCtqcHvMnCzM7WkXDcV3Khz/o+SA76y0pLPZV/8GLUGAMSnV+j2m8EJldw
+         tymYmpTcjxmuyiHDGDWitCsp0hps5u5nXhTVPBrcDH+FQr9KdlEVauUy98GTOzuI3gqa
+         BKlg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bytedance.com; s=google; t=1796301455; x=1796906255; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=E4IoF+kXJiOwNtMOzXK/1CxoJ+JRYqRAF7v1RoNTQ5s=;
+        b=Erudtu1EMx6ehAaAi3Mst2vww2YSBfl9DOiG8E0a6YQMMXsQ/kiq25MhzJqijvzc6/
+         iiYe8gkVf1enN7N5yazdRuEZAsM+9xsACb3Cs8qcnLohEF4qdIXwBEDaD0A2xhGsfxnD
+         Xjym2PrH+/cSpt+DPnOVhdxEX+ziQt50FUKAcwp/sCZgv5N2K98hTNMyu8m1LiHWs91L
+         12nRyiZHbI9993+YeAuqiJef5kwJUsIlJ3jWcyQ/ivHEA49pmyZcnODQqnpdzhVVJlQU
+         b8SMWyxBfGRnWNSesILlyIBaj4GbGAEBa56AVWII5GbIIuigVjfbH+kjfsVdBMQ6XJm4
+         e2Ig==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796301455; x=1796906255;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=E4IoF+kXJiOwNtMOzXK/1CxoJ+JRYqRAF7v1RoNTQ5s=;
+        b=vOdZhfI2Kq5t5yy87lPHm2Oa2fvLftonwekG4E/1QwMhM8C7qV+YRtJmgmi0wjgcGP
+         kHMVZxU4zfWxWHoIs4d//o0WWieSATZ/TO3AjNCKIoZTdObwjbAsPW3nJge66tRFGikx
+         V+tRXmRSQJfft6/S+15xxTqgj1TnM8U6x49r2sVNZA8jFFH1Ls8WvnBj2pll6T0RlzvO
+         rHXb507roA2cejR7OtgGfhDOENFOvqbq1xnS1d8sOkyEsxj1vQbST2vaZTZMizeCXaGZ
+         fVhigdb1SsWt/jYs2pW8w09xblk6hQq4g/qrpIebmFfrch5HK2Ci3osFKSEsPKi1TKj8
+         4CKA==
+X-Forwarded-Encrypted: i=1; AL+hErF0Sil/1vbotiaIFHNVYzHslcAbl+MXsIZJvZ4uE6ZR6BAqXp9PJIO+QHx0YLIbENhLpgfhFhx/F67T@vger.kernel.org
+X-Gm-Message-State: APuU4Z9YctS5ws5Le5IibBgCYHedKMG2WVny4OaSMAHymGRw6dnynlIC
+	G1e1zsti4ydQ6ZS7KftCl/SVVXcfq6ozrTNoVvHZhjOUJV53tbHjdYnHur7ZTkzS8p8GJzjupQ7
+	K+lS35w5nowAODVlY43GEpxCvIWk7bqXfUTYUhS711g==
+X-Gm-Gg: AZFdTZeKRrSvEBUQSYowvLJh1wfuc3V8tjsX6cZ/hLBZQhuFMUjFusDyKJdKN6oA54Y
+	2Ce+aiCXTtu7cpeGmEoA9xcrN40dxeEEDBHIEFPCbiHlgG51+co7G3zeZXcgqo+RjJsxNHILrrD
+	vdpnuEw8ttdBRcJi353uV7l2fmekGkjtoqEZ5UINfxVAFptvMj/vFTM00peMD+ci76QlrSHmhrr
+	S+ibT+209OIia1WvzVx+7FLiV4l7uhtS2uJ4G/wAcQwD32vNLod4j3rFGau3Mb7lU3dXsUmKdnj
+	bohhi5DXEN5bod+rFC5zYcWpsZV59Pkou1DUKv0lAmuQUwdN9jgwf2rkpNB8+u1SADIy3bY4dXv
+	nxjbo7vej6E6cwsBg0YMD8Ah7mPCOpaDoAD2+QItOEgdO
+X-Received: by 2002:a05:6820:a510:10b0:6f7:b0e0:63c3 with SMTP id
+ 006d021491bc7-71b3963c8fcmr25482186eaf.86.1796301454887; Thu, 03 Dec 2026
+ 04:37:34 -0800 (PST)
 X-Mailing-List: linux-arch@vger.kernel.org
 List-Id: <linux-arch.vger.kernel.org>
 List-Post: <mailto:linux-arch@vger.kernel.org>
@@ -75,44 +104,71 @@ List-Unsubscribe: <mailto:linux-arch+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arch+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+References: <20261112104149.38589-1-cuiyunhui@bytedance.com>
+ <20261112104149.38589-3-cuiyunhui@bytedance.com> <20261112120248.5c8265e2@pumpkin>
+In-Reply-To: <20261112120248.5c8265e2@pumpkin>
+From: yunhui cui <cuiyunhui@bytedance.com>
+Date: Thu, 3 Dec 2026 20:37:19 +0800
+X-Gm-Features: Aa3M54qbBZk71V83Jj3YVDOw8hblWK5Kf0VurdnZnLULpdPhuRXCkt7qI3V89hI
+Message-ID: <CAEEQ3wkJijB8uV-i92ek6vaZZ4TTfpbUYJbSqx-=m-NPaNTeHg@mail.gmail.com>
+Subject: Re: [External] Re: [PATCH v10 2/9] riscv: add infrastructure for
+ preemptible this_cpu operations
+To: David Laight <david.laight.linux@gmail.com>
+Cc: pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, 
+	dennis@kernel.org, tj@kernel.org, cl@gentwo.org, oleg@redhat.com, 
+	ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, 
+	memxor@gmail.com, martin.lau@linux.dev, song@kernel.org, 
+	yonghong.song@linux.dev, jolsa@kernel.org, emil@etsalapatis.com, 
+	ihor.solodrai@linux.dev, bjorn@kernel.org, pulehui@huawei.com, 
+	puranjay@kernel.org, broonie@kernel.org, dave@stgolabs.net, 
+	jszhang@kernel.org, tglx@kernel.org, conor.dooley@microchip.com, 
+	thuth@redhat.com, ajones@ventanamicro.com, ben.dooks@codethink.co.uk, 
+	rkrcmar@ventanamicro.com, samuel.holland@sifive.com, zong.li@sifive.com, 
+	debug@rivosinc.com, seanwascoding@gmail.com, andybnac@gmail.com, 
+	menglong8.dong@gmail.com, cyrilbur@tenstorrent.com, wangruikang@iscas.ac.cn, 
+	atishp@rivosinc.com, apatel@ventanamicro.com, arnd@arndb.de, 
+	nathan@kernel.org, nick.desaulniers+lkml@gmail.com, morbo@google.com, 
+	justinstitt@google.com, qingfang.deng@siflower.com.cn, 
+	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	linux-mm@kvack.org, bpf@vger.kernel.org, linux-arch@vger.kernel.org, 
+	llvm@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 02 2026, tarunsahu@google.com wrote:
+Hi David,
 
-> Pratyush Yadav <pratyush@kernel.org> writes:
+On Thu, Nov 12, 2026 at 8:03=E2=80=AFPM David Laight
+<david.laight.linux@gmail.com> wrote:
 >
->> On Mon, Nov 30 2026, tarunsahu@google.com wrote:
->>
->>> Pratyush Yadav <pratyush@kernel.org> writes:
->> [...]
->>>>> +#define KHO_SER_NR_FLAGS(nr_required, nr_optional) \
->>>>> +	DIV_ROUND_UP((__u32)(nr_required) + (__u32)(nr_optional), 64)
->>>>
->>>> That's not number of flags, that the number of bits in the bitmap.
->>>> Reading KHO_SER_NR_FLAGS() would make me think this is just nr_required
->>>> + nr_optional.
->>>
->>> I could think three name
->>>
->>> KHO_SER_FLAGS_SIZE
->>> KHO_SER_FLAGS_LEN
->>
->> This one sounds the best to me.
+> On Thu, 12 Nov 2026 18:41:42 +0800
+> Yunhui Cui <cuiyunhui@bytedance.com> wrote:
 >
+> > +/*
+> > + * Mark a region where the per-CPU offset and address registers may ne=
+ed to
+> > + * be rewritten by exception return after migration.  The three regist=
+ers
+> > + * must remain distinct for the whole region.
+> > + */
+> > +#define __PCPU_GPRS_BEGIN                                            \
+> > +     __DEFINE_ASM_GPR_NUMS                                           \
+> > +     __PCPU_GPRS_ASSERT_DISTINCT                                     \
+> > +     "li %[off], " __PCPU_GPRS_VALUE "\n"                            \
+> > +     "sh %[off], %[gprs]\n"                                          \
+> > +     REG_L " %[off], %[pcpu_offset]\n"                               \
+> > +     "add %[addr], %[pcp], %[off]\n"
+> > +
+> > +#define __PCPU_GPRS_END                                               =
+       \
+> > +     "sh zero, %[gprs]\n"
 >
-> Just to be sure, your choice is KHO_SER_FLAGS_LEN, right?
+> Those are quite nasty with all the hidden variable names.
+> It wouldn't do any harm to pass the names though.
 
-Yes.
+Thanks for the suggestion, David. I'll update this in the next revision.
+
+Thanks,
+Yunhui
 
 >
-> I will wait for others if there are no objections.
->
-> ~Tarun
->>
->>> KHO_SER_FLAGS_WORDS
->>>
->>> which one is more clearer?
-
--- 
-Regards,
-Pratyush Yadav
+> David
