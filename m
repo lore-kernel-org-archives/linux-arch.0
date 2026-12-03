@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=96.67.55.147
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796274156;
-	b=fY2j/QPJFslQy62nm8+N5/xzfSE4J1oFHH/IloK0zM5WEMBXaihUhAGG1PFB5g4/b3+4
-	 gL1BKhOFOD1A7OO3+KSvOBr+2CmeYO8XC7Y9FNABTMyL2tg6Z++naa0jQ4CKiFTsZjzUl
-	 RJn8/C12WWzmBnrkOqpVRv9cJIotZ5fQcTIao9JVThvk6VDYES7ymfZOV5ZVKwKhrYn7u
-	 hpTnCy6yeHGQ0xOJRKhn03m9GGhP1OqurJiN8N4SvFTWOYRX1y1piooXjBMcnTXYTw9j8
-	 A2E0GHCjxLZciL+Lz46A0uo9qkP+xOUJwEgP6YjjIAbSt+9vyHXbfAFWK/w806EgGbA==
+	t=1796275823;
+	b=tc7PuIeWxRqlvqGhTzGkbbkxxwM9R+obvLRXtO8FLYSn1aHEmPMZFg+oOR4a0J7YZPsB
+	 o/6r1bLD1D91tiCv4k1UcIwKKSqr7QjaS3bzBecxGIPSUIKfkP1pyZq0aB6PZvVYVIHI8
+	 OJ9Lwemvy2N9fHdzDNEm2nol+K6+p43PPQ5NLUzFmQqahHsOdMHuNImM2KneGOcqL+TIB
+	 6MJrOZPyy+En23oir9AA2Y8sa5mx1p0szHX92QTFgFGVFWfuPPxlLWbXOVtcatG1N7ItG
+	 JY4fFj0Ns1w7IKWqes9thObLeX8UP4v2Zh8XxF5hxLi9+Gw6XENqJ+hAeVa8L+0Y5hA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796274156;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796275823;
 	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
 	 Date:In-Reply-To:References:Autocrypt:Content-Type:
 	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=0GX2Ks9iNHxhMFY/ff51qo5Yoqvxj9/GfOOK9tze5WU=;
-	b=g5AQzefKjK5J2jnU+AYQ1akasNA70/iqWqM9CbyOgX3orXON+AskWoDw4RxOAlswb5zb
-	 KuG1njDOUV4Yf/LPKhivBJrco4fbMkgDshtumIt8FPLXe1Z+OkvJJunUfVI6uriN+S2ue
-	 lAZs4cC2uJtwCkFfQRcOwLcjnnmEIt7wUViLFkcikJx1RQEaKmHRJPxViVHQMJe4MK6KB
-	 pYTxv/Item2x3aaPip8S/GladZYJ5zInkN8Cj5Z8MxfLI2XGDnNLyuhqSOlwBNvt3KzAD
-	 x0EXJg57dVlxXnZ+sH6SbbuXSq5hLltk6HpZHIZhUqoU1Oo+B+bv1fPEQ4BZxf2c2jw==
+	bh=T/OPc2e5t+KFGHYwHKClcDLCeQLBQG8y0Bb7zA+dJeo=;
+	b=JcfGI67OZsKf3UTABtPrIUaVI32WVhyfozf9S7yFn89Kir8gpnn43AnY4eyFIZ5ZD/R4
+	 u8eVg++1hG8lYBHYKEM1Av99EhGMv6fnCh7mZyCINJ1HyHA7didETDq5iZoanCS9UO34D
+	 uXYN8zZ5DIZ5rvBpPAYbg7NChxQAY53rXd8fSbK3Oa6SjDLh7fW2Iw1+ISmYk6dDacz6/
+	 WBB+p5f6kvf8QjDtD7hDy+wJoizEQTy0e4zhkxQQpoDNd2Lyzpznzuxa3jCwgyUQpl37U
+	 TfdrE7qO1tPFrwfYu0Jlt6eLNTGk9PyDYaOrqd5DkkJ5lEeLtDDoiJCbqtzpRjbtebw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=surriel.com;
 	spf=pass smtp.mailfrom=surriel.com;
-	dkim=pass header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=I9vV7Lta;
+	dkim=pass header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b="nFEdqKq/";
 	arc=none smtp.remote-ip=96.67.55.147
 Received: from shelob.surriel.com (shelob.surriel.com [96.67.55.147])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77D29606A322;
-	Thu,  3 Dec 2026 05:02:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77D29606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DC7D606A33A;
+	Thu,  3 Dec 2026 05:30:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DC7D606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=surriel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=surriel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=I9vV7Lta
+	dkim=pass (2048-bit key) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=nFEdqKq/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=surriel.com
 	; s=mail; h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:
 	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:Content-ID:
 	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID; bh=0GX2Ks9iNHxhMFY/ff51qo5Yoqvxj9/GfOOK9tze5WU=; b=I9vV7L
-	ta419xF//Stw5UT8webamZnnp5eTjIY2j/qmUS8kG5Nf7wgs6RjgTesTr3o6xDBSjOYkPU/jV6cx1
-	WQ+ofBG8Xzq4fb6IeU6MZuyKKFFxOJzPli5dBtaotezQJ+A6qMCARn7q93tmDov0csHVfihx/YYN9
-	ZhbM0JmmTE30N0ckqlqqeC9srL4dX2HXKKkYq9pJukIAW/OxDJk9PXKjlchOb/c+8XzXoelqt1W3V
-	aKCqs/PunmQ5UYxjRKF94ji6QiNpNfxXBXfm/R5qCc5GFD2Hg/PzjDRy0BbSmV/AQ5KJyQfu2Ablo
-	dpgETd5Ou4L8f7358/j0iuCf32yA==;
+	:Resent-Message-ID; bh=T/OPc2e5t+KFGHYwHKClcDLCeQLBQG8y0Bb7zA+dJeo=; b=nFEdqK
+	q/uS8/sYETDDN2ezngW7e7QkXhl6aBHWgCAuHDUN0Ptm8/iCfubd1lo8xvIDIqyuDK0VRlp+rqXXK
+	K1WS3Qhwi3Zr/c1yDOyo0Qu9sigi5AdYWiVZ1QHFvFeO6H00QFvnx0T2M0glwXWQ0EGOm4RTncvb+
+	keHqkPSVol9fwhbfMjZ7ZBA+V9JcjGsukRmQo53tWiRT60uFbd3Gve223wXzmJFv+u28xaR659rhf
+	hs5Kwdxv8EmUqVD0ylzaX/jPhJxMiit0a6ebLQRHrHZ/XGNMZ0wFZxU2+JeRXy6RhJFzP3xQZ8b5n
+	TPu7Tg5mtQwWtGxA5OkcrHjZYKxg==;
 Received: from [2601:18c:8100:a0e0:5a47:caff:fe78:8708]
 	by shelob.surriel.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
 	(Exim 4.99.5)
 	(envelope-from <riel@surriel.com>)
-	id 1xYywU-00000001zIP-0IIf;
-	Thu, 03 Dec 2026 05:01:14 +0000
-Message-ID: <b5ed3337040777b96f5e218368445e685909001d.camel@surriel.com>
-Subject: Re: [PATCH RFC v2 01/54] riscv: do not use P4D entries for the
- linear mapping
+	id 1xYzO7-000000022Cg-0ckN;
+	Thu, 03 Dec 2026 05:29:47 +0000
+Message-ID: <07ae47c3edf6e76e9adad8316ec36e36fb587686.camel@surriel.com>
+Subject: Re: [PATCH RFC v2 02/54] riscv: test for Svnapot in pte_napot()
 From: Rik van Riel <riel@surriel.com>
 To: "Mike Rapoport (Microsoft)" <rppt@kernel.org>, linux-mm@kvack.org
 Cc: Adrian =?UTF-8?Q?Barna=C5=9B?= <abarnas@google.com>, Alexander Gordeev	
@@ -73,10 +72,10 @@ Cc: Adrian =?UTF-8?Q?Barna=C5=9B?= <abarnas@google.com>, Alexander Gordeev
 	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
 	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org, 
 	linuxppc-dev@lists.ozlabs.org, loongarch@lists.linux.dev, x86@kernel.org
-Date: Thu, 03 Dec 2026 00:01:13 -0500
-In-Reply-To: <20261126-generic-set-memory-v0-1-v2-1-723f1e33c3d8@kernel.org>
+Date: Thu, 03 Dec 2026 00:29:46 -0500
+In-Reply-To: <20261126-generic-set-memory-v0-1-v2-2-723f1e33c3d8@kernel.org>
 References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
-	 <20261126-generic-set-memory-v0-1-v2-1-723f1e33c3d8@kernel.org>
+	 <20261126-generic-set-memory-v0-1-v2-2-723f1e33c3d8@kernel.org>
 Autocrypt: addr=riel@surriel.com; prefer-encrypt=mutual;
  keydata=mQENBFIt3aUBCADCK0LicyCYyMa0E1lodCDUBf6G+6C5UXKG1jEYwQu49cc/gUBTTk33A
  eo2hjn4JinVaPF3zfZprnKMEGGv4dHvEOCPWiNhlz5RtqH3SKJllq2dpeMS9RqbMvDA36rlJIIo47
@@ -115,25 +114,29 @@ Precedence: list
 MIME-Version: 1.0
 
 On Thu, 2026-11-26 at 13:14 +0200, Mike Rapoport (Microsoft) wrote:
-> The linear map uses P4D sized leaves with Sv57 since commit
-> 3335068f8721
-> ("riscv: Use PUD/P4D/PGD pages for the linear mapping"), but riscv
-> has no
-> p4d_leaf() and the generic stub returns false.
+> pte_napot() tests only bit 63 and relies on its callers to check that
+> the
+> CPU supports Svnapot.
 >=20
-> As a result, kernel page table walks treat P4D leaves as tables and
-> wrongly
-> descend to lower levels. This affects the split in set_memory_*(),
-> kernel_page_present(), ptdump and the hibernation page table copy.
+> On T-Head CPUs bit 63 is not the NAPOT bit: it is set in the non-
+> cached I/O
+> mappings (_PAGE_IO_THEAD).
 >=20
-> Stop creating P4D leaves rather than teaching every walker about
-> them, as
-> commit 629db01c64ff ("riscv: Don't use PGD entries for the linear
-> mapping")
-> did for PGD leaves.
+> pte_pfn() checks has_svnapot() before pte_napot(), but
+> pte_leaf_size() does
+> not. With CONFIG_RISCV_ISA_SVNAPOT=3Dy on T-Head, a page of an I/O
+> mapping
+> looks like a NAPOT block and pte_leaf_size() derives its size from
+> the
+> alignment of its PFN. perf then reports a bogus page size for
+> addresses in
+> I/O mappings.
 >=20
-> Fixes: 3335068f8721 ("riscv: Use PUD/P4D/PGD pages for the linear
-> mapping")
+> Check has_svnapot() in pte_napot() so that its callers don't have to,
+> and
+> drop the check that became redundant in pte_pfn().
+>=20
+> Fixes: e0fe5ab4192c ("riscv: Fix pte_leaf_size() for NAPOT")
 > Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 
 Acked-by: Rik van Riel <riel@surriel.com>
