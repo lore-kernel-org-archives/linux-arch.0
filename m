@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=96.67.55.147
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796276413;
-	b=MtvlxytkOdBe9Vcqlr7RwOb58MyqDIzKDitXrABf1KOzQxp3t3d/z0mTP9QyOgiN5TcY
-	 hNysKQNkbq7fwQ40dXRw7CSVn4FsD4mN523n+PHtvzwTIbHPT4GEDgkM8oBB/yhFi1gta
-	 qNq39yfnxjIxR+htfb9jNx9plxWPJ538O+JKIURNHdB8SaCFkiGoc6x3xeOkA8SirilwH
-	 bW9hUBG3+brCjd6y1q2a5OhTQWtqGjQrW/xnERlEBSHvhy50lSadc5sRw5Uo7+qq90XzM
-	 Yibd6G8nHgBZr70EiHL59oUExP+jed2LA2hKE/jAlG5FNPAvb2VUs8kFGnVuYNEuA5Q==
+	t=1796276435;
+	b=1RHPXuQVGjjdotU83FGROSv3/7MSNgQ+Hai+LMp492c/ezPp4atrlcUlFFVYB+mrSp19
+	 79HNGweUv5NKXYUWu0cd51UcR7mSEiXoZNocMsctbmkZ94wkvLC6AI0BhbANyNGO+AH2a
+	 3apHpbTIcUB/BTcXZTqoBKJk3aokVbnEVlMjS51moYbByONNU4LHWZZQc6OM94LhJ8wNW
+	 XzM7GVs/K7nq0IrtjDd68/0MY1YTGXeQ+ltUuu2Fn+P86+dUodPvtJgUD3E48R/HWUURU
+	 dU8vqoOyphMfFfyEZ4x0Mqs3WY49hJGRYwUixKV0/Y14dAOY9HpDaZOwDnWh3xt6rcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796276413;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796276435;
 	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
 	 Date:In-Reply-To:References:Autocrypt:Content-Type:
 	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=saVK/WuMEaIj7ZLYGc8PpGqccd8h6hL4NqA3n7emvX0=;
-	b=alfnnd3gY97uAlixu9d4zKl9V6wKc8DYsqf65XjHUGy12MKtEmSDlfu2Xx771o+4S7j2
-	 wSOuZWYDOQIBaYooMg5hGzWl39R2AGwgBO/2dxsC+xhoF3/Clj+f9/73/kGsgefvePHol
-	 Pbbzdxl0/KvGDOCZVlnRNpTIyOov7RBAqk4Whl0ET9WrMPS0ml5tcRfP+gKlIWsR99nsB
-	 AWKCraoVAxMM7JTje9UmWUIRZH2cI5IoXPZwlpQqT5K3TYqvj/frrk4Fqof+Oozw0z1+C
-	 g8r+lHjQPGrZjbHVoXxpWJDxDbIKldfy+9+nERTs6eGnLSt0VxnJyp36yp1ygmCU9nQ==
+	bh=Peau5pSNSO9y38UJOfBmFpoPEfMDOeSdgl93A/8JYB8=;
+	b=pObBhJy47BkDRlbgIN4eEqL32fKqnS2ziULXsnS69qyVvXu6NBPVtxF/F8JnAOmSOiaQ
+	 O38JNDfx72rrwO3K7aMqAgXQt5IzYUEKd8LiLS/SgtgejPlPe2jesjTvucs5kTAXRbfZB
+	 B37KyKdXSRGLO9bUQrZXH8i6UDIKEaWwULK/rG48KNTZM4osrmN05po7mlEPGRe/YPxHs
+	 BYQms8lPYrESp7+Q2rJgDBLAHMqJFGHw3a/aOtFD9hfcHGrAeSmsk6Ovrqe6t3/d6uqQH
+	 r+SjQEGPN6jE295CJY6dtNO1eebJfTL44R4wZ8qjzHFmUYm0eEEKw7pV35XS96rKD3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=surriel.com;
 	spf=pass smtp.mailfrom=surriel.com;
-	dkim=pass header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=an84mj+Y;
+	dkim=pass header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=BB9+143C;
 	arc=none smtp.remote-ip=96.67.55.147
 Received: from shelob.surriel.com (shelob.surriel.com [96.67.55.147])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B87B606A32D;
-	Thu,  3 Dec 2026 05:40:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B87B606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D5A9606A32C;
+	Thu,  3 Dec 2026 05:40:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D5A9606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=surriel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=surriel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=an84mj+Y
+	dkim=pass (2048-bit key) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=BB9+143C
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=surriel.com
 	; s=mail; h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:
 	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:Content-ID:
 	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID; bh=saVK/WuMEaIj7ZLYGc8PpGqccd8h6hL4NqA3n7emvX0=; b=an84mj
-	+Y3iqqp+ZapHzQL9og0HZoNM8tysQyJjOIb0xWpKWbY9WZKWCHMjp01p8rVhiNwDPW6FFhjFcwPGb
-	s5KjWW2xLLuGzX3obz/B/0hgegVF5lVoDqJ0MKElrBgEEQ1M5zUDQcyQ1yxqy5rk510V1nTnTCkgU
-	+SMOhcF+u9B/oDMD0QGh+H/MU/6JDU/+xq4CRytv6J9sDRPrRw5D0S79xRe4xfyIFxD21moUJ/Hiq
-	03xLABWCwsV3GV7KUZsTSCnApfDDKchKKBw6q9hEBxJiJp5OT2sgL4SNmZ3UOIXKNONOO7c6x/9az
-	KD38J+FuLE5xllHgIqKfas0fU6lw==;
+	:Resent-Message-ID; bh=Peau5pSNSO9y38UJOfBmFpoPEfMDOeSdgl93A/8JYB8=; b=BB9+14
+	3C45IdWsvr6GZes93rAR0+rc+fyx7qyKMGRpcdv59YQZ65x1cczrnLxNAG9BOQg214rcNqBF+KRIG
+	zALsRWXwIKI0WL12GSsUhjQFf6C3o7j8NW8UZvHxzxoCJzAkFEiuHYtnDemL6nKCXSyraF6tLHanp
+	ebh4t9pt+2Y7WA7qICBeo6r98H8pyh8McO+1FCb2sgUj1sqCTWbNH0kNePKQi6eeG0FsQwDZKfFcr
+	KEe7mOHi1NrBnYiVf6UwBV1Tt0h/4FWBuWWPJRdXJGSUuJcSFKUNVFXFEGi9k8Fn5XAMyE55vELle
+	dKrQrugzUesJAneYvtsuX6pp46wg==;
 Received: from [2601:18c:8100:a0e0:5a47:caff:fe78:8708]
 	by shelob.surriel.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
 	(Exim 4.99.5)
 	(envelope-from <riel@surriel.com>)
-	id 1xYzXX-000000022Ij-47GM;
-	Thu, 03 Dec 2026 05:39:31 +0000
-Message-ID: <9e2433f42c7282f4d666682bea4a76ad434fd2e5.camel@surriel.com>
-Subject: Re: [PATCH RFC v2 03/54] s390/boot: parse boolean parameters like
- the kernel
+	id 1xYzY2-000000022Jf-40kS;
+	Thu, 03 Dec 2026 05:40:02 +0000
+Message-ID: <4f31b91cd948c6af321cfafc6d51793585aa665d.camel@surriel.com>
+Subject: Re: [PATCH RFC v2 04/54] s390/boot: stop parsing the command line
+ at "--"
 From: Rik van Riel <riel@surriel.com>
 To: "Mike Rapoport (Microsoft)" <rppt@kernel.org>, linux-mm@kvack.org
 Cc: Adrian =?UTF-8?Q?Barna=C5=9B?= <abarnas@google.com>, Alexander Gordeev	
@@ -73,45 +73,34 @@ Cc: Adrian =?UTF-8?Q?Barna=C5=9B?= <abarnas@google.com>, Alexander Gordeev
 	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
 	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org, 
 	linuxppc-dev@lists.ozlabs.org, loongarch@lists.linux.dev, x86@kernel.org
-Date: Thu, 03 Dec 2026 00:39:31 -0500
-In-Reply-To: <c3c18ce909cc9c16101c073650a7a1c5b779bb79.camel@surriel.com>
+Date: Thu, 03 Dec 2026 00:40:02 -0500
+In-Reply-To: <20261126-generic-set-memory-v0-1-v2-4-723f1e33c3d8@kernel.org>
 References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
-		 <20261126-generic-set-memory-v0-1-v2-3-723f1e33c3d8@kernel.org>
-	 <c3c18ce909cc9c16101c073650a7a1c5b779bb79.camel@surriel.com>
+	 <20261126-generic-set-memory-v0-1-v2-4-723f1e33c3d8@kernel.org>
 Autocrypt: addr=riel@surriel.com; prefer-encrypt=mutual;
- keydata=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
- 0R1hfU577aXDc2c=
+ keydata=mQENBFIt3aUBCADCK0LicyCYyMa0E1lodCDUBf6G+6C5UXKG1jEYwQu49cc/gUBTTk33A
+ eo2hjn4JinVaPF3zfZprnKMEGGv4dHvEOCPWiNhlz5RtqH3SKJllq2dpeMS9RqbMvDA36rlJIIo47
+ Z/nl6IA8MDhSqyqdnTY8z7LnQHqq16jAqwo7Ll9qALXz4yG1ZdSCmo80VPetBZZPw7WMjo+1hByv/
+ lvdFnLfiQ52tayuuC1r9x2qZ/SYWd2M4p/f5CLmvG9UcnkbYFsKWz8bwOBWKg1PQcaYHLx06sHGdY
+ dIDaeVvkIfMFwAprSo5EFU+aes2VB2ZjugOTbkkW2aPSWTRsBhPHhV6dABEBAAG0HlJpayB2YW4gU
+ mllbCA8cmllbEByZWRoYXQuY29tPokBHwQwAQIACQUCW5LcVgIdIAAKCRDOed6ShMTeg05SB/986o
+ gEgdq4byrtaBQKFg5LWfd8e+h+QzLOg/T8mSS3dJzFXe5JBOfvYg7Bj47xXi9I5sM+I9Lu9+1XVb/
+ r2rGJrU1DwA09TnmyFtK76bgMF0sBEh1ECILYNQTEIemzNFwOWLZZlEhZFRJsZyX+mtEp/WQIygHV
+ WjwuP69VJw+fPQvLOGn4j8W9QXuvhha7u1QJ7mYx4dLGHrZlHdwDsqpvWsW+3rsIqs1BBe5/Itz9o
+ 6y9gLNtQzwmSDioV8KhF85VmYInslhv5tUtMEppfdTLyX4SUKh8ftNIVmH9mXyRCZclSoa6IMd635
+ Jq1Pj2/Lp64tOzSvN5Y9zaiCc5FucXtB9SaWsgdmFuIFJpZWwgPHJpZWxAc3VycmllbC5jb20+iQE
+ +BBMBAgAoBQJSLd2lAhsjBQkSzAMABgsJCAcDAgYVCAIJCgsEFgIDAQIeAQIXgAAKCRDOed6ShMTe
+ g4PpB/0ZivKYFt0LaB22ssWUrBoeNWCP1NY/lkq2QbPhR3agLB7ZXI97PF2z/5QD9Fuy/FD/jddPx
+ KRTvFCtHcEzTOcFjBmf52uqgt3U40H9GM++0IM0yHusd9EzlaWsbp09vsAV2DwdqS69x9RPbvE/Ne
+ fO5subhocH76okcF/aQiQ+oj2j6LJZGBJBVigOHg+4zyzdDgKM+jp0bvDI51KQ4XfxV593OhvkS3z
+ 3FPx0CE7l62WhWrieHyBblqvkTYgJ6dq4bsYpqxxGJOkQ47WpEUx6onH+rImWmPJbSYGhwBzTo0Mm
+ G1Nb1qGPG+mTrSmJjDRxrwf1zjmYqQreWVSFEt26tBpSaWsgdmFuIFJpZWwgPHJpZWxAZmIuY29tP
+ okBPgQTAQIAKAUCW5LbiAIbIwUJEswDAAYLCQgHAwIGFQgCCQoLBBYCAwECHgECF4AACgkQznneko
+ TE3oOUEQgAsrGxjTC1bGtZyuvyQPcXclap11Ogib6rQywGYu6/Mnkbd6hbyY3wpdyQii/cas2S44N
+ cQj8HkGv91JLVE24/Wt0gITPCH3rLVJJDGQxprHTVDs1t1RAbsbp0XTksZPCNWDGYIBo2aHDwErhI
+ omYQ0Xluo1WBtH/UmHgirHvclsou1Ks9jyTxiPyUKRfae7GNOFiX99+ZlB27P3t8CjtSO831Ij0Ip
+ QrfooZ21YVlUKw0Wy6Ll8EyefyrEYSh8KTm8dQj4O7xxvdg865TLeLpho5PwDRF+/mR3qi8CdGbkE
+ c4pYZQO8UDXUN4S+pe0aTeTqlYw8rRHWF9TnvtpcNzZw==
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
@@ -125,36 +114,20 @@ List-Owner: <mailto:linux-arch+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-On Thu, 2026-12-03 at 00:32 -0500, Rik van Riel wrote:
-> On Thu, 2026-11-26 at 13:14 +0200, Mike Rapoport (Microsoft) wrote:
-> > The decompressor has a copy of kstrtobool() that takes only y/n,
-> > 1/0
-> > and
-> > on/off. The kernel's kstrtobool() also takes true/false since
-> > 0d6ea3ac94ca
-> > ("lib/kstrtox.c: add "false"/"true" support to kstrtobool()") and
-> > enabled/disabled since ae5b3500856f ("kstrtox: add support for
-> > enabled and
-> > disabled in kstrtobool()").
-> >=20
-> > The decompressor ignores these values, so "cmma=3Dfalse" leaves CMMA
-> > enabled
-> > and "prot_virt=3Dtrue" does not enable it.
-> >=20
-> > Copy kstrtobool() from lib/kstrtox.c.
+On Thu, 2026-11-26 at 13:14 +0200, Mike Rapoport (Microsoft) wrote:
+> The kernel parses its parameters up to "--" and passes everything
+> after it
+> to init. The decompressor parses the whole command line, so an
+> argument
+> meant for init still takes effect in the decompressor if it has the
+> name of
+> a parameter the decompressor knows, like "mem=3D".
 >=20
-> Wait, why does this need a copy?
+> Stop at "--", like parse_args() does.
 >=20
-> Is there some reason it cannot use the one
-> in lib/kstrtox.c?
+> Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 >=20
-> If so, that reason should probably be documented.
-
-arch/s390/boot/Makefile has the answer, the s390 boot
-code is built for an older version of the CPU than
-the rest of the kernel, so it can print an error when
-booted on a system that is too old.
-
-That explains the copied code.
-
 Reviewed-by: Rik van Riel <riel@surriel.com>
+
+--=20
+All Rights Reversed.
