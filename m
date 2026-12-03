@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=96.67.55.147
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796276435;
-	b=1RHPXuQVGjjdotU83FGROSv3/7MSNgQ+Hai+LMp492c/ezPp4atrlcUlFFVYB+mrSp19
-	 79HNGweUv5NKXYUWu0cd51UcR7mSEiXoZNocMsctbmkZ94wkvLC6AI0BhbANyNGO+AH2a
-	 3apHpbTIcUB/BTcXZTqoBKJk3aokVbnEVlMjS51moYbByONNU4LHWZZQc6OM94LhJ8wNW
-	 XzM7GVs/K7nq0IrtjDd68/0MY1YTGXeQ+ltUuu2Fn+P86+dUodPvtJgUD3E48R/HWUURU
-	 dU8vqoOyphMfFfyEZ4x0Mqs3WY49hJGRYwUixKV0/Y14dAOY9HpDaZOwDnWh3xt6rcA==
+	t=1796276519;
+	b=fT8FRPf1bJ+gtX2ikcE4eludqWUUJDmeB5/wUfGqlY2IQHt6XP8Kmo7L8vtFEBmcIVxZ
+	 10B3BmlK/TvwGwFyhs9P8I97WXzSUBtzQBycvDujNbqyzJ//GGu5XA//9+asYKXPkWNyl
+	 lDpql3jtqve+62tYcMsH4evuUzEy2iuLxgQe60A4c1Fk99Vd/ltKFtH6MMOM533jaewRn
+	 RLOkuJS0JxyhM63f/tEjKEMEaKEpGGY7PqOjNsDvxUiV0VE9lE0LX3bAAZ0T3KmsZU3Og
+	 W32l3HDKQ1o7qFCRzJ6eUKWrpAauQ/Mi3Sv24/JvrccqU323QxNMGSZ7ryxiMcz5bBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796276435;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796276519;
 	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
 	 Date:In-Reply-To:References:Autocrypt:Content-Type:
 	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=Peau5pSNSO9y38UJOfBmFpoPEfMDOeSdgl93A/8JYB8=;
-	b=pObBhJy47BkDRlbgIN4eEqL32fKqnS2ziULXsnS69qyVvXu6NBPVtxF/F8JnAOmSOiaQ
-	 O38JNDfx72rrwO3K7aMqAgXQt5IzYUEKd8LiLS/SgtgejPlPe2jesjTvucs5kTAXRbfZB
-	 B37KyKdXSRGLO9bUQrZXH8i6UDIKEaWwULK/rG48KNTZM4osrmN05po7mlEPGRe/YPxHs
-	 BYQms8lPYrESp7+Q2rJgDBLAHMqJFGHw3a/aOtFD9hfcHGrAeSmsk6Ovrqe6t3/d6uqQH
-	 r+SjQEGPN6jE295CJY6dtNO1eebJfTL44R4wZ8qjzHFmUYm0eEEKw7pV35XS96rKD3A==
+	bh=oUDBfcopy5BfOQko2Vrn6RSGvZFOgLb7NzXNptUu57U=;
+	b=I7SavberDgB015UGdthvtwwzV6M7GcEgNDJMSGZ0IBugHdNj1FIRCWp8l1nfUfWPVtyJ
+	 WB/fuIMdYxDlAWZ+rVGlOgJpe9IM+svqZm6f3IKpqIIKBHsPN4HX89UezSFldaLeI6pZs
+	 FZOeIPblXIZnihwMYv1AS6ylHduheDMHr6J897mqJHW6QsAsK2PDJbFXpOzUE4waW7MJF
+	 MHKl2Ho9MzE2YCVyBdFUBrRoGNSXVN8x0jnBmGDNFSIB5LnqWl96miYDjaZOUrW6z1qgi
+	 ui0F62hmIs0e+xq6AZRrNAe9s/OwSp0RnBI6rk3OsIWYXzzNVp+m44rdNrvI73x6mvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=surriel.com;
 	spf=pass smtp.mailfrom=surriel.com;
-	dkim=pass header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=BB9+143C;
+	dkim=pass header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=OpHWrpPS;
 	arc=none smtp.remote-ip=96.67.55.147
 Received: from shelob.surriel.com (shelob.surriel.com [96.67.55.147])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D5A9606A32C;
-	Thu,  3 Dec 2026 05:40:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D5A9606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48B11606A322;
+	Thu,  3 Dec 2026 05:41:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48B11606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=surriel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=surriel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=BB9+143C
+	dkim=pass (2048-bit key) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=OpHWrpPS
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=surriel.com
 	; s=mail; h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:
 	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:Content-ID:
 	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID; bh=Peau5pSNSO9y38UJOfBmFpoPEfMDOeSdgl93A/8JYB8=; b=BB9+14
-	3C45IdWsvr6GZes93rAR0+rc+fyx7qyKMGRpcdv59YQZ65x1cczrnLxNAG9BOQg214rcNqBF+KRIG
-	zALsRWXwIKI0WL12GSsUhjQFf6C3o7j8NW8UZvHxzxoCJzAkFEiuHYtnDemL6nKCXSyraF6tLHanp
-	ebh4t9pt+2Y7WA7qICBeo6r98H8pyh8McO+1FCb2sgUj1sqCTWbNH0kNePKQi6eeG0FsQwDZKfFcr
-	KEe7mOHi1NrBnYiVf6UwBV1Tt0h/4FWBuWWPJRdXJGSUuJcSFKUNVFXFEGi9k8Fn5XAMyE55vELle
-	dKrQrugzUesJAneYvtsuX6pp46wg==;
+	:Resent-Message-ID; bh=oUDBfcopy5BfOQko2Vrn6RSGvZFOgLb7NzXNptUu57U=; b=OpHWrp
+	PS0QvBUeiXGwHmXG4CHCvTHO6RZNkqONcD23HHnIvGEKbCMoe3D9kJz0XvFOVPUW6a1Zsf0Ifp3N4
+	EDftJrvFxKCcAEV1Zk2tJWRUOG/5w8GdFhrjdrPTSAgZI2zCKQnJk4V1PxPY3xpknQQ2exsChTyOR
+	mlqO2hMqhxoAmf45Iobqrp2kel96lyjTHdh92IMp8rpE4JeL/S957kEZu5uKvFHPmJPCeD6X2VLQs
+	93z8ooXlMI5W5ZY2Pj+WcmmlnQfZNzR7EE+9QCYCzRKtNHXC4kg3N6X4v31ObwjhpaV8rtLLm1z7M
+	zAxf0Rm8zJlo/xw/tsIc9mUtRoGg==;
 Received: from [2601:18c:8100:a0e0:5a47:caff:fe78:8708]
 	by shelob.surriel.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
 	(Exim 4.99.5)
 	(envelope-from <riel@surriel.com>)
-	id 1xYzY2-000000022Jf-40kS;
-	Thu, 03 Dec 2026 05:40:02 +0000
-Message-ID: <4f31b91cd948c6af321cfafc6d51793585aa665d.camel@surriel.com>
-Subject: Re: [PATCH RFC v2 04/54] s390/boot: stop parsing the command line
- at "--"
+	id 1xYzZS-000000022Ld-0rvX;
+	Thu, 03 Dec 2026 05:41:30 +0000
+Message-ID: <90ec67f853ebf4424c9c76b4c05cebec748ad845.camel@surriel.com>
+Subject: Re: [PATCH RFC v2 05/54] s390/boot: treat dashes and underscores
+ alike in parameter names
 From: Rik van Riel <riel@surriel.com>
 To: "Mike Rapoport (Microsoft)" <rppt@kernel.org>, linux-mm@kvack.org
 Cc: Adrian =?UTF-8?Q?Barna=C5=9B?= <abarnas@google.com>, Alexander Gordeev	
@@ -73,10 +73,10 @@ Cc: Adrian =?UTF-8?Q?Barna=C5=9B?= <abarnas@google.com>, Alexander Gordeev
 	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
 	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org, 
 	linuxppc-dev@lists.ozlabs.org, loongarch@lists.linux.dev, x86@kernel.org
-Date: Thu, 03 Dec 2026 00:40:02 -0500
-In-Reply-To: <20261126-generic-set-memory-v0-1-v2-4-723f1e33c3d8@kernel.org>
+Date: Thu, 03 Dec 2026 00:41:30 -0500
+In-Reply-To: <20261126-generic-set-memory-v0-1-v2-5-723f1e33c3d8@kernel.org>
 References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
-	 <20261126-generic-set-memory-v0-1-v2-4-723f1e33c3d8@kernel.org>
+	 <20261126-generic-set-memory-v0-1-v2-5-723f1e33c3d8@kernel.org>
 Autocrypt: addr=riel@surriel.com; prefer-encrypt=mutual;
  keydata=mQENBFIt3aUBCADCK0LicyCYyMa0E1lodCDUBf6G+6C5UXKG1jEYwQu49cc/gUBTTk33A
  eo2hjn4JinVaPF3zfZprnKMEGGv4dHvEOCPWiNhlz5RtqH3SKJllq2dpeMS9RqbMvDA36rlJIIo47
@@ -115,15 +115,13 @@ Precedence: list
 MIME-Version: 1.0
 
 On Thu, 2026-11-26 at 13:14 +0200, Mike Rapoport (Microsoft) wrote:
-> The kernel parses its parameters up to "--" and passes everything
-> after it
-> to init. The decompressor parses the whole command line, so an
-> argument
-> meant for init still takes effect in the decompressor if it has the
-> name of
-> a parameter the decompressor knows, like "mem=3D".
+> Dashes and underscores are equivalent in the names of kernel
+> parameters,
+> and the kernel compares the names with parameq(). The decompressor
+> uses
+> strcmp(), so it ignores "relocate-lowcore" or "prot-virt=3D1".
 >=20
-> Stop at "--", like parse_args() does.
+> Compare the names like parameq() does.
 >=20
 > Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 >=20
