@@ -1,145 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796374952;
-	b=TftWiRYUAUwocSaxjR0eQrMrSuEkXD3kW5dm03HPSs6VrRWeDbD+aw1skFPUT7MwJlP2
-	 DqtByxbUieUqlvgJ69ACaX/Fpz3nE/pcf1PA5118xAR9ALTeAwAfz1AC2+a0Q3e30IoYb
-	 YP8VXzRJYdW3OQXWPcSQj+hjWkqm7i5NmvlQDAOtxfOeB5iiPGgb4IKMXCTUDCJkwwqGE
-	 e9YKI6mq8Uh5nE/vdm69Y5ZKZh+rLa60/eStL8PCOlnJBBQ0C/s236wnIPhDYzE/Po97F
-	 1vUwxg2EvRM6V5qODHiGWyp52rIixNQiwBV5L65InGziF7OO1l7O7gSWNH4bLqy60+g==
+	t=1796377269;
+	b=te3xoHF/htnMIjmzIxkxYgFJOyvPcxW2/0jqeksjgKrZgDjry0KKc7qrECktPuU1D75g
+	 VaYAgS/JPFmLh2W0lM1HBLA/Jc89iKD4eTyj84QBK7u5AwFJo2eHEzCm1OSN21rwG2+u9
+	 FUO2qtCRHEP+DG72zGjm13+FidudgMIlFzGe6Rv5m/CPni5dCC79Kr2HJJGUvqORZGKHD
+	 /o2XvPYFe1Nu+no4fefQLfZLcwYkKsuZ/ZB0/pGO93ux3OV22NakQ77A6EsPeJHzBIli2
+	 Fi2AexOXEgDs7DtJ8sKsH5XvosPtyzrVlSN2r2JyaoTTQBjc9LGlKZ9VbxduDj4q1Aw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796374952;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=7pDwzjr17WQ9aUnkTHfItLY1s/LURmngYIa7Mvqu3cw=;
-	b=3/MqciPNz2Ts/JqPR5AZrJIp8b+59DFy9vhF+32hxNA1e09SmhkIBqv83Frkqwx051Y6
-	 zMKAIIdOl3gawSRj3iZXhdBMO2CbtcVco7bnoXahu7UE71iWzdk7XmO/yQZv0+soNP11A
-	 14D1+QxxUhMUiE4QRfLveFSmgRW1hKKXxNhYQv/osmlCdp+rfgDtLJCspygxDYkrxC5Lt
-	 mEdmjkWQ0Y66qeU9vzQeaUyDQkwQxpLpocdk7vGNW6r53CRA3V6nDqAfCwpMiemg97XAr
-	 vBAXUwuXsXLJSD7wChjdS2YIlgXc1LbAJZPIh/qJYNwmRQRiFZm6zsWEOKPe7FXwJXg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796377269;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=ckT589NiZA+Qa4qNF6J/0MPfTBKHQrxqzNCPw9h5Oyg=;
+	b=s65Kw8a6SLNNmNpUot5F9yaMc/IPg+TN50KEGBixlsBt05LLCuoDSFQ7tXVpkKD9ljgM
+	 Xv6I4jAlkRtGnwKx9ni86p0ENHd6ZjUps/3TkY22aHAr6dLu72LQtCAVAhdxCz6DdlEIw
+	 oc7+08vkhsJB0hliyPlBg7XR4Gz5CM1dKMv5Kvm7ADmIS07X293vISeBsWhxQmH6NWkvI
+	 QHKM5Ct/fWkOsV8k/fyWLdbAYvBcCqMAPAJOeIZMt4hrNhp916WmVEyFchbM6pIBhgLMV
+	 J4DYYQNnGKu56buxtxJAgq89qJ/NQREBiR5agzeADUDVQl6MApiX0Vw0uz/kRN2EvjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=gN9nkOCn;
-	arc=none smtp.remote-ip=209.85.216.51
-Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LU7nF7JB;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B716606A334
-	for <linux-arch@vger.kernel.org>; Fri,  4 Dec 2026 09:02:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B716606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4FB2606A32F;
+	Fri,  4 Dec 2026 09:41:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=gN9nkOCn
-Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3ae691283ecso436379a91.0
-        for <linux-arch@vger.kernel.org>; Fri, 04 Dec 2026 01:02:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1796374951; x=1796979751; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=7pDwzjr17WQ9aUnkTHfItLY1s/LURmngYIa7Mvqu3cw=;
-        b=gN9nkOCnTghuHm+J10PMOb9k57qknPW4IFskJPwbc7aQST6/j15mf6ZhP4b0FBt+xY
-         KLX1Sq+pa3QyAAnm8m9rHL7J4NiW8Upw4XSfMordLNlMpy7GcsTKB+ixWMf0h6iOsWVl
-         ZnLuyqviMLrkbCXneMdnVv1UTdfPSESBoMMddlFV2oyylFZlUf1ZUMPUx60ssV77jcuA
-         4nhjASGUfPmn4zXZ4t9HGejhht4zoSy9V2UcOW+s6Ia5mxD2uQIG0QF/nof8soNmcDUI
-         8o55sK4pvm75VriADwGcGjGKx+i+T8SjWbNm7SxFhG7fTpAtdIgXFt1Hbul21LaKVXxH
-         IkdA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796374951; x=1796979751;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=7pDwzjr17WQ9aUnkTHfItLY1s/LURmngYIa7Mvqu3cw=;
-        b=mjdqlT2gTN82FZZhorm8KMQtNkquho546JmXf5lONoz86YstR8wiYppV5K6ljZOCbT
-         yTTkmZLGSzCQGPGGMMGZZBpYwfBug3r/fIUv4QS5Hz2KRPJBGbce7Kt2Alq5/0o2vIQS
-         RbMFowP8zzk8XasffUvwV7bXlLQIpnZQjw/V0EC4XztN/ZwC50qSXXBgDU+S8ry68fBR
-         Ht8sxQkB45EtaDuI8WkRv4YcnlIEN9DKnPlQU51B/6KwHlVvNbpSB/nGc7Z7k6fKdghG
-         xy+jPlnUZtkdJfihCrYK8J9qJm/27h8i+ROUQPvYGeWvRRXGrpt98LIDfA28J1camQFb
-         4b7A==
-X-Forwarded-Encrypted: i=1; AL+hErGKCmCBrVjgjqMrFazyf2wXzxy0ndn80TXJPaTrUZId6GNLI06yb0r2Ntz307MTOUSFCCegTCA9HOr+@vger.kernel.org
-X-Gm-Message-State: APuU4Z8htkSKjVHBkqETRd4E3Fz/pmQYnZW2F3TWmYIKT5/J7TWlVOAp
-	azLv7EzGZ9qud56i3RnNgQiBK+2fmPkj/XQ5SfhrYQ7yoj0ttrSOou9rtmscTyIAcaQ=
-X-Gm-Gg: AZFdTZdPyzDZN0T9KBRicIKhoZ+wOSpRO7AJN3SuPlcht0rcWHeadtZN6VKRN8v/nq5
-	joFw4ibpKYpKi3eUHFhRL/98zQs3JjePTQaa/0BsIv+ik2pZDDG8mObWbLRJKdeds/fObIVR8Oy
-	mHDNeH8u+HYd2ee9Rke7wghzwmWQd4MZJKjfwlEmBGZjZLFeVf95EF1P5ppRwyyjGB79iUZ5Iky
-	t9BXtooG8jtXuFfYalttTI2Kv3goV1w8uNrpnTN7ThsKOeJiVj8Z9AzaU5Lf6rqe/WAnvzvOtan
-	qgWPUZY76r1WXsOcbxA3Jcae5HzAi3r8rWRc/JgYWzwSGw5s0oy+ERCWtqnjCjPgLITAzKy798A
-	+J6tOpTmDhdRjIqFlffKlIsvLRZOwVgP/Zx28gV5SXgqECl7VW/ShbwdXaef1vPrccNEq5YtU2w
-	ciCF1grEGX8ueSpKUzN+tzPnKbkcv8c6Na/DAIS+BsQh9pO0QOBM8Wr3nQ0/wOloXNufvuHIj+j
-	OlqtjAkKDtDDOBuaiRZFNeQ3QpypNPPJQ9/ydsQ9FHxUTabNb6coPg+F/GS2Fm8paGgITURa23P
-	p+GtHxBuqN/1TFIX9hICJ3wtR+HphqQRi9J/0fIBB2ahnSvZYXkNW4yFWkOXdlxRFag=
-X-Received: by 2002:a17:90b:4c02:b0:3b5:32db:130 with SMTP id 98e67ed59e1d1-3b5e0619bd3mr740139a91.13.1796374950639;
-        Fri, 04 Dec 2026 01:02:30 -0800 (PST)
-Received: from FR9WL0RHKY.bytedance.net ([139.177.225.244])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7843862sm8255173a91.2.2026.12.04.01.02.14
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 04 Dec 2026 01:02:30 -0800 (PST)
-From: Yunhui Cui <cuiyunhui@bytedance.com>
-To: pjw@kernel.org,
-	palmer@dabbelt.com,
-	aou@eecs.berkeley.edu,
-	alex@ghiti.fr,
-	dennis@kernel.org,
-	tj@kernel.org,
-	cl@gentwo.org,
-	oleg@redhat.com,
-	ast@kernel.org,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	eddyz87@gmail.com,
-	memxor@gmail.com,
-	martin.lau@linux.dev,
-	song@kernel.org,
-	yonghong.song@linux.dev,
-	jolsa@kernel.org,
-	emil@etsalapatis.com,
-	ihor.solodrai@linux.dev,
-	bjorn@kernel.org,
-	pulehui@huawei.com,
-	puranjay@kernel.org,
-	broonie@kernel.org,
-	cuiyunhui@bytedance.com,
-	dave@stgolabs.net,
-	david.laight.linux@gmail.com,
-	jszhang@kernel.org,
-	tglx@kernel.org,
-	conor.dooley@microchip.com,
-	thuth@redhat.com,
-	ajones@ventanamicro.com,
-	ben.dooks@codethink.co.uk,
-	rkrcmar@ventanamicro.com,
-	samuel.holland@sifive.com,
-	zong.li@sifive.com,
-	debug@rivosinc.com,
-	seanwascoding@gmail.com,
-	andybnac@gmail.com,
-	menglong8.dong@gmail.com,
-	cyrilbur@tenstorrent.com,
-	wangruikang@iscas.ac.cn,
-	atishp@rivosinc.com,
-	apatel@ventanamicro.com,
-	arnd@arndb.de,
-	nathan@kernel.org,
-	nick.desaulniers+lkml@gmail.com,
-	morbo@google.com,
-	justinstitt@google.com,
-	qingfang.deng@siflower.com.cn,
-	linux-riscv@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-mm@kvack.org,
-	bpf@vger.kernel.org,
-	linux-arch@vger.kernel.org,
-	llvm@lists.linux.dev
-Subject: [PATCH v12 10/10] riscv: select HAVE_CMPXCHG_LOCAL
-Date: Fri,  4 Dec 2026 16:58:58 +0800
-Message-Id: <20261204085859.42277-11-cuiyunhui@bytedance.com>
-X-Mailer: git-send-email 2.39.2 (Apple Git-143)
-In-Reply-To: <20261204085859.42277-1-cuiyunhui@bytedance.com>
-References: <20261204085859.42277-1-cuiyunhui@bytedance.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LU7nF7JB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B60F81F000C2;
+	Fri,  4 Dec 2026 09:41:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796377269;
+	bh=ckT589NiZA+Qa4qNF6J/0MPfTBKHQrxqzNCPw9h5Oyg=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=LU7nF7JBpyj01lraF4xUTq0JhPQaYVATObGnT/QL3N5hw1J975FgQhnKLNAKWFXt8
+	 o6vH/IS9s9up5CzFnQ3yYdDKTUlV+1AR3T5sIbxE9iTd6js2pYSFa9/n3tnfEJuu1y
+	 wxGbFcnpzZwZb5R/WbtB3ImvmSbRzJeSs42yI98fQBJotaeWnSYPfhRR/OG/n26qza
+	 LyJhXdyektUEgEEsXokUTxblwQDga1UXgkedVMy2zuMJ++Ssxg+7+rk+yCLHBWraow
+	 YwOOFQukjd0WFxZArLvps78078bzPY0GGnBiiWHQdPvDwpp0R7ZnplCkBPij0Y5uh9
+	 jnz5XtnYGVnTQ==
+Message-ID: <3c6ff1c3-817b-4417-acce-90a1b3231a89@kernel.org>
+Date: Fri, 4 Dec 2026 10:40:58 +0100
 X-Mailing-List: linux-arch@vger.kernel.org
 List-Id: <linux-arch.vger.kernel.org>
 List-Post: <mailto:linux-arch@vger.kernel.org>
@@ -149,45 +51,73 @@ List-Unsubscribe: <mailto:linux-arch+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arch+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC v2 46/54] s390: remove set_memory_rwnx()
+To: Mike Rapoport <rppt@kernel.org>, Heiko Carstens <hca@linux.ibm.com>
+Cc: linux-mm@kvack.org, =?UTF-8?Q?Adrian_Barna=C5=9B?= <abarnas@google.com>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Andrew Morton <akpm@linux-foundation.org>, Andy Lutomirski
+ <luto@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+ Borislav Petkov <bp@alien8.de>, Brendan Jackman <brendan.jackman@linux.dev>,
+ Catalin Marinas <catalin.marinas@arm.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>,
+ David Hildenbrand <david@kernel.org>,
+ Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+ Huacai Chen <chenhuacai@kernel.org>, Ingo Molnar <mingo@kernel.org>,
+ Kevin Brodsky <kevin.brodsky@arm.com>, "Liam R. Howlett"
+ <liam@infradead.org>, Lorenzo Stoakes <ljs@kernel.org>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>, Michal Hocko <mhocko@suse.com>,
+ Palmer Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>,
+ Peter Zijlstra <peterz@infradead.org>, Russell King <linux@armlinux.org.uk>,
+ Suren Baghdasaryan <surenb@google.com>, Thomas Gleixner <tglx@kernel.org>,
+ Vasily Gorbik <gor@linux.ibm.com>, Vlastimil Babka <vbabka@kernel.org>,
+ Will Deacon <will@kernel.org>, linux-arch@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
+ linuxppc-dev@lists.ozlabs.org, loongarch@lists.linux.dev, x86@kernel.org
+References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
+ <20261126-generic-set-memory-v0-1-v2-46-723f1e33c3d8@kernel.org>
+ <20261203104925.77590A0b-hca@linux.ibm.com> <axF9BESVLl_aMnLm@kernel.org>
+Content-Language: fr-FR
+From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+In-Reply-To: <axF9BESVLl_aMnLm@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-Select HAVE_CMPXCHG_LOCAL so mm/vmstat.c and lib/percpu_counter.c can use
-this_cpu_try_cmpxchg() for local counter updates instead of masking
-local interrupts.
 
-Suggested-by: Davidlohr Bueso <dave@stgolabs.net>
-Link: https://lore.kernel.org/r/20260826010748.zphu3wh2hlm4t4o2@offworld
-Signed-off-by: Yunhui Cui <cuiyunhui@bytedance.com>
----
- Documentation/features/locking/cmpxchg-local/arch-support.txt | 2 +-
- arch/riscv/Kconfig                                            | 1 +
- 2 files changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/Documentation/features/locking/cmpxchg-local/arch-support.txt b/Documentation/features/locking/cmpxchg-local/arch-support.txt
-index 127e8159adaa6..c9811fb5ddfd4 100644
---- a/Documentation/features/locking/cmpxchg-local/arch-support.txt
-+++ b/Documentation/features/locking/cmpxchg-local/arch-support.txt
-@@ -20,7 +20,7 @@
-     |    openrisc: | TODO |
-     |      parisc: | TODO |
-     |     powerpc: | TODO |
--    |       riscv: | TODO |
-+    |       riscv: |  ok  |
-     |        s390: |  ok  |
-     |          sh: | TODO |
-     |       sparc: | TODO |
-diff --git a/arch/riscv/Kconfig b/arch/riscv/Kconfig
-index 5d1bab5ff3316..11cbc682bd628 100644
---- a/arch/riscv/Kconfig
-+++ b/arch/riscv/Kconfig
-@@ -163,6 +163,7 @@ config RISCV
- 	select HAVE_ARCH_VMAP_STACK if MMU && 64BIT
- 	select HAVE_ASM_MODVERSIONS
- 	select HAVE_BUILDTIME_MCOUNT_SORT
-+	select HAVE_CMPXCHG_LOCAL
- 	select HAVE_CONTEXT_TRACKING_USER
- 	select HAVE_DEBUG_KMEMLEAK
- 	select HAVE_DMA_CONTIGUOUS if MMU
--- 
-2.39.5
+Le 03/12/2026 à 15:30, Mike Rapoport a écrit :
+> On Thu, Dec 03, 2026 at 11:49:25AM +0100, Heiko Carstens wrote:
+>> On Thu, Nov 26, 2026 at 01:14:59PM +0200, Mike Rapoport (Microsoft) wrote:
+>>> set_memory_rwnx() has no users since commit 33bd8d153c33 ("s390: Keep
+>>> inittext section writable").
+>>>
+>>> Remove it.
+>>>
+>>> Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+>>> ---
+>>>   arch/s390/include/asm/set_memory.h | 1 -
+>>>   1 file changed, 1 deletion(-)
+>>
+>> I'd rather keep it, since it would be useful for execmem_force_rw(), which
+>> is doing set_memory_nx() + set_memory_rw(), which could be replaced with
+>> set_memory_rwnx().
+>>
+>> set_memory*() calls are quite expensive on s390 (I guess that's true for all
+>> architectures). Collapsing calls doesn't seem to be the worst idea.
+> 
+> I agree that it makes sense. riscv also has set_memory_rwnx() and it can be
+> added on x86 and maybe others as well.
+> 
+> Since the rework is going to be slow, I can take it from here and post
+> a more general patch that updates other architectures too.
 
+RISCV names it set_memory_rw_nx() not set_memory_rwnx().
+
+>   
+>> Something like the below maybe?
+
+Yes would be nice to just do like for set_memory_rox(), with a fallback 
+in include/linux/set_memory.h
+
+Christophe
