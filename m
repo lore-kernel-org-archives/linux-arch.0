@@ -1,109 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=96.67.55.147
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796325777;
-	b=MNohS6vRsB83smpllypD6Q5KVh5+wi1jMc4Tswnvmr4w681nKSdVe+G09rRIMDRFOMk8
-	 LaagTEbxwSZIFvhcQ9VOBMnCeVTvd0lXltYHaU0xcIPzyKDfjZJ+5qcCI46Zc7BPekRZs
-	 8h/kdwSab8L2D8Gy9mP9RaLUJcK4CxG1Yf6LybVL0ccWvKN3Gfu0IaDXYC2PRQdfomQd0
-	 j0TpGSjTwLJ1xQv9srTSQhBJrQL6gB1nFPoEz2/XYwgtGgRM6WdaBL8gVsZiILb1EyT0r
-	 172bh2QG7ayFUIolIeDEypXdv5mcXFAkhkwZpfcxiARkoq8yZECqhBbXlZOOnYXRq1w==
+	t=1796351192;
+	b=Opcmd5bim6znEbGmlE8agJHULAekdUSEIUnVPs6sFypiOn+YIpA01V3SOwlrJKLC24aA
+	 BdLqstOPHKx3PcBDd1eaE4iJw/HZO+eOThFwFshX8AK7ML84YmR1imo2W9k9EHDdDMUT4
+	 H3V3maqAd2dPcKxzwqeGwrW1z5QeKmWz3SMdrJ3vFPQquyOlwnqPXdq/286f65BRQuZBv
+	 jO0GpHASxGmQLxyrYCTCM0DO5G9THfMLPTG50mdDf9tqV5VWOrZwlkzxpAizBCNxNYKWt
+	 dkUMAR4KHuvnCjYyJD9d8bw+XdrRuGGcXC86748VmcJWbPzipUKxyZ4ByNb3m85yzFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796325777;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Autocrypt:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=seXGPrSvBGwkN74azeoe8RhxIhrfqVDFerX6yFm2eJQ=;
-	b=I03f/NY6/RsHOno4a8WWBjbsyH1OhrxVWXx6LIe6CNtot2shrW0ovVYesZ2HMBhWyGQ2
-	 mXWY0CPWD+0JI6fd1T0g3fqssMudpeWZIGRFfpfI6feiL3lYiHg4raG68HxOSfJbWGPKH
-	 5NBvDkTQzFWMm7VlnOwlwCOdOVQhr/cbK/JxMhh/KuCF4mWYRfKCKU7Oe7CuofJr6Fxqu
-	 mNCWDVTgKDZhJ9KjlyjaFCOLucoFV9GNn/J+iGAxsTLiJGqT83KmIqCU/f2AO5rLbWZu2
-	 cApepO+gbw3y0B1D69Pt9//jNcmGtIuVutuEvB9jeCARcUiFVPKhWT+sDTbqrKGMkag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796351192;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=5fJvAP+cfBbSEO/t0oOf5NyOQ1lbNLWZ32jhwfDtzeU=;
+	b=Sg57a4vTzZZFHwwFGH5wb5rwDCSdbuUbDAYV6Wk2aypXHzMs7InePtjBWGZ5ZxrF3d27
+	 Z2K93rGC/kZBHTzhyVlgtFVtLSO47HUo16/UVCDNe0un00uWk50Vbt0UBqJ7oa2iWn249
+	 49ihZqU3op/Cqgo1qdf9F/n4sICg256+c56Obu99Zr5qftKVak4l1BIdnsqY68RnYMliz
+	 7Jb6gdLKbEucJubEQnJWen9UjnAD6oyFSappzUD96IxrNw9H8XOs1XY6BDetj/gicZHrv
+	 RpGE09/SzbxRoXkdZXOE7x2BvfUhhoK8hrFlKb9lnBvJ1J6NXrcXeynpqi2OkdSWXPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=surriel.com;
-	spf=pass smtp.mailfrom=surriel.com;
-	dkim=pass header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=MZRCUidf;
-	arc=none smtp.remote-ip=96.67.55.147
-Received: from shelob.surriel.com (shelob.surriel.com [96.67.55.147])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PKg+NreA;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BBAE606A697;
-	Thu,  3 Dec 2026 19:22:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BBAE606A697
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=surriel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=surriel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D96C2606A330
+	for <linux-arch@vger.kernel.org>; Fri,  4 Dec 2026 02:26:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=MZRCUidf
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=surriel.com
-	; s=mail; h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:
-	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID; bh=seXGPrSvBGwkN74azeoe8RhxIhrfqVDFerX6yFm2eJQ=; b=MZRCUi
-	dfowAEwmYu7Y3pbfDLTS3oWxbQzthVcgIOrMra2IyRFlXjYgczzebWwt4ipyqY7fZzOo7Dipg+3NK
-	5rtnO7JjA/dA5oh/x/DjhuNqWA7dnlCcOerXp5xGV78tS6qe2S1azdEycyHw4rLuFo8jdAzMlnfKY
-	U9PWgj1vm+FV1aePXE9iBrfKHWghG08tmaXcgwbSynfagic9G3XkYglSRRgDPfUbNtx5xvj8n3BSy
-	bJ+l55rK+pcYm3nLpE9+z+LvmMogCaVgMs6Aigw2+k46MfY/ToP/d94mDZ+TfvnCB05blP60BK7Qk
-	o/6yWjz85jAXsW4V+C4pe/dfpQVA==;
-Received: from [2601:18c:8100:a0e0:5a47:caff:fe78:8708]
-	by shelob.surriel.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.99.5)
-	(envelope-from <riel@surriel.com>)
-	id 1xZCNO-00000002Ii3-0YJ0;
-	Thu, 03 Dec 2026 19:21:54 +0000
-Message-ID: <39fe0404c231f984a87af2608183bb2be53afdcc.camel@surriel.com>
-Subject: Re: [PATCH RFC v2 09/54] x86/mm/pat: separate CPA request flags
- from internal state
-From: Rik van Riel <riel@surriel.com>
-To: "Mike Rapoport (Microsoft)" <rppt@kernel.org>, linux-mm@kvack.org
-Cc: Adrian =?UTF-8?Q?Barna=C5=9B?= <abarnas@google.com>, Alexander Gordeev	
- <agordeev@linux.ibm.com>, Andrew Morton <akpm@linux-foundation.org>, Andy
- Lutomirski <luto@kernel.org>, Arnd Bergmann <arnd@arndb.de>, Borislav
- Petkov <bp@alien8.de>, Brendan Jackman <brendan.jackman@linux.dev>, Catalin
- Marinas <catalin.marinas@arm.com>, Dave Hansen	
- <dave.hansen@linux.intel.com>, David Hildenbrand <david@kernel.org>, Gerald
- Schaefer <gerald.schaefer@linux.ibm.com>, Heiko Carstens
- <hca@linux.ibm.com>, Huacai Chen	 <chenhuacai@kernel.org>, Ingo Molnar
- <mingo@kernel.org>, Kevin Brodsky	 <kevin.brodsky@arm.com>, "Liam R.
- Howlett" <liam@infradead.org>, Lorenzo Stoakes <ljs@kernel.org>, Madhavan
- Srinivasan <maddy@linux.ibm.com>, Michal Hocko <mhocko@suse.com>,  Palmer
- Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>, Peter
- Zijlstra <peterz@infradead.org>,  Russell King <linux@armlinux.org.uk>,
- Suren Baghdasaryan <surenb@google.com>, Thomas Gleixner	 <tglx@kernel.org>,
- Vasily Gorbik <gor@linux.ibm.com>, Vlastimil Babka	 <vbabka@kernel.org>,
- Will Deacon <will@kernel.org>, linux-arch@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org, 
-	linuxppc-dev@lists.ozlabs.org, loongarch@lists.linux.dev, x86@kernel.org
-Date: Thu, 03 Dec 2026 14:21:53 -0500
-In-Reply-To: <20261126-generic-set-memory-v0-1-v2-9-723f1e33c3d8@kernel.org>
-References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
-	 <20261126-generic-set-memory-v0-1-v2-9-723f1e33c3d8@kernel.org>
-Autocrypt: addr=riel@surriel.com; prefer-encrypt=mutual;
- keydata=mQENBFIt3aUBCADCK0LicyCYyMa0E1lodCDUBf6G+6C5UXKG1jEYwQu49cc/gUBTTk33A
- eo2hjn4JinVaPF3zfZprnKMEGGv4dHvEOCPWiNhlz5RtqH3SKJllq2dpeMS9RqbMvDA36rlJIIo47
- Z/nl6IA8MDhSqyqdnTY8z7LnQHqq16jAqwo7Ll9qALXz4yG1ZdSCmo80VPetBZZPw7WMjo+1hByv/
- lvdFnLfiQ52tayuuC1r9x2qZ/SYWd2M4p/f5CLmvG9UcnkbYFsKWz8bwOBWKg1PQcaYHLx06sHGdY
- dIDaeVvkIfMFwAprSo5EFU+aes2VB2ZjugOTbkkW2aPSWTRsBhPHhV6dABEBAAG0HlJpayB2YW4gU
- mllbCA8cmllbEByZWRoYXQuY29tPokBHwQwAQIACQUCW5LcVgIdIAAKCRDOed6ShMTeg05SB/986o
- gEgdq4byrtaBQKFg5LWfd8e+h+QzLOg/T8mSS3dJzFXe5JBOfvYg7Bj47xXi9I5sM+I9Lu9+1XVb/
- r2rGJrU1DwA09TnmyFtK76bgMF0sBEh1ECILYNQTEIemzNFwOWLZZlEhZFRJsZyX+mtEp/WQIygHV
- WjwuP69VJw+fPQvLOGn4j8W9QXuvhha7u1QJ7mYx4dLGHrZlHdwDsqpvWsW+3rsIqs1BBe5/Itz9o
- 6y9gLNtQzwmSDioV8KhF85VmYInslhv5tUtMEppfdTLyX4SUKh8ftNIVmH9mXyRCZclSoa6IMd635
- Jq1Pj2/Lp64tOzSvN5Y9zaiCc5FucXtB9SaWsgdmFuIFJpZWwgPHJpZWxAc3VycmllbC5jb20+iQE
- +BBMBAgAoBQJSLd2lAhsjBQkSzAMABgsJCAcDAgYVCAIJCgsEFgIDAQIeAQIXgAAKCRDOed6ShMTe
- g4PpB/0ZivKYFt0LaB22ssWUrBoeNWCP1NY/lkq2QbPhR3agLB7ZXI97PF2z/5QD9Fuy/FD/jddPx
- KRTvFCtHcEzTOcFjBmf52uqgt3U40H9GM++0IM0yHusd9EzlaWsbp09vsAV2DwdqS69x9RPbvE/Ne
- fO5subhocH76okcF/aQiQ+oj2j6LJZGBJBVigOHg+4zyzdDgKM+jp0bvDI51KQ4XfxV593OhvkS3z
- 3FPx0CE7l62WhWrieHyBblqvkTYgJ6dq4bsYpqxxGJOkQ47WpEUx6onH+rImWmPJbSYGhwBzTo0Mm
- G1Nb1qGPG+mTrSmJjDRxrwf1zjmYqQreWVSFEt26tBpSaWsgdmFuIFJpZWwgPHJpZWxAZmIuY29tP
- okBPgQTAQIAKAUCW5LbiAIbIwUJEswDAAYLCQgHAwIGFQgCCQoLBBYCAwECHgECF4AACgkQznneko
- TE3oOUEQgAsrGxjTC1bGtZyuvyQPcXclap11Ogib6rQywGYu6/Mnkbd6hbyY3wpdyQii/cas2S44N
- cQj8HkGv91JLVE24/Wt0gITPCH3rLVJJDGQxprHTVDs1t1RAbsbp0XTksZPCNWDGYIBo2aHDwErhI
- omYQ0Xluo1WBtH/UmHgirHvclsou1Ks9jyTxiPyUKRfae7GNOFiX99+ZlB27P3t8CjtSO831Ij0Ip
- QrfooZ21YVlUKw0Wy6Ll8EyefyrEYSh8KTm8dQj4O7xxvdg865TLeLpho5PwDRF+/mR3qi8CdGbkE
- c4pYZQO8UDXUN4S+pe0aTeTqlYw8rRHWF9TnvtpcNzZw==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PKg+NreA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60E4D1F00897
+	for <linux-arch@vger.kernel.org>; Fri,  4 Dec 2026 02:26:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796351192;
+	bh=5fJvAP+cfBbSEO/t0oOf5NyOQ1lbNLWZ32jhwfDtzeU=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=PKg+NreAVQrHszU5rcXFYIPBZI3xLFv61MDL8LiBV1ivTD+TN74ZJNzkk//zYEBcg
+	 TDeGMyzdJOzfCJaizf2w7Z5ggtNf9v+Lb9VY7t9svxkCCG5XSX33kPQpra9ZhPvzYJ
+	 XWNxV4/yOR+IYPgkLvqGeAZxwZ6CufzPHm9rkZmGbDIqKAOQm9QlOw/1V43ZxCKek7
+	 pLLagijNOeosP5U/5pcX1q7vetEySTxpFJlfX1stVWm9G/n/5QlzRo8Tj6liL0FsIh
+	 UHesOCTPBAqtV0OZ2cwYeKUe3g6x8sPyxlTxvhNj6vWxBfF5jQ8GmRwFJZ1AvKE1uC
+	 vfMMpOiGE+HXQ==
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4a5b2be99a8so630735e9.2
+        for <linux-arch@vger.kernel.org>; Thu, 03 Dec 2026 18:26:32 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEtSubhUVDMBXh+L2RAE+0ybG289sXQYZqPGGHJZ7JQpCCcEzJsBijLfGUy1i9Arw19l6pHcMZnJENz@vger.kernel.org
+X-Gm-Message-State: APuU4Z94ULqBRSSOdTqaslBi1eks780IRlB3jVDnHiWmopMxrSMQN4aS
+	7K92pTVKpAVJD13k1oXKqB3HyR8vMq11RSnyVh+JCHKcpQiqq3P3q7OxMjkS0xFuBsU7ok/9zT7
+	ixxuJDpLOeB1SBU2O7rCQ93HVvvYeq0M=
+X-Received: by 2002:a05:600c:2289:b0:4bb:e25c:ea10 with SMTP id
+ 5b1f17b1804b1-4bbeb8f6cf9mr5067285e9.32.1796351191167; Thu, 03 Dec 2026
+ 18:26:31 -0800 (PST)
 X-Mailing-List: linux-arch@vger.kernel.org
 List-Id: <linux-arch.vger.kernel.org>
 List-Post: <mailto:linux-arch@vger.kernel.org>
@@ -113,37 +59,113 @@ List-Unsubscribe: <mailto:linux-arch+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arch+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <20261130-write_once-v8-1-3e98413e2d4c@kernel.org> <awztAhy5Kj-EhUUe@thelio>
+In-Reply-To: <awztAhy5Kj-EhUUe@thelio>
+From: Guo Ren <guoren@kernel.org>
+Date: Fri, 4 Dec 2026 10:26:17 +0800
+X-Gmail-Original-Message-ID: <CAJF2gTThuyvU1qoz6JdDUG1+OfJkMr-tOO6DQrst2nY9t565mw@mail.gmail.com>
+X-Gm-Features: Aa3M54rfbTT1FQoJUawAob2e1O3VYUZr738PPluJTecMdxrtC-WCUP6XGHPpN_w
+Message-ID: <CAJF2gTThuyvU1qoz6JdDUG1+OfJkMr-tOO6DQrst2nY9t565mw@mail.gmail.com>
+Subject: Re: [PATCH v8] riscv: errata: Add C-SKY ERRATA WRITE_ONCE fixup
+To: Drew Fustini <fustini@kernel.org>
+Cc: Han Gao <gaohan@iscas.ac.cn>, Inochi Amaoto <inochiama@gmail.com>, 
+	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+	Alexandre Ghiti <alex@ghiti.fr>, Arnd Bergmann <arnd@arndb.de>, Chen Wang <chen.wang@linux.dev>, 
+	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	linux-arch@vger.kernel.org, sophgo@lists.linux.dev, 
+	Alexandre Ghiti <alexghiti@rivosinc.com>, Leonardo Bras <leobras@redhat.com>, Yao Zi <me@ziyao.cc>, 
+	Chen Wang <unicorn_wang@outlook.com>, Xiaoguang Xing <xiaoguang.xing@sophgo.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Thu, 2026-11-26 at 13:14 +0200, Mike Rapoport (Microsoft) wrote:
-> struct cpa_data has a mixture of flags stored in the flags field and
-> in
-> several bitfields, such as .force_split and .force_flush_all.
->=20
-> The use of plain flags and bitfields for caller-requested behaviour
-> and
-> internal state management is inconsistent: .force_split is a caller
-> request, while the other bitfields are managed internally by CPA
-> functions.
->=20
-> The same is true for CPA_ flags: CPA_FLUSHTLB is set internally when
-> a TLB
-> flush is required, while the other flags express the desired
-> behaviour.
->=20
-> Keep caller requests in cpa_data.flags and move internal bookkeeping
-> to
-> cpa_data.state. Replace the bitfields with CPA_ flags.
->=20
-They could probably be a smaller data type and get
-packed into the same unsigned long, but for cpa_data
-it really doesn't matter, so ...
+On Mon, Nov 30, 2026 at 11:27=E2=80=AFAM Drew Fustini <fustini@kernel.org> =
+wrote:
+>
+> On Mon, Nov 30, 2026 at 01:58:35AM +0000, GUO Ren (XuanTie) wrote:
+> > The early version of C-SKY C910 core has a store merge buffer
+>
+> It is confusing to me that this now says C-SKY. If it is going to be
+> changed from the previous revision, then I think there needs to be an
+> explanation. It is not clear what the difference is between T-HEAD and
+> C-SKY.
+>
+> > delay problem. The store merge buffer could improve the store queue
+> > performance by merging multi-store requests, but when there are not
+> > continued store requests, the prior single store request would be
+> > waiting in the store queue for a long time. That would cause
+> > significant problems for communication between multi-cores. This
+> > problem was found on sg2042 platform with the qspinlock lock torture
+> > test.
+> >
+> > So appending a fence w.o could immediately flush the store merge
+> > buffer and let other cores see the write result.
+> >
+> > This will apply the WRITE_ONCE errata to handle the non-standard
+> > behavior via appending a fence w.o instruction for WRITE_ONCE().
+> >
+> > This problem is only observed on the sg2042 hardware platform: it
+> > takes hours of locktorture stress testing to trigger the livelock
+> > once, and an interrupt can break the livelock. No user space
+> > application has been observed to hit this problem, so there is no
+> > need to modify user space WRITE_ONCE(). The vDSO code runs in user
+> > space context as well, so its WRITE_ONCE() does not need the errata
+> > fence either.
+> >
+> > Acked-by: Arnd Bergmann <arnd@arndb.de>
+> > Reviewed-by: Alexandre Ghiti <alexghiti@rivosinc.com>
+> > Reviewed-by: Leonardo Bras <leobras@redhat.com>
+> > Reviewed-by: Inochi Amaoto <inochiama@gmail.com>
+> > Tested-by: Han Gao <gaohan@iscas.ac.cn>
+> > Tested-by: Yao Zi <me@ziyao.cc>
+> > Cc: Chen Wang <unicorn_wang@outlook.com>
+> > Cc: Xiaoguang Xing <xiaoguang.xing@sophgo.com>
+> > Cc: Paul Walmsley <pjw@kernel.org>
+> > Cc: Drew Fustini <fustini@kernel.org>
+> > Co-developed-by: Han Gao <gaohan@iscas.ac.cn>
+> > Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
+> > Reviewed-by: Drew Fustini <fustini@kernel.org>
+> > Signed-off-by: GUO Ren (XuanTie) <guoren@kernel.org>
+> [..]
+> > diff --git a/arch/riscv/Kconfig.errata b/arch/riscv/Kconfig.errata
+> > index 4f77b3c6d7fd..dfa99f1cfd4e 100644
+> > --- a/arch/riscv/Kconfig.errata
+> > +++ b/arch/riscv/Kconfig.errata
+> > @@ -179,4 +179,22 @@ config ERRATA_THEAD_GHOSTWRITE
+> >
+> >         If you don't know what to do here, say "Y".
+> >
+> > +config ERRATA_THEAD_WRITE_ONCE
+> > +     bool "Apply C-SKY WRITE_ONCE errata"
+>
+> Also, here it is ERRATA_THEAD_WRITE_ONCE but "C-SKY WRITE_ONCE"
 
-> No functional change intended.
->=20
-> Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
->=20
-Reviewed-by: Rik van Riel <riel@surriel.com>
+Thanks, Drew, for the feedback.
 
+To clarify the naming change: XuanTie is the RISC-V processor brand.
+The early C910 (and related C9xx) cores were developed as part of the
+C-SKY lineage. After Alibaba acquired C-SKY Microsystems in 2018 and
+formed T-Head, the brand transitioned, but for these early silicon
+revisions the vendor identification remains tied to C-SKY. This is a
+legacy naming issue rather than a recent rebranding. Specifically:
 
---=20
-All Rights Reversed.
+ - XuanTie is the RISC-V processor brand of C-SKY Microsystems Co., Ltd.
+ - JEDEC JEP106AB lists C-SKY Microsystems Co., Ltd. as the
+manufacturer associated with ID 0x5b7.
+
+That is why the commit message and Kconfig help text now say =E2=80=9CC-SKY=
+=E2=80=9D.
+The Kconfig symbol itself stays ERRATA_THEAD_WRITE_ONCE for
+consistency with the existing T-Head errata infrastructure (e.g.
+ERRATA_THEAD_GHOSTWRITE). I=E2=80=99ll update the commit log with this brie=
+f
+historical note and tighten the Kconfig description to make the
+C-SKY/XuanTie relationship explicit.
+
+References:
+[1] https://www.xrvm.com/product/xuantie/C930
+[2] https://www.xrvm.com/declaration
+[3] https://www.jedec.org/standards-documents/docs/jep-106ab
+
+--
+Best Regards
+ GUO Ren
