@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796478537;
-	b=tkCMc5B0T9KvCfRDihgf23nnKUX8M9dP+Lsf+amtfTu4E2kGZNvfnpMgayA9Oe+XRFaK
-	 TvqfDnzJgp32qyIKnLar2BnX9zJhTrxLyPjk5R6Y2gPTmTFTR3PU2ktCP2C8NlhcU8bwc
-	 Xgq3xoYXhrv0xyNEFah0LpdgLI0UvCZaghZ9CTbqQpl99z6GnBtwflHhbLKfL00CwiBLc
-	 K4fQh666EFDnUMQoDW6gZaAOiCH6IZlPJorbk0r5H/dnVwYRXGNa90Pw25l8mNyAnPSBJ
-	 xZF+0wvL4Pq9vPN+GCU0kl35IrXYXEmGDV3JQSSDduGp6IJsz5nArkItIo0j/MemI3A==
+	t=1796478546;
+	b=beh1fJowiYfNxgE3ccVxAFkVBYQEiENfijGkam8cr4V4nm5cnyRo/JFZmJANVbFlvuwt
+	 3N56cljPuFR+8F8O6RtZNioszBq9id84R9IhWRd+sZxHLTm5WzVy5+KiZnn1MyWl73kKB
+	 KhGFKB9OWFhe8PvByhiPwSDS77IT7XxGNPxUW3Ya0hocExCtEmEN2kwvwD0HOYDKZtHus
+	 OYoTPUzQJp5nxwC5hbYNXdAM4Mdg5HMGN1gqx0BQQoXorqW/nDOwna2hjhySBYM7nNU6D
+	 OlyJPMQisnEU8sn4p+IY+oXyHtssmQ9npTYlysKTpZbMz4DNLvt0vnm+CKV2XbtZLug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796478537;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796478546;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=6NEuYGm+P8pjizTpWjhV6+f7Ba6n+VRdDu2jFPl87to=;
-	b=4OUFkAs67zFSTOl3n3LsCuP+99FwLjT3ZPZOOFmJNXgoTB9ud1WbJklw0lLWjnzkxYtu
-	 GvTRVRj/IfJEMy1MGgf1KaytDl5/6BuWulotOAnc40srsnHm511VP3jQVXK2qkh4apFPa
-	 o3xJd8vOK+b5EuPKUr7qKf/0OxP59NsX6ln66t1NtvpcIes70Fv7AkV/EPkYgTSAivSlN
-	 IS/xumV8X1FcPODNO+u5DnjMCfppepHv79v46TxkHRFmODoqXoUcP836yxb2Lc78vbtMY
-	 BLfPTh90tDmq4RXiPCO5DNkDdf7W7f0/6c+zTU7qKfW7wRH5gNhVWtKLZWXgTwAWrnA==
+	bh=Fwt68Fyn9zIGgHZ2Ksd4VKdKhvXQk+SqpZtVljtjJ7o=;
+	b=ynUXlMWdUwegjQeoyWddqceERzW2oiNBjKrHmmgJ6N220zEnWhuFtEikNC/SVorUFWR7
+	 0yYHyrAOBeSTwLP6g5d9iy1aPnemAPncl1uyVW6ttIe7+H8o9JfnKJAmCbjDa3/SxlzYN
+	 XSEY9kmyG58WABHmO85z4NUI0MVjIqAI7sjiceRmTlx8RpzyebEKvoZgPVJGACUYi/OaJ
+	 ZtRjZSg4GI/EkEsY2MuMhM6urVIzJpnLek657oTfmD3ORzaIraZFi8ZztAry3u29clkdb
+	 EAkxmvkbp3F6u6jTD8XHScR3vcGwuc6UZ0mN8IWAt2XD+5nLrlJI7dfpIjOYHEXqO/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hEdNMeIt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n6M7AJgY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 63989606A334;
-	Sat,  5 Dec 2026 13:48:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 7C44A606A330;
+	Sat,  5 Dec 2026 13:49:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hEdNMeIt
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 7CBCE1F00A07;
-	Sat,  5 Dec 2026 13:48:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n6M7AJgY
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id A256D1F00A10;
+	Sat,  5 Dec 2026 13:49:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796478537;
-	bh=6NEuYGm+P8pjizTpWjhV6+f7Ba6n+VRdDu2jFPl87to=;
+	s=k20260515; t=1796478546;
+	bh=Fwt68Fyn9zIGgHZ2Ksd4VKdKhvXQk+SqpZtVljtjJ7o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hEdNMeItEsmmiB8f1hLTV/h1PYh+tBf8Kgjzt2NCqGomFyfytzOcze5qmlk/uynEs
-	 7HKyUSEi+mJM+3AOEy1FIOSJAKG+Q20lM0Lp+B00ASgs5UwUMzIXWfRKe3y9Q7+Sqa
-	 BfZoTwq9xEesqQclK29KfalxRqaEvlTtl+CCE/kja90fzL0o/JUDAUOgs9xZfOYeTA
-	 /K9gZ0ccg84P6rP8l7zqZPAs1J9I8nIgaYvUS7fvyu4loHwEHmCazQ0U1aiHik/9Zh
-	 ZIPKyQlDFp9YL7pBdtfDCRjk2QH6uNJatlInd0xs1DGgSgQkvn8SllN6gSAj5sjtxh
-	 oWeef3HLwuH6A==
+	b=n6M7AJgY7s5CBDRJUxbUuX/8MeK48LdZBruqqwfNn9bAycG7fKatWThLxt872IDjO
+	 GiY2ntownyxUPde3UlQdxGhmKBEI2+pCPILslrJ43bNxUx0PlnoVAARRFPkamtBdE2
+	 RJ/BeTBkeUGcNwlasegfEVrttI21wwo+0/soNar6k8KECY8zhCQXFz3HRkNAVOCBKD
+	 d61erKbvaqBLid7KLiLEo2ZlPPUMeXQ/BIuKsZO4rBt88YfDjy14oKhYMUHMRQfRIp
+	 vRt5ZtwNqKlVOQcp2JOJ0j/Ltp1qfN3hJ/NZlizulDapNeALrJ2p0Ovf6q4kI/tfSe
+	 FDGnnlQal7QaQ==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: linux-fsdevel@vger.kernel.org
 Cc: bpf@vger.kernel.org,
@@ -115,12 +115,12 @@ Cc: bpf@vger.kernel.org,
 	vincent.guittot@linaro.org,
 	yonghong.song@linux.dev,
 	zygmunt.krynicki@canonical.com
-Subject: Re: [RFC PATCH v10 20/28] proc: Implement ->set_run() fs_context operation
-Date: Sat,  5 Dec 2026 15:48:53 +0200
-Message-ID: <20261205134853.1870162-1-jarkko@kernel.org>
+Subject: Re: [RFC PATCH v10 26/28] ioctl: Register the runfd ioctl range
+Date: Sat,  5 Dec 2026 15:49:02 +0200
+Message-ID: <20261205134902.1870224-1-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261205032633.1702772-21-jarkko@kernel.org>
-References: <20261205032633.1702772-1-jarkko@kernel.org> <20261205032633.1702772-21-jarkko@kernel.org>
+In-Reply-To: <20261205032633.1702772-27-jarkko@kernel.org>
+References: <20261205032633.1702772-1-jarkko@kernel.org> <20261205032633.1702772-27-jarkko@kernel.org>
 X-Mailing-List: linux-arch@vger.kernel.org
 List-Id: <linux-arch.vger.kernel.org>
 List-Post: <mailto:linux-arch@vger.kernel.org>
@@ -132,31 +132,25 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 
-diff --git a/fs/proc/root.c b/fs/proc/root.c
-index de14a7933ee5..8e64572937db 100644
---- a/fs/proc/root.c
-+++ b/fs/proc/root.c
-@@ -180,8 +180,6 @@ static int proc_parse_param(struct fs_context *fc, stru=
-ct fs_parameter *param)
-=20
- 	switch (opt) {
- 	case Opt_gid:
--		if (!kgid_has_mapping(fc->user_ns, result.gid))
--			return invalfc(fc, "Invalid gid");
- 		ctx->gid =3D result.gid;
- 		break;
-=20
-@@ -241,11 +239,8 @@ static int proc_apply_options(struct proc_fs_info *fs_=
-info,
- 	    ctx->pidonly !=3D fs_info->pidonly)
- 		return invalf(fc, "proc: subset=3Dpid cannot be changed\n");
-=20
--	if (ctx->mask & (1 << Opt_gid)) {
--		if (!kgid_has_mapping(fc->user_ns, ctx->gid))
--			return invalfc(fc, "Invalid gid");
-+	if (ctx->mask & (1 << Opt_gid))
- 		fs_info->pid_gid =3D ctx->gid;
--	}
- 	if (ctx->mask & (1 << Opt_hidepid))
- 		fs_info->hide_pid =3D ctx->hidepid;
- 	if (ctx->mask & (1 << Opt_subset))
+diff --git a/Documentation/userspace-api/ioctl/ioctl-number.rst b/Documenta=
+tion/userspace-api/ioctl/ioctl-number.rst
+index ee1f8cd048c2..c82674453d79 100644
+--- a/Documentation/userspace-api/ioctl/ioctl-number.rst
++++ b/Documentation/userspace-api/ioctl/ioctl-number.rst
+@@ -385,7 +385,7 @@ Code  Seq#    Include File                             =
+                Comments
+ 0xB8  01-02  uapi/misc/mrvl_cn10k_dpi.h                                Mar=
+vell CN10K DPI driver
+ 0xB8  all    uapi/linux/mshv.h                                         Mic=
+rosoft Hyper-V /dev/mshv driver
+                                                                        <ma=
+ilto:linux-hyperv@vger.kernel.org>
+-0xB9  00-0F  uapi/linux/runfd.h                                       runf=
+d uAPI
++0xB9  00-0F  uapi/linux/runfd.h                                        run=
+fd uAPI
+ 0xBA  00-0F  uapi/linux/liveupdate.h                                   Pas=
+ha Tatashin
+                                                                        <ma=
+ilto:pasha.tatashin@soleen.com>
+ 0xC0  00-0F  linux/usb/iowarrior.h
