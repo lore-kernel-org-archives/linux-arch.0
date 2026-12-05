@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796441295;
-	b=D/UgKMVA2DWN84XMzVKxkkVAwP+S+wLO5bG5+2wA2PkxQ0eCmS9ubdSFuHgnhnmBnYEJ
-	 QmJ6kKwg4HVEubquZ1GewhJfXr95AkLU7dexv2FwY8yNkZLCWeiKk0Bw56/cse2/Bfc3f
-	 w4sHzTBq1yAfJPuh4nbs4/FWQ8wt7Za5exoPdK7iGnEs3EZrXT9ErEMEcUTS6qFYah7n0
-	 NnvYcvsAVc3tnEDM7RXsEyNarXMd8dVtoKbOu2pWqg8AwzZ7iEugpgaE1pShSCwSrUNLh
-	 5LiKkXDg5FLzpcOqfUy4sVXoeKmFOgOsE9c7E+W6tN7DHGU1ARGU/eblPin5nxhy+Qg==
+	t=1796441307;
+	b=VUNfnEhbcW5WejtQ1oG2BrXNGZZkuzTpfn30Oqfu53cC/4/Rm2cONU93daWSPe+ey5/e
+	 yYehx04/48smjJpfNPU6DuS28XGLT0zt+72zE4JldHi/bloGdvoWrbDPxhCJaqwfal/ad
+	 ChqMY4x/gBV+muWCqqPknfGs6OMxMFvuloXTNYcYf4HW2oJzV83AbDo0MgT79Xxl40qys
+	 4zQYje/NuYMZE67g0q8kkredOpqr2sy5VU4wW2JHHdn9amG0OZ7hBmqsAsS5OvGfHi4mQ
+	 UORvNtgkY0Bmh/pmqMSWHqJv/TRp6s3iVtogPywyvRuGJaoYLpqJYKbvoPEeqpnKtNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796441295;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796441307;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=OvG6aeuAPeCHNkeM6ObdGBtVWUBOJ1LBv1yh0GFxyPo=;
-	b=kVPvCKvtZ9dOxlWRC9qsEWg93ByGeqXfF3q9kWBwrsmu4urKwnruu4GFRqpnlCYf2mRi
-	 NcbSg1cswZvDfbahr/Y6iLoC54fiB2k82hLTn4zZNF2LeCD2tMcqp9MJH1xAc0NRyZhln
-	 6+mYdMw35K14HlptiCW3LUYZdlnagehy65lqPvC/KQuWK9IjfjL5AzyF01H6rgFMuN3bo
-	 LId7zea7yZp1U8wv4LiKsmqSGEWOR3rr1QMO2WfVn8MTVCo6AFWaRP2YbnCE17WXXFDBV
-	 eLGxjpa0qGaKhuAYPhnfPsB8ndeM1FZ7K4SA2sUfcX62jvNrVOpfLBaLPsfcZ8Q0Tsw==
+	bh=OqESECEY78lcxErZa6BuaJ5CG8tA10v+d/+btrjiYao=;
+	b=zOjIX+J46odRJaGaeUI1nZ5AtS1BCbj46P2c9F+IUmteYmzmRfCxomiI0nMmKJrjV3O/
+	 yVnHgzVcB6Zg2hEfVTcC4KoGApsqz4Xjzpj5RswEHiKsSzCKddjQ09chkePLHxLZbPwSI
+	 q+ZOuNb6Ck5E1w3O190RjCXVXsQLYhYXf1+C6Lq1lXFGtLW9jhMWoif4lZHleZmQCgfNn
+	 Att18YdYMUCV7MCC9GVm+9XMSAuhdo3WfkaCHZUpkVkBp9d+i9E9Mvtb+PdNnSxNSUs1D
+	 2ZUxDHKEYm6XHJa/mlyLOvV1NfNGVjdtPx2p4nwSWsy6rCcWERftOVp1RZWPAhNEDWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WdNxOfWr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cbpnv1Tq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 9A19F606BA42;
-	Sat,  5 Dec 2026 03:28:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 7D53960A3824;
+	Sat,  5 Dec 2026 03:28:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WdNxOfWr
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id B98E51F00A13;
-	Sat,  5 Dec 2026 03:28:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cbpnv1Tq
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 660B11F00A1D;
+	Sat,  5 Dec 2026 03:28:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796441295;
-	bh=OvG6aeuAPeCHNkeM6ObdGBtVWUBOJ1LBv1yh0GFxyPo=;
+	s=k20260515; t=1796441307;
+	bh=OqESECEY78lcxErZa6BuaJ5CG8tA10v+d/+btrjiYao=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WdNxOfWr9eOFlbp5RLf7Qc564gUvvRoy0ZC6YNz3xU/Qxmakpfe6KbSTN0jfzq+H2
-	 MJAWt2aLYzW6EvFToqO7L1uc89moA37IGN9lj2yIu0LqpeLKKL3D8Zj/vi+nDJqX1q
-	 gUTv/O1tIClIQRDHoI8YytE8xfTZg6xRd5WHDtfeF9zDLWgmsL8EZ2gDGpYtbnw4Zv
-	 jbN3S4Y6ZwyJIH3PKqJojIEWgMj87amFpGOe8h/+qNQ7NzCcSwZCdI/D39dbGlIF2C
-	 7ei6IppQs9cpCa0kkjxo/uBjgm6B0vWxwVv3tu+skGpWKYRq8xaS/F9wyoaTPvFbk3
-	 diRkxqsrsE9VQ==
+	b=cbpnv1Tq2wS5BNpQXjkXWhj/9u9Bjf5drllJCf0Ig8LuMGXqNhlHeYtR/m54n1GzL
+	 utEf7JJ0RCR6BO15E9LzetBtZ9/HUwoLG/R8MfUIv04TAR2dfjCoURa0NqDxNYmD7F
+	 14/4j/VRRvXl6Ao//UV0lYZ314VS7gUltSunphG1dai4LZe5Sxi9vXsvQ+1KZB10Nm
+	 gOFyxmJGXmo40YwqnyjoVOU5F5NPeL5OBdMHIU5BZrHxYq2vuHV9UQ6Gv9qGy1CWGh
+	 b+Vt//KI9zxIwAYjIvpYVbnT0WoJ3GUuUjvr4mEiaRfWWm8iDPqob/f47Qb4+HWafV
+	 Nd5BQOzTWvFPw==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -117,9 +117,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Vincent Guittot <vincent.guittot@linaro.org>,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v10 22/28] security: Add run LSM hooks
-Date: Sat,  5 Dec 2026 05:26:27 +0200
-Message-ID: <20261205032633.1702772-23-jarkko@kernel.org>
+Subject: [RFC PATCH v10 25/28] arch: Wire up runfd() system call
+Date: Sat,  5 Dec 2026 05:26:30 +0200
+Message-ID: <20261205032633.1702772-26-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261205032633.1702772-1-jarkko@kernel.org>
 References: <20261205032633.1702772-1-jarkko@kernel.org>
@@ -134,363 +134,329 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Security modules need visibility into run creation, teardown,
-namespace sharing, process entry, and run-wide signal delivery so
-policies can attach per-run security state and mediate operations
-on run file descriptors.
-
-Add lbs_runfd and run->security blob management alongside
-security_runfd_alloc(), security_runfd_free(),
-security_runfd_share(), security_runfd_clone(), and
-security_runfd_kill().
+Now that run lifecycle and VFS mount-tree installation are in
+place, expose runfd() (473, 583 on Alpha) across all
+architecture system call tables, asm-generic unistd.h, and the mirrored
+copies under tools/.
 
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- include/linux/lsm_hook_defs.h |  8 ++++
- include/linux/lsm_hooks.h     |  3 ++
- include/linux/runfd.h         |  3 ++
- include/linux/security.h      | 37 ++++++++++++++++++
- kernel/runfd.c                | 43 ++++++++++++++++-----
- security/lsm_init.c           |  6 +++
- security/security.c           | 72 +++++++++++++++++++++++++++++++++++
- 7 files changed, 163 insertions(+), 9 deletions(-)
+ arch/alpha/kernel/syscalls/syscall.tbl              | 1 +
+ arch/arm/tools/syscall.tbl                          | 1 +
+ arch/arm64/tools/syscall_32.tbl                     | 1 +
+ arch/m68k/kernel/syscalls/syscall.tbl               | 1 +
+ arch/microblaze/kernel/syscalls/syscall.tbl         | 1 +
+ arch/mips/kernel/syscalls/syscall_n32.tbl           | 1 +
+ arch/mips/kernel/syscalls/syscall_n64.tbl           | 1 +
+ arch/mips/kernel/syscalls/syscall_o32.tbl           | 1 +
+ arch/parisc/kernel/syscalls/syscall.tbl             | 1 +
+ arch/powerpc/kernel/syscalls/syscall.tbl            | 1 +
+ arch/s390/kernel/syscalls/syscall.tbl               | 1 +
+ arch/sh/kernel/syscalls/syscall.tbl                 | 1 +
+ arch/sparc/kernel/syscalls/syscall.tbl              | 1 +
+ arch/x86/entry/syscalls/syscall_32.tbl              | 1 +
+ arch/x86/entry/syscalls/syscall_64.tbl              | 1 +
+ arch/xtensa/kernel/syscalls/syscall.tbl             | 1 +
+ include/uapi/asm-generic/unistd.h                   | 6 +++++-
+ scripts/syscall.tbl                                 | 1 +
+ tools/include/uapi/asm-generic/unistd.h             | 6 +++++-
+ tools/perf/arch/arm/entry/syscalls/syscall.tbl      | 1 +
+ tools/perf/arch/mips/entry/syscalls/syscall_n64.tbl | 1 +
+ tools/perf/arch/powerpc/entry/syscalls/syscall.tbl  | 1 +
+ tools/perf/arch/s390/entry/syscalls/syscall.tbl     | 1 +
+ tools/perf/arch/sh/entry/syscalls/syscall.tbl       | 1 +
+ tools/perf/arch/sparc/entry/syscalls/syscall.tbl    | 1 +
+ tools/perf/arch/x86/entry/syscalls/syscall_32.tbl   | 1 +
+ tools/perf/arch/x86/entry/syscalls/syscall_64.tbl   | 1 +
+ tools/perf/arch/xtensa/entry/syscalls/syscall.tbl   | 1 +
+ tools/scripts/syscall.tbl                           | 1 +
+ 29 files changed, 37 insertions(+), 2 deletions(-)
 
-diff --git a/include/linux/lsm_hook_defs.h b/include/linux/lsm_hook_defs.h
-index 005a350681c3..e2ec29671269 100644
---- a/include/linux/lsm_hook_defs.h
-+++ b/include/linux/lsm_hook_defs.h
-@@ -480,3 +480,11 @@ LSM_HOOK(int, 0, bdev_alloc_security, struct block_device *bdev)
- LSM_HOOK(void, LSM_RET_VOID, bdev_free_security, struct block_device *bdev)
- LSM_HOOK(int, 0, bdev_setintegrity, struct block_device *bdev,
- 	 enum lsm_integrity_type type, const void *value, size_t size)
+diff --git a/arch/alpha/kernel/syscalls/syscall.tbl b/arch/alpha/kernel/syscalls/syscall.tbl
+index 52e3538cc7df..ff7cd33dff15 100644
+--- a/arch/alpha/kernel/syscalls/syscall.tbl
++++ b/arch/alpha/kernel/syscalls/syscall.tbl
+@@ -512,3 +512,4 @@
+ 580	common	listns				sys_listns
+ 581	common	rseq_slice_yield		sys_rseq_slice_yield
+ 582	common	fchroot				sys_fchroot
++583	common	runfd				sys_runfd
+diff --git a/arch/arm/tools/syscall.tbl b/arch/arm/tools/syscall.tbl
+index 55717ed32c27..9ed325268843 100644
+--- a/arch/arm/tools/syscall.tbl
++++ b/arch/arm/tools/syscall.tbl
+@@ -487,3 +487,4 @@
+ 470	common	listns				sys_listns
+ 471	common	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
++473	common	runfd				sys_runfd
+diff --git a/arch/arm64/tools/syscall_32.tbl b/arch/arm64/tools/syscall_32.tbl
+index df2d1d82fb3c..9c4bf7000658 100644
+--- a/arch/arm64/tools/syscall_32.tbl
++++ b/arch/arm64/tools/syscall_32.tbl
+@@ -484,3 +484,4 @@
+ 470	common	listns				sys_listns
+ 471	common	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
++473	common	runfd				sys_runfd
+diff --git a/arch/m68k/kernel/syscalls/syscall.tbl b/arch/m68k/kernel/syscalls/syscall.tbl
+index ba7a4d8903d0..a5aa9abbde17 100644
+--- a/arch/m68k/kernel/syscalls/syscall.tbl
++++ b/arch/m68k/kernel/syscalls/syscall.tbl
+@@ -472,3 +472,4 @@
+ 470	common	listns				sys_listns
+ 471	common	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
++473	common	runfd				sys_runfd
+diff --git a/arch/microblaze/kernel/syscalls/syscall.tbl b/arch/microblaze/kernel/syscalls/syscall.tbl
+index 76d7cbe2a133..dafd96846faa 100644
+--- a/arch/microblaze/kernel/syscalls/syscall.tbl
++++ b/arch/microblaze/kernel/syscalls/syscall.tbl
+@@ -478,3 +478,4 @@
+ 470	common	listns				sys_listns
+ 471	common	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
++473	common	runfd				sys_runfd
+diff --git a/arch/mips/kernel/syscalls/syscall_n32.tbl b/arch/mips/kernel/syscalls/syscall_n32.tbl
+index 9ae88e4eac61..8dd8659744ef 100644
+--- a/arch/mips/kernel/syscalls/syscall_n32.tbl
++++ b/arch/mips/kernel/syscalls/syscall_n32.tbl
+@@ -411,3 +411,4 @@
+ 470	n32	listns				sys_listns
+ 471	n32	rseq_slice_yield		sys_rseq_slice_yield
+ 472	n32	fchroot				sys_fchroot
++473	n32	runfd				sys_runfd
+diff --git a/arch/mips/kernel/syscalls/syscall_n64.tbl b/arch/mips/kernel/syscalls/syscall_n64.tbl
+index 83dc93a0712f..912884b56767 100644
+--- a/arch/mips/kernel/syscalls/syscall_n64.tbl
++++ b/arch/mips/kernel/syscalls/syscall_n64.tbl
+@@ -387,3 +387,4 @@
+ 470	n64	listns				sys_listns
+ 471	n64	rseq_slice_yield		sys_rseq_slice_yield
+ 472	n64	fchroot				sys_fchroot
++473	n64	runfd				sys_runfd
+diff --git a/arch/mips/kernel/syscalls/syscall_o32.tbl b/arch/mips/kernel/syscalls/syscall_o32.tbl
+index 9c62429c9b7b..28747fa27c53 100644
+--- a/arch/mips/kernel/syscalls/syscall_o32.tbl
++++ b/arch/mips/kernel/syscalls/syscall_o32.tbl
+@@ -460,3 +460,4 @@
+ 470	o32	listns				sys_listns
+ 471	o32	rseq_slice_yield		sys_rseq_slice_yield
+ 472	o32	fchroot				sys_fchroot
++473	o32	runfd				sys_runfd
+diff --git a/arch/parisc/kernel/syscalls/syscall.tbl b/arch/parisc/kernel/syscalls/syscall.tbl
+index 88adc4016cce..90d728826d5b 100644
+--- a/arch/parisc/kernel/syscalls/syscall.tbl
++++ b/arch/parisc/kernel/syscalls/syscall.tbl
+@@ -471,3 +471,4 @@
+ 470	common	listns				sys_listns
+ 471	common	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
++473	common	runfd				sys_runfd
+diff --git a/arch/powerpc/kernel/syscalls/syscall.tbl b/arch/powerpc/kernel/syscalls/syscall.tbl
+index cfbb70039ff0..c54bdbad7fd2 100644
+--- a/arch/powerpc/kernel/syscalls/syscall.tbl
++++ b/arch/powerpc/kernel/syscalls/syscall.tbl
+@@ -563,3 +563,4 @@
+ 470	common	listns				sys_listns
+ 471	nospu	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
++473	nospu	runfd				sys_runfd
+diff --git a/arch/s390/kernel/syscalls/syscall.tbl b/arch/s390/kernel/syscalls/syscall.tbl
+index 1b45e68a217b..d151b4194701 100644
+--- a/arch/s390/kernel/syscalls/syscall.tbl
++++ b/arch/s390/kernel/syscalls/syscall.tbl
+@@ -399,3 +399,4 @@
+ 470	common	listns				sys_listns
+ 471	common	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
++473	common	runfd				sys_runfd
+diff --git a/arch/sh/kernel/syscalls/syscall.tbl b/arch/sh/kernel/syscalls/syscall.tbl
+index ace068dff0de..bfdb1c3b0ffb 100644
+--- a/arch/sh/kernel/syscalls/syscall.tbl
++++ b/arch/sh/kernel/syscalls/syscall.tbl
+@@ -476,3 +476,4 @@
+ 470	common	listns				sys_listns
+ 471	common	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
++473	common	runfd				sys_runfd
+diff --git a/arch/sparc/kernel/syscalls/syscall.tbl b/arch/sparc/kernel/syscalls/syscall.tbl
+index 5b9fe0e8140f..d6285e223698 100644
+--- a/arch/sparc/kernel/syscalls/syscall.tbl
++++ b/arch/sparc/kernel/syscalls/syscall.tbl
+@@ -518,3 +518,4 @@
+ 470	common	listns				sys_listns
+ 471	common	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
++473	common	runfd				sys_runfd
+diff --git a/arch/x86/entry/syscalls/syscall_32.tbl b/arch/x86/entry/syscalls/syscall_32.tbl
+index 2c172ef48dfd..48bf4d1c87fd 100644
+--- a/arch/x86/entry/syscalls/syscall_32.tbl
++++ b/arch/x86/entry/syscalls/syscall_32.tbl
+@@ -478,3 +478,4 @@
+ 470	i386	listns			sys_listns
+ 471	i386	rseq_slice_yield	sys_rseq_slice_yield
+ 472	i386	fchroot			sys_fchroot
++473	i386	runfd			sys_runfd
+diff --git a/arch/x86/entry/syscalls/syscall_64.tbl b/arch/x86/entry/syscalls/syscall_64.tbl
+index d5b6045b0090..be371f958850 100644
+--- a/arch/x86/entry/syscalls/syscall_64.tbl
++++ b/arch/x86/entry/syscalls/syscall_64.tbl
+@@ -397,6 +397,7 @@
+ 470	common	listns			sys_listns
+ 471	common	rseq_slice_yield	sys_rseq_slice_yield
+ 472	common	fchroot			sys_fchroot
++473	common	runfd			sys_runfd
+ 
+ #
+ # Due to a historical design error, certain syscalls are numbered differently
+diff --git a/arch/xtensa/kernel/syscalls/syscall.tbl b/arch/xtensa/kernel/syscalls/syscall.tbl
+index d354bb231796..161b868fa478 100644
+--- a/arch/xtensa/kernel/syscalls/syscall.tbl
++++ b/arch/xtensa/kernel/syscalls/syscall.tbl
+@@ -443,3 +443,4 @@
+ 470	common	listns				sys_listns
+ 471	common	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
++473	common	runfd				sys_runfd
+diff --git a/include/uapi/asm-generic/unistd.h b/include/uapi/asm-generic/unistd.h
+index 5b7e77a7c736..5800afe963c0 100644
+--- a/include/uapi/asm-generic/unistd.h
++++ b/include/uapi/asm-generic/unistd.h
+@@ -867,8 +867,12 @@ __SYSCALL(__NR_rseq_slice_yield, sys_rseq_slice_yield)
+ #define __NR_fchroot 472
+ __SYSCALL(__NR_fchroot, sys_fchroot)
+ 
++/* kernel/runfd.c */
++#define __NR_runfd 473
++__SYSCALL(__NR_runfd, sys_runfd)
 +
-+#ifdef CONFIG_RUNFD
-+LSM_HOOK(int, 0, runfd_alloc, struct run *run, unsigned int flags)
-+LSM_HOOK(void, LSM_RET_VOID, runfd_free, struct run *run)
-+LSM_HOOK(int, 0, runfd_share, struct run *run, struct ns_common *ns)
-+LSM_HOOK(int, 0, runfd_clone, struct run *run)
-+LSM_HOOK(int, 0, runfd_kill, struct run *run, int sig)
-+#endif /* CONFIG_RUNFD */
-diff --git a/include/linux/lsm_hooks.h b/include/linux/lsm_hooks.h
-index 13621e9e233e..b4134b5a6ac7 100644
---- a/include/linux/lsm_hooks.h
-+++ b/include/linux/lsm_hooks.h
-@@ -121,6 +121,9 @@ struct lsm_blob_sizes {
- 	unsigned int lbs_bpf_map;
- 	unsigned int lbs_bpf_prog;
- 	unsigned int lbs_bpf_token;
-+#ifdef CONFIG_RUNFD
-+	unsigned int lbs_runfd;
-+#endif
- };
+ #undef __NR_syscalls
+-#define __NR_syscalls 473
++#define __NR_syscalls 474
  
  /*
-diff --git a/include/linux/runfd.h b/include/linux/runfd.h
-index 7ee0edf383b0..82c498ee65f1 100644
---- a/include/linux/runfd.h
-+++ b/include/linux/runfd.h
-@@ -64,6 +64,9 @@ enum runfd_state {
- struct run {
- 	refcount_t		usage;
- 	int			exit_code;
-+#ifdef CONFIG_SECURITY
-+	void			*security;
-+#endif
- 	struct user_namespace	*user_ns;
- 	struct nsproxy		*ns;
- 	struct pid		*init_pid;
-diff --git a/include/linux/security.h b/include/linux/security.h
-index 9c8f8da83251..69d180c39c6a 100644
---- a/include/linux/security.h
-+++ b/include/linux/security.h
-@@ -84,6 +84,7 @@ struct audit_krule;
- struct ns_common;
- struct user_namespace;
- struct timezone;
-+struct run;
+  * 32 bit systems traditionally used different
+diff --git a/scripts/syscall.tbl b/scripts/syscall.tbl
+index 0ab531605120..a36bbed7670f 100644
+--- a/scripts/syscall.tbl
++++ b/scripts/syscall.tbl
+@@ -413,3 +413,4 @@
+ 470	common	listns				sys_listns
+ 471	common	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
++473	common	runfd				sys_runfd
+diff --git a/tools/include/uapi/asm-generic/unistd.h b/tools/include/uapi/asm-generic/unistd.h
+index 5b7e77a7c736..5800afe963c0 100644
+--- a/tools/include/uapi/asm-generic/unistd.h
++++ b/tools/include/uapi/asm-generic/unistd.h
+@@ -867,8 +867,12 @@ __SYSCALL(__NR_rseq_slice_yield, sys_rseq_slice_yield)
+ #define __NR_fchroot 472
+ __SYSCALL(__NR_fchroot, sys_fchroot)
  
- enum lsm_event {
- 	LSM_POLICY_CHANGE,
-@@ -2471,4 +2472,40 @@ static inline void security_initramfs_populated(void)
- }
- #endif /* CONFIG_SECURITY */
++/* kernel/runfd.c */
++#define __NR_runfd 473
++__SYSCALL(__NR_runfd, sys_runfd)
++
+ #undef __NR_syscalls
+-#define __NR_syscalls 473
++#define __NR_syscalls 474
  
-+#ifdef CONFIG_RUNFD
-+#ifdef CONFIG_SECURITY
-+int security_runfd_alloc(struct run *run, unsigned int flags);
-+void security_runfd_free(struct run *run);
-+int security_runfd_share(struct run *run, struct ns_common *ns);
-+int security_runfd_clone(struct run *run);
-+int security_runfd_kill(struct run *run, int sig);
-+#else
-+static inline int security_runfd_alloc(struct run *run,
-+				       unsigned int flags)
-+{
-+	return 0;
-+}
-+
-+static inline void security_runfd_free(struct run *run)
-+{
-+}
-+
-+static inline int security_runfd_share(struct run *run,
-+				       struct ns_common *ns)
-+{
-+	return 0;
-+}
-+
-+static inline int security_runfd_clone(struct run *run)
-+{
-+	return 0;
-+}
-+
-+static inline int security_runfd_kill(struct run *run, int sig)
-+{
-+	return 0;
-+}
-+#endif /* CONFIG_SECURITY */
-+#endif /* CONFIG_RUNFD */
-+
- #endif /* ! __LINUX_SECURITY_H */
-diff --git a/kernel/runfd.c b/kernel/runfd.c
-index 6296b2eab12f..843f7f52fa95 100644
---- a/kernel/runfd.c
-+++ b/kernel/runfd.c
-@@ -42,15 +42,13 @@
- #include <linux/uts_namespace.h>
- #include <net/net_namespace.h>
- #include <linux/idr.h>
-+#include <linux/security.h>
- #include <uapi/linux/runfd.h>
+ /*
+  * 32 bit systems traditionally used different
+diff --git a/tools/perf/arch/arm/entry/syscalls/syscall.tbl b/tools/perf/arch/arm/entry/syscalls/syscall.tbl
+index 55717ed32c27..9ed325268843 100644
+--- a/tools/perf/arch/arm/entry/syscalls/syscall.tbl
++++ b/tools/perf/arch/arm/entry/syscalls/syscall.tbl
+@@ -487,3 +487,4 @@
+ 470	common	listns				sys_listns
+ 471	common	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
++473	common	runfd				sys_runfd
+diff --git a/tools/perf/arch/mips/entry/syscalls/syscall_n64.tbl b/tools/perf/arch/mips/entry/syscalls/syscall_n64.tbl
+index 83dc93a0712f..912884b56767 100644
+--- a/tools/perf/arch/mips/entry/syscalls/syscall_n64.tbl
++++ b/tools/perf/arch/mips/entry/syscalls/syscall_n64.tbl
+@@ -387,3 +387,4 @@
+ 470	n64	listns				sys_listns
+ 471	n64	rseq_slice_yield		sys_rseq_slice_yield
+ 472	n64	fchroot				sys_fchroot
++473	n64	runfd				sys_runfd
+diff --git a/tools/perf/arch/powerpc/entry/syscalls/syscall.tbl b/tools/perf/arch/powerpc/entry/syscalls/syscall.tbl
+index cfbb70039ff0..c54bdbad7fd2 100644
+--- a/tools/perf/arch/powerpc/entry/syscalls/syscall.tbl
++++ b/tools/perf/arch/powerpc/entry/syscalls/syscall.tbl
+@@ -563,3 +563,4 @@
+ 470	common	listns				sys_listns
+ 471	nospu	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
++473	nospu	runfd				sys_runfd
+diff --git a/tools/perf/arch/s390/entry/syscalls/syscall.tbl b/tools/perf/arch/s390/entry/syscalls/syscall.tbl
+index 1b45e68a217b..d151b4194701 100644
+--- a/tools/perf/arch/s390/entry/syscalls/syscall.tbl
++++ b/tools/perf/arch/s390/entry/syscalls/syscall.tbl
+@@ -399,3 +399,4 @@
+ 470	common	listns				sys_listns
+ 471	common	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
++473	common	runfd				sys_runfd
+diff --git a/tools/perf/arch/sh/entry/syscalls/syscall.tbl b/tools/perf/arch/sh/entry/syscalls/syscall.tbl
+index ace068dff0de..bfdb1c3b0ffb 100644
+--- a/tools/perf/arch/sh/entry/syscalls/syscall.tbl
++++ b/tools/perf/arch/sh/entry/syscalls/syscall.tbl
+@@ -476,3 +476,4 @@
+ 470	common	listns				sys_listns
+ 471	common	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
++473	common	runfd				sys_runfd
+diff --git a/tools/perf/arch/sparc/entry/syscalls/syscall.tbl b/tools/perf/arch/sparc/entry/syscalls/syscall.tbl
+index 5b9fe0e8140f..d6285e223698 100644
+--- a/tools/perf/arch/sparc/entry/syscalls/syscall.tbl
++++ b/tools/perf/arch/sparc/entry/syscalls/syscall.tbl
+@@ -518,3 +518,4 @@
+ 470	common	listns				sys_listns
+ 471	common	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
++473	common	runfd				sys_runfd
+diff --git a/tools/perf/arch/x86/entry/syscalls/syscall_32.tbl b/tools/perf/arch/x86/entry/syscalls/syscall_32.tbl
+index 2c172ef48dfd..48bf4d1c87fd 100644
+--- a/tools/perf/arch/x86/entry/syscalls/syscall_32.tbl
++++ b/tools/perf/arch/x86/entry/syscalls/syscall_32.tbl
+@@ -478,3 +478,4 @@
+ 470	i386	listns			sys_listns
+ 471	i386	rseq_slice_yield	sys_rseq_slice_yield
+ 472	i386	fchroot			sys_fchroot
++473	i386	runfd			sys_runfd
+diff --git a/tools/perf/arch/x86/entry/syscalls/syscall_64.tbl b/tools/perf/arch/x86/entry/syscalls/syscall_64.tbl
+index d5b6045b0090..be371f958850 100644
+--- a/tools/perf/arch/x86/entry/syscalls/syscall_64.tbl
++++ b/tools/perf/arch/x86/entry/syscalls/syscall_64.tbl
+@@ -397,6 +397,7 @@
+ 470	common	listns			sys_listns
+ 471	common	rseq_slice_yield	sys_rseq_slice_yield
+ 472	common	fchroot			sys_fchroot
++473	common	runfd			sys_runfd
  
- #include "exit.h"
- 
--void runfd_put(struct run *c)
-+static void runfd_free(struct run *c)
- {
--	if (!c || !refcount_dec_and_test(&c->usage))
--		return;
--
- 	if (c->ns)
- 		put_nsproxy(c->ns);
- 	if (c->init_pid)
-@@ -62,6 +60,15 @@ void runfd_put(struct run *c)
- 	kfree(c);
- }
- 
-+void runfd_put(struct run *c)
-+{
-+	if (!c || !refcount_dec_and_test(&c->usage))
-+		return;
-+
-+	security_runfd_free(c);
-+	runfd_free(c);
-+}
-+
- static __poll_t runfd_poll(struct file *file, poll_table *wait)
- {
- 	struct run *run = file->private_data;
-@@ -144,6 +151,7 @@ static long runfd_share_nsfd(struct run *c, unsigned long arg)
- 	struct ns_common *old_time_children = NULL;
- 	struct ns_common *old_ns = NULL;
- 	struct ns_common *ns;
-+	int ret;
- 
- 	if (arg > INT_MAX)
- 		return -EBADF;
-@@ -174,6 +182,10 @@ static long runfd_share_nsfd(struct run *c, unsigned long arg)
- 	if (!runfd_may_use_ns(ns))
- 		return -EPERM;
- 
-+	ret = security_runfd_share(c, ns);
-+	if (ret)
-+		return ret;
-+
- 	scoped_guard(spinlock, &c->lock) {
- 		if (c->state != RUNFD_INIT)
- 			return -EBUSY;
-@@ -322,6 +334,7 @@ int runfd_send_signal(struct file *file, int sig,
- 	bool any_perm = false;
- 	int other_err = 0;
- 	struct pid *pid;
-+	int ret;
- 	int nr;
- 
- 	if (info || flags || sig < 0 || !valid_signal(sig))
-@@ -331,6 +344,10 @@ int runfd_send_signal(struct file *file, int sig,
- 	if (READ_ONCE(run->state) != RUNFD_RUNNING)
- 		return -ESRCH;
- 
-+	ret = security_runfd_kill(run, sig);
-+	if (ret)
-+		return ret;
-+
- 	scoped_guard(rcu) {
- 		read_lock(&tasklist_lock);
- 		idr_for_each_entry(&pid_ns->idr, pid, nr) {
-@@ -494,20 +511,20 @@ static struct run *runfd_create(unsigned int flags)
- 	user_ns = runfd_create_user_ns();
- 	if (IS_ERR(user_ns)) {
- 		ret = PTR_ERR(user_ns);
--		goto err_put;
-+		goto err_free;
- 	}
- 	c->user_ns = user_ns;
- 	ns_ref_active_get(user_ns);
- 
- 	if (!ns_capable(user_ns, CAP_SYS_ADMIN)) {
- 		ret = -EPERM;
--		goto err_put;
-+		goto err_free;
- 	}
- 
- 	ns = create_new_namespaces(clone_flags, current, user_ns, NULL);
- 	if (IS_ERR(ns)) {
- 		ret = PTR_ERR(ns);
--		goto err_put;
-+		goto err_free;
- 	}
- 
- 	if (ns->time_ns != ns->time_ns_for_children) {
-@@ -518,10 +535,14 @@ static struct run *runfd_create(unsigned int flags)
- 	c->ns = ns;
- 	nsproxy_ns_active_get(ns);
- 
-+	ret = security_runfd_alloc(c, flags);
-+	if (ret < 0)
-+		goto err_free;
-+
- 	return c;
- 
--err_put:
--	runfd_put(c);
-+err_free:
-+	runfd_free(c);
- 	return ERR_PTR(ret);
- }
- 
-@@ -682,6 +703,10 @@ int runfd_prepare_fork(struct kernel_clone_args *args)
- 	if (ret)
- 		goto err_forking;
- 
-+	ret = security_runfd_clone(run);
-+	if (ret)
-+		goto err_forking;
-+
- 	args->run_file = no_free_ptr(file);
- 	args->run = run;
- 	args->run_bootstrapping = bootstrapping;
-diff --git a/security/lsm_init.c b/security/lsm_init.c
-index 8d5ecea99c46..ec74af5c8652 100644
---- a/security/lsm_init.c
-+++ b/security/lsm_init.c
-@@ -316,6 +316,9 @@ static void __init lsm_prepare(struct lsm_info *lsm)
- 	lsm_blob_size_update(&blobs->lbs_bpf_map, &blob_sizes.lbs_bpf_map);
- 	lsm_blob_size_update(&blobs->lbs_bpf_prog, &blob_sizes.lbs_bpf_prog);
- 	lsm_blob_size_update(&blobs->lbs_bpf_token, &blob_sizes.lbs_bpf_token);
-+#ifdef CONFIG_RUNFD
-+	lsm_blob_size_update(&blobs->lbs_runfd, &blob_sizes.lbs_runfd);
-+#endif
- }
- 
- /**
-@@ -460,6 +463,9 @@ int __init security_init(void)
- 		lsm_pr("blob(bpf_map) size %d\n", blob_sizes.lbs_bpf_map);
- 		lsm_pr("blob(bpf_prog) size %d\n", blob_sizes.lbs_bpf_prog);
- 		lsm_pr("blob(bpf_token) size %d\n", blob_sizes.lbs_bpf_token);
-+#ifdef CONFIG_RUNFD
-+		lsm_pr("blob(run) size %d\n", blob_sizes.lbs_runfd);
-+#endif
- 	}
- 
- 	if (blob_sizes.lbs_file)
-diff --git a/security/security.c b/security/security.c
-index c93c94103d2e..c8e47ac9ed39 100644
---- a/security/security.c
-+++ b/security/security.c
-@@ -30,6 +30,7 @@
- #include <linux/overflow.h>
- #include <linux/perf_event.h>
- #include <linux/fs.h>
-+#include <linux/runfd.h>
- #include <net/flow.h>
- #include <net/sock.h>
- 
-@@ -5804,3 +5805,74 @@ void security_initramfs_populated(void)
- {
- 	call_void_hook(initramfs_populated);
- }
-+
-+#ifdef CONFIG_RUNFD
-+/**
-+ * security_runfd_alloc() - Allocate LSM blob and check run creation
-+ * @run: the new run
-+ * @flags: creation flags passed to runfd()
-+ *
-+ * Return: 0 on success, negative error code on failure.
-+ */
-+int security_runfd_alloc(struct run *run, unsigned int flags)
-+{
-+	int rc;
-+
-+	rc = lsm_blob_alloc(&run->security, blob_sizes.lbs_runfd,
-+			    GFP_KERNEL);
-+	if (unlikely(rc))
-+		return rc;
-+
-+	rc = call_int_hook(runfd_alloc, run, flags);
-+	if (unlikely(rc))
-+		security_runfd_free(run);
-+
-+	return rc;
-+}
-+
-+/**
-+ * security_runfd_free() - Release LSM blob from @run
-+ * @run: the run being freed
-+ */
-+void security_runfd_free(struct run *run)
-+{
-+	call_void_hook(runfd_free, run);
-+	kfree(run->security);
-+	run->security = NULL;
-+}
-+
-+/**
-+ * security_runfd_share() - Check permission to share @ns into @run
-+ * @run: the target run
-+ * @ns: the namespace being shared
-+ *
-+ * Return: 0 if permission is granted, negative error code on failure.
-+ */
-+int security_runfd_share(struct run *run, struct ns_common *ns)
-+{
-+	return call_int_hook(runfd_share, run, ns);
-+}
-+
-+/**
-+ * security_runfd_clone() - Check permission to spawn into @run
-+ * @run: the target run
-+ *
-+ * Return: 0 if permission is granted, negative error code on failure.
-+ */
-+int security_runfd_clone(struct run *run)
-+{
-+	return call_int_hook(runfd_clone, run);
-+}
-+
-+/**
-+ * security_runfd_kill() - Check permission to signal @run
-+ * @run: the target run
-+ * @sig: signal number (or 0 for permission probe)
-+ *
-+ * Return: 0 if permission is granted, negative error code on failure.
-+ */
-+int security_runfd_kill(struct run *run, int sig)
-+{
-+	return call_int_hook(runfd_kill, run, sig);
-+}
-+#endif /* CONFIG_RUNFD */
+ #
+ # Due to a historical design error, certain syscalls are numbered differently
+diff --git a/tools/perf/arch/xtensa/entry/syscalls/syscall.tbl b/tools/perf/arch/xtensa/entry/syscalls/syscall.tbl
+index d354bb231796..161b868fa478 100644
+--- a/tools/perf/arch/xtensa/entry/syscalls/syscall.tbl
++++ b/tools/perf/arch/xtensa/entry/syscalls/syscall.tbl
+@@ -443,3 +443,4 @@
+ 470	common	listns				sys_listns
+ 471	common	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
++473	common	runfd				sys_runfd
+diff --git a/tools/scripts/syscall.tbl b/tools/scripts/syscall.tbl
+index 0ab531605120..a36bbed7670f 100644
+--- a/tools/scripts/syscall.tbl
++++ b/tools/scripts/syscall.tbl
+@@ -413,3 +413,4 @@
+ 470	common	listns				sys_listns
+ 471	common	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
++473	common	runfd				sys_runfd
 -- 
 2.47.3
 
