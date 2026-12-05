@@ -1,62 +1,128 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796438721;
-	b=Ff1x3CrzYB2WX9dbxWMasewco9CCkdTNqyVq0qpprSWQDjaU0xsyRh5N4xc7ZVYzSYV3
-	 DvJd6wswcwlSgn9C0Ksa4VKO07YiuleTqon7EOS0ZPyUoqSWHFGyyBA4NxVoE8EuI2KLE
-	 3jlCipk87wy3T7dTARrX0U9vqpzfCF85b7hpVXpsoYUNK9Ay0qt/2omrvrVbcv3DGLZTm
-	 J655eFlUqJbr4SVIh/sSxXPLfrYXvULOr6FOo2sjtxSQpq2yyt/jeoO0xFCxN8prEDWjL
-	 sIV1+rtsP9XGBDBaeq8PIWI+w/0wc3b4b/jTY7j/2JGdeIqFwzPJcKL3b0CxktIELMA==
+	t=1796441214;
+	b=GNttmSFzi+FLLYLLFeAZ4hSVqykanG1mDDTYgjGq9oDL46/LTZWoWcVCCR0nivOT0Sae
+	 x/G+Od0TitV/YBslSwdsRbOf1Iwf/630xyRLIxZM6wJidlXrBPUTrLar04dWjXPIdKFXN
+	 DhDyyQI/v9AuwfBYkGv7IHKbnSkv6X6dHsEN4k97QtRNXBJc3WnMxQd+sihnxbV8l+ncf
+	 NwjKAukq76u7+QROpH08MtNrp00r6xHm5jJdkkkwtb4YEl+LKELTuGWE7niAXrNVsFeEW
+	 T8mzkxeL5eGvH81Oy06OqzoXCD9R5r5gWMN+2FdEMqbnUPXm0mI/iThPufWROlM9o0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796438721;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
-	 X-Pm-Original-To:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=kZN9tC4kcRu6/E8YWG+CSRt11wn/FeVBBpn+kRr7KAk=;
-	b=Fc3PRlsRp6BoVU2XWOnwiUXflZFYjqczfAqCSpVpSK/9cF5ke1HSwmGeBIEMJFcKKUKB
-	 qt55ndJXFT5RwH/ya9cUb3pelG/FEFHVMo6r/iVcb104Q647arX43vRtRo5ftmYGpo2m3
-	 6sJU7LGjiGdNrxc+tnL6/Q4vUdL8aG1fw3nFaRWE+3tMh8hhToTBIsfE8uR4HHiHxfPcY
-	 dxVJYneDsdTg4cVhH5jv0yDONsObWnw/X5sdLCOzDQ22N9wJ3VjpKT5dK946pebaShqaL
-	 lmMqQIH/5F2IuqRmZIg60L5Dk/9Akev/A4uRgJdXgrCjG6dwy62tjH3GlXQ55A4t1Cg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796441214;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=PxWsspzEioIIwUqnuiIeYKp1fTe5D8PzGx83Wd5XdHY=;
+	b=Ns8XSHXh5xtuETkQqNU06leycJzzlSC5Uimm9I7wiVSX79JsEiRJWq1Z4lQlYvr8z4eD
+	 NMGkFbQRXcsdWrhn2qmclYMm/k6mRglQugACIjgqZVlWEO287WrVEJujEF+hkBw4yiwqd
+	 OQAHMZ81pgBN1EnQ4LidLgcrA71V6fzkY0+NK2HohQQ5dKiE2e/CBDbGyQVNsoPehOYxN
+	 F+lF6zih10WpTVy1folvnC38YUgZynD9w2buH9LvCJdf4RHujilvEhcjANQ3MpnYM2ear
+	 hDK598TofnmlIS2uB3i2mt65pdvWqF7j3kGPwkJSBrpUiz47QA+bj3g1GEd5jivYYfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=atomlin.com;
-	spf=pass smtp.mailfrom=atomlin.com;
-	dkim=pass header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail1 header.b=bMujiros;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=Lv6T57RR;
-	arc=none smtp.remote-ip=34.202.193.197
-Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KPuAWTry;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5F00606A332
-	for <linux-arch@vger.kernel.org>; Sat,  5 Dec 2026 02:45:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5F00606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=atomlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=atomlin.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 7DB20606A337;
+	Sat,  5 Dec 2026 03:26:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail1 header.b=bMujiros;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=Lv6T57RR
-DKIM-Signature: a=rsa-sha256; b=bMujiroscUihf3NEkp9ZxGCIHHdc7Fe7dJXD+u5YxMNMUjp7bV6FpeGgrJVcuYtPR1vNOqPS+JpGU8joPnoQjIq6tkGM7lwsXHCJZLh9eGOkbexyQ0Co1f0V4n4WSGC8+cqpE6gQsse/LdW3DWU+z8yR8TA3q0BdWe+uxRulaldSgc3jcWZYsL2hS2trasy4Bpj35gXNxA9ZwlPXLP/chZRnBQWsz/ixUzgDBxgzsYozdjDJbZUjPMLS3S7bmzwU9m2+Y4fU3AvJm4Q5CNT/63ksFTqIwJN4qrzY/rDQRlYD4uwzOLwX+qCxWW3SVPBbqIAyyEx2J1jVmjOmSW5g8g==; s=purelymail1; d=atomlin.com; v=1; bh=hMs8du287DaWThqx1y9U7r2f7xTM6ze7wHw+zc52Qs8=; h=Received:Date:From:To:Subject:Message-ID;
-DKIM-Signature: a=rsa-sha256; b=Lv6T57RRKFsfWd2p9cnMfbe9TkteL+dpsmavsrhrKKITgs+gnnfMJoA2eRlejAka4EvUX1unJizSwaf6wbIR1IFhmP5wd2Gd88dL8214UFnw2PFpj3SmiPgM/hyNCVx68VzFz8A+kJNTAGBzMlf3DKbdJ4O1/HO6fxMilTrhAbW7M8VNFVPlRBrhPuSu4JLfL9FEv5gSV8cwMKu8qO45JbhVMulscQC/xkFQ+7CT9Kv+XDp5Ab3WhCLzJij27gH8rKe5QkNiPx8yjOxjGVo6YR72G1aeeKR/4IM2uGiKHrAG8z+vMitygD+i3/LlopBAUW5lWNBMYe5tHjpKkGCA/w==; s=purelymail1; d=purelymail.com; v=1; bh=hMs8du287DaWThqx1y9U7r2f7xTM6ze7wHw+zc52Qs8=; h=Feedback-ID:Received:Date:From:To:Subject:Message-ID;
-Feedback-ID: 1802931:67223:null:purelymail
-X-Pm-Original-To: linux-arch@vger.kernel.org
-Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 1769384614;
-          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Sat, 05 Dec 2026 02:44:30 +0000 (UTC)
-Date: Fri, 4 Dec 2026 21:44:29 -0500
-From: Aaron Tomlin <atomlin@atomlin.com>
-To: jpoimboe@kernel.org, arnd@arndb.de, mcgrof@kernel.org, 
-	petr.pavlu@suse.com, da.gomez@kernel.org, samitolvanen@google.com, 
-	peterz@infradead.org, ojeda@kernel.org, boqun@kernel.org, gary@garyguo.net
-Cc: akpm@linux-foundation.org, gregkh@linuxfoundation.org, 
-	mhiramat@kernel.org, boqun@kernel.org, neelx@suse.com, da.anzani@gmail.com, 
-	sean@ashe.io, chjohnst@mail.com, mproche@mail.com, nick.lane@mail.com, 
-	linux-arch@vger.kernel.org, linux-modules@vger.kernel.org, rust-for-linux@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v14 0/3] module: Extend module_blacklist parameter to
- built-in modules
-Message-ID: <4jn4wweentbrpxjcac62gubxhsk6pirtxhf5g47oiqo52osejz@mxaj2w5ib2ga>
-References: <20261106164521.116168-1-atomlin@atomlin.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KPuAWTry
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 8E61E1F00A13;
+	Sat,  5 Dec 2026 03:26:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796441214;
+	bh=PxWsspzEioIIwUqnuiIeYKp1fTe5D8PzGx83Wd5XdHY=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=KPuAWTryCNu/ZBCcePenSqdTw7zYkeQv71GBEgBzOIEYjzdUWK8Kl0smn7w/Yzshl
+	 tUnfX9tqgz2+hicODnzNBNOTdBftLrvcZB7JS9SbeNsGQEYWaKvlrwnnsgHESnUZlH
+	 I+YI+0xZyuHkP2Htc5tv27zoJ3chsDvhjP4uqnNRm9fzgLkxZvJrf8Lq2GO4u9JahZ
+	 EaWfOoDAoS6itpIqoLurLFoQ44d4NERWlTxzO9Vq+ZU/wxJK3O5WNNYc5uVbiPpXQN
+	 aaIGxxT/YQmQ98n3LEGK1Ww8ow63UMfuWDIh2s2l4iqvuWIvIdIt0o5UBA1E5jIDff
+	 AUuodSZ0yvaMQ==
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: fsdevel@vger.kernel.org
+Cc: Jarkko Sakkinen <jarkko@kernel.org>,
+	bpf@vger.kernel.org,
+	containers@lists.linux.dev,
+	linux-api@vger.kernel.org,
+	linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Ben Segall <bsegall@google.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	David Hildenbrand <david@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	=?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack@google.com>,
+	Hugh Dickins <hughd@google.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Ingo Molnar <mingo@redhat.com>,
+	James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>,
+	Jason Gunthorpe <jgg@nvidia.com>,
+	Jeff Layton <jlayton@kernel.org>,
+	Jiri Olsa <jolsa@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Kees Cook <kees@kernel.org>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	KP Singh <kpsingh@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Lennart Poettering <lennart@poettering.net>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Matt Bobrowski <matt@bobrowski.net>,
+	Mel Gorman <mgorman@suse.de>,
+	Michal Hocko <mhocko@suse.com>,
+	=?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
+	Mike Rapoport <rppt@kernel.org>,
+	Neal Gompa <neal@gompa.dev>,
+	Oleg Nesterov <oleg@redhat.com>,
+	Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Song Liu <song@kernel.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Valentin Schneider <vschneid@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: [RFC PATCH v10 01/28] userns: Factor out idmap validation and commit helpers
+Date: Sat,  5 Dec 2026 05:26:06 +0200
+Message-ID: <20261205032633.1702772-2-jarkko@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261205032633.1702772-1-jarkko@kernel.org>
+References: <20261205032633.1702772-1-jarkko@kernel.org>
 X-Mailing-List: linux-arch@vger.kernel.org
 List-Id: <linux-arch.vger.kernel.org>
 List-Post: <mailto:linux-arch@vger.kernel.org>
@@ -66,64 +132,324 @@ List-Unsubscribe: <mailto:linux-arch+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arch+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261106164521.116168-1-atomlin@atomlin.com>
+Content-Transfer-Encoding: 8bit
 
-On Fri, Nov 06, 2026 at 11:45:18AM -0500, Aaron Tomlin wrote:
-> This patch series extends the module_blacklist= command-line parameter (and
-> its modern alias module_denylist=) to intercept built-in modules during
-> early boot. Currently, when a driver is compiled statically into the kernel
-> (=y), the parameter is silently ignored, precluding administrators from
-> suppressing problematic drivers during boot-time disaster recovery. This
-> series resolves that discrepancy by mapping built-in modules to their
-> initialisation routines via transient metadata that is freed post-boot,
-> providing a predictable and consistent administrative interface regardless
-> of whether a driver is built as a loadable module or compiled into the
-> kernel image. Below is a detailed breakdown of the motivation, operational
-> rationale, and concrete use cases addressed by this work.
+map_write() and its permission helpers validate extent ranges, check
+root and unprivileged self-mappings, translate parent ID ranges, sort
+extents, and install the resulting map inline for procfs text writes,
+preventing non-procfs callers from reusing the same validation and
+commit path.
 
-Hi all,
+Extract idmap_maps_root(), unpriv_idmap_permitted(),
+validate_and_insert_extent(), free_new_idmap(), resolve_new_idmap(), and
+commit_new_idmap() with no functional change.
 
-Following up on this series posted on 6 November [1], as it has not yet
-received any feedback.
+Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+---
+ kernel/user_namespace.c | 229 +++++++++++++++++++++-------------------
+ 1 file changed, 122 insertions(+), 107 deletions(-)
 
-Petr, Daniel, Luis, Sami: when you have a moment, could you please take a
-look and share any comments on the current revision? Also, Miguel, Boqun,
-Gary, Josh, any feedback on the Rust and objtool respective hunks in patch 2
-would likewise be very much appreciated.
-
-With regard to the earlier arm64 allyesconfig revert on v11 [2], the linker
-log showed "file truncated" in GNU ld alongside invalid $d references into
-discarded sections from unrelated sections (__patchable_function_entries
-and .init_array) in kernel/kheaders.o immediately after pagemap-headers
-triggered a kheaders.o rebuild, which suggests a truncated or stale object
-file rather than a defect in .initcall.modnames.
-
-Since v11, this revision has also fixed CONFIG_RUST=y build issues for
-built-in Rust modules (moving struct initcall_modname outside #ifndef
-MODULE for bindgen, adding the Sync wrapper InitcallModname, and allowing
-non_upper_case_globals) as well as handling __modname_ symbols in
-tools/objtool/klp-diff.c. It has been built and runtime-tested on x86_64
-under virtme-ng with both built-in C (kheaders) and built-in Rust
-(rust_minimal) modules, verifying module_denylist=, the legacy
-module_blacklist= alias, and hyphen/underscore equivalence.
-
-Provided there are no objections from the module maintainers, Andrew, would
-you be willing to queue the series into mm-nonmm-unstable for wider
-linux-next build and soak testing, or would the module maintainers prefer
-to carry it via modules-next?
-
-Incidentally, patch 1 ("module: Treat dashes and underscores
-interchangeably in module_blacklist") is a self-contained fix in
-kernel/module/main.c; I would be quite happy to split it out and submit it
-separately if that is preferable while patches 2 and 3 are under
-discussion.
-
-[1]: https://lore.kernel.org/all/20261106164521.116168-1-atomlin@atomlin.com/
-[2]: https://lore.kernel.org/all/d930924e-17ff-4b3d-82a0-7220abfd121e@sirena.org.uk/
-
-
-Kind regards,
+diff --git a/kernel/user_namespace.c b/kernel/user_namespace.c
+index cd748e1cbace..caba2ac33077 100644
+--- a/kernel/user_namespace.c
++++ b/kernel/user_namespace.c
+@@ -884,6 +884,22 @@ VISIBLE_IF_KUNIT int uid_gid_map_sort(struct uid_gid_map *map)
+ }
+ EXPORT_SYMBOL_IF_KUNIT(uid_gid_map_sort);
+ 
++static bool idmap_maps_root(const struct uid_gid_map *new_map)
++{
++	unsigned int idx;
++
++	for (idx = 0; idx < new_map->nr_extents; idx++) {
++		const struct uid_gid_extent *e;
++
++		if (new_map->nr_extents <= UID_GID_MAP_MAX_BASE_EXTENTS)
++			e = &new_map->extent[idx];
++		else
++			e = &new_map->forward[idx];
++		if (e->lower_first == 0)
++			return true;
++	}
++	return false;
++}
+ /**
+  * verify_root_map() - check the uid 0 mapping
+  * @file: idmapping file
+@@ -900,22 +916,9 @@ static bool verify_root_map(const struct file *file,
+ 			    struct user_namespace *map_ns,
+ 			    struct uid_gid_map *new_map)
+ {
+-	int idx;
+ 	const struct user_namespace *file_ns = file->f_cred->user_ns;
+-	struct uid_gid_extent *extent0 = NULL;
+-
+-	for (idx = 0; idx < new_map->nr_extents; idx++) {
+-		if (new_map->nr_extents <= UID_GID_MAP_MAX_BASE_EXTENTS)
+-			extent0 = &new_map->extent[idx];
+-		else
+-			extent0 = &new_map->forward[idx];
+-		if (extent0->lower_first == 0)
+-			break;
+-
+-		extent0 = NULL;
+-	}
+ 
+-	if (!extent0)
++	if (!idmap_maps_root(new_map))
+ 		return true;
+ 
+ 	if (map_ns == file_ns) {
+@@ -938,6 +941,103 @@ static bool verify_root_map(const struct file *file,
+ 	return true;
+ }
+ 
++static int validate_and_insert_extent(struct uid_gid_map *new_map,
++				      struct uid_gid_extent *extent)
++{
++	if ((extent->first == (u32)-1) || (extent->lower_first == (u32)-1))
++		return -EINVAL;
++
++	if ((extent->first + extent->count) <= extent->first)
++		return -EINVAL;
++	if ((extent->lower_first + extent->count) <= extent->lower_first)
++		return -EINVAL;
++
++	if (mappings_overlap(new_map, extent))
++		return -EINVAL;
++
++	if (new_map->nr_extents >= UID_GID_MAP_MAX_EXTENTS)
++		return -EINVAL;
++
++	return uid_gid_map_insert_extent(new_map, extent);
++}
++
++static void free_new_idmap(struct uid_gid_map *new_map)
++{
++	if (new_map->nr_extents > UID_GID_MAP_MAX_BASE_EXTENTS) {
++		kfree(new_map->forward);
++		kfree(new_map->reverse);
++	}
++	memset(new_map, 0, sizeof(*new_map));
++}
++
++static int resolve_new_idmap(struct uid_gid_map *new_map,
++			     struct uid_gid_map *parent_map)
++{
++	unsigned int idx;
++
++	if (new_map->nr_extents == 0)
++		return -EINVAL;
++
++	for (idx = 0; idx < new_map->nr_extents; idx++) {
++		struct uid_gid_extent *e;
++		u32 lower_first;
++
++		if (new_map->nr_extents <= UID_GID_MAP_MAX_BASE_EXTENTS)
++			e = &new_map->extent[idx];
++		else
++			e = &new_map->forward[idx];
++
++		lower_first = map_id_range_down(parent_map,
++						e->lower_first,
++						e->count);
++		if (lower_first == (u32)-1)
++			return -EPERM;
++
++		e->lower_first = lower_first;
++	}
++
++	return uid_gid_map_sort(new_map);
++}
++
++static void commit_new_idmap(struct uid_gid_map *map,
++			     struct uid_gid_map *new_map)
++{
++	if (new_map->nr_extents <= UID_GID_MAP_MAX_BASE_EXTENTS) {
++		memcpy(map->extent, new_map->extent,
++		       new_map->nr_extents * sizeof(new_map->extent[0]));
++	} else {
++		map->forward = new_map->forward;
++		map->reverse = new_map->reverse;
++	}
++	/*
++	 * Pairs with smp_rmb() in map_id_range_down(), map_id_range_up(),
++	 * and m_start().
++	 */
++	smp_wmb();
++	map->nr_extents = new_map->nr_extents;
++	memset(new_map, 0, sizeof(*new_map));
++}
++
++static bool unpriv_idmap_permitted(const struct user_namespace *ns,
++				   const struct cred *cred, int cap_setid,
++				   unsigned long ns_flags,
++				   const struct uid_gid_map *new_map)
++{
++	u32 id;
++
++	if (new_map->nr_extents != 1 || new_map->extent[0].count != 1 ||
++	    !uid_eq(ns->owner, cred->euid))
++		return false;
++
++	id = new_map->extent[0].lower_first;
++	if (cap_setid == CAP_SETUID)
++		return uid_eq(make_kuid(ns->parent, id), cred->euid);
++	if (cap_setid == CAP_SETGID)
++		return !(ns_flags & USERNS_SETGROUPS_ALLOWED) &&
++		       gid_eq(make_kgid(ns->parent, id), cred->egid);
++	return false;
++}
++
+ /*
+  * Parse the decimal u32 at *pos, up to the next whitespace or NUL, and
+  * leave *pos pointing at that character.
+@@ -966,8 +1066,7 @@ static ssize_t map_write(struct file *file, const char __user *buf,
+ {
+ 	struct seq_file *seq = file->private_data;
+ 	struct user_namespace *map_ns = seq->private;
+-	struct uid_gid_map new_map;
+-	unsigned idx;
++	struct uid_gid_map new_map = {};
+ 	struct uid_gid_extent extent;
+ 	char *kbuf, *pos, *next_line;
+ 	ssize_t ret;
+@@ -1002,8 +1101,6 @@ static ssize_t map_write(struct file *file, const char __user *buf,
+ 	 */
+ 	mutex_lock(&userns_state_mutex);
+ 
+-	memset(&new_map, 0, sizeof(struct uid_gid_map));
+-
+ 	ret = -EPERM;
+ 	/* Only allow one successful write to the map */
+ 	if (map->nr_extents != 0)
+@@ -1052,98 +1149,28 @@ static ssize_t map_write(struct file *file, const char __user *buf,
+ 		if (*pos != '\0')
+ 			goto out;
+ 
+-		/* Verify we have been given valid starting values */
+-		if ((extent.first == (u32) -1) ||
+-		    (extent.lower_first == (u32) -1))
+-			goto out;
+-
+-		/* Verify count is not zero and does not cause the
+-		 * extent to wrap
+-		 */
+-		if ((extent.first + extent.count) <= extent.first)
+-			goto out;
+-		if ((extent.lower_first + extent.count) <=
+-		     extent.lower_first)
+-			goto out;
+-
+-		/* Do the ranges in extent overlap any previous extents? */
+-		if (mappings_overlap(&new_map, &extent))
+-			goto out;
+-
+-		if ((new_map.nr_extents + 1) == UID_GID_MAP_MAX_EXTENTS &&
+-		    (next_line != NULL))
+-			goto out;
+-
+-		ret = uid_gid_map_insert_extent(&new_map, &extent);
++		ret = validate_and_insert_extent(&new_map, &extent);
+ 		if (ret < 0)
+ 			goto out;
+ 		ret = -EINVAL;
+ 	}
+-	/* Be very certain the new map actually exists */
++
+ 	if (new_map.nr_extents == 0)
+ 		goto out;
+ 
+ 	ret = -EPERM;
+-	/* Validate the user is allowed to use user id's mapped to. */
+ 	if (!new_idmap_permitted(file, map_ns, cap_setid, &new_map))
+ 		goto out;
+ 
+-	ret = -EPERM;
+-	/* Map the lower ids from the parent user namespace to the
+-	 * kernel global id space.
+-	 */
+-	for (idx = 0; idx < new_map.nr_extents; idx++) {
+-		struct uid_gid_extent *e;
+-		u32 lower_first;
+-
+-		if (new_map.nr_extents <= UID_GID_MAP_MAX_BASE_EXTENTS)
+-			e = &new_map.extent[idx];
+-		else
+-			e = &new_map.forward[idx];
+-
+-		lower_first = map_id_range_down(parent_map,
+-						e->lower_first,
+-						e->count);
+-
+-		/* Fail if we can not map the specified extent to
+-		 * the kernel global id space.
+-		 */
+-		if (lower_first == (u32) -1)
+-			goto out;
+-
+-		e->lower_first = lower_first;
+-	}
+-
+-	/*
+-	 * If we want to use binary search for lookup, this clones the extent
+-	 * array and sorts both copies.
+-	 */
+-	ret = uid_gid_map_sort(&new_map);
++	ret = resolve_new_idmap(&new_map, parent_map);
+ 	if (ret < 0)
+ 		goto out;
+ 
+-	/* Install the map */
+-	if (new_map.nr_extents <= UID_GID_MAP_MAX_BASE_EXTENTS) {
+-		memcpy(map->extent, new_map.extent,
+-		       new_map.nr_extents * sizeof(new_map.extent[0]));
+-	} else {
+-		map->forward = new_map.forward;
+-		map->reverse = new_map.reverse;
+-	}
+-	smp_wmb();
+-	map->nr_extents = new_map.nr_extents;
+-
++	commit_new_idmap(map, &new_map);
+ 	*ppos = count;
+ 	ret = count;
+ out:
+-	if (ret < 0 && new_map.nr_extents > UID_GID_MAP_MAX_BASE_EXTENTS) {
+-		kfree(new_map.forward);
+-		kfree(new_map.reverse);
+-		map->forward = NULL;
+-		map->reverse = NULL;
+-		map->nr_extents = 0;
+-	}
+-
++	free_new_idmap(&new_map);
+ 	mutex_unlock(&userns_state_mutex);
+ 	kfree(kbuf);
+ 	return ret;
+@@ -1213,20 +1240,8 @@ static bool new_idmap_permitted(const struct file *file,
+ 	/* Don't allow mappings that would allow anything that wouldn't
+ 	 * be allowed without the establishment of unprivileged mappings.
+ 	 */
+-	if ((new_map->nr_extents == 1) && (new_map->extent[0].count == 1) &&
+-	    uid_eq(ns->owner, cred->euid)) {
+-		u32 id = new_map->extent[0].lower_first;
+-		if (cap_setid == CAP_SETUID) {
+-			kuid_t uid = make_kuid(ns->parent, id);
+-			if (uid_eq(uid, cred->euid))
+-				return true;
+-		} else if (cap_setid == CAP_SETGID) {
+-			kgid_t gid = make_kgid(ns->parent, id);
+-			if (!(ns->flags & USERNS_SETGROUPS_ALLOWED) &&
+-			    gid_eq(gid, cred->egid))
+-				return true;
+-		}
+-	}
++	if (unpriv_idmap_permitted(ns, cred, cap_setid, ns->flags, new_map))
++		return true;
+ 
+ 	/* Allow anyone to set a mapping that doesn't require privilege */
+ 	if (!cap_valid(cap_setid))
 -- 
-Aaron Tomlin
+2.47.3
+
