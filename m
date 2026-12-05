@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796441303;
-	b=e+nxhgKeNn0UPjBaJYvL8CAayTw+kK9buxLvZEQ6znGyngB/xBHVUdHL+DNMjRWdTClG
-	 OoYR1sSi/a90zJ2oZQR/eUQ5t2WzZo8U6eVxPissQb/f82PUJxYSCsNCSr8GwTatLB1Ta
-	 itEkdDVg6wsPmcQskKGunntFMHwCsZ7EbBnZBrCKQqXSHkLYb1F+G6b5vqr7n8gbGom2x
-	 TaqSvqGI0pmTZg3FBV6AU1TfHZmfQtrKu/SgmcvViVbuXBJ7KNH8Z4RHBkzmhmjnahjQt
-	 5BgbfIsg3jkN5v9roaEHQRACA9cOXVsj6hLduTWNFSxSimRc+AeGBLQO+kGBR5BQ7rg==
+	t=1796441315;
+	b=UASEWS7C/NeLfVytZKqWit1XBHRi4ABEbRT4S9AFaBzWfhK7r5xw1NEQf91vQChYCx21
+	 iB9LusTUggv2lx6uKEV9tE7q9ToSnlY3cr5we9ITeaTO06EqqaxeHPWuL59oLcrZfTlUV
+	 mSQOAhP4PzEvsP6z29ZroXaY3q8aut+r3d/6z2ZKrSlMRXBE4KSy2JPci1ZdvHt9v1lvH
+	 MiRzm24cxGrMsQKpQtwgKJiXPY/mDvjL5CB+bfRaW9knZuOfkQx/eBRGcRqN/1gwuqojL
+	 2NINhtf99q9Q7P0UK6JGLqixww7J8wsGy8hwTreRUb7HbqmfiTGa8ddn6jfseplXFqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796441303;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796441315;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=+V6NMWxc0Hfo1mLlg/ql1+ZNVT1cQJYCnKXGuNsyi0I=;
-	b=lth1FsKH30FFUPhhzh7TvV+FrKoaUh1GwjPpnySfPlcnclnr1MHckdbqHr2UJXIqX/lL
-	 tWZtXrpCTM+hBbtQTmTAtbK4TaW/jL4s00GTH43TRmXnD/F/3T9+/B7slFzGhC0pnS8Ns
-	 aOIgW2nuO2F6sj8l7MX1Yx5hEesrUZ7xQrCdgSQV1kajDC4NOG1f30j5RPY+2bOBgLbjq
-	 fwFSJYx9GPGTbqFpW+DyhC7zFMHzYeAYipB0ec7Ee8qcVTSdCxdrtefxEnhI7KsfUkasy
-	 qBpImbgMQ2jyjaEdJDGlR0qcF/cX//aEfwXo/Fx+4AzlWAJLvMp7Se6lQ80pZ5/iplQ==
+	bh=Sq+AI/3M8qVawkNWvYSiTZIe+Sown3GaU1lyYnn3Jgo=;
+	b=aUMI40KAwZ0+n/ZByAnu8w9olXm6Jgp38XAHQxLafVPCzkLuMTwQO6vgvZfG9t4PTxQq
+	 eYLxB+QnbLIoS1LadAvUxVS3lWhnIKvaWrUW/VUeBFYaN/YJ4igTbgdXmBnUJXlrqzS9s
+	 67lGLonItN+MbwNle9opGQY2PMaSjRJ83UogHTnbPoknu3GrfFywqx3GcWJuSrB90AOhj
+	 p0EUCQw/krz+8GWlCDOd6N/1JH7e5YRK1c6+Ikdb/GVptzVvnLUzaW0qlNQVw9OwPRp5s
+	 c2nXBjFK+6WrLG2kYnhLf2Q44SpzKS3K7vhNNJnBKclSSD4hHuZkfEEnG8BV82jZ1XA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nXSUU0M+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Aqd0llBR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 67EC2606A6A9;
-	Sat,  5 Dec 2026 03:28:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 613F7606C2BD;
+	Sat,  5 Dec 2026 03:28:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nXSUU0M+
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 864F81F00A07;
-	Sat,  5 Dec 2026 03:28:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Aqd0llBR
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 367551F00A25;
+	Sat,  5 Dec 2026 03:28:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796441303;
-	bh=+V6NMWxc0Hfo1mLlg/ql1+ZNVT1cQJYCnKXGuNsyi0I=;
+	s=k20260515; t=1796441315;
+	bh=Sq+AI/3M8qVawkNWvYSiTZIe+Sown3GaU1lyYnn3Jgo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nXSUU0M+OY4jzN3ZzT/1oyMWMFmYIPTe77j9Q5IOnbxI6TNo9IB+FdATdQS8Tq/Sc
-	 eZV5cyJIi+I/nLgca67NvG8ZRZXDtwJV+edMYJOCztsZs5dOMsW61ivgHRNbdPuZ57
-	 AQyFu83Zl/xntx9Qbd0jEQQTmiSm0PlW6SAdnGv8iVdTbJ+4wlYGXi6kyTGutD943K
-	 p9gLAuHlhf2FOjm8lspcpbndKGh9QV/WbHfTXrghBYLzl3r5wy1WvrLX3Fu8I0vWCd
-	 ppTjabOdYFxMVT8xAES2kw/E8YCi5eI69qOqpMmCIJh4wKBuVdWBsLf7fZfAyCRib9
-	 GhG4QX4YNUvuw==
+	b=Aqd0llBRYA2yhK7m1rYOebQAsH2FMZocHrgCE11CRCuB0j/f8vImS7PpDZz0Byr5g
+	 AXXkXfzcB9ePZWuZYwjhUTAHhMyBm7MucugPsNPpFkyOJ6ri2CMvbpvizyoi8EX65n
+	 Jd+3AuLHhxUfd3or7oZf5W+kLzba1yqaNafW7fq3DmY50iFysZvUPeChL9S6Qpf/Xs
+	 d2+1P4ojuAioTJMsvPWRNIc6NGqcjIE2hzIwWNL5tbUoiJYM6ShJ5LtWu8QwmsNw0k
+	 wSYfaYVX1/Tx2ML35x/dB7b8MkNNsSRYuRB1hl1NnXrTc6Na6B9azyeQZK2zlepIvI
+	 UiYqHCemHbECw==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -117,9 +117,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Vincent Guittot <vincent.guittot@linaro.org>,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v10 24/28] bpf: Register run LSM hooks
-Date: Sat,  5 Dec 2026 05:26:29 +0200
-Message-ID: <20261205032633.1702772-25-jarkko@kernel.org>
+Subject: [RFC PATCH v10 27/28] docs: Include runfd kernel-doc in the userspace API manual
+Date: Sat,  5 Dec 2026 05:26:32 +0200
+Message-ID: <20261205032633.1702772-28-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261205032633.1702772-1-jarkko@kernel.org>
 References: <20261205032633.1702772-1-jarkko@kernel.org>
@@ -134,56 +134,111 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-BPF LSM programs need sleepable and untrusted hook classifications for
-the run LSM hooks in order to attach policies to run
-allocation, namespace sharing, cloning, signaling, and release.
-
-Register bpf_lsm_runfd_alloc, bpf_lsm_runfd_share,
-bpf_lsm_runfd_clone, and bpf_lsm_runfd_kill in
-sleepable_lsm_hooks, and bpf_lsm_runfd_alloc and
-bpf_lsm_runfd_free in untrusted_lsm_hooks under CONFIG_RUNFD.
+Add a page that pulls in existing kernel-doc and link it from the
+userspace API index.
 
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- kernel/bpf/bpf_lsm.c | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ Documentation/userspace-api/index.rst |  1 +
+ Documentation/userspace-api/runfd.rst | 77 +++++++++++++++++++++++++++
+ 2 files changed, 78 insertions(+)
+ create mode 100644 Documentation/userspace-api/runfd.rst
 
-diff --git a/kernel/bpf/bpf_lsm.c b/kernel/bpf/bpf_lsm.c
-index ae23511fd811..f41cebc1af4a 100644
---- a/kernel/bpf/bpf_lsm.c
-+++ b/kernel/bpf/bpf_lsm.c
-@@ -16,6 +16,7 @@
- #include <linux/btf_ids.h>
- #include <linux/ima.h>
- #include <linux/bpf-cgroup.h>
-+#include <linux/runfd.h>
+diff --git a/Documentation/userspace-api/index.rst b/Documentation/userspace-api/index.rst
+index a68b1bea57a8..01972f764ffc 100644
+--- a/Documentation/userspace-api/index.rst
++++ b/Documentation/userspace-api/index.rst
+@@ -17,6 +17,7 @@ System calls
+    :maxdepth: 1
  
- /* For every LSM hook that allows attachment of BPF programs, declare a nop
-  * function where a BPF program can be attached. Notably, we qualify each with
-@@ -404,6 +405,12 @@ BTF_ID(func, bpf_lsm_task_setscheduler)
- BTF_ID(func, bpf_lsm_userns_create)
- BTF_ID(func, bpf_lsm_bdev_alloc_security)
- BTF_ID(func, bpf_lsm_bdev_setintegrity)
-+#ifdef CONFIG_RUNFD
-+BTF_ID(func, bpf_lsm_runfd_alloc)
-+BTF_ID(func, bpf_lsm_runfd_share)
-+BTF_ID(func, bpf_lsm_runfd_clone)
-+BTF_ID(func, bpf_lsm_runfd_kill)
-+#endif /* CONFIG_RUNFD */
- BTF_SET_END(sleepable_lsm_hooks)
- 
- BTF_SET_START(untrusted_lsm_hooks)
-@@ -422,6 +429,10 @@ BTF_ID(func, bpf_lsm_sk_free_security)
- BTF_ID(func, bpf_lsm_task_free)
- BTF_ID(func, bpf_lsm_bdev_alloc_security)
- BTF_ID(func, bpf_lsm_bdev_free_security)
-+#ifdef CONFIG_RUNFD
-+BTF_ID(func, bpf_lsm_runfd_alloc)
-+BTF_ID(func, bpf_lsm_runfd_free)
-+#endif /* CONFIG_RUNFD */
- BTF_SET_END(untrusted_lsm_hooks)
- 
- bool bpf_lsm_is_sleepable_hook(u32 btf_id)
+    unshare
++   runfd
+    futex2
+    ebpf/index
+    ioctl/index
+diff --git a/Documentation/userspace-api/runfd.rst b/Documentation/userspace-api/runfd.rst
+new file mode 100644
+index 000000000000..db6f2631d97a
+--- /dev/null
++++ b/Documentation/userspace-api/runfd.rst
+@@ -0,0 +1,77 @@
++.. SPDX-License-Identifier: GPL-2.0
++
++===========
++runfd uAPI
++===========
++
++Overview
++========
++
++.. kernel-doc:: kernel/runfd.c
++   :doc: Overview
++
++Lifecycle
++=========
++
++.. kernel-doc:: include/linux/runfd.h
++   :identifiers: runfd_state
++
++Flags
++=====
++
++.. kernel-doc:: include/uapi/linux/runfd.h
++   :identifiers: runfd_flags
++
++Ioctls
++======
++
++.. kernel-doc:: include/uapi/linux/runfd.h
++   :doc: RUNFD_GET_NSFD
++
++.. kernel-doc:: include/uapi/linux/runfd.h
++   :doc: RUNFD_SHARE_NSFD
++
++System calls
++============
++
++.. kernel-doc:: kernel/runfd.c
++   :identifiers: sys_runfd
++
++Process creation
++================
++
++.. kernel-doc:: kernel/runfd.c
++   :doc: CLONE_INTO_RUN
++
++Process waiting
++===============
++
++.. kernel-doc:: kernel/runfd.c
++   :doc: P_RUNFD
++
++Signal delivery
++===============
++
++.. kernel-doc:: kernel/runfd.c
++   :doc: pidfd_send_signal
++
++Filesystem configuration
++========================
++
++.. kernel-doc:: fs/fsopen.c
++   :doc: FSCONFIG_SET_RUN
++
++Mount tree installation
++=======================
++
++.. kernel-doc:: fs/namespace.c
++   :doc: MOVE_MOUNT_T_MNTNS
++
++User namespace ID mapping
++=========================
++
++.. kernel-doc:: include/uapi/linux/nsfs.h
++   :identifiers: userns_idmap_extent userns_flags userns_idmap
++
++.. kernel-doc:: kernel/user_namespace.c
++   :identifiers: userns_set_idmap
 -- 
 2.47.3
 
