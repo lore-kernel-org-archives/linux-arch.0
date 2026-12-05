@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796473438;
-	b=e7z+YKqKSBKFgn0UAWEGLqiQxM7QRU2FkNqtzHPo8uqahJUkloxv+q1P/6zDCBymCuno
-	 sDA4A7c0A8ilYSD8m2JkDMy5e36jReCZqEj4EO2gYzUJpC0c9sYzoOSSc0PqcdokCTSJb
-	 rGDQoB13kXkDIgfL+7uTHBZE3evQmkTkFhKJ0CsoVsc2pN2+1RPSmCKG12AkkYUeb9Tgu
-	 Ly0BOi7Z4z4+COyvzJkViH5+ipbij6M968aNqXMx+tQuB0+kqZuFyJpRwaY92IB5fXH+B
-	 /zgVeJliEy4FWrkWyoqu/ICACrrQCqWxLhTm/Rv1+MaJmAApArWexegEwBfBRN9TDJg==
+	t=1796473442;
+	b=bfbMfKhDD6sunmBHhCR1cKbkHfxzfaGHk8aexVltxfaiIUg9wth0/VsAp3ZKUvCOMWnT
+	 zaY21hDJNcvG18UzSDKD8L8y8IFbKl6f1PouMFPHaZcirZlJI5Ejt2/dLT5Wwb1k5oOu4
+	 Jt3hjdW2TPIAmmzySKWsn3jwHCS2u11TjpfBV2jurHI7tVqts6rTOLEMFM1HpTqOJ8+hX
+	 cBXpudEool6GalBH70rd3ZWFesuxe8WRIkoBMm6OnqUNBnPpLRqZVoUP2QBW154PZxbBX
+	 Eea+wIn4L6FP+JImLI8UvX4cgIAvhz2gTSk4hC7s1o21mbcSoJbdkTHlgW06cXfy9Pg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796473438;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796473442;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-Developer-Signature:
 	 X-Developer-Key:Content-Transfer-Encoding;
-	bh=9LSvY+wkMG/ZS2oB9N9JzwSqGxNKjGylOGQhvgWDwtI=;
-	b=YzzzV03J/aH17dpsnbUYiqTKXSZGCYaZWxVP+9VLySd9D2XFhXyr+fFe/tvy1YrQl+qt
-	 86OucLjieAmw1EUuW4bL6pdCBkwwEFa4Q1zFIdErFCm/40CV31uogwW/vL510SaBpEhS3
-	 t3+uPJM15LjPX7IIOt3dkP+kxhCAsC6CpuvR5JVPUPQPsZLklKKHmiMVp4huWK8u++XBB
-	 uxidwixqgajNGcIQ1q0QzVI7JUUpdz8KaRKYRRlLV2DRkTkMuh3FFqAX0ZNha2LfMZMtP
-	 RbQmgEqZAVAGpYY44+tpy2d0g3Vh0q6zOhBfOSPxiBjvJHHyUzh85i6umNT9WdhHavQ==
+	bh=tEL6YKil+OL5vWHraJ96sFICPNoqf+0jQN1bMKOZfFU=;
+	b=Yg1kFt6jVvKwWsFekVpitVmZBRHjMQqHcMHRzt0ZzMrZe6yXBAjoyaUAefniQhtKuIz8
+	 jGZFJd/pleLgv3xkzl1zOIGaOH1axfC3xPZuZ93oSMkbaSIeNX+pzuio6KAokWvqlXK6t
+	 9l66qV9iPCkiHfUyutukR/Y8tGF8kO5VvcuXbJ50NXBWrwkwgaRk9uekydhm96Z4GAQMD
+	 x8uOP/xeFd8lnLe+bqOqZYofo7ZCrVPAfPuT/SDafRbZCwuajUUsYW10kTBpuIYEhcGOb
+	 0MkilCGjY7I6KMFOgetc31QayZi/Bs59+4T+Sz3zupDlXAkCXjuU4x1lSpg2IFnH4JQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VZgi6VB6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gV6rs0F1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C5D8606A330;
-	Sat,  5 Dec 2026 12:23:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F39E606A335;
+	Sat,  5 Dec 2026 12:24:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VZgi6VB6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E1331F00936;
-	Sat,  5 Dec 2026 12:23:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gV6rs0F1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 524CC1F0092B;
+	Sat,  5 Dec 2026 12:24:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796473438;
-	bh=9LSvY+wkMG/ZS2oB9N9JzwSqGxNKjGylOGQhvgWDwtI=;
+	s=k20260515; t=1796473442;
+	bh=tEL6YKil+OL5vWHraJ96sFICPNoqf+0jQN1bMKOZfFU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VZgi6VB6FLfDoljubq/HkIrRoinpY6eblIOjnTXfBZktsupy2lPmNg1FZe+rI4tqq
-	 33eaWuEYS5gu0xlP4rexgvYuF+qv6G25pNRdtIx7mFKjjI90sksJFxAhNeqLpxbWgm
-	 XmIMOiSicuBhdZqT/CaAuYWjCq7bhY6XpjyabUVhUceCnFDTRU4aKgW9liT2BjzvNl
-	 PesFKykFPkfV1MgX4ISLYNiI4MS2crfloqeeoR1dcf5+ffflcl10tp2GDnTpJPCYFx
-	 oXH/2JVo4phTxbB3wNAYlDFFq0LmgA6rRGN7YlL6XUpxXiW4cOrpz98wgnAB8QBzzH
-	 Cs9gEHtLcb/bA==
+	b=gV6rs0F1BnBhE7035M8E4u1fIY8bhUzfEysC+RyVx4uVWEyXMyyeaVWm8DNbScnQY
+	 npqNaIWzJJxCldKYiCVH4WS1eu2Tn8fU7oUUgC3r4P2+XiH0ImzfvB+oBqauTOlyA4
+	 j6vUWPrqcxVx70y8mmPdiOzebeTQnrwCfVmouMO3NQ1rWjOfNj7KhCsYg9FPGNgkuT
+	 jea5PkqfxSTx/KdnqUaLjZSpw2Hlae9vVMQqYCO+n7Rg1fhM0sdMERq5KkiXIMMjXd
+	 pJ6yNS5YCE4Ew8BmZvnsQX8pVkUphAKsRT8kXKEQlyEkLUmF7mVOitqWlDb9R2vTq9
+	 K03KhxUGXW5rw==
 From: Thorsten Blum <blum@kernel.org>
 To: Richard Henderson <richard.henderson@linaro.org>,
 	Matt Turner <mattst88@gmail.com>,
 	Magnus Lindholm <linmag7@gmail.com>,
 	Geert Uytterhoeven <geert@linux-m68k.org>,
-	Arnd Bergmann <arnd@arndb.de>
+	Arnd Bergmann <arnd@arndb.de>,
+	Thorsten Blum <blum@kernel.org>
 Cc: linux-alpha@vger.kernel.org,
 	linux-m68k@lists.linux-m68k.org,
-	linux-arch@vger.kernel.org,
-	Thorsten Blum <blum@kernel.org>
-Subject: [PATCH 3/5] alpha: Use shared legacy UART I/O port constants
-Date: Sat,  5 Dec 2026 13:23:13 +0100
-Message-ID: <20261205122309.104396-10-blum@kernel.org>
+	linux-arch@vger.kernel.org
+Subject: [PATCH 4/5] m68k/serial: Use shared legacy UART I/O port constants
+Date: Sat,  5 Dec 2026 13:23:14 +0100
+Message-ID: <20261205122309.104396-11-blum@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261205122309.104396-7-blum@kernel.org>
 References: <20261205122309.104396-7-blum@kernel.org>
@@ -65,64 +65,38 @@ List-Unsubscribe: <mailto:linux-arch+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arch+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1542; i=blum@kernel.org; h=from:subject; bh=d7ZFyz/IC3bYzj1sqBTxHUoiFZAOQuYl1+tt1rs9z9E=; b=owGbwMvMwCUWt7pQ4caZUj3G02pJDNkiTPaPPu/Z4FTbnl2fUHvcvq6ooNH1RMX0OauuCTKfk /NjNO/vKGVhEONikBVTZHkw68cM39Kayk0mETth5rAygQxh4OIUgIlUxzD8z+/SmMJ+XlL10svW vKiyelHjfgvNZzEO7Fev7fv+J7skg+GfRtBttjMOZWrlTnbWKyvXPny811Vw/WbpxZGxB8wU/n/ iBwA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1189; i=blum@kernel.org; h=from:subject; bh=45sYk6jyKsxGrY9LYJMV5YEPtCz/sWl2tJSNnIPdPP4=; b=owGbwMvMwCUWt7pQ4caZUj3G02pJDNkiTI7/dgfJek/8o//0ycHFEyY99j/U1b6Vn+vssurQc yaXii4e6ShlYRDjYpAVU2R5MOvHDN/SmspNJhE7YeawMoEMYeDiFICJ6Icw/E8J7ZXZsfPmL9nE qct/L5P58+7g+rX5k3osYjO6AmaH35RnZFi4Yunn1ZE/CkK5tGLWcP+b01z05l3ApOhw/uDlS0V ev+MCAA==
 X-Developer-Key: i=blum@kernel.org; a=openpgp; fpr=1D60735E8AEF3BE473B69D84733678FD8DFEEAD4
 Content-Transfer-Encoding: 8bit
 
-In smc37c669 and smc37c93x, replace the hard-coded COM1 and COM2 port
-addresses with PORT_TTYS0 and PORT_TTYS1.
+Replace the hard-coded port addresses in SERIAL_PORT_DFNS with
+PORT_TTYS*. Drop the redundant ttyS comments and align the columns.
 
 Signed-off-by: Thorsten Blum <blum@kernel.org>
 ---
- arch/alpha/kernel/smc37c669.c | 5 +++--
- arch/alpha/kernel/smc37c93x.c | 5 +++--
- 2 files changed, 6 insertions(+), 4 deletions(-)
+ arch/m68k/include/asm/serial.h | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/arch/alpha/kernel/smc37c669.c b/arch/alpha/kernel/smc37c669.c
-index a5a6ed97a6ce..720d6c6deecc 100644
---- a/arch/alpha/kernel/smc37c669.c
-+++ b/arch/alpha/kernel/smc37c669.c
-@@ -10,6 +10,7 @@
+diff --git a/arch/m68k/include/asm/serial.h b/arch/m68k/include/asm/serial.h
+index 866ef25a74a2..8f9847eb0b9d 100644
+--- a/arch/m68k/include/asm/serial.h
++++ b/arch/m68k/include/asm/serial.h
+@@ -14,12 +14,12 @@
+ #endif
  
- #include <asm/hwrpb.h>
- #include <asm/io.h>
-+#include <asm/serial.h>
+ #ifdef CONFIG_ISA
+-#define SERIAL_PORT_DFNS			\
+-	/* UART CLK   PORT IRQ     FLAGS        */			\
+-	{ 0, BASE_BAUD, 0x3F8, 4, STD_COM_FLAGS },	/* ttyS0 */	\
+-	{ 0, BASE_BAUD, 0x2F8, 3, STD_COM_FLAGS },	/* ttyS1 */	\
+-	{ 0, BASE_BAUD, 0x3E8, 4, STD_COM_FLAGS },	/* ttyS2 */	\
+-	{ 0, BASE_BAUD, 0x2E8, 3, STD_COM4_FLAGS },	/* ttyS3 */
++#define SERIAL_PORT_DFNS							\
++	/* UART	CLK		PORT		IRQ	FLAGS		*/	\
++	{ 0,	BASE_BAUD,	PORT_TTYS0,	4,	STD_COM_FLAGS	},	\
++	{ 0,	BASE_BAUD,	PORT_TTYS1,	3,	STD_COM_FLAGS	},	\
++	{ 0,	BASE_BAUD,	PORT_TTYS2,	4,	STD_COM_FLAGS	},	\
++	{ 0,	BASE_BAUD,	PORT_TTYS3,	3,	STD_COM4_FLAGS	},
+ #endif
  
- #include "proto.h"
- 
-@@ -106,9 +107,9 @@
- /*
- ** Default Device Function Mappings
- */
--#define COM1_BASE	0x3F8
-+#define COM1_BASE	PORT_TTYS0
- #define COM1_IRQ	4
--#define COM2_BASE	0x2F8
-+#define COM2_BASE	PORT_TTYS1
- #define COM2_IRQ	3
- #define PARP_BASE	0x3BC
- #define PARP_IRQ	7
-diff --git a/arch/alpha/kernel/smc37c93x.c b/arch/alpha/kernel/smc37c93x.c
-index 8028273f0d16..0a22efe784d7 100644
---- a/arch/alpha/kernel/smc37c93x.c
-+++ b/arch/alpha/kernel/smc37c93x.c
-@@ -11,6 +11,7 @@
- 
- #include <asm/hwrpb.h>
- #include <asm/io.h>
-+#include <asm/serial.h>
- 
- #include "proto.h"
- 
-@@ -71,9 +72,9 @@
- /* default device addresses */
- #define KYBD_INTERRUPT		1
- #define MOUS_INTERRUPT		12
--#define COM2_BASE		0x2f8
-+#define COM2_BASE		PORT_TTYS1
- #define COM2_INTERRUPT		3
--#define COM1_BASE		0x3f8
-+#define COM1_BASE		PORT_TTYS0
- #define COM1_INTERRUPT		4
- #define PARP_BASE		0x3bc
- #define PARP_INTERRUPT		7
+ #endif /* _ASM_M68K_SERIAL_H */
