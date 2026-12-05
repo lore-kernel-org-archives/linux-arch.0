@@ -1,65 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796508531;
-	b=NWU2aIiIV0EeGA25tfpVa6nIbqkZfwZsF5x183A+ku0iTMeZxve3L7Y/87II3FDGAKfE
-	 kf1T2FcQN8o9/Qv/8ZcbJ57SGk7NJJJhGQoCua4QaY1amlWlZXvnMGaNw9rJwbGxnlt0R
-	 fKo4FTXu3vW6E2hJvEZtWRso2CINjLXu3jJnbKoel1dwHuhCBfW8+craYlTOmU2lFS6Yk
-	 D+A3dj7xv7RwpNRnVJHodMYNVRXEI14ytPKGwwlGjmqj06Y+lH5i9kNknLRWYgIzFTTBn
-	 SXErUtha3k7g1mHlGbhquzWxfOlAmu7bP6A7qKGdHgnE7xZb8m9iDLLC3DG8mHtRUBQ==
+	t=1796509930;
+	b=nxF2QrrCNOr1tJ/OmlIaJeIQvdb5l4WgqG8veDiftop+T2tzwdMvQpD/d5/nXc/Ox33O
+	 TAmqljA1WmZ93xlDy5elMDmZQfU2SSWvMJyJAF57126slnt6Ihg32k/yEKWVGYlNn7Ifz
+	 Of+g4q6+ENUeHEG2x3Y6kD5sKul5AjV/tkRf9/CJkiPwmOj3nkTI9P85XtOXAadDNyfTO
+	 PhXGny6D5cGiQZHbTwEBEFFFBGGSmqzjpn30GXngVLhl13dS7oloJNQoLgRpTC8+hvFso
+	 rP4dmIo1LEC03/rJCNA92rYFdBJ9THU22jm+P9hITRm/DEixnbHurFkhuZE6PTBiP+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796508531;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
-	 X-Pm-Original-To:Received:Date:From:To:Cc:Subject:Message-ID:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796509930;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-MIME-Autoconverted;
-	bh=7DmA4C4NVEGommX4JB1KnEpeJ573nI4NriJWreJFpBc=;
-	b=ETpHPaPGZgWCln3jIFIR6snrXROHLqIAod4WpoxOdOhJVHx6aLUNZSJHO0yl32Rxyu9g
-	 rrJjVwTOIL9KVhgkVk0QWitB2rY0X8Sr+NGCO8gljW4qqtsNn8OF9ysoYyDy4Ob7/KLjX
-	 9RfHpbw+yMPFPrQ40d42bWORRYz8SPPY/ClOC0Y7t32Q7swjUHPpyPaPKK9lFgZ0ZImS2
-	 TPFhRw3Wx53/3Z0ZWKDe/NxF1C0yFA6YSZYdx6rzUdBR6OfvbvyhjfhAIlHkC/aJBjvh7
-	 c5+Ce1DhtvfHmOU9tEfllPyPz1KpaRn1GT7+q6UgwhpZ56feYUMIT8H4qcJxE8H3O1Q==
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=qexlvZpNzl/WfMCfMB7UMjCYQgimwGn/ZILD8RoLZKk=;
+	b=jaSf8PUh1Vi/Px4nSqHnzvWQjYt2ebWoDiE4YnUjrlaCY6yICrC5GHpz2IYVujzWui/E
+	 orvixBi3jtG/MqzEFwBTtlKlzCsG9ZKLAJBbkAjuf7D9ldqKjakJD+L1WJY9xwGFQaAIS
+	 8A1cD+8IqfPo8JxjZZqrCilMYs4Mf3VknSFq9VDxUo7/pIZgTFv/8sp3Y/trNQSx/PSYv
+	 4tslEJf5aUWK4hdJ7RMUOojIzZyUaZTR5WfJhYO9GBRiTvt2CBFv1ObIG2rYFoHnyGiL8
+	 q2Xvs7HoHkYCjA3MYBVFiwXQurnJqa/MtmeGazOeBJgYR1kSGee+htnFWhb7GcSfaHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=atomlin.com;
-	spf=pass smtp.mailfrom=atomlin.com;
-	dkim=pass header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail1 header.b=SoXEO9BL;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=N9rEZc7W;
-	arc=none smtp.remote-ip=34.202.193.197
-Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kCUWSCr5;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30FDA606A31F
-	for <linux-arch@vger.kernel.org>; Sat,  5 Dec 2026 22:08:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30FDA606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=atomlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=atomlin.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 8A4ED606A31F;
+	Sat,  5 Dec 2026 22:32:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail1 header.b=SoXEO9BL;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=N9rEZc7W
-DKIM-Signature: a=rsa-sha256; b=SoXEO9BL7OtB067KNu7kV2dtZfGrlDqzdIG+aVJTeaa/XE4Lpl559eJ5m3CzTE/bYzqtb68RzTtGURvGZ8WGF63IH8x/RH9SWI+VD/agywwmUS9t5m9R0KsfMmDgrPk0Vmyv6n8z8U1Ng8QhnxtLSIcGXAbxJ4WJdDvRFTPuT7mklAbw9DIn6Iknm4oUto1AHdltaOsbDIoIB40shmm1MF1V1Z0cxq+ZKEaopztHfJ5g0hQlmzQtm2Tntk/XUuvz58fUDpYQax8asI9QiK3dR7hFcZfhfTMhYih19TReHKnmqzaxLgqjpI7HdgQP9Ebg9V85TwbC2fOQhqexaeO3nw==; s=purelymail1; d=atomlin.com; v=1; bh=7DmA4C4NVEGommX4JB1KnEpeJ573nI4NriJWreJFpBc=; h=Received:Date:From:To:Subject:Message-ID;
-DKIM-Signature: a=rsa-sha256; b=N9rEZc7W6BFbqODyBkYm/v0DgVDor7YgU07+s6Pw6oqiFYRjT5PScJ7InGttYAVJPEX/vn6QI/KUtVPAVFqPiyzgpMObW+fF4fnWU26OKZX4X4OSts+SejmcWglkBJUelqqnM44f/SymzeDW0Te5ixVX1vybC5wY56RVF179M/A6EWBMP3oHRR0WiXWmsbxAY6TToPZmnWnRZmpWY7/bV419kqouvBebMdJWZJ+pjdW7NVTH+K+rxkgbmuxsiHiTy4TMIcDZlix4etN7ECoimaepytcK7qHo38nP2Mt65o1tSHDToHyLyRL+FneS+qIO57k3ezwJ46Q7JtCSbrUuDA==; s=purelymail1; d=purelymail.com; v=1; bh=7DmA4C4NVEGommX4JB1KnEpeJ573nI4NriJWreJFpBc=; h=Feedback-ID:Received:Date:From:To:Subject:Message-ID;
-Feedback-ID: 1802931:67223:null:purelymail
-X-Pm-Original-To: linux-arch@vger.kernel.org
-Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id -1450677699;
-          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Sat, 05 Dec 2026 22:08:18 +0000 (UTC)
-Date: Sat, 5 Dec 2026 17:08:17 -0500
-From: Aaron Tomlin <atomlin@atomlin.com>
-To: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
-Cc: jpoimboe@kernel.org, arnd@arndb.de, mcgrof@kernel.org, 
-	petr.pavlu@suse.com, da.gomez@kernel.org, samitolvanen@google.com, 
-	peterz@infradead.org, ojeda@kernel.org, boqun@kernel.org, gary@garyguo.net, 
-	akpm@linux-foundation.org, gregkh@linuxfoundation.org, mhiramat@kernel.org, neelx@suse.com, 
-	da.anzani@gmail.com, sean@ashe.io, chjohnst@gmail.com, mproche@gmail.com, 
-	nick.lane@gmail.com, linux-arch@vger.kernel.org, linux-modules@vger.kernel.org, 
-	rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v14 0/3] module: Extend module_blacklist parameter to
- built-in modules
-Message-ID: <4abdj7qez46t26dd3yghsnjvbaspiihgzlxeffulgf4o62ftyw@jbyj6nmnmmsw>
-References: <20261106164521.116168-1-atomlin@atomlin.com>
- <4jn4wweentbrpxjcac62gubxhsk6pirtxhf5g47oiqo52osejz@mxaj2w5ib2ga>
- <CANiq72k_fYQXEHT_dtTYz4P6ooA=6DTSbdqqrOeQQBeqA-tZvg@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kCUWSCr5
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 71CF81F0092B;
+	Sat,  5 Dec 2026 22:32:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796509930;
+	bh=qexlvZpNzl/WfMCfMB7UMjCYQgimwGn/ZILD8RoLZKk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=kCUWSCr5HLLBUYXXP5RCNfBt0jko7J3jvoSgT9/6oQNnJe2wUxjRqKBN+LQm0akgI
+	 ce/0mvCbmNmpkJRdmhM69XuonbliitPO6j4qo7Ys0CqbN7TQaKFutHc3TMXDUWI7+H
+	 /pWfzyywZuvxmiAL8wBjFW9ZTXnpA9sw3T3/ASWChGCnO9t9Eldd8o5yDRvYmrgxp7
+	 RKa//JWi/T3TbTSI1L9RUauESxmMn9HaAD0eft9+FW+KkOn2zNVv3m6APqRiKnZd/c
+	 jgAPiwPjHQxx2yrNNOU3lY7+nFheQodh4ziio7Ts4aAQ+kIvhcFv1bmOB2F5UtmD89
+	 nlvg8dyhYKLIg==
+Date: Sun, 6 Dec 2026 00:32:06 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: fsdevel@vger.kernel.org
+Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
+	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
+	linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Ben Segall <bsegall@google.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	David Hildenbrand <david@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
+	Hugh Dickins <hughd@google.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
+	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	KP Singh <kpsingh@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Lennart Poettering <lennart@poettering.net>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
+	Michal Hocko <mhocko@suse.com>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
+	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Valentin Schneider <vschneid@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: Re: [RFC PATCH v10 00/28] runfd: Staged namespace execution
+Message-ID: <axSQ5p303usodeX3@kernel.org>
+References: <20261205032633.1702772-1-jarkko@kernel.org>
+ <axRCTbaneaPNOEBz@kernel.org>
+ <axRdou_LGQ0L9RCA@kernel.org>
+ <axRz48HlUe--NnpX@kernel.org>
 X-Mailing-List: linux-arch@vger.kernel.org
 List-Id: <linux-arch.vger.kernel.org>
 List-Post: <mailto:linux-arch@vger.kernel.org>
@@ -71,61 +122,81 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <CANiq72k_fYQXEHT_dtTYz4P6ooA=6DTSbdqqrOeQQBeqA-tZvg@mail.gmail.com>
-X-MIME-Autoconverted: from 8bit to quoted-printable by Purelymail
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <axRz48HlUe--NnpX@kernel.org>
 
-On Sat, Dec 05, 2026 at 04:42:42PM +0100, Miguel Ojeda wrote:
-> On Sat, Dec 5, 2026 at 3:45=E2=80=AFAM Aaron Tomlin <atomlin@atomlin.com>=
- wrote:
-> >
-> > Since v11, this revision has also fixed CONFIG_RUST=3Dy build issues fo=
-r
-> > built-in Rust modules (moving struct initcall_modname outside #ifndef
-> > MODULE for bindgen, adding the Sync wrapper InitcallModname, and allowi=
-ng
-> > non_upper_case_globals) as well as handling __modname_ symbols in
->=20
-> This is referring to issues introduced in the series themselves,
-> right? i.e. the new `initcall_modname` struct. If this is not correct,
-> then please use a separate Fixes patch.
->=20
-> I am also not sure I understand the "MODULE for bindgen" bit -- unless
-> I am missing something, it is simply that one shouldn't add the
-> entries to the sections if it is not a module, just like in `init.h`.
-> In other words, it is unrelated to `bindgen`.
->=20
-> Thanks!
->=20
-> Cheers,
-> Miguel
+On Sat, Dec 05, 2026 at 10:28:23PM +0200, Jarkko Sakkinen wrote:
+> On Sat, Dec 05, 2026 at 08:53:26PM +0200, Jarkko Sakkinen wrote:
+> > On Sat, Dec 05, 2026 at 06:56:49PM +0200, Jarkko Sakkinen wrote:
+> > > On Sat, Dec 05, 2026 at 05:26:05AM +0200, Jarkko Sakkinen wrote:
+> > >  > v10:
+> > > > - Reduced to *SINGLE* new syscall.
+> > > > - Rename nsexec_open() to runfd() and update the related interface names.
+> > > > - Replace userns_set_idmap() with the NS_SET_IDMAP ioctl on the user
+> > > >   namespace descriptor.
+> > > > - Drop the in-tree nsexec selftests and package the standalone ucells
+> > > >   runner in the Buildroot runfd image.
+> > > > - Include the runfd kernel-doc in the userspace API manual and register
+> > > >   the ioctl range in a separate patch.
+> > > 
+> > > LSM pollution is the next potential target of redundancy now that
+> > > syscall pollution has been fully addressed.
+> > > 
+> > > At least these are low-hanging fruit:
+> > > 
+> > > 1. security_runfd_free() is redundant against namespace_free().
+> > > 2. security_runfd_share() should be replaced a shared hook with
+> > >    Landlock, which already contains an equal hook.
+> > > 
+> > > I'll address this and then I don't know i.e., need to see first 
+> > > how LSM surface appears after these updates.
+> > > 
+> > > My goal is to squeeze this patch set around 2000 LOC but not
+> > > sure if that is possible :-) A realistic bet would be something
+> > > like 2300 LOC of added complexity but let's see how this goes.
+> > 
+> > After:
+> > 
+> > 	85 files changed, 2446 insertions(+), 267 deletions(-)
+> > 
+> > That's ~100 insertions of complexity reduction.
+> > 
+> > I'll look the remaining LSM surface and try to see if they can be
+> > tackled; or do they stick. Less is definitely more here.
+> 
+> This is the refined set of hooks and I think all have a place in the
+> life-cycle:
+> 
+> - runfd_alloc(): authorize creating a run.
+> - runfd_clone(): authorize spawning into a specific run.
+> - namespace_use():
+>   - RUNFD_SHARE_NSFD: check whether the caller may add the namespace to
+>     the run.
+>   - clone3(CLONE_INTO_RUN): check whether the caller may enter each
+>     destination namespace it isn’t already in.
+> 
+> Only by a pure guess, I'd expect security vulnerabilities appearing if
+> namesace_use() is not invoked both at the time of namespace addition and
+> entrance.
 
-Hi Miguel,
+A new OCI monitor is not required as runfd() can be supplemented into
+any pre-existing container build flow when the syscall is available.
 
-Thank you for your prompt response.
+In order to address the thread scenario that agents impose in the actual
+sense of the word we need to count in SystemD and all the possible crazy
+ways namespaces and other shenanigans are used at wild so that anything
+can be patchable.
 
-Yes, all three items were fixes to earlier revisions of this series itself
-for the new struct initcall_modname and .initcall.modnames support, not
-pre-existing mainline issues.
+This is a consequence of steep decrease in the price of the cybercrime
+activities for relatively obscure targets that might have only a few
+users but the assets might still be mission critical (for a company or
+for society). SystemD focused, or policy-focused designs, will
+inevitably leave this territory vulnerable.
 
-On the bindgen point, in v11 [1], I had placed the struct initcall_modname
-type definition itself inside the #ifndef MODULE block in
-include/linux/init.h. Because cmd_bindgen in rust/Makefile unconditionally
-passes -DMODULE when generating bindings_generated.rs, bindgen did not see
-struct initcall_modname and therefore did not emit
-bindings::initcall_modname.
+E.g., Landstrip is sort of niche but it is still widely used in Pi and
+OpenCode communities, and I've heard that it is even standardized tool
+in some university departments. The user base is not comparable
+to SystemD but it might still be part of protecting value assets
+for companies and educational insititutes.
 
-Moving just the struct definition above #ifndef MODULE made the type
-visible to bindgen, while the actual .initcall.modnames section entries
-remain restricted to built-in modules (#ifndef MODULE in C and
-#[cfg(not(MODULE))] in rust/macros/module.rs).
-
-Please let me know if the Rust-specific changes in patch 2 look reasonable
-to you.
-
-[1]: https://lore.kernel.org/all/20260908203230.401020-3-atomlin@atomlin.co=
-m/
-
-Kind regards,
---=20
-Aaron Tomlin
+Br, Jarkko
