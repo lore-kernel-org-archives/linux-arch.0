@@ -1,102 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796535389;
-	b=scW84EO7jFS/X+vyxLfRFNreqhOxGL3wb0drjDbP/04Tkee/EGluXWAsTQii3AxGMkCZ
-	 abcqFiab3gqWhjqoLu/qRLmnG7BYX2KTq1L6YC+MhnrdgV3iYoFj/5SKFTxwJB1S95N8J
-	 rMlIhKcR9AwIxyf57I9RGVgIL/KadGQ6Mt1yRr+WW9Ie0mIoRzr2P4M8v8tTIQJoYurXq
-	 U7/0n1aTLdo8xrI66CLMpq/1YbPr0ycUUkuaFd6xLaVn+jDsk5cqdfWvZoVyblOH4zgiF
-	 FcweXREvG+DCIk1YD8kOCay+uMPyskuE9R6xa7JoSVV6uetmqLUS5KLTFX0xO+bFr+w==
+	t=1796573696;
+	b=Rt6wv6b1lyAXbcJHMuYUsxfK5nadhjGDG2L8rftoiGTE0HYQJW/ml4s65WKmAKNKt6ZF
+	 0dMiA9aU0zWam2wwhjD8l/maJVD1i9wjLs/YCPkauavWHwtUvwSsQ7MmQPOaPwPJ/exL/
+	 DpXO57RmfbDsvW1F6XzxdHnkqgxwU6Xi5WpV4iv+HNxr401OwfTEg3tg9C9yNWHgyBkrl
+	 TMNh/hruzxVLr58Wy7DVnFw+7UwXpBD/SGSReJ/GfYm/aXeTRcT4TN4SRjeOrX2sKkUb2
+	 KzfYeomWGKAp4NxWeYDuLOpItO1mE4N3kjeqpjikq+QSFfWvvuZveqlcLd+bd9784kA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796535389;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=8ZNLhyQZK9yJ0XBLFFEj1BndBba1A/4PA+BN9F1h6cA=;
-	b=JcUd7tT0ArPT9GydmPUKHFKZsR92r4Ehlpsepf7ROTCfBshvj5aGGSHtypCYbBGCCOqz
-	 gjRhbdDjOMCnC09vPXZV+44+FVF0XD3Z0g3qniSnoewo0HW4dJPPz0QRL8J9Vi5mF0jGN
-	 qWzvq2vsqCrqgh4lPjIlzbZ90o8hevYOSTOzmJND8kxo2mx/a8xEvq1QQRFlqy3XQ3zXJ
-	 VtlTGiAJYAz0rV0DyOv2NvBizq9jni2OTb9c4HLEMQaxkMmNNCOT5v9dBsO+7Yggzrpyx
-	 vPWsvE4H9FT6bzBEQul2eQ7Bh75meSzhRW/s0rgwoq6Il9Rsh6Jyi6iGgiusHSLNqdw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796573696;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=6oUQXysLaiPeUhGzOjytV5jBMWt614IMK1T07pGE4Zk=;
+	b=PWPrVpU+IoFyb9sgRQ4N2Nnycwiduh2a+jcDrVXEmpjnpgjV5o7avo9o0LGVRRSehKVn
+	 o3quyueLqeJ8gzRysRbF6tTcSxVNY1x0vwKibGONhvIWhI4LJO2dYYhuLYFltwi6CpU/O
+	 SvX2bE1DoGUKrRBxhnNw0gjVvXCB8kCPe61LBDti/tJ8Z1UD/A5V9iuJkEtneQPI8Roju
+	 FV7qqhLYmzPafLcN74EJoSkagspi5GdF1Sx06tAogvzFsz66rEcICf6a62crNdICYrMyX
+	 jfEQW64ZrtcwAgXCCsPKUTdEyBWLbzQ4wo1w7LvE22m74po8hQId9iVNlJSTtkcS17Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jLHYhjqe;
-	arc=none smtp.remote-ip=209.85.216.41
-Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com [209.85.216.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=fail header.from=linux-m68k.org;
+	spf=none smtp.mailfrom=linux-m68k.org;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=rdK1y2Xq;
+	arc=none smtp.remote-ip=103.168.172.137
+Received: from flow-a2-smtp.messagingengine.com (flow-a2-smtp.messagingengine.com [103.168.172.137])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EE1C606A321
-	for <linux-arch@vger.kernel.org>; Sun,  6 Dec 2026 05:36:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0EE1C606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 737F8606A31F;
+	Sun,  6 Dec 2026 16:14:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 737F8606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux-m68k.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jLHYhjqe
-Received: by mail-pj1-f41.google.com with SMTP id 98e67ed59e1d1-3b402824d07so1491612a91.1
-        for <linux-arch@vger.kernel.org>; Sat, 05 Dec 2026 21:36:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796535387; x=1797140187; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=8ZNLhyQZK9yJ0XBLFFEj1BndBba1A/4PA+BN9F1h6cA=;
-        b=jLHYhjqejn4DPkU99YMN4Oj45DCOhfvmr1J1/47/Q9AfWUVbwqeCZR677rDthBMp8Z
-         wpqFuhDts8TG5PuYVI+c1gcGAWxdFp8zL6ToKRVG1ll0DBf/N1Q4SvZGOz+shRd7qacp
-         t37aTz5T8sZxOOX+MxvdPUdEY/SNEQll+lD6+kFEjjvSfSwQTOWVVP5lnUmtS6/bdouO
-         KKznA7xHW9e2HJUS9zQk/GgZ1dCBMDB40c63eyW7YpQQv/zQdWeZkDLYWpBkmxEM00W7
-         day5EdOfVMYuogp8JW1x7bEF/MqgyfRWin7Ut1i+D54IlWIwQqgM9VQeK3yWf/TGg9Df
-         9EMQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796535387; x=1797140187;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=8ZNLhyQZK9yJ0XBLFFEj1BndBba1A/4PA+BN9F1h6cA=;
-        b=FWnLB7+O7SLsWnVQQYSuye29zOVVYNH7pl4U2Tw39BMDk6LuaIKgLeZgvevymTr3Z5
-         xvi8nWJCPZfWE2htnKxrZdfSQuuShE99XYLQNRiGH2mFbVkx/I96GLhRdZiflRFbTqK5
-         xiCdlW/sqKf4ukzySyph9/M4UGSlHMgyj3ECijKonnHt7Mpg2OF4psVzztnrfscZ3XvE
-         Tvohg+Kbr2s2SL9BP2Pbt6Cl68PSQJ6h5HcGl2//H/rlQwLoW+AkAIyZ8ZMz/ASw316l
-         Yo8X/ZMZScrzk+1SmP6gmQlgeyvzNOqT4Tgms6C1tjF8X976es39FvlxPOuv5PIbQAEL
-         Xe7g==
-X-Forwarded-Encrypted: i=1; AL+hErEhnJqb3gN2Y3kfFjFt1x/asTHBHMaMp4YxhcuQxbbj3CeOGVa4yUuLBOaodc2dy31TDuQTgqpMKwn4@vger.kernel.org
-X-Gm-Message-State: AB4q+uEgMfPRg6xEbuRvImtqaQVyMgp4b44mU5yz12JtEW/76VSGjusH
-	+z2OQ+Ys3Yywv7xhNo6zna3XFwD7HSF1Kxkek2vvHxhv0IMlLakeGq2k
-X-Gm-Gg: AZFdTZc96IqQsp5YCOxiir2s3qzEM0AiWERqcsIyj2w3RSkxCnCOve1iwe7ofk9pyEh
-	2d5aMERH2C7IptwXGq4fSgQxm0q05khCUr67Fu8LIlmfYpMhAMEyQd6Ga8e2iBlNdUCUbp4gkf0
-	mglIdrKwbRli1MRK+POc6BLCPEFhLun25qBGiaxc3ymlbPnJVT1QzmjOrRBRYZecgAuUF7B2iCf
-	iv4FsdUsPLeIUQJgwxVCLPivqgtxYbrwVHMlro5rBK9lAaifyFifBDpbFHtmCjflfbbomOknN9h
-	xAFSd+uJyidS4qHvkaHh0tVsAKCydCG4e3JlKobc00EN4qcKIVoYdvJIinBqg7NCLFY9DRGTFnx
-	lQ/qGhKN9HctGsvkOEMzAhT6RJfVE3/MbShRqzrsx8Ee/sq3be7ZVf3RIuk8VBY1RBxHOJsTOZs
-	3Cjou46cYiL9ZDA2Ka1eX7AizNuiAkUiGVq8aJyUC+0vgKgeibk6CgftEaXeEQ+938YVp1ImM95
-	ya6UiZ8ZAFYl3fYJK0Zk7UpscjkBRtqk3CA0XeQZwNEHlhT4qQGLxWle2x31fP6BghGCPKzYNy4
-	HB4ap68cMGchKjWqTqvbuZW4BXrqd93mWRGekqSDS8KM0O5kGtl1dEhJ67WoniCIV5OrDmy1jcy
-	BwYFqa0IGuyv4ipxP
-X-Received: by 2002:a17:90b:3d92:b0:3b3:fd13:6846 with SMTP id 98e67ed59e1d1-3b5e0648c4cmr6369971a91.11.1796535387160;
-        Sat, 05 Dec 2026 21:36:27 -0800 (PST)
-Received: from eric-hp (36-225-91-181.dynamic-ip.hinet.net. [36.225.91.181])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5e2569e3esm9956195a91.7.2026.12.05.21.36.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 21:36:26 -0800 (PST)
-Date: Sun, 6 Dec 2026 13:36:15 +0800
-From: Cheng-Yang Chou <yphbchou0911@gmail.com>
-To: sched-ext@lists.linux.dev, Tejun Heo <tj@kernel.org>, 
-	David Vernet <void@manifault.com>, Andrea Righi <arighi@nvidia.com>, 
-	Changwoo Min <changwoo@igalia.com>, linux-mm@kvack.org, Andrew Morton <akpm@linux-foundation.org>, 
-	Mike Rapoport <rppt@kernel.org>
-Cc: Ching-Chun Huang <jserv@ccns.ncku.edu.tw>, 
-	Chia-Ping Tsai <chia7712@gmail.com>, Dave Hansen <dave.hansen@linux.intel.com>, 
-	Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
-	"H . Peter Anvin" <hpa@zytor.com>, x86@kernel.org, Arnd Bergmann <arnd@arndb.de>, 
-	linux-arch@vger.kernel.org, chengyang.chou@mediatek.com
-Subject: Re: [PATCH v2 mm and sched_ext/for-7.5 1/2] mm/fake-numa: map each
- CPU only to its own node
-Message-ID: <s4z5aq7jm7j5r4k3tkinfcp2le3yhqtefzdibwmfz6e6fkpyjm@vijelydgggio>
-References: <20261201091829.16311-1-yphbchou0911@gmail.com>
- <20261201091829.16311-2-yphbchou0911@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=rdK1y2Xq
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailflow.phl.internal (Postfix) with ESMTP id 74CEB1380133;
+	Sun,  6 Dec 2026 11:14:53 -0500 (EST)
+Received: from ams-imap-13 ([10.64.2.33])
+  by ams-compute-02.internal (MEProxy); Sun, 06 Dec 2026 11:14:54 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796573693; x=
+	1796577293; bh=6oUQXysLaiPeUhGzOjytV5jBMWt614IMK1T07pGE4Zk=; b=r
+	dK1y2XqEKGH35QTcJu4CJJE9+yOze/yXuTB1NiNgdJEvwphSIibBEbZkez/ScQLQ
+	LFFq0wuHeRCDCyQi/Bh+n5Xax4H/EZPIFT61iuP+7wNXSWTfLrgdueIXQsMwrenQ
+	+wmWB4vUPg6F0jdIuD3QVCAy8eSdY9vHL8ErZVRAIn3kGDnPdwT97jV9ZXfdGjYA
+	sEl5AzXGB4YCqUrO6W8IBa39P1MOriDCfkpL8Eg7mZY+EzLSlyqBDYJxDPWUOI/K
+	AEqSlMoq0ueiyldpswzjZs5VdOTzEXRSMPmYWoyM6bKtpPB0FEUtziszBScLfn/5
+	NCtAS6JWvxESAlhAxAgQw==
+X-ME-Sender: <xms:-IkVaxU7lTSYKvtWj0uYIDk155s1Hq0NMZkqm-DthbRNn4QxGHfgAw>
+    <xme:-IkVa8bZif86W1dWtLNM3ZXtJ2p2R0ZPeBT4XZ9QDFwZFXW2zxfJf16_4EoGTOXOS
+    Fkc6pDV69lOTYtMssSoVLSECOqk8yVC08Lw2vQXnYpQh21q9Gm6Qs0>
+X-ME-Proxy-Cause: dmFkZTEL9o/EM+RWLVHq2/2xvG6Wa8ZHz08+keeByVfLcsdtxwho0X9+dM4wEvI62wQ+w9
+    hRy5611Nry8ddH779DuHDYbvE/zIOO7a2kQvxzM5fcCufVdV+gaOQW6PSjBSkr1w49ZGxn
+    y6u4fAmvt/1ZjfEyFvCJLyxKTfBu8oz+STT/I6j3QzrInlFlU4ebwpj0/Klb0svZJt8pbi
+    PSUMYk6vHu55/r8uInxqA1KoX+Pav2WUcnODFp9I8dZWqVYGXvNOA5vFEzOC9lEVPgJ3S3
+    24Ez2Wn2dsy1fnpU91W3qKzFagFxKzaC89ADj2DRsjumEMvZcqjT1Wt2kJhai3ZAJUaTl5
+    pdJJOHIUqirPwDYwXyKlRqn7aP0AVjrMC4ZaonWqVsj9USZQiJdOcMEWaDgcdE2EudXYI6
+    yR5WJSWF1X4WZ4zMVf49Oe3Adw4btRA0a9RbWLPX4O9eW31u38Dahcsj3fyVeFyn/lnJDz
+    mlQ4KppCKFNAdXCZ7GgA9Cx5HFY7B19lgc7tvIrU+VMPbTvxXoKlt2Vy0G3B6B31BtqrjY
+    LnTIdTMn8Yoq+yaMdtSY/IOCcTVy+2PLQMBeKDFAIyiCawvPmkTfVFQIzkRiF0Ct4PjN/V
+    dNLojxmdXoSvoXVjgD3WOn9DnyA46EZO16v7En5f23kWC4zSBLNUE3DSuVTw
+X-ME-Proxy: <xmx:-okVayF3A4eNEDH52utfUhtmb9OvVbnYvnIyR1mJzqwRekXUNtLr-A>
+    <xmx:-okVa14_oTwn3inX8xya9yamLKs5chkG70w9IfIH7KLkJkE5D5gDyw>
+    <xmx:-okVa_xDXCXn0s_R0VXdaDpU8vtftoGTnc8EwtCIS8QDlLCe2CcpvQ>
+    <xmx:-okVa8MPOg8OFYBJ97GAau38FobvT1w89INdZHtRG_WTmseokwAkKA>
+    <xmx:_IkVa2hbfvThd0cfHICTTRhghefO92vJK884DvMPJroBAxdWFgeDr5IS>
+Feedback-ID: i59e84a84:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 32399F8009E; Sun,  6 Dec 2026 11:14:48 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-arch@vger.kernel.org
 List-Id: <linux-arch.vger.kernel.org>
 List-Post: <mailto:linux-arch@vger.kernel.org>
@@ -106,236 +83,59 @@ List-Unsubscribe: <mailto:linux-arch+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arch+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261201091829.16311-2-yphbchou0911@gmail.com>
+X-ThreadId: A18ay0U8nVZk
+Date: Sun, 06 Dec 2026 17:14:04 +0100
+From: "Geert Uytterhoeven" <geert@linux-m68k.org>
+To: "Thorsten Blum" <blum@kernel.org>
+Cc: linux-alpha@vger.kernel.org, linux-m68k@lists.linux-m68k.org,
+ linux-arch@vger.kernel.org,
+ "Richard Henderson" <richard.henderson@linaro.org>,
+ "Matt Turner" <mattst88@gmail.com>, "Magnus Lindholm" <linmag7@gmail.com>,
+ "Arnd Bergmann" <arnd@arndb.de>
+Message-Id: <751392ca-2bbb-47e1-bf1b-39ab91af851b@app.fastmail.com>
+In-Reply-To: <20261205122309.104396-7-blum@kernel.org>
+References: <20261205122309.104396-7-blum@kernel.org>
+Subject: Re: [PATCH 0/5] serial: Share legacy UART I/O port constants
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 01, 2026 at 05:18:02PM +0800, Cheng-Yang Chou wrote:
-> With numa=fake, numa_add_cpu() sets a CPU in cpumask_of_node() of every
-> emulated node on its physical node, while cpu_to_node() returns only
-> one of them. On a Raspberry Pi 5, whose firmware adds numa=fake=8, all
-> eight nodes list CPUs 0-3 and have N_CPU set, but cpu_to_node() is 0
-> for every CPU.
-> 
-> No real topology puts a CPU in more than one node, and code that walks
-> N_CPU or cpumask_of_node() expects them to agree with cpu_to_node().
-> For example, sched_ext tracks idle CPUs by cpu_to_node(), so the seven
-> other nodes can never have an idle CPU even though N_CPU says they
-> have CPUs.
-> 
-> Set a CPU only in the cpumask of its own node, the same as without
-> emulation. The other emulated nodes on the same physical node become
-> memory-only nodes. Also drop the code this leaves unused.
-> 
-> On that rpi5, node 0 now lists CPUs 0-3, nodes 1-7 list none and has_cpu
-> is 0, while the interleave policy the rpi5 kernel sets still spreads
-> memory over all eight nodes.
-> 
-> Suggested-by: Tejun Heo <tj@kernel.org>
-> Signed-off-by: Cheng-Yang Chou <yphbchou0911@gmail.com>
+Hi Thorsten,
 
-Hi Andrea and Mike, any thoughs on this patch?
-I do think it's a real problem and can easily reproduce it on an RPi 5.
+On Sat, Dec 5, 2026, at 13:23, Thorsten Blum wrote:
+> The legacy UART I/O port addresses are hard-coded in many places,
+> including architecture code and serial drivers.
+>
+> Define PORT_TTYS0 through PORT_TTYS3 in <asm-generic/serial.h> and start
+> by using them in Alpha and m68k code.
+>
+> No functional change.
+>
+> Thorsten Blum (5):
+>   asm-generic: serial: Define legacy UART I/O port addresses
+>   alpha/serial: Use shared legacy UART I/O port constants
+>   alpha: Use shared legacy UART I/O port constants
+>   m68k/serial: Use shared legacy UART I/O port constants
+>   m68k: q40: Use shared legacy UART I/O port constants
 
-Thanks,
-Cheng-Yang
+Thanks for your series!
 
+>  arch/alpha/include/asm/serial.h | 12 ++++++------
+>  arch/alpha/kernel/smc37c669.c   |  5 +++--
+>  arch/alpha/kernel/smc37c93x.c   |  5 +++--
+>  arch/m68k/include/asm/serial.h  | 12 ++++++------
+>  arch/m68k/q40/config.c          | 10 +++++++---
+>  include/asm-generic/serial.h    |  6 ++++++
+>  6 files changed, 31 insertions(+), 19 deletions(-)
 
-> ---
->  arch/x86/mm/numa.c         |  4 ---
->  include/asm-generic/numa.h |  4 ---
->  mm/arch_numa.c             | 26 ---------------
->  mm/numa_emulation.c        | 67 ++------------------------------------
->  4 files changed, 3 insertions(+), 98 deletions(-)
-> 
-> diff --git a/arch/x86/mm/numa.c b/arch/x86/mm/numa.c
-> index ced66e68a68e..55d0fe9cd0b2 100644
-> --- a/arch/x86/mm/numa.c
-> +++ b/arch/x86/mm/numa.c
-> @@ -323,7 +323,6 @@ void __init init_cpu_to_node(void)
->  
->  #ifndef CONFIG_DEBUG_PER_CPU_MAPS
->  
-> -# ifndef CONFIG_NUMA_EMU
->  void numa_add_cpu(unsigned int cpu)
->  {
->  	cpumask_set_cpu(cpu, node_to_cpumask_map[early_cpu_to_node(cpu)]);
-> @@ -333,7 +332,6 @@ void numa_remove_cpu(unsigned int cpu)
->  {
->  	cpumask_clear_cpu(cpu, node_to_cpumask_map[early_cpu_to_node(cpu)]);
->  }
-> -# endif	/* !CONFIG_NUMA_EMU */
->  
->  #else	/* !CONFIG_DEBUG_PER_CPU_MAPS */
->  
-> @@ -393,7 +391,6 @@ void debug_cpumask_set_cpu(unsigned int cpu, int node, bool enable)
->  	return;
->  }
->  
-> -# ifndef CONFIG_NUMA_EMU
->  static void numa_set_cpumask(int cpu, bool enable)
->  {
->  	debug_cpumask_set_cpu(cpu, early_cpu_to_node(cpu), enable);
-> @@ -408,7 +405,6 @@ void numa_remove_cpu(unsigned int cpu)
->  {
->  	numa_set_cpumask(cpu, false);
->  }
-> -# endif	/* !CONFIG_NUMA_EMU */
->  
->  /*
->   * Returns a pointer to the bitmask of CPUs on Node 'node'.
-> diff --git a/include/asm-generic/numa.h b/include/asm-generic/numa.h
-> index e063d6487f66..f7397c158860 100644
-> --- a/include/asm-generic/numa.h
-> +++ b/include/asm-generic/numa.h
-> @@ -49,8 +49,4 @@ static inline int early_cpu_to_node(int cpu) { return 0; }
->  
->  #endif	/* CONFIG_NUMA */
->  
-> -#ifdef CONFIG_NUMA_EMU
-> -void debug_cpumask_set_cpu(unsigned int cpu, int node, bool enable);
-> -#endif
-> -
->  #endif	/* __ASM_GENERIC_NUMA_H */
-> diff --git a/mm/arch_numa.c b/mm/arch_numa.c
-> index a4b1732274fa..c69d301129d7 100644
-> --- a/mm/arch_numa.c
-> +++ b/mm/arch_numa.c
-> @@ -59,7 +59,6 @@ EXPORT_SYMBOL(cpumask_of_node);
->  
->  #endif
->  
-> -#ifndef CONFIG_NUMA_EMU
->  static void numa_update_cpu(unsigned int cpu, bool remove)
->  {
->  	int nid = cpu_to_node(cpu);
-> @@ -82,7 +81,6 @@ void numa_remove_cpu(unsigned int cpu)
->  {
->  	numa_update_cpu(cpu, true);
->  }
-> -#endif
->  
->  void numa_clear_node(unsigned int cpu)
->  {
-> @@ -356,28 +354,4 @@ u64 __init numa_emu_dma_end(void)
->  {
->  	return memblock_start_of_DRAM() + SZ_4G;
->  }
-> -
-> -void debug_cpumask_set_cpu(unsigned int cpu, int node, bool enable)
-> -{
-> -	struct cpumask *mask;
-> -
-> -	if (node == NUMA_NO_NODE)
-> -		return;
-> -
-> -	mask = node_to_cpumask_map[node];
-> -	if (!cpumask_available(mask)) {
-> -		pr_err("node_to_cpumask_map[%i] NULL\n", node);
-> -		dump_stack();
-> -		return;
-> -	}
-> -
-> -	if (enable)
-> -		cpumask_set_cpu(cpu, mask);
-> -	else
-> -		cpumask_clear_cpu(cpu, mask);
-> -
-> -	pr_debug("%s cpu %d node %d: mask now %*pbl\n",
-> -		 enable ? "numa_add_cpu" : "numa_remove_cpu",
-> -		 cpu, node, cpumask_pr_args(mask));
-> -}
->  #endif /* CONFIG_NUMA_EMU */
-> diff --git a/mm/numa_emulation.c b/mm/numa_emulation.c
-> index 55f26b22bb0b..63f3ce5ef839 100644
-> --- a/mm/numa_emulation.c
-> +++ b/mm/numa_emulation.c
-> @@ -366,10 +366,10 @@ static int __init setup_emu2phys_nid(int *dfl_phys_nid)
->   *   are mapped to physical nodes and match the actual distances.
->   *
->   * - emu_nid_to_phys[] reflects how emulated nodes are mapped to physical
-> - *   nodes.  This is used by numa_add_cpu() and numa_remove_cpu().
-> + *   nodes.
->   *
-> - * If emulation is not enabled or fails, emu_nid_to_phys[] is filled with
-> - * identity mapping and no other modification is made.
-> + * If emulation is not enabled or fails, the NUMA configuration is left
-> + * unchanged.
->   */
->  void __init numa_emulation(struct numa_meminfo *numa_meminfo, int numa_dist_cnt)
->  {
-> @@ -547,65 +547,4 @@ void __init numa_emulation(struct numa_meminfo *numa_meminfo, int numa_dist_cnt)
->  
->  no_emu:
->  	numa_nodes_parsed = physnode_mask;
-> -	/* No emulation.  Build identity emu_nid_to_phys[] for numa_add_cpu() */
-> -	for (i = 0; i < ARRAY_SIZE(emu_nid_to_phys); i++)
-> -		emu_nid_to_phys[i] = i;
->  }
-> -
-> -#ifndef CONFIG_DEBUG_PER_CPU_MAPS
-> -void numa_add_cpu(unsigned int cpu)
-> -{
-> -	int physnid, nid;
-> -
-> -	nid = early_cpu_to_node(cpu);
-> -	BUG_ON(nid == NUMA_NO_NODE || !node_online(nid));
-> -
-> -	physnid = emu_nid_to_phys[nid];
-> -
-> -	/*
-> -	 * Map the cpu to each emulated node that is allocated on the physical
-> -	 * node of the cpu's apic id.
-> -	 */
-> -	for_each_online_node(nid)
-> -		if (emu_nid_to_phys[nid] == physnid)
-> -			cpumask_set_cpu(cpu, node_to_cpumask_map[nid]);
-> -}
-> -
-> -void numa_remove_cpu(unsigned int cpu)
-> -{
-> -	int i;
-> -
-> -	for_each_online_node(i)
-> -		cpumask_clear_cpu(cpu, node_to_cpumask_map[i]);
-> -}
-> -#else	/* !CONFIG_DEBUG_PER_CPU_MAPS */
-> -static void numa_set_cpumask(unsigned int cpu, bool enable)
-> -{
-> -	int nid, physnid;
-> -
-> -	nid = early_cpu_to_node(cpu);
-> -	if (nid == NUMA_NO_NODE) {
-> -		/* early_cpu_to_node() already emits a warning and trace */
-> -		return;
-> -	}
-> -
-> -	physnid = emu_nid_to_phys[nid];
-> -
-> -	for_each_online_node(nid) {
-> -		if (emu_nid_to_phys[nid] != physnid)
-> -			continue;
-> -
-> -		debug_cpumask_set_cpu(cpu, nid, enable);
-> -	}
-> -}
-> -
-> -void numa_add_cpu(unsigned int cpu)
-> -{
-> -	numa_set_cpumask(cpu, true);
-> -}
-> -
-> -void numa_remove_cpu(unsigned int cpu)
-> -{
-> -	numa_set_cpumask(cpu, false);
-> -}
-> -#endif	/* !CONFIG_DEBUG_PER_CPU_MAPS */
-> 
-> base-commit: 95a4df9944cd5d57a92662269114ba99cb972394
-> -- 
-> 2.56.0
-> 
+Any specific reason you left out arch/x86/include/asm/serial.h?
 
--- 
-Thanks,
-Cheng-Yang
+Gr{oetje,eeting}s,
+
+                                                Geert
+
+--
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
+
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+                                                            -- Linus Torvalds
