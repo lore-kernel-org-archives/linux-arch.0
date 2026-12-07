@@ -1,99 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.173
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796671871;
-	b=v18ZQUtFplfv/kOXkLhIe38VHKjKp+sDqGYqknLiU6gJTvyCIa0fff5TVz3RHYPvFt/O
-	 SbKrd9Bv9W9edun25STfEQ6fG2gzhVM9eBlDQyfmJaE7UZVy4Zl85yfuFDkQTThPaPPvD
-	 VIgpN6Aqm+VjAVndxIgO84wLwUgxGvDt7r9d8MLaxbiVS1DT7YLCivcwZUdZy7e3Q229d
-	 a9cSdJVcUZ0UGyPiKIl/WdqtYiQqUfS+yA+UMz+GuOGl3c/sp1FaSBpD3rwpQ+20InwpK
-	 pbRzbzjOQQzXuws77RBdHBCmFgTw3W9LNGmj5B68d4PAcwu/x7DN4pOlv41IdL4EKvA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796671871;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=3uDTysefO4FZdttGRcQGNKrxAKaP39FW2ypLbafXFRQ=;
-	b=FvMqmZOl67ZPmgf72rKFcAdr37qayBcoOgXGdNo+vYQhNyG+1eJ7+HAfThpSBXObKDTv
-	 GZjffSyJ5dioxV/2UXvTSr+xls8L4sgVMfjfjGoHvupSKRRWNuj13BfNjEyp49aOs8zgz
-	 ycEZkv0ZdwWVuR+wXZW5clm+E8F7zyOG2lGj5smKfaWK5DsZFbgkCRxX3Aw586py8oxUn
-	 51xQccaVhPjLHQKhsXNimdj6DxpOqVHttQX6zKn59MWK+yCT0okkDN+XN5pR2TTZ3+SYG
-	 3GNZLjz/yHs1WqOqMQmUTGaWado7u7qKS8AFXek12A/1uM8vUOb8lC/cVoitjWdpGbQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ONomxHEW;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.173
-Received: from mail-qt1-f173.google.com (mail-qt1-f173.google.com [209.85.160.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796673136;
+	b=Qlp+IhKpvmmtT9VwXXgT3a6stNIWCshaPlcWCgBwxIvDJHyloHdbANrhdEf0JEe8lxPb
+	 bPVLk7ar2vVb93q131a3j+fE+foD2RRe2Z9NMJFa64Cz0dwAagR7LFnspQSuQQ2BTUfhZ
+	 SFciZ+OkvpOL43anaflkNZ4JZWgP4D6KQKi3GuO6ZlW+JvnkJz+uNqoTzsmd+iJRAB2yg
+	 ax0bw7YSVnTxTk1BiC9n7zgEderp6a+EDNEuehcz6rirxksSxa8A7+10e0AGo0Cp3mmuY
+	 d5mfgpHL3eiUloroGEvSk0g6RD3ctG0pAvunoTgtNCo1aqt5Gjl2wm+KNU0TWi8OFIg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796673136;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=SVOagT9TGplfRsc55hiIH3mGlsNJNM+9Y5ScFvkgQ7g=;
+	b=s+gGRox45mqUnzW0TSPKntOx/GkQ6XtciftRb5zXKf6UUgApKSuQQMRT9d5Y8Hzg3xkH
+	 5dcE/k/XO57YsAUAgd1Eaxw3fY2Vs0ruC13i0o+y9GvH11YXyAZjrdKFUNqUIHl0yugpD
+	 M7cmDGnlv7TtLWfLcK5vJIStQIb24olZtmJnQfZ5AMsTh92gHzEjZuxNpajuA9UCrukXh
+	 SLaxwyl/w7O4JNhyt998/3S47+D1e4oWGFHdAefdWWq/KPRvmqjWVYeJdZmPWn3pGvS5/
+	 bzP5YZ4hJ/afkS5ag9BwVWBSAaXjeLxa6XW4kDbum43Hfw9lmsiGnb6URwEoxolIAZg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MAjDzPPm;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DECF5606A31C
-	for <linux-arch@vger.kernel.org>; Mon,  7 Dec 2026 19:31:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DECF5606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id EDB2B606A31C;
+	Mon,  7 Dec 2026 19:52:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ONomxHEW
-Received: by mail-qt1-f173.google.com with SMTP id d75a77b69052e-55be673e029so41961cf.1
-        for <linux-arch@vger.kernel.org>; Mon, 07 Dec 2026 11:31:10 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796671870; cv=none;
-        d=google.com; s=arc-20260327;
-        b=i3YXTMlJiBVmMqPsRB3gNpL6JlxTOCUQ6eQWLXBe4M0ArS2TT+PXKj6/L63jqA5keF
-         7Lu0Dh45tqjhzodmSi6Ww5yN/rHMNVSbHMHUF+58vs9Nfjg4DGbFd+XObvmQWLGG9at9
-         FFdw+cdFmlFjLW1WmGu1u5/Swy5IO7x4nuC/HWi6mKdzTjCZC2Fphf9i49BOMpfRkjWr
-         1O6CtHc68gnMrVEQDLhuGqSSdTH6KIdqg07UO12n9297PgC7O4Ulx//+rPYzyfAwu69A
-         lbsuh5/gjVvempziA1TnsyIj+VjXZsFCtStpKwkPEvrLUxlBoJAdw71W6YrwDce+N33u
-         7gsw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=3uDTysefO4FZdttGRcQGNKrxAKaP39FW2ypLbafXFRQ=;
-        fh=pBVL0TMtBjCq/tzjmZg0PT5ju1J3Lw/ellAk1t2w0hA=;
-        b=shflfAcNurq/7BgloL3AOaYm8ciVPL02xqJVlI1LnFskJ8+C7g9FBzBz5DyZqy3XyC
-         dgLHp8Ft2JxBLFhysHMPtamA5JfZmZrbqpNt7ekgbfYyxTmXyDCV3JiRrRamlo3mQ6xK
-         kXYLtlmryPJCcQOKcd6uIW3n1PdCD1qlGRLuJoaFwVO6Ht6yrLyDGW/pwA7Fc9gyYUFV
-         ST/8wUCcE830DofC/CwP5OLIS5UwfWyjLo0bBb9fb2hjLASbYpEfFm2v7oepxUBxC+sp
-         MIgPziY0v8ue50VKGkue3yrBKA2Y5FO95xmwxvgNnpjpHcW5YsHPjQ7DlGsHpEcWWH4X
-         bKfA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796671870; x=1797276670; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=3uDTysefO4FZdttGRcQGNKrxAKaP39FW2ypLbafXFRQ=;
-        b=ONomxHEWgBbbP96n5WIbrwDVEY2pRmkoiupVrqvyALuQKL+AHTsuu/7HVJZK6Zvf1D
-         ZBCCl2Mns/2ES9MYm0rCyXet+SeaIYLdq+Zdn/jlTK0bL2NYig2G5Lvobyj/9hG7uQcC
-         XXL3/GrLYOF/45EJXzLYHOnugxKzNb7bPSENtBkTEHQt86xamBptRSB6ACRQ3Y2lDrDj
-         HKRgVdAH9zYE8xWzjMf/FesJoJW4eiaLAzqm5gwHhKbxM56y3j5ZK5W9kAwxouBh8se2
-         x4Z+DbmeKe4uTqkYLaJMO6BxiidtSw3MeVlrKWuW+JnoWG8nFfXU4TQom+ZHa+x9pzd6
-         09yQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796671870; x=1797276670;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=3uDTysefO4FZdttGRcQGNKrxAKaP39FW2ypLbafXFRQ=;
-        b=zrpENJUgEO/0iyreQ76LCFBHYapkqdERDn1fNskWVRW7EmcbxW6dbV224GkuBo7yHo
-         yVBtqU5PkAVUxuwKwqbSygJbTI2JWYcqmLwlk7O4RhOXQcyiqInxnVpnDSNrqKYB6jcG
-         SRfoXt7xOQ+KcvVILGyeUgihof+Bly7UX1r71XFpEpVNqIc3jfNU3/we3F2PeVOVPSHP
-         f1c1NMkIMkmJQwam0kOmYGfSw1Cu2ARel1718GDKTwOczz7RPedtyOuyg2tcQeTPD+SN
-         lOwVyZXuwZH9goz1hpRHpCGPdRapGzAyagVXlxRYw2nAOoKUCiIuVMB/Pc6pNXjLcTIK
-         5wDg==
-X-Forwarded-Encrypted: i=1; AL+hErEj7KfYysR0gzWaKPX4WhtmcXXvW+wsbWdFst3/he/BJ1f6mz0qswRHSHnrh5SmTuLpbxvyuFTNsn3C@vger.kernel.org
-X-Gm-Message-State: APuU4Z/GxeNqmXvj6sIhj0Pfq9q/3cNUpJLD6gMolm6p4t5fa8FBa/50
-	f014Ma8FuqmDJo3kKK/5XbB4Sqca/ACPm8vuzjhk6mxbKg5GbTSGJRa2GYrS9G87II2tGrf6mui
-	+QzHo9V5mYeofDHy4F2Z1SbpgTIY6uVvQrKiYxlIO
-X-Gm-Gg: AZFdTZc9BO83qm+5KezFhF3dA8wcPgTluu5othhrTJjOLKbYY210WwDdYTeEf1mMUD1
-	pQcOaB2JhDzZUPzY4CcddcAnsY40tSPUdZcnNF006BXHVus8QH6uKNZA4yh0p9Ai2XobtbQ5Pf8
-	1aun4ZFjcwQFYMChsm+KiQzpNaUbFSDhV1CprAr6QTGjZuvZKDN9p/RbLmSOdSh1pMG8UZ2V9St
-	FP2mZY/fVtENrddStAXBD2CekW5wBGQA6jYJSB5DYyazMa/o3gYmCr2rdp3s2lKBcYZZqFadCek
-	dPe6KpI8KjX0VJ21jP8/FUvUCvMeoneBJp7usAksmaXijB8gMUAJU9oiN0u8TOg034wvIC3Q0pd
-	TsjWjW5TJCIs8WKbZ25W4ETDEKC8+B/qzVCnJd1ovIQUAtxl0K6UWbsJ12Yc6+p3dn7I=
-X-Received: by 2002:a05:622a:228a:b0:55e:36e8:b804 with SMTP id
- d75a77b69052e-55e684967e3mr972951cf.21.1796671869369; Mon, 07 Dec 2026
- 11:31:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MAjDzPPm
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id CAD351F00936;
+	Mon,  7 Dec 2026 19:52:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796673135;
+	bh=SVOagT9TGplfRsc55hiIH3mGlsNJNM+9Y5ScFvkgQ7g=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=MAjDzPPm3k6e/vbsdItTUoSZgXKXpRCWKW0DbH4iXKgdIBLLhVywxQBdiPLzkm5Bd
+	 dieiNBy4LkREq+sUL5T0jO7+d0demwW54Gc3dJl/WrDFnIrEKWcnDHj7f31UORtKPT
+	 HlOvOG5Q34gjie1w9A93PZ4vkxRNrasu6UN9Vo5V1j7cXaf1gD0OI9hGx/PeLddV9N
+	 +vG9VrvXFaOl5kJc5cF4aufudQRFIwWeQD/ite4YrqXRkfeA6992TZmkNepuikPpXZ
+	 I82Kbh6QmO3FHsn+no/rrxUh63bJI8M+dhKOxzH+HSLdaww+oghE3RVJkLrzmxfite
+	 dhvXKklVNo9NA==
+Date: Mon, 7 Dec 2026 21:52:11 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: fsdevel@vger.kernel.org
+Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
+	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
+	linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Ben Segall <bsegall@google.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	David Hildenbrand <david@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
+	Hugh Dickins <hughd@google.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
+	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	KP Singh <kpsingh@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Lennart Poettering <lennart@poettering.net>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
+	Michal Hocko <mhocko@suse.com>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
+	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Valentin Schneider <vschneid@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: Re: [RFC PATCH v11 28/29] docs: Include runfd kernel-doc in the
+ userspace API manual
+Message-ID: <axcOa43CJu14IM6S@kernel.org>
+References: <20261207044042.3902629-1-jarkko@kernel.org>
+ <20261207044042.3902629-29-jarkko@kernel.org>
 X-Mailing-List: linux-arch@vger.kernel.org
 List-Id: <linux-arch.vger.kernel.org>
 List-Post: <mailto:linux-arch@vger.kernel.org>
@@ -103,66 +118,43 @@ List-Unsubscribe: <mailto:linux-arch+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arch+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261125061523.1540234-1-irogers@google.com> <20261125061523.1540234-13-irogers@google.com>
- <a07554af-f6df-4a7f-a656-d01b8bc6ab6a@linux.ibm.com>
-In-Reply-To: <a07554af-f6df-4a7f-a656-d01b8bc6ab6a@linux.ibm.com>
-From: Ian Rogers <irogers@google.com>
-Date: Mon, 7 Dec 2026 11:30:56 -0800
-X-Gm-Features: Aa3M54oiid4ObWsFgWQoeJVMnFdShuU3NwdSZHiJrJXvzTFxbw2Re707CP1dkAo
-Message-ID: <CAP-5=fX7JTcMOo2pxVzdzQvj9SDoRdmnCkn1=8QO4GLCGL0R-w@mail.gmail.com>
-Subject: Re: [RFC PATCH v2 12/30] x86/unwind: Add Minimal DWARF CFI kernel unwinder
-To: Jens Remus <jremus@linux.ibm.com>
-Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
-	linux-arch@vger.kernel.org, jpoimboe@kernel.org, rostedt@goodmis.org, 
-	peterz@infradead.org, mingo@redhat.com, tglx@kernel.org, bp@alien8.de, 
-	dave.hansen@linux.intel.com, x86@kernel.org, catalin.marinas@arm.com, 
-	will@kernel.org, mark.rutland@arm.com, linux-arm-kernel@lists.infradead.org, 
-	pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, 
-	linux-riscv@lists.infradead.org, acme@kernel.org, namhyung@kernel.org, 
-	linux-perf-users@vger.kernel.org, mhiramat@kernel.org, ast@kernel.org, 
-	daniel@iogearbox.net, andrii@kernel.org, bpf@vger.kernel.org, 
-	nathan@kernel.org, llvm@lists.linux.dev, nsc@kernel.org, 
-	linux-kbuild@vger.kernel.org, ojeda@kernel.org, 
-	rust-for-linux@vger.kernel.org, ardb@kernel.org, linux-efi@vger.kernel.org, 
-	maz@kernel.org, oupton@kernel.org, kvmarm@lists.linux.dev, shuah@kernel.org, 
-	linux-kselftest@vger.kernel.org, indu.bhagat@oracle.com, wnliu@google.com, 
-	dylanbhatch@google.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207044042.3902629-29-jarkko@kernel.org>
 
-On Fri, Nov 27, 2026 at 7:43 AM Jens Remus <jremus@linux.ibm.com> wrote:
->
-> > +   if (row.ra_rule == DWARF_CFI_RULE_UNDEFINED)
-> > +           goto the_end;
-> > +
-> > +   if (row.ra_rule != DWARF_CFI_RULE_OFFSET)
-> > +           goto err;
->
-> Good: For RA rule only OFFSET is supported.  SP and FP rules may need
-> checking (see below).
-> ...
-> > +   if (row.fp_rule == DWARF_CFI_RULE_OFFSET) {
-> > +           if (!deref_stack_reg(state, cfa + row.fp_off, &state->bp))
-> > +                   goto err;
-> > +   } else if (row.fp_rule == DWARF_CFI_RULE_FP_OFFSET) {
-> > +           if (!deref_stack_reg(state, state->bp + row.fp_off, &state->bp))
-> > +                   goto err;
-> > +   }
->
-> IIUC any other FP rule falls through and is implicitly handled as SAME.
-> Furthermore row.sp_rule is not checked anywhere, so that any SP rule is
-> explicitly handled as SP = CFA.  The implementations for the other archs
-> are similar.  Maybe I am missing something.
+On Mon, Dec 07, 2026 at 06:40:41AM +0200, Jarkko Sakkinen wrote:
+> Add a page that pulls in the existing runfd kernel-doc, describes how
+> NS_SET_IDMAP, FSCONFIG_SET_RUNFD and MOVE_MOUNT_T_MNTNS are used to set
+> up a run, and link it from the userspace API index.
+> 
+> Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 
-Good catch -- you're right, implicitly falling through on unhandled
-sp_rule / fp_rule values (especially once VAL_OFFSET and REGISTER are
-supported) would silently mis-unwind instead of returning an error.
+As the next step I will reintroduce kselftest because only now it is
+has an anchor, and I know how it should be in order to make any sense.
 
-Following Peter's feedback on x86-64 kernel CFI unwinding, the kernel
-unwinder patches are deferred from RFC v3 (keeping v3 focused on
-user-space unwind_user). In the user-space unwinder
-(kernel/unwind/user.c and user_cfi.c), all CFA, SP, FP, and RA rules are
-now handled via explicit switch statements with default error returns
-and a clear comment for DWARF_CFI_RULE_UNDEFINED terminating the walk.
+It'll be a model-based test with randomized runs and printed seed for
+replayability. I'll figure out a common sense model that intersects
+with the majority of the runfd.rst constraints.
 
-Thanks,
-Ian
+Then, idea of runfd() will have implementations:
+
+1. The kernel source code.
+2. The specification.
+3. The kselftest model.
+
+The invariant is that they must be always in-sync while still being
+fully decoupled. Redundancy is good if it has a different viewpoint.
+They essentially give the rails for a long-term feature life-cycle.
+
+Right after this, I plan to wire and verify the following software
+packages:
+
+1. K3s: A VM test.
+2. bootc: A VM test in an installation use case.
+3. Chromium browser: A bare-metal test. Does not make sense to do all
+   the effort and not test Chromium properly.
+
+If any of the above packages hit the wall, there's no reason to continue
+this effort. Let's do the science lab and see how it goes.
+
+Br, Jarkko
