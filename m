@@ -1,101 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.45
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.46
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796599664;
-	b=2RBlmIwnDGuO1rxJA1J+etuDrrqahFzGwp7uVXy2Y9GElfMxTkLmR8KtF2K5Os95+m1u
-	 nPi5Gwm+XZNnWX8wB9iS7pc5A4WNcAygd8KWbG/lTK4bjdewujNP7K6HkyLYyJAIvGhn/
-	 WRMLjwvwQ0UiSlbCLGceCwyCwmh0s+KOgS0CAkjT52nNOaSlJV98VD6nCGGRawmI7v2ZL
-	 xGwms4sb5XdduK2eUyUk2YddUE0ProKfQT/IEipwVSNZcB73R0PvJz3mdnaFArHCg1f+T
-	 iM8y9r7kpA66+rn7SMpstn1zWhRDGXF6End7KmORKqjZl2QPl5FgpfpTZxZ+zxEBzRw==
+	t=1796610020;
+	b=gALF/swvTFUqAFuIHZJuTXva9dByHKgp5eqAkLcyVoWr3RIGXImpfrcnPEOUsv0k9pop
+	 dQQeInvnzOUZjnHDIXlHEfHlUk2Q70bdCopf2DgBRNS4ZdCdxgJXAuf3FC82myBc0Avve
+	 yj73E3qF/qKqc89N+5JBjKoZXW6ouWB8g7TuxY3cBhhjSgWrhmU13UZJngrF+8voLxD1E
+	 Z4VSBP1+MaDi+lzCPsN7GP2xyzw8V/vLeB8OEMz2MYrcge5v+Km0/gActANfvWETpUzuW
+	 CuZ1IYfYTtFJbWx1VYo30n5L+ebdhjvEvgFsVd7xNzu2aH283BWOtZoX2x6KzvJGgiQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796599664;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796610020;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=QI75W9uhOdHS4Rp19+mNWYCAZZGA10XXPwjfDpcohfY=;
-	b=BPh6OZot/hx0hPoYW2en6RI6WCiDHyqHZLgg7gJPncWxp8a1hH0N/JbozlLAitSmLNU1
-	 rqlBFnIqJGWHQtV0pmc+KYqMWI1Kkk/yuKtcg4Noi8D3fKp+s2WtRU1eRTTZ6UJ958pzF
-	 /QrzYCQ45idCEMc7dUEK7PuMHwqFZf8ki0GUvuyeW5wuZeLEV1omenlKRp/L4Xfxp1IYr
-	 /srfGfBCisLjsP57nntE46uD29PXrO0rXPbItiVUM9BOvg0tbedSOuaOENSsvN6zJezHq
-	 d5AHF7wpwGTntfbGsgo+G1cNrNeo/b3XU5ofKdGwFsCM4/QxRLhV66a/mYUuEEwc+Sw==
+	bh=dGM+4p7jUfo8CgpVEAMzenQYwKHf0UE/49NTPK1Z6Kc=;
+	b=bSFF9XuusBjUmXZBTn3d7PcNj+u8CrJp81hTDxjNv6PVUvRCTrDuDVi3mX7EsqfDCfT8
+	 iR0qGVTomy4goNSzIvpzE/TCHgx+mGVq3QRQ/3LrHtXebh8K+XilHqXcYTt0fYKjN1ol4
+	 k7DDKHa3melXmrBvWcV3mVRXNx8MB/a8kLwdCWQAvn4GM3s6u/gJdxqjKySG5ETYqtdzy
+	 IfcwfOdxW8w226CuberPjxtVOetYn0u8GSBQ2Yd2WjT7pKkYFJSTeHMKka2b78ZcMlN1a
+	 9fi57WU2GrTolffCsuNE3WB2maOG6NQIHN3nRo+Ft7uXH3+oU9pcAecuTCHoUqGVw0w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nVxlEtGl;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.45
-Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=NnWUXA7q;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.46
+Received: from mail-oo1-f46.google.com (mail-oo1-f46.google.com [209.85.161.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B75EC606A321
-	for <linux-arch@vger.kernel.org>; Sun,  6 Dec 2026 23:27:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B75EC606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FC4E606A322
+	for <linux-arch@vger.kernel.org>; Mon,  7 Dec 2026 02:20:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FC4E606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nVxlEtGl
-Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c527383d51eso280638866b.0
-        for <linux-arch@vger.kernel.org>; Sun, 06 Dec 2026 15:27:43 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796599662; cv=none;
+	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=NnWUXA7q
+Received: by mail-oo1-f46.google.com with SMTP id 006d021491bc7-703be215729so1147396eaf.1
+        for <linux-arch@vger.kernel.org>; Sun, 06 Dec 2026 18:20:19 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796610018; cv=none;
         d=google.com; s=arc-20260327;
-        b=kPGRXuBNvBuWhKdZ5K/Oz1gmVZiMaMLWvuqn+PS6UCzvp0sYM4hOLdCKI+Ed4mM8YU
-         ziXsxt54kXBTSjZkiH0iltSTXbaUVAbNVijvfzoXFNU45Pb/lAkC9K0zccnauhp6LKBD
-         daZL4CUhEI3vBiwcozN7Yvb2PemzDznkFVEEaedlixjNDC/xzy0pGoXUcPd6qndj8IVT
-         /VYl5UEtBOZlRa1b0M48LymKfR6NOzq0YUQLjuBlOI/Ck/JTqacRG0efNQoz8MCLyqzk
-         OlN036rGH4nrPDeq4bGWHXVi096a68RzAvoURF16CtBb1UbqllelI/F3oMDRx2hAyx9I
-         BWIg==
+        b=dhpZKI+pXBRjWFj/g8MD1TgvAkBxoFpRXl3rcQZrM+OCPhQKIQPtbp2rtH9xSd4HWa
+         UdbbQHgwKBkNRREHRVUljKVOCEtb19mNcZuMzzcw8umOKrUeQeGNhcORrKhei1MkHQVi
+         499dD7z3LJKEHVKVgTlv1tbh4W2bPT2tkckcHbmPGKoRxW5KlyYOPwm83g72l1ir+h5m
+         uaDPj7nG2QozC6Kw+Os4ZMOf9I0Zadv8RY1HivnAhrW4Z1stnxvSbXSs4iSWsy81+Qp2
+         BK7GZLJP0hT1/B156XF65NdqcpwVt7Dvsq/U3QHCQKYCrKlaWmFNgC87aReJ7RxgUgj+
+         nbJQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=QI75W9uhOdHS4Rp19+mNWYCAZZGA10XXPwjfDpcohfY=;
-        fh=r62DKGjabiwvlqZEdPJp/p/Wb4rAlQjtiqH+uPonjpE=;
-        b=k4g2ZPXuKfLrYgZhpV1wOZkaNN5J7Rvd1+S+q8HvGWecgjtYCnmKDPsR3dmv17zEEI
-         4oDhic91UBv41nzKwOnWFRBIUQ8q26E7QriW+Mtqw4MjudCQbJY0CB6lzqFo4CvFT1+g
-         ucw18ekOtBSxFalv8QrqYYlB48PTNDZbz+/et2qSD8Zjj3WTZnY/MqDTEDrfsqNseyFx
-         s8+Ci1mBHXNh2ng0ktZ+hAObKFqbk0SG1wLprwSm/4m+ecgSQdnpgwjyXzdXO3e/e6hD
-         dd9AhHwvGFajkKMwzxQ98gNawbYFsmjI1Ug5HogAMoySV15XX5V400Ors5DAT89/RGL7
-         QrAQ==;
+        bh=dGM+4p7jUfo8CgpVEAMzenQYwKHf0UE/49NTPK1Z6Kc=;
+        fh=O75jaBnh+F25jnmFLM8EjFESb52F09QBXFv/LpPKro4=;
+        b=q1JhidXROyIEyHrOKUm+B2U36Wwt67QVH+i0Lq7iiEIudVApa3qxE6DKINocPBVds3
+         uyWfCn+9ewZxkRoUM3PcE+EpQK4UDYDSfzrXh6/6tOwgVzZ3m9bBj5THILzOqQ5Rs8Fr
+         H59cJtc6DKNNsV8R/ww0k/Akk7AmTeoiD7/sHwJWm2iqHRWKu9r8/uthbExLEINrJbjb
+         gFhF/aMWaOlKccnDx26vIy8TJWntN57w+dIj0Z5HeqioXSiCi+tLCZHnmffIoKDNUiTA
+         gVmMaBvD6pi28TKwbHlUhuiT1MHls059WMOu4j5BH3VAZm9T4fAYjWpKpnZDVY4ioBio
+         1V1w==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796599662; x=1797204462; darn=vger.kernel.org;
+        d=bytedance.com; s=google; t=1796610018; x=1797214818; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=QI75W9uhOdHS4Rp19+mNWYCAZZGA10XXPwjfDpcohfY=;
-        b=nVxlEtGlgJm2bNnhgFM6w3htkkTH89Tl53qWRio4ljQ3cHGGXJwUottXVCvsMXZGjl
-         +ar/ocpDnLMr4pHZ4WcHyxWqAqejjg7UGVFBniuyiAGodX057yzOWrSJkJDhxREB8+uT
-         HaUEM70byC3W0x1c3tvBUqpzatrVHktcBRKWtW/qVr1WXb5Ny3kfQpUVFvE4Zoa0Mvgk
-         KDMFOoeFC9qPv2VrzaOG9ZvH+K2VFdSon09gjm/1TfMIFX7Qnje2Pe8D+nL/KkrmjBQr
-         SZyZZACipmDcmLDILkThhHtJdb8rLvUlcl8DBzjUWGs50mRM3AUj/Kf+UMbJS2noCNAy
-         1dPA==
+        bh=dGM+4p7jUfo8CgpVEAMzenQYwKHf0UE/49NTPK1Z6Kc=;
+        b=NnWUXA7qQKHZkfxf/qMIrvjpjXRAbYRM/M+MPg1d/t1YH6cS9fvzAr4M231nV1EiRU
+         VJFDDZK0VVSUQxOamueix9K/vyUxyN0xhs5AQO5o6ZeR1WgdsG8hYYo6pWchLK91o3Cm
+         ULUhqCsh2dvfeQIbSWAU+97VW+87WSWuyEYfgjcYvDH+vZpcxh43e1+TMvNTStVz0+Gd
+         sm0FvmuVSZb5La1CW0WAKcA0AAFqCtDkF4MntDqcN4JaqInBFV1SptPfdee4cNrrzvku
+         5DWJS4NH0g4baHLs6n4vjuIadJZGwfV5oLySh7VYQI5FSdsf7nYZ7/VlehYbem8Fg/Xj
+         SLAA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796599662; x=1797204462;
+        d=1e100.net; s=20260707; t=1796610018; x=1797214818;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=QI75W9uhOdHS4Rp19+mNWYCAZZGA10XXPwjfDpcohfY=;
-        b=q0gRyOX1akKP0slcGJhT33Dj6gn4oTzbfPw1USmfOy/Ru+UcEBKFSXrJbUoE3TF+gL
-         VFaSRfPPUgrE+N8mTGf501fEAng9XypKfeTKaihc5l/GYwUUlCQ4CFpIpPSX9xZGRxDS
-         OzRYR1FYHErAUpjdGL9ckE2U1xjycOurJ0HrtQtZt52esv9BWdpEqFwdRS9gpc/TtBjI
-         OAmm4YbNH6l1fFittzu/Oy1PtNCFm6rcGhheLrNIzmva0YUSCXt1bKOk1VaecMIbLQFJ
-         cag+bie8j/55VnIL1rluhv3DlPHhF0xCUdxH4xkrqMb9c1duYzRdLGaK+7LqDIJFnzQz
-         T2vA==
-X-Forwarded-Encrypted: i=1; AL+hErENmNXyBk6OMINbKGYGAE6gTIVP/+1fnkcpgve3GOPnmKf8BJ67ejYVW3+HFnvdFPNfDcNr/iTPak4g@vger.kernel.org
-X-Gm-Message-State: APuU4Z+9ZHN6AjZfLA5HftfJAHhEnSr6UcGOgNpe7qALj+sedHhHDr6H
-	j5NfeJjQrdV0CFrf6Y2LGxddC+a7Jm6uCfPnAN3cQK/XzhO6BcLlLU/IOaazHdf2urHdKFSfgXs
-	xraXxvNxxNyUvRPRqaNXjpLBDfPWuXI9nu7FH
-X-Gm-Gg: AZFdTZeMpijgjkGoi3dQL3Cm9lT5mwOdyeaOuwtkaby17kOiNOek1WP1f5XrQhpJ1+S
-	JE7vs7tWN8cmnSD+CpdLfKb7rr5LWAusx7gdif8MO1JYjXx+EJtnT6q7hlQr5Gvmt0geFlpRSPY
-	3PZgdAdlICXFwR2baMp7IQvAEDNbiczIFTN4wyPiGk4pcDplMAvr2t6LsiALJ2hfq/Nye3QzJgc
-	FnDE36bcoKZx14ILYg8NJuhnTerx2QdUGh3tbJZRr8XyOemFq5pIp0R6DjpBDARs0Moqv8TaR2e
-	O2D6HVc8qV5UUHpyWcILNja3HvBsKqVWoFzIp7wAXMhvSzRuP7HT0s7PhUwXFHAOiCzrkyLgdyW
-	HpcjWMOfpIsHhLFL+uktSdba3sPQ43gvO70qainKFWj9WqLWtDZ72m+Lum/KNi4GiEJH8TA5cys
-	KBN7kihI6+xWwD6kDBXRLUhTW+iE69pX5Yw8ViuiKcn8xt
-X-Received: by 2002:a17:907:3f10:b0:c55:5121:cc31 with SMTP id
- a640c23a62f3a-c555121d5a2mr142165666b.13.1796599661835; Sun, 06 Dec 2026
- 15:27:41 -0800 (PST)
+        bh=dGM+4p7jUfo8CgpVEAMzenQYwKHf0UE/49NTPK1Z6Kc=;
+        b=P+X/DAqE8mqSOwunML8cWCK1dt8wXN3HYUZMqR30blBaX1RTU79kNgUrlggzw6r0G6
+         QlHCTjSxjO3F3boDrY9IVl/AYboyX8B3MGsdB6cLa/91IbNAMf9ozg0MWnl7z+H8cTOm
+         DEqh6M1BH27J8z7kHV/VNePDQlSrgLdz3otkLkA9wj3kurqsmexQa+nGvV34+BwDVztv
+         izSyWquD82rmuRGf5zG5JFuwVC0hnH3f7hBon5OHdOhzFSuAbUNteGX2DMqE/J1WA49Y
+         auTaZsdaFKBFd9G3Q8lrL7fVmZdGt+/+r0Qjq42cE+MMDisXzQxJsMIe/xiBBz8jgSih
+         IajQ==
+X-Forwarded-Encrypted: i=1; AL+hErFB5psolx+YmgXH85WmAUNTnGHkb+STq1nKBa6+mT48VG+9UEj5iTg1vYaS7k6z6HUaXiu1RLbp/rTT@vger.kernel.org
+X-Gm-Message-State: APuU4Z9tpGN7kpRtiY7RhvoAcjVzpoMA3P4Sz9tesmbI8HDNE7ECQ6t5
+	jB1mLlO87GF7wbZmg/uEkNB/H3AfqAHncm3FmPK1Oxw6SyLWWBDFn/1Y5Evoxa07K8xo7igU3q4
+	K0FcGFXKEYVB4Ll11wTBzQzqZhHmscYPSeX+W4C80MA==
+X-Gm-Gg: AZFdTZeWcgPa2u/qlTYX4V1VtuLRlAmiXdu3Af/949dd7twJjmOImbImXCSf3Cb0Oyl
+	NVvqgG8IqdvAvJ3hoi1YLrH3Y4XEoNQ/IOycA5UMyQYabKnHo2vDPJddxT4LS8E4Af05Z38OUeT
+	8s8Bbz0oMSagcqSQeglBecac2YwIcnfoBqFo6iaopnIgeIyZMksfNjko4Kxe7rQ8cqHblZgNDv9
+	LiQCgDm096F8OcMky2NH09nslg0+qgM9embacAUsA23Dx3GsrD+Ii9Jfv/5teYzLhRdC7lkPWab
+	8X+47Acva6aoV6TpnfrH56MVrniZnVP/z9+o9eaEeEw2bwcrNxMpYwU/wS9m+/rduoqT6UA413w
+	b4wo55liA+ddS4e3vggnLUiEmvj2BQvZU/GGqcc4=
+X-Received: by 2002:a05:6820:821:b0:71b:79df:90c with SMTP id
+ 006d021491bc7-71bf20a3726mr7149571eaf.79.1796610018195; Sun, 06 Dec 2026
+ 18:20:18 -0800 (PST)
 X-Mailing-List: linux-arch@vger.kernel.org
 List-Id: <linux-arch.vger.kernel.org>
 List-Post: <mailto:linux-arch@vger.kernel.org>
@@ -105,314 +104,431 @@ List-Unsubscribe: <mailto:linux-arch+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arch+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261205122309.104396-7-blum@kernel.org> <41d93864-08fc-457b-9c68-04897e0331b7@app.fastmail.com>
-In-Reply-To: <41d93864-08fc-457b-9c68-04897e0331b7@app.fastmail.com>
-From: Magnus Lindholm <linmag7@gmail.com>
-Date: Mon, 7 Dec 2026 00:27:30 +0100
-X-Gm-Features: Aa3M54r6b7EL1WRAQ_F5NfZgIgvb9FUeFdsns05eG2fx43zRrsCnzZC69082FhQ
-Message-ID: <CA+=Fv5RN-LnnAbR74dHLc+htqiM37RnhV6Qsfp8cZW08Cb4YsQ@mail.gmail.com>
-Subject: Re: [PATCH 0/5] serial: Share legacy UART I/O port constants
-To: Arnd Bergmann <arnd@arndb.de>
-Cc: Thorsten Blum <blum@kernel.org>, Richard Henderson <richard.henderson@linaro.org>, 
-	Matt Turner <mattst88@gmail.com>, Geert Uytterhoeven <geert@linux-m68k.org>, linux-alpha@vger.kernel.org, 
-	linux-m68k@lists.linux-m68k.org, Linux-Arch <linux-arch@vger.kernel.org>, 
-	linux-serial@vger.kernel.org
+References: <20261204085859.42277-1-cuiyunhui@bytedance.com>
+ <20261204085859.42277-3-cuiyunhui@bytedance.com> <20261204100934.41d214ff@pumpkin>
+In-Reply-To: <20261204100934.41d214ff@pumpkin>
+From: yunhui cui <cuiyunhui@bytedance.com>
+Date: Mon, 7 Dec 2026 10:20:06 +0800
+X-Gm-Features: Aa3M54p68VILgoO9QnsB9po3ggMmNF4TNh7-jftxQAvrBmCLmfl_zx09HEHt5xA
+Message-ID: <CAEEQ3w=+mRwnqw+grEvzJe_WVoF7uG_4w67Hy35eBFTz4MBCDA@mail.gmail.com>
+Subject: Re: [External] Re: [PATCH v12 02/10] riscv: add infrastructure for
+ preemptible this_cpu operations
+To: David Laight <david.laight.linux@gmail.com>
+Cc: pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, 
+	dennis@kernel.org, tj@kernel.org, cl@gentwo.org, oleg@redhat.com, 
+	ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, 
+	memxor@gmail.com, martin.lau@linux.dev, song@kernel.org, 
+	yonghong.song@linux.dev, jolsa@kernel.org, emil@etsalapatis.com, 
+	ihor.solodrai@linux.dev, bjorn@kernel.org, pulehui@huawei.com, 
+	puranjay@kernel.org, broonie@kernel.org, dave@stgolabs.net, 
+	jszhang@kernel.org, tglx@kernel.org, conor.dooley@microchip.com, 
+	thuth@redhat.com, ajones@ventanamicro.com, ben.dooks@codethink.co.uk, 
+	rkrcmar@ventanamicro.com, samuel.holland@sifive.com, zong.li@sifive.com, 
+	debug@rivosinc.com, seanwascoding@gmail.com, andybnac@gmail.com, 
+	menglong8.dong@gmail.com, cyrilbur@tenstorrent.com, wangruikang@iscas.ac.cn, 
+	atishp@rivosinc.com, apatel@ventanamicro.com, arnd@arndb.de, 
+	nathan@kernel.org, nick.desaulniers+lkml@gmail.com, morbo@google.com, 
+	justinstitt@google.com, qingfang.deng@siflower.com.cn, 
+	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	linux-mm@kvack.org, bpf@vger.kernel.org, linux-arch@vger.kernel.org, 
+	llvm@lists.linux.dev
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Hi Arnd,
+Hi David,
 
-On Sun, Dec 6, 2026 at 10:21=E2=80=AFPM Arnd Bergmann <arnd@arndb.de> wrote=
-:
+On Fri, Dec 4, 2026 at 6:09=E2=80=AFPM David Laight
+<david.laight.linux@gmail.com> wrote:
 >
-> On Sat, Dec 5, 2026, at 13:23, Thorsten Blum wrote:
-> > The legacy UART I/O port addresses are hard-coded in many places,
-> > including architecture code and serial drivers.
+> On Fri,  4 Dec 2026 16:58:50 +0800
+> Yunhui Cui <cuiyunhui@bytedance.com> wrote:
+>
+> > Generic this_cpu operations disable preemption or local interrupts to
+> > keep per-CPU accesses on the current CPU. Provide infrastructure for
+> > RISC-V operations to remain preemptible.
 > >
-> > Define PORT_TTYS0 through PORT_TTYS3 in <asm-generic/serial.h> and star=
-t
-> > by using them in Alpha and m68k code.
+> > Track the registers used for per-CPU address generation so exception
+> > return can repair an interrupted operation after CPU migration.
 > >
-> > No functional change.
+> > Preserve this state across exception handlers so handlers can use
+> > per-CPU operations independently. Make the entry/exit protocol availabl=
+e
+> > to NMI-like paths, including SBI Supervisor Software Events.
 > >
-> > Thorsten Blum (5):
-> >   asm-generic: serial: Define legacy UART I/O port addresses
-> >   alpha/serial: Use shared legacy UART I/O port constants
-> >   alpha: Use shared legacy UART I/O port constants
-> >   m68k/serial: Use shared legacy UART I/O port constants
-> >   m68k: q40: Use shared legacy UART I/O port constants
->
-> I have looked at this a while ago and I think we should remove the
-> macro entirely. Here is my old patch, please have a look to see
-> if this one makes sense to you. This may need to be refreshed
-> to account for other changes in the 8250 driver.
->
->     Arnd
->
-> From 41e8b4759a2c5dc47eb241532d97d67c713eb165 Mon Sep 17 00:00:00 2001
-> From: Arnd Bergmann <arnd@arndb.de>
-> Date: Tue, 26 Nov 2024 16:48:58 +0100
-> Subject: [PATCH] 8250: move SERIAL_PORT_DFNS into 8250_platform.c
->
-> There are currently three definitions of SERIAL_PORT_DFNS, and they
-> are all identical, aside from whitespace changes. The only user is
-> in drivers/tty/serial/8250/8250_platform.c.
->
-> Simplify this a little by moving the definitions into the place
-> where they are used, and use a Kconfig dependency to enable that
-> in place of the complex macros.
->
-> As Maciej Rozycki points out, the same code would be useful on any
-> ISA based machine, so instead of enabling this for 'M68K && ISA',
-> using all ISA machines is more complete, as this also includes
-> EISA based parisc and mips machines.
->
-> CONFIG_SERIAL_8250_DETECT_IRQ has no effect with that option and
-> can be hidden from users when SERIAL_8250_LEGACY is disabled or
-> unavailable.
->
-> Cc: "Maciej W. Rozycki" <macro@orcam.me.uk>
-> Signed-off-by: Arnd Bergmann <arnd@arndb.de>
->
-> diff --git a/arch/alpha/include/asm/serial.h b/arch/alpha/include/asm/ser=
-ial.h
-> deleted file mode 100644
-> index 7fa754cab5df..000000000000
-> --- a/arch/alpha/include/asm/serial.h
-> +++ /dev/null
-> @@ -1,23 +0,0 @@
-> -/* SPDX-License-Identifier: GPL-2.0 */
-> -#ifndef _ASM_ALPHA_SERIAL_H
-> -#define _ASM_ALPHA_SERIAL_H
-> -
-> -#include <asm-generic/serial.h>
-> -
-> -/* Standard COM flags (except for COM4, because of the 8514 problem) */
-> -#ifdef CONFIG_SERIAL_8250_DETECT_IRQ
-> -#define STD_COM_FLAGS (UPF_BOOT_AUTOCONF | UPF_SKIP_TEST | UPF_AUTO_IRQ)
-> -#define STD_COM4_FLAGS (UPF_BOOT_AUTOCONF | UPF_AUTO_IRQ)
-> -#else
-> -#define STD_COM_FLAGS (UPF_BOOT_AUTOCONF | UPF_SKIP_TEST)
-> -#define STD_COM4_FLAGS UPF_BOOT_AUTOCONF
-> -#endif
-> -
-> -#define SERIAL_PORT_DFNS                       \
-> -       /* UART CLK   PORT IRQ     FLAGS        */                      \
-> -       { 0, BASE_BAUD, 0x3F8, 4, STD_COM_FLAGS },      /* ttyS0 */     \
-> -       { 0, BASE_BAUD, 0x2F8, 3, STD_COM_FLAGS },      /* ttyS1 */     \
-> -       { 0, BASE_BAUD, 0x3E8, 4, STD_COM_FLAGS },      /* ttyS2 */     \
-> -       { 0, BASE_BAUD, 0x2E8, 3, STD_COM4_FLAGS },     /* ttyS3 */
-> -
-> -#endif /* _ASM_ALPHA_SERIAL_H */
-> diff --git a/arch/m68k/include/asm/serial.h b/arch/m68k/include/asm/seria=
-l.h
-> deleted file mode 100644
-> index 866ef25a74a2..000000000000
-> --- a/arch/m68k/include/asm/serial.h
-> +++ /dev/null
-> @@ -1,25 +0,0 @@
-> -/* SPDX-License-Identifier: GPL-2.0 */
-> -#ifndef _ASM_M68K_SERIAL_H
-> -#define _ASM_M68K_SERIAL_H
-> -
-> -#include <asm-generic/serial.h>
-> -
-> -/* Standard COM flags (except for COM4, because of the 8514 problem) */
-> -#ifdef CONFIG_SERIAL_8250_DETECT_IRQ
-> -#define STD_COM_FLAGS (UPF_BOOT_AUTOCONF | UPF_SKIP_TEST | UPF_AUTO_IRQ)
-> -#define STD_COM4_FLAGS (UPF_BOOT_AUTOCONF | UPF_AUTO_IRQ)
-> -#else
-> -#define STD_COM_FLAGS (UPF_BOOT_AUTOCONF | UPF_SKIP_TEST)
-> -#define STD_COM4_FLAGS UPF_BOOT_AUTOCONF
-> -#endif
-> -
-> -#ifdef CONFIG_ISA
-> -#define SERIAL_PORT_DFNS                       \
-> -       /* UART CLK   PORT IRQ     FLAGS        */                      \
-> -       { 0, BASE_BAUD, 0x3F8, 4, STD_COM_FLAGS },      /* ttyS0 */     \
-> -       { 0, BASE_BAUD, 0x2F8, 3, STD_COM_FLAGS },      /* ttyS1 */     \
-> -       { 0, BASE_BAUD, 0x3E8, 4, STD_COM_FLAGS },      /* ttyS2 */     \
-> -       { 0, BASE_BAUD, 0x2E8, 3, STD_COM4_FLAGS },     /* ttyS3 */
-> -#endif
-> -
-> -#endif /* _ASM_M68K_SERIAL_H */
-> diff --git a/arch/x86/include/asm/serial.h b/arch/x86/include/asm/serial.=
+> > Suggested-by: David Laight <david.laight.linux@gmail.com>
+> > Link: https://lore.kernel.org/r/20261108213254.67805ef0@pumpkin
+> > Suggested-by: Jisheng Zhang <jszhang@kernel.org>
+> > Link: https://lore.kernel.org/r/avG07pmpcLGkq5i-@xhacker
+> > Signed-off-by: Yunhui Cui <cuiyunhui@bytedance.com>
+> > ---
+> >  arch/riscv/include/asm/asm.h         | 21 ++++++++++++
+> >  arch/riscv/include/asm/percpu.h      | 50 +++++++++++++++++++++++++++-
+> >  arch/riscv/include/asm/ptrace.h      | 26 +++++++++++++++
+> >  arch/riscv/include/asm/thread_info.h |  3 ++
+> >  arch/riscv/kernel/Makefile           |  6 ++++
+> >  arch/riscv/kernel/asm-offsets.c      |  4 +++
+> >  arch/riscv/kernel/entry-common.c     | 30 +++++++++++++++++
+> >  arch/riscv/kernel/entry.S            | 17 ++++++++++
+> >  arch/riscv/mm/extable.c              | 18 ----------
+> >  9 files changed, 156 insertions(+), 19 deletions(-)
+> >  create mode 100644 arch/riscv/kernel/entry-common.c
+> >
+> > diff --git a/arch/riscv/include/asm/asm.h b/arch/riscv/include/asm/asm.=
 h
-> deleted file mode 100644
-> index ece8299d2695..000000000000
-> --- a/arch/x86/include/asm/serial.h
-> +++ /dev/null
-> @@ -1,30 +0,0 @@
-> -/* SPDX-License-Identifier: GPL-2.0 */
-> -#ifndef _ASM_X86_SERIAL_H
-> -#define _ASM_X86_SERIAL_H
-> -
-> -/*
-> - * This assumes you have a 1.8432 MHz clock for your UART.
-> - *
-> - * It'd be nice if someone built a serial card with a 24.576 MHz
-> - * clock, since the 16550A is capable of handling a top speed of 1.5
-> - * megabits/second; but this requires a faster clock.
-> - */
-> -#define BASE_BAUD (1843200/16)
-> -
-> -/* Standard COM flags (except for COM4, because of the 8514 problem) */
-> -#ifdef CONFIG_SERIAL_8250_DETECT_IRQ
-> -# define STD_COMX_FLAGS        (UPF_BOOT_AUTOCONF |    UPF_SKIP_TEST   |=
- UPF_AUTO_IRQ)
-> -# define STD_COM4_FLAGS        (UPF_BOOT_AUTOCONF |    0               |=
- UPF_AUTO_IRQ)
-> -#else
-> -# define STD_COMX_FLAGS        (UPF_BOOT_AUTOCONF |    UPF_SKIP_TEST   |=
- 0             )
-> -# define STD_COM4_FLAGS        (UPF_BOOT_AUTOCONF |    0               |=
- 0             )
-> -#endif
-> -
-> -#define SERIAL_PORT_DFNS                                                =
-               \
-> -       /* UART         CLK             PORT    IRQ     FLAGS            =
-           */  \
-> -       { .uart =3D 0,    BASE_BAUD,      0x3F8,  4,      STD_COMX_FLAGS =
- }, /* ttyS0 */  \
-> -       { .uart =3D 0,    BASE_BAUD,      0x2F8,  3,      STD_COMX_FLAGS =
- }, /* ttyS1 */  \
-> -       { .uart =3D 0,    BASE_BAUD,      0x3E8,  4,      STD_COMX_FLAGS =
- }, /* ttyS2 */  \
-> -       { .uart =3D 0,    BASE_BAUD,      0x2E8,  3,      STD_COM4_FLAGS =
- }, /* ttyS3 */
-> -
-> -#endif /* _ASM_X86_SERIAL_H */
-> diff --git a/arch/x86/kernel/jailhouse.c b/arch/x86/kernel/jailhouse.c
-> index f58ce9220e0f..bc93d69cb1fd 100644
-> --- a/arch/x86/kernel/jailhouse.c
-> +++ b/arch/x86/kernel/jailhouse.c
-> @@ -149,7 +149,7 @@ static int __init jailhouse_pci_arch_init(void)
->         return 0;
->  }
+> > index 06ac38f733b0a..6515adb29dc60 100644
+> > --- a/arch/riscv/include/asm/asm.h
+> > +++ b/arch/riscv/include/asm/asm.h
+> > @@ -81,6 +81,27 @@
+> >
+> >  /* Common assembly source macros */
+> >
+> > +#ifdef CONFIG_SMP
+> > +/*
+> > + * Save and clear the active per-CPU GPR state on exception entry. Ent=
+ry
+> > + * paths which bypass handle_exception, such as SBI Supervisor Softwar=
+e
+> > + * Events (SSE), must pair this with pcpu_gprs_exit around their handl=
+ers.
+> > + */
+> > +.macro pcpu_gprs_entry tsk regs tmp
+> > +     lhu \tmp, TASK_TI_PCPU_GPRS(\tsk)
+> > +     REG_S \tmp, PT_PCPU_GPRS(\regs)
+> > +     sh zero, TASK_TI_PCPU_GPRS(\tsk)
+> > +.endm
+> > +
+> > +/*
+> > + * Restore the saved state before resuming the interrupted context. tm=
+p must
+> > + * contain PT_PCPU_GPRS from the interrupted frame.
+> > + */
+> > +.macro pcpu_gprs_exit tsk tmp
+> > +     sh \tmp, TASK_TI_PCPU_GPRS(\tsk)
+> > +.endm
+> > +#endif
+> > +
+> >  /*
+> >   * NOP sequence
+> >   */
+> > diff --git a/arch/riscv/include/asm/percpu.h b/arch/riscv/include/asm/p=
+ercpu.h
+> > index bbb88a42b48f8..4d88c6830a7e5 100644
+> > --- a/arch/riscv/include/asm/percpu.h
+> > +++ b/arch/riscv/include/asm/percpu.h
+> > @@ -3,13 +3,61 @@
+> >  #ifndef __ASM_PERCPU_H
+> >  #define __ASM_PERCPU_H
+> >
+> > +#include <linux/bits.h>
+> > +#include <linux/stringify.h>
+> >  #include <linux/thread_info.h>
+> >
+> > +#include <asm/asm.h>
+> >  #include <asm/current.h>
+> > +#include <asm/gpr-num.h>
+> >
+> >  #ifdef CONFIG_SMP
+> >  #define __my_cpu_offset (((struct thread_info *)current)->pcpu_offset)
+> > -#endif
+> > +
+> > +#define PCPU_GPR_PCP_SHIFT   0
+> > +#define PCPU_GPR_PCP         GENMASK(4, 0)
+> > +#define PCPU_GPR_OFF_SHIFT   5
+> > +#define PCPU_GPR_OFF         GENMASK(9, 5)
+> > +#define PCPU_GPR_ADDR_SHIFT  10
+> > +#define PCPU_GPR_ADDR                GENMASK(14, 10)
+> > +
+> > +#define __PCPU_GPR_NUM(gpr)  ".L__gpr_num_%[" __stringify(gpr) "]"
+> > +
+> > +#define __PCPU_GPRS_VALUE                                            \
+> > +     "("                                                             \
+> > +             "(.L__pcpu_gpr_pcp << " __stringify(PCPU_GPR_PCP_SHIFT) "=
+) | " \
+> > +             "(.L__pcpu_gpr_off << " __stringify(PCPU_GPR_OFF_SHIFT) "=
+) | " \
+> > +             "(.L__pcpu_gpr_addr << " __stringify(PCPU_GPR_ADDR_SHIFT)=
+ ")" \
+> > +     ")"
+> > +
+> > +#define __PCPU_GPRS_ASSERT_DISTINCT(pcp, off, addr)                  \
+> > +     ".set .L__pcpu_gpr_pcp, " __PCPU_GPR_NUM(pcp) "\n" \
+> > +     ".set .L__pcpu_gpr_off, " __PCPU_GPR_NUM(off) "\n" \
+> > +     ".set .L__pcpu_gpr_addr, " __PCPU_GPR_NUM(addr) "\n" \
+> > +     ".if ((.L__pcpu_gpr_pcp =3D=3D .L__pcpu_gpr_off) || " \
+> > +           "(.L__pcpu_gpr_pcp =3D=3D .L__pcpu_gpr_addr) || " \
+> > +           "(.L__pcpu_gpr_off =3D=3D .L__pcpu_gpr_addr))\n" \
+> > +     ".error \"PCPU GPRs overlap\"\n" \
+> > +     ".endif\n"
+> > +
+> > +/*
+> > + * Mark a region where the per-CPU offset and address registers may ne=
+ed to
+> > + * be rewritten by exception return after migration.  The three regist=
+ers
+> > + * must remain distinct for the whole region.
+> > + */
+> > +#define __PCPU_GPRS_BEGIN(gprs, pcp, off, addr, pcpu_offset)         \
+> > +     __DEFINE_ASM_GPR_NUMS                                           \
+> > +     __PCPU_GPRS_ASSERT_DISTINCT(pcp, off, addr)                     \
+> > +     "li %[" __stringify(off) "], " __PCPU_GPRS_VALUE "\n"   \
+> > +     "sh %[" __stringify(off) "], %[" __stringify(gprs) "]\n"        \
+> > +     REG_L " %[" __stringify(off) "], %[" __stringify(pcpu_offset) "]\=
+n" \
+> > +     "add %[" __stringify(addr) "], %[" __stringify(pcp) "], "       \
+> > +          "%[" __stringify(off) "]\n"
+> > +
+> > +#define __PCPU_GPRS_END(gprs)                                         =
+       \
+> > +     "sh zero, %[" __stringify(gprs) "]\n"
+> > +
+> > +#endif /* CONFIG_SMP */
+> >
+> >  #include <asm-generic/percpu.h>
+> >
+> > diff --git a/arch/riscv/include/asm/ptrace.h b/arch/riscv/include/asm/p=
+trace.h
+> > index addc8188152f7..338612cb5d28d 100644
+> > --- a/arch/riscv/include/asm/ptrace.h
+> > +++ b/arch/riscv/include/asm/ptrace.h
+> > @@ -53,6 +53,10 @@ struct pt_regs {
+> >       unsigned long cause;
+> >       /* a0 value before the syscall */
+> >       unsigned long orig_a0;
+> > +#ifdef CONFIG_SMP
+> > +     /* Active preemptible per-CPU operation, if any. */
+> > +     unsigned long pcpu_gprs;
+> > +#endif
+> >  };
+> >
+> >  #define PTRACE_SYSEMU                        0x1f
+> > @@ -145,6 +149,28 @@ static inline unsigned long regs_get_register(stru=
+ct pt_regs *regs,
+> >       return *(unsigned long *)((unsigned long)regs + offset);
+> >  }
+> >
+> > +static __always_inline unsigned long
+> > +regs_get_gpr(struct pt_regs *regs, unsigned int offset)
+> > +{
+> > +     if (unlikely_notrace(!offset || offset > MAX_REG_OFFSET))
+> > +             return 0;
+> > +
+> > +     return *(unsigned long *)((unsigned long)regs + offset);
+> > +}
+> > +
+> > +static __always_inline void regs_set_gpr(struct pt_regs *regs,
+> > +                                      unsigned int offset, unsigned lo=
+ng val)
+> > +{
+> > +     if (unlikely_notrace(!offset || offset > MAX_REG_OFFSET))
+> > +             return;
+> > +
+> > +     *(unsigned long *)((unsigned long)regs + offset) =3D val;
+> > +}
+> > +
+> > +#ifdef CONFIG_SMP
+> > +void noinstr riscv_pcpu_regs_fixup(struct pt_regs *regs);
+> > +#endif
+> > +
+> >  /**
+> >   * regs_get_kernel_argument() - get Nth function argument in kernel
+> >   * @regs:       pt_regs of that context
+> > diff --git a/arch/riscv/include/asm/thread_info.h b/arch/riscv/include/=
+asm/thread_info.h
+> > index 523e95c1eedb8..4a123d40fbf4d 100644
+> > --- a/arch/riscv/include/asm/thread_info.h
+> > +++ b/arch/riscv/include/asm/thread_info.h
+> > @@ -79,6 +79,9 @@ struct thread_info {
+> >  #ifdef CONFIG_RISCV_USER_CFI
+> >       struct cfi_state        user_cfi_state;
+> >  #endif
+> > +#ifdef CONFIG_SMP
+> > +     unsigned short          pcpu_gprs;
+> > +#endif
 >
-> -#ifdef CONFIG_SERIAL_8250
-> +#ifdef CONFIG_SERIAL_8250_ISA
->  static inline bool jailhouse_uart_enabled(unsigned int uart_nr)
->  {
->         return setup_data.v2.flags & BIT(uart_nr);
-> @@ -190,11 +190,11 @@ static void __init jailhouse_serial_workaround(void=
-)
->         if (setup_data.hdr.version > 1)
->                 serial8250_set_isa_configurator(jailhouse_serial_fixup);
->  }
-> -#else /* !CONFIG_SERIAL_8250 */
-> +#else /* !CONFIG_SERIAL_8250_ISA*/
->  static inline void jailhouse_serial_workaround(void)
->  {
->  }
-> -#endif /* CONFIG_SERIAL_8250 */
-> +#endif /* CONFIG_SERIAL_8250_ISA */
->
->  static void __init jailhouse_init_platform(void)
->  {
-> diff --git a/drivers/tty/serial/8250/8250_platform.c b/drivers/tty/serial=
-/8250/8250_platform.c
-> index 76d821e3acf4..ed20a2e6da13 100644
-> --- a/drivers/tty/serial/8250/8250_platform.c
-> +++ b/drivers/tty/serial/8250/8250_platform.c
-> @@ -36,16 +36,28 @@ static bool share_irqs =3D IS_ENABLED(CONFIG_SERIAL_8=
-250_SHARE_IRQ);
->  #include <asm/serial.h>
->
->  /*
-> - * SERIAL_PORT_DFNS tells us about built-in ports that have no
-> + * old_serial_port tells us about built-in ports that have no
->   * standard enumeration mechanism. Platforms that can find all
->   * serial ports via mechanisms like ACPI or PCI need not supply it.
->   */
-> -#ifndef SERIAL_PORT_DFNS
-> -#define SERIAL_PORT_DFNS
-> +
-> +/* Standard COM flags (except for COM4, because of the 8514 problem) */
-> +#ifdef CONFIG_SERIAL_8250_DETECT_IRQ
-> +#define STD_COMX_FLAGS (UPF_BOOT_AUTOCONF |    UPF_SKIP_TEST   | UPF_AUT=
-O_IRQ)
-> +#define STD_COM4_FLAGS (UPF_BOOT_AUTOCONF |    0               | UPF_AUT=
-O_IRQ)
-> +#else
-> +#define STD_COMX_FLAGS (UPF_BOOT_AUTOCONF |    UPF_SKIP_TEST   | 0      =
-       )
-> +#define STD_COM4_FLAGS (UPF_BOOT_AUTOCONF |    0               | 0      =
-       )
->  #endif
->
->  static const struct old_serial_port old_serial_port[] =3D {
-> -       SERIAL_PORT_DFNS /* defined in asm/serial.h */
-> +#ifdef CONFIG_SERIAL_8250_ISA
-> +       /* UART         CLK             PORT    IRQ     FLAGS            =
-           */
-> +       { .uart =3D 0,    BASE_BAUD,      0x3F8,  4,      STD_COMX_FLAGS =
- }, /* ttyS0 */
-> +       { .uart =3D 0,    BASE_BAUD,      0x2F8,  3,      STD_COMX_FLAGS =
- }, /* ttyS1 */
-> +       { .uart =3D 0,    BASE_BAUD,      0x3E8,  4,      STD_COMX_FLAGS =
- }, /* ttyS2 */
-> +       { .uart =3D 0,    BASE_BAUD,      0x2E8,  3,      STD_COM4_FLAGS =
- }, /* ttyS3 */
-> +#endif
->  };
->
->  serial8250_isa_config_fn serial8250_isa_config;
-> diff --git a/drivers/tty/serial/8250/Kconfig b/drivers/tty/serial/8250/Kc=
-onfig
-> index 384ce5435651..ac1234bebdf4 100644
-> --- a/drivers/tty/serial/8250/Kconfig
-> +++ b/drivers/tty/serial/8250/Kconfig
-> @@ -34,6 +34,17 @@ config SERIAL_8250
->           Most people will say Y or M here, so that they can use serial m=
-ice,
->           modems and similar devices connecting to the standard serial po=
-rts.
->
-> +config SERIAL_8250_ISA
-> +       bool "Probe PC-style ISA 8250 ports at 0x2f8/0x3f8/0x2e8/0x3e8" i=
-f EXPERT
-> +       default (ALPHA || X86_32 || Q40 || !SERIAL_8250_PNP)
-> +       depends on X86 || ISA
-> +       help
-> +         Old PC style serial ports are not discoverable other than pokin=
-g
-> +         at well-known I/O ports. Generally these are now discovered thr=
-ough
-> +         one of the plug-and-play mechanisms (ACPI, ISAPNP, PNPBIOS), bu=
-t
-> +         machines that support none of those can still get the four
-> +         default ports by enabling this.
-> +
->  config SERIAL_8250_PNP
->         bool "8250/16550 PNP device support" if EXPERT
->         depends on SERIAL_8250 && PNP
-> @@ -216,6 +227,7 @@ config SERIAL_8250_SHARE_IRQ
->  config SERIAL_8250_DETECT_IRQ
->         bool "Autodetect IRQ on standard ports (unsafe)"
->         depends on SERIAL_8250_EXTENDED
-> +       depends on SERIAL_8250_LEGACY
->         help
->           Say Y here if you want the kernel to try to guess which IRQ
->           to use for your serial port.
+> While the value is only 16 bits, making this 'short' starts looking like
+> a 'recipe for disaster', especially since the field name is the same as
+> 64bit fields in other structures and the local variables are 'long'
+> not even 'int'.
+> It isn't as though you've dropped into some padding.
 
-Your patch applied cleanly to my Alpha for-next. The Alpha defconfig
-build produced vmlinuz and all 54 modules. The compiled table for
-ttyS0 through ttyS3 was byte-for-byte identical to my previous build.
+Okay. In v13, I'll use unsigned long for pcpu_gprs with matching assembly
+accesses, and place it next to pcpu_offset in the first cacheline.
 
-I found two things to fix:
+Thanks,
+Yunhui
 
-- SERIAL_8250_DETECT_IRQ depends on SERIAL_8250_LEGACY, but the new
-  symbol is SERIAL_8250_ISA. After correcting that, I also built the
-  full Alpha kernel and modules with IRQ autodetection enabled.
-- I'd make SERIAL_8250_ISA depend on SERIAL_8250 and keep the existing
-  #ifdef CONFIG_SERIAL_8250 in jailhouse.c. With the posted patch,
-  built-in jailhouse.o references serial8250_set_isa_configurator()
-  even when the 8250 driver is modular or disabled.
-
-On x86_64_defconfig with SERIAL_8250_PNP=3Dy, the four legacy ports are
-no longer probed by default. Is that change intentional?
-
-Regards,
-Magnus
+>
+> David
+>
+> >  };
+> >
+> >  #ifdef CONFIG_SHADOW_CALL_STACK
+> > diff --git a/arch/riscv/kernel/Makefile b/arch/riscv/kernel/Makefile
+> > index f54c336bf547c..1f0639d807f1a 100644
+> > --- a/arch/riscv/kernel/Makefile
+> > +++ b/arch/riscv/kernel/Makefile
+> > @@ -3,6 +3,11 @@
+> >  # Makefile for the RISC-V Linux kernel
+> >  #
+> >
+> > +KASAN_SANITIZE_entry-common.o :=3D n
+> > +UBSAN_SANITIZE_entry-common.o :=3D n
+> > +KCOV_INSTRUMENT_entry-common.o :=3D n
+> > +CFLAGS_entry-common.o +=3D -DDISABLE_BRANCH_PROFILING
+> > +
+> >  CFLAGS_syscall_table.o       +=3D $(call cc-disable-warning, override-=
+init)
+> >  CFLAGS_compat_syscall_table.o +=3D $(call cc-disable-warning, override=
+-init)
+> >
+> > @@ -52,6 +57,7 @@ obj-y       +=3D alternative.o
+> >  obj-y        +=3D cpu.o
+> >  obj-y        +=3D cpufeature.o
+> >  obj-y        +=3D entry.o
+> > +obj-$(CONFIG_SMP) +=3D entry-common.o
+> >  obj-y        +=3D irq.o
+> >  obj-y        +=3D process.o
+> >  obj-y        +=3D ptrace.o
+> > diff --git a/arch/riscv/kernel/asm-offsets.c b/arch/riscv/kernel/asm-of=
+fsets.c
+> > index 50fdfe75eaf78..9cfd0ee8e6316 100644
+> > --- a/arch/riscv/kernel/asm-offsets.c
+> > +++ b/arch/riscv/kernel/asm-offsets.c
+> > @@ -40,6 +40,7 @@ void asm_offsets(void)
+> >       OFFSET(TASK_TI_CPU, task_struct, thread_info.cpu);
+> >  #ifdef CONFIG_SMP
+> >       OFFSET(TASK_TI_PCPU_OFFSET, task_struct, thread_info.pcpu_offset)=
+;
+> > +     OFFSET(TASK_TI_PCPU_GPRS, task_struct, thread_info.pcpu_gprs);
+> >  #endif
+> >       OFFSET(TASK_TI_PREEMPT_COUNT, task_struct, thread_info.preempt_co=
+unt);
+> >       OFFSET(TASK_TI_KERNEL_SP, task_struct, thread_info.kernel_sp);
+> > @@ -132,6 +133,9 @@ void asm_offsets(void)
+> >       OFFSET(PT_STATUS, pt_regs, status);
+> >       OFFSET(PT_BADADDR, pt_regs, badaddr);
+> >       OFFSET(PT_CAUSE, pt_regs, cause);
+> > +#ifdef CONFIG_SMP
+> > +     OFFSET(PT_PCPU_GPRS, pt_regs, pcpu_gprs);
+> > +#endif
+> >
+> >       OFFSET(SUSPEND_CONTEXT_REGS, suspend_context, regs);
+> >
+> > diff --git a/arch/riscv/kernel/entry-common.c b/arch/riscv/kernel/entry=
+-common.c
+> > new file mode 100644
+> > index 0000000000000..164505962d131
+> > --- /dev/null
+> > +++ b/arch/riscv/kernel/entry-common.c
+> > @@ -0,0 +1,30 @@
+> > +// SPDX-License-Identifier: GPL-2.0-only
+> > +
+> > +#include <linux/bitfield.h>
+> > +#include <linux/compiler.h>
+> > +#include <linux/percpu.h>
+> > +
+> > +#include <asm/current.h>
+> > +#include <asm/ptrace.h>
+> > +
+> > +/*
+> > + * If the interrupted context had an active per-CPU operation, rewrite=
+ its
+> > + * saved offset and address registers for the CPU on which it will res=
+ume.
+> > + */
+> > +void noinstr riscv_pcpu_regs_fixup(struct pt_regs *regs)
+> > +{
+> > +     unsigned long pcpu_offset =3D __my_cpu_offset;
+> > +     unsigned long gprs =3D regs->pcpu_gprs;
+> > +     unsigned long pcp;
+> > +     unsigned int reg_pcp;
+> > +     unsigned int reg_off;
+> > +     unsigned int reg_addr;
+> > +
+> > +     reg_pcp =3D FIELD_GET(PCPU_GPR_PCP, gprs);
+> > +     reg_off =3D FIELD_GET(PCPU_GPR_OFF, gprs);
+> > +     reg_addr =3D FIELD_GET(PCPU_GPR_ADDR, gprs);
+> > +
+> > +     pcp =3D regs_get_gpr(regs, reg_pcp * sizeof(unsigned long));
+> > +     regs_set_gpr(regs, reg_off * sizeof(unsigned long), pcpu_offset);
+> > +     regs_set_gpr(regs, reg_addr * sizeof(unsigned long), pcp + pcpu_o=
+ffset);
+> > +}
+> > diff --git a/arch/riscv/kernel/entry.S b/arch/riscv/kernel/entry.S
+> > index 628b85e3915a7..bb50317deecc5 100644
+> > --- a/arch/riscv/kernel/entry.S
+> > +++ b/arch/riscv/kernel/entry.S
+> > @@ -198,6 +198,10 @@ SYM_CODE_START(handle_exception)
+> >       REG_S s4, PT_CAUSE(sp)
+> >       REG_S s5, PT_TP(sp)
+> >
+> > +#ifdef CONFIG_SMP
+> > +     pcpu_gprs_entry tp sp s0
+> > +#endif
+> > +
+> >       /*
+> >        * Set the scratch register to 0, so that if a recursive exceptio=
+n
+> >        * occurs, the exception vector knows it came from the kernel
+> > @@ -281,6 +285,16 @@ SYM_CODE_START_NOALIGN(ret_from_exception)
+> >       move a0, sp
+> >       call riscv_v_context_nesting_end
+> >  #endif
+> > +#ifdef CONFIG_SMP
+> > +     REG_L t0, PT_PCPU_GPRS(sp)
+> > +     beqz t0, .Lpcpu_regs_restored
+> > +     move a0, sp
+> > +     call riscv_pcpu_regs_fixup
+> > +     REG_L t0, PT_PCPU_GPRS(sp)
+> > +     pcpu_gprs_exit tp t0
+> > +.Lpcpu_regs_restored:
+> > +#endif
+> > +
+> >       REG_L a0, PT_STATUS(sp)
+> >       restore_userssp s3, a0
+> >       /*
+> > @@ -341,6 +355,9 @@ SYM_CODE_START_LOCAL(handle_kernel_stack_overflow)
+> >       REG_S x3,  PT_GP(sp)
+> >       REG_S x5,  PT_T0(sp)
+> >       save_from_x6_to_x31
+> > +#ifdef CONFIG_SMP
+> > +     pcpu_gprs_entry tp sp s0
+> > +#endif
+> >
+> >       REG_L s0, TASK_TI_KERNEL_SP(tp)
+> >       csrr s1, CSR_STATUS
+> > diff --git a/arch/riscv/mm/extable.c b/arch/riscv/mm/extable.c
+> > index e252eba55edec..cb64c58148a83 100644
+> > --- a/arch/riscv/mm/extable.c
+> > +++ b/arch/riscv/mm/extable.c
+> > @@ -27,24 +27,6 @@ static bool ex_handler_fixup(const struct exception_=
+table_entry *ex,
+> >       return true;
+> >  }
+> >
+> > -static inline unsigned long regs_get_gpr(struct pt_regs *regs, unsigne=
+d int offset)
+> > -{
+> > -     if (unlikely(!offset || offset > MAX_REG_OFFSET))
+> > -             return 0;
+> > -
+> > -     return *(unsigned long *)((unsigned long)regs + offset);
+> > -}
+> > -
+> > -static inline void regs_set_gpr(struct pt_regs *regs, unsigned int off=
+set,
+> > -                             unsigned long val)
+> > -{
+> > -     if (unlikely(offset > MAX_REG_OFFSET))
+> > -             return;
+> > -
+> > -     if (offset)
+> > -             *(unsigned long *)((unsigned long)regs + offset) =3D val;
+> > -}
+> > -
+> >  static bool ex_handler_uaccess_err_zero(const struct exception_table_e=
+ntry *ex,
+> >                                       struct pt_regs *regs)
+> >  {
+>
+>
