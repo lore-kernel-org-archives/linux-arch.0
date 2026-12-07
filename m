@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796618485;
-	b=Rb4GHnRvwz8JBoiDeqaNpTUMr4OAu7R62SptE9aavMVDsKXDJYfcy+7cNLwCc7ZimQkz
-	 syrsMnDLasnvR2L9V87a3Z5xgWua+uDjsZUK1lVugx0qvMVna5jz5FMBJBUmU0Lq+xmCJ
-	 clg9opzmRP4VeiiJXGnk+lm0vwXewT/xv3W7M6UDgtvmWk5xTqYaevSfIdq44TWMfWwqM
-	 y5WBC3tmF+sNtSRjg2jqsWOIMf3E3Pcp/gxI7gmdoV83Xs5hYqXyk20HTVLTQpk3Y03yg
-	 70p1rNBBvwWOjcwC8dDJAtmvlTQei21heCM0h6kWj+PzFIIr1IW5Sm9h2/pc0CQwtkg==
+	t=1796618477;
+	b=oWDkmOjQ+msLNOiwm6xTjY15xT2ivc+1zvvMTMgk+atTWW9RH/8KzRP9tZ1FHAltSn/n
+	 YnSuz9kVJ1pjTpASt5gQMBu7hsIETxH8zPP0ns05jAVrUTYxW7Ltt3FNiD0ySC4MnoU9a
+	 OBn1DVtv3KPXLnlKn1dEkouxczqaOguOAf5UQQ+/5i+RQLsNLLUA/wnuYQi8DvlYKoY07
+	 A6cIajlB0SDQlGaIzQMWFB+NhaA15Xhk+aJKEkkR3TPh88pworc1EVtyBd02lPFD3oUzT
+	 gxJ88Jl/qn+ggpeq74InsaKtZMydrGuxJMjgExi4tPN71HA8GG83kG4nbAvjfKebV3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796618485;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796618477;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=fXwHtoDg6JPnl1G+4MU8Xkks1fyOUyc0TSdQ0dXvrCI=;
-	b=xA6zKLexAFnZGqJYe1+/YDjq4YnwHbCbGaPgPqd4YAN8WZ2GhPvvBZ8OZDebI2RWtlPx
-	 GPFVvu0desB/IWq1POml8MVp7YQyBIV+/H04m2a5pUFY3JXmvqh8BS9HsraIlyyEHv+JF
-	 qeW8ruBCNB4byTUdIbpirEKuZvjnnKyqYZOQmWY7CvHtjl3jyZRENk137GhBVXebEv01G
-	 tDK+YTpgycH184EFOm0HAqNe3XYudbn4wCpSRoAOl+vhClh85U8hfjmFQPeGfTNyDhChx
-	 9szVQYhl7B6Cu/YxdjF00ecVvlRKoZDiPVGAjjAKhCP1w5xeWRaKou6HT5ERPJWRo4w==
+	bh=oP2aJS354abSNYX0RonP6SFdmMr6YUnzoVIz/QkC/RM=;
+	b=VTO7RiNFb0/R0PPvmuoE3rPAqNLXIwM/9FIr42rs/SzMEodY3X+Wcx24oVMUAh7/Bj4v
+	 3lHP47GZ0ThNw7s9jwxEkVzH5Yrg+LR7vurlNh9qTIQwMV6DPohAe24MKy6Lhfqpr4MF2
+	 3nYjSuIAWw53Bz3OI9FsrjPURYgGie/+RSQZfE5NQ7Ox1i0Qh922Fn1BbIZZcBMu19xNy
+	 MyWGdGO5UZE/K+yvpzHH7wFY4Fl0b+/nVZWk8MUpIoKXKKHTUr1S98mW39eF3qkGdG6Ov
+	 WH9o/TXyQf1eQhszPIWEgqtF8mYO2qLL/UjsVfhPagsuWEFHKSBiX5iaHWBIXEue2cg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fEHf+xNa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NrpMV6US;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id E9D9E606A6A3;
-	Mon,  7 Dec 2026 04:41:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id ED458606A686;
+	Mon,  7 Dec 2026 04:41:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fEHf+xNa
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id C3B3A1F00A15;
-	Mon,  7 Dec 2026 04:41:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NrpMV6US
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id C99E11F00A1C;
+	Mon,  7 Dec 2026 04:41:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796618484;
-	bh=fXwHtoDg6JPnl1G+4MU8Xkks1fyOUyc0TSdQ0dXvrCI=;
+	s=k20260515; t=1796618476;
+	bh=oP2aJS354abSNYX0RonP6SFdmMr6YUnzoVIz/QkC/RM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fEHf+xNaXmUz38ODFOQExrxUqfGeFbenUrED8CwzE200cieBy6I5gQnrjJSgm/ud7
-	 oLKp8wYWt1oh0ZcTeDREucN1fFGQ/swyGElQIxfFFwrQ7mzJnbDLdKffBThp7kOAfg
-	 IPHxFKWP1szzeC4TXmQUk4STJpVBYvJhMw8YVfyiD9TKqpa5EzwJOUa0ITHmy9modA
-	 AHA/isw7jKIuuCvXU9+4AE9yvEtdplmL5LuHt9aVnPWx3JsSmsabM16C5Q91dWiyJT
-	 94nKBN49HsRLpNOdQLdN9peEYqr6zMOkVnluKqdXKnKcfmGnyRRrBh+YpEcEelQiIJ
-	 EWPlSWlyA5Fzg==
+	b=NrpMV6US6i9hbBRmStvbygcht2J4RQ60PnlBbaB/mTHSPQYnOv4VeRyan1jOYjF+7
+	 zeWx0BhJCxbpzRBWhMEgnEkCbQ0USgoqweM5bysabATRon8fSIadxYcw18Q0U0itlN
+	 kQa1j5jMFrY2L7TvwQBJWi0+roHTcc5JW+LyGE8wbbIT1tmOu064Aw5diDMSgTic8l
+	 j08t+70YreBOSrtg7x4m5XKOJ+IxJbYhlPvG/yFcivtIhGyHgndAx/QSctFNk8lunq
+	 HrFS29mdgFuU6/HrQ601AZJKZPbAfK9rhbSMr7OyTQd5R/iv7youQ7lSD2cYwrqfgt
+	 DvYj5lbHqcwKQ==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -117,9 +117,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Vincent Guittot <vincent.guittot@linaro.org>,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v11 07/29] mount: Support MOVE_MOUNT_CLONE with MOVE_MOUNT_T_MNTNS
-Date: Mon,  7 Dec 2026 06:40:20 +0200
-Message-ID: <20261207044042.3902629-8-jarkko@kernel.org>
+Subject: [RFC PATCH v11 05/29] mount: Support MOVE_MOUNT_T_MNTNS in move_mount()
+Date: Mon,  7 Dec 2026 06:40:18 +0200
+Message-ID: <20261207044042.3902629-6-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261207044042.3902629-1-jarkko@kernel.org>
 References: <20261207044042.3902629-1-jarkko@kernel.org>
@@ -134,211 +134,570 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Unprivileged container managers cannot use open_tree(OPEN_TREE_CLONE) in
-the host mount namespace because it requires may_mount() against the
-caller's current mount namespace rather than the destination namespace.
+move_mount() currently resolves target paths only against the caller's
+filesystem view or anonymous mount fds, preventing an external manager
+from populating an empty mount namespace or hot-mounting into an
+existing container's mount namespace without entering it first.
 
-Add MOVE_MOUNT_CLONE for use with MOVE_MOUNT_T_MNTNS so move_mount() can
-recursively loopback-clone a path from the caller's mount namespace
-directly into the target mount namespace file descriptor. Authorize the
-operation against CAP_SYS_ADMIN in target_mnt_ns->user_ns, apply
-CL_SLAVE | CL_COPY_UNBINDABLE | CL_LOCK_SOURCE when crossing into a
-foreign user namespace, and lock cross-user-namespace cloned subtrees
-with MNT_LOCKED inside attach_recursive_mnt().
+Add MOVE_MOUNT_T_MNTNS to attach detached anonymous mount trees into a
+target mount namespace nsfs file descriptor. Installing "/" attaches the
+initial root mount onto the nullfs root of an empty mount namespace at
+most once, while relative target paths resolve with LOOKUP_IN_ROOT
+beneath the live mount namespace root and reject root-mount aliases
+under namespace_lock().
 
+Check CAP_SYS_ADMIN in the target mount namespace's owning user
+namespace instead of caller may_mount(), check nsfs mount loops against
+the destination mount namespace, and lock moved mount trees inside
+attach_recursive_mnt() when crossing user namespace boundaries.
+
+Co-developed-by: David Howells <dhowells@redhat.com>
+Signed-off-by: David Howells <dhowells@redhat.com>
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- fs/namespace.c             | 100 ++++++++++++++++++++++++++++---------
+ fs/namespace.c             | 250 +++++++++++++++++++++++++++++++------
+ fs/pnode.c                 |  39 +++++-
+ fs/pnode.h                 |   3 +-
  include/uapi/linux/mount.h |   3 +-
- 2 files changed, 79 insertions(+), 24 deletions(-)
+ 4 files changed, 249 insertions(+), 46 deletions(-)
 
 diff --git a/fs/namespace.c b/fs/namespace.c
-index ffc0f1cecfe7..352579cc16ff 100644
+index 8039935db8d8..5c98b2c5c25a 100644
 --- a/fs/namespace.c
 +++ b/fs/namespace.c
-@@ -2577,6 +2577,7 @@ enum mnt_tree_flags_t {
+@@ -2202,7 +2202,8 @@ struct mnt_namespace *mnt_ns_from_dentry(struct dentry *dentry)
+ 	return to_mnt_ns(get_proc_ns(dentry->d_inode));
+ }
+ 
+-static bool mnt_ns_loop(struct dentry *dentry)
++static bool mnt_ns_loop_target(struct dentry *dentry,
++			       struct mnt_namespace *target_mnt_ns)
+ {
+ 	/* Could bind mounting the mount namespace inode cause a
+ 	 * mount namespace loop?
+@@ -2212,7 +2213,12 @@ static bool mnt_ns_loop(struct dentry *dentry)
+ 	if (!mnt_ns)
+ 		return false;
+ 
+-	return current->nsproxy->mnt_ns->ns.ns_id >= mnt_ns->ns.ns_id;
++	return target_mnt_ns->ns.ns_id >= mnt_ns->ns.ns_id;
++}
++
++static bool mnt_ns_loop(struct dentry *dentry)
++{
++	return mnt_ns_loop_target(dentry, current->nsproxy->mnt_ns);
+ }
+ 
+ struct mount *copy_tree(struct mount *src_root, struct dentry *dentry,
+@@ -2239,9 +2245,13 @@ struct mount *copy_tree(struct mount *src_root, struct dentry *dentry,
+ 
+ 		for (src_mnt = src_root_child; src_mnt;
+ 		    src_mnt = next_mnt(src_mnt, src_root_child)) {
++			bool src_locked = (src_mnt->mnt.mnt_flags & MNT_LOCKED) ||
++					  ((flag & CL_LOCK_SOURCE) &&
++					   list_empty(&src_mnt->mnt_expire));
++
+ 			if (!(flag & CL_COPY_UNBINDABLE) &&
+ 			    IS_MNT_UNBINDABLE(src_mnt)) {
+-				if (src_mnt->mnt.mnt_flags & MNT_LOCKED) {
++				if (src_locked) {
+ 					/* Both unbindable and locked. */
+ 					dst_mnt = ERR_PTR(-EPERM);
+ 					goto out;
+@@ -2252,7 +2262,7 @@ struct mount *copy_tree(struct mount *src_root, struct dentry *dentry,
+ 			}
+ 			if (!(flag & CL_COPY_MNT_NS_FILE) &&
+ 			    is_mnt_ns_file(src_mnt->mnt.mnt_root)) {
+-				if (src_mnt->mnt.mnt_flags & MNT_LOCKED) {
++				if (src_locked) {
+ 					/* Both a mount namespace file and locked. */
+ 					dst_mnt = ERR_PTR(-EPERM);
+ 					goto out;
+@@ -2423,10 +2433,11 @@ static bool __has_children(struct mount *mnt, struct dentry *dentry)
+  *
+  * locks: mount_locked_reader || namespace_shared && pinned(subtree)
+  */
+-static bool check_for_nsfs_mounts(struct mount *subtree)
++static bool check_for_nsfs_mounts(struct mount *subtree,
++				  struct mnt_namespace *target_mnt_ns)
+ {
+ 	for (struct mount *p = subtree; p; p = next_mnt(p, subtree))
+-		if (mnt_ns_loop(p->mnt.mnt_root))
++		if (mnt_ns_loop_target(p->mnt.mnt_root, target_mnt_ns))
+ 			return false;
+ 	return true;
+ }
+@@ -2464,7 +2475,7 @@ struct vfsmount *clone_private_mount(const struct path *path)
+ 		if (!anon_ns_root(old_mnt))
+ 			return ERR_PTR(-EINVAL);
+ 
+-		if (!check_for_nsfs_mounts(old_mnt))
++		if (!check_for_nsfs_mounts(old_mnt, current->nsproxy->mnt_ns))
+ 			return ERR_PTR(-EINVAL);
+ 	}
+ 
+@@ -2564,12 +2575,16 @@ int count_mounts(struct mnt_namespace *ns, struct mount *mnt)
+ enum mnt_tree_flags_t {
+ 	MNT_TREE_BENEATH = BIT(0),
  	MNT_TREE_PROPAGATION = BIT(1),
- 	MNT_TREE_MNTNS = BIT(2),
- 	MNT_TREE_MNTNS_INIT = BIT(3),
-+	MNT_TREE_CLONE = BIT(4),
++	MNT_TREE_MNTNS = BIT(2),
++	MNT_TREE_MNTNS_INIT = BIT(3),
  };
  
  /**
-@@ -3809,31 +3810,28 @@ static int do_move_mount(const struct path *old_path,
+  * attach_recursive_mnt - attach a source mount tree
+  * @source_mnt: mount tree to be attached
+  * @dest:	the context for mounting at the place where the tree should go
++ * @src_user_ns: owning user namespace of @source_mnt for MOVE_MOUNT_T_MNTNS,
++ *               or NULL
+  *
+  *  NOTE: in the table below explains the semantics when a source mount
+  *  of a given type is attached to a destination mount of a given type.
+@@ -2632,7 +2647,8 @@ enum mnt_tree_flags_t {
+  *         Otherwise a negative error code is returned.
+  */
+ static int attach_recursive_mnt(struct mount *source_mnt,
+-				const struct pinned_mountpoint *dest)
++				const struct pinned_mountpoint *dest,
++				struct user_namespace *src_user_ns)
+ {
+ 	struct mount *dest_mnt = dest->parent;
+ 	struct mountpoint *dest_mp = dest->mp;
+@@ -2688,7 +2704,8 @@ static int attach_recursive_mnt(struct mount *source_mnt,
+ 		err = invent_group_ids(source_mnt, true);
+ 		if (err)
+ 			goto out;
+-		err = propagate_mnt(dest_mnt, dest_mp, source_mnt, &tree_list);
++		err = propagate_mnt(dest_mnt, dest_mp, source_mnt, &tree_list,
++				    src_user_ns);
+ 	}
+ 	lock_mount_hash();
+ 	if (err)
+@@ -2725,11 +2742,22 @@ static int attach_recursive_mnt(struct mount *source_mnt,
+ 	hlist_add_head(&source_mnt->mnt_hash, &tree_list);
+ 
+ 	hlist_for_each_entry_safe(child, n, &tree_list, mnt_hash) {
++		struct user_namespace *child_user_ns =
++			child->mnt_parent->mnt_ns->user_ns;
++		bool cross_child_src = src_user_ns &&
++				       !in_userns(child_user_ns, src_user_ns);
+ 		struct mount *q;
++
+ 		hlist_del_init(&child->mnt_hash);
+-		/* Notice when we are propagating across user namespaces */
+-		if (child->mnt_parent->mnt_ns->user_ns != user_ns)
++		/*
++		 * Notice when we are propagating or attaching a foreign
++		 * source tree across user namespaces.
++		 */
++		if (child_user_ns != user_ns || cross_child_src) {
+ 			lock_mnt_tree(child);
++			if (cross_child_src && list_empty(&child->mnt_expire))
++				child->mnt.mnt_flags |= MNT_LOCKED;
++		}
+ 		q = __lookup_mnt(&child->mnt_parent->mnt,
+ 				 child->mnt_mountpoint);
+ 		commit_tree(child);
+@@ -2937,7 +2965,7 @@ static int graft_tree(struct mount *mnt, const struct pinned_mountpoint *mp)
+ 	      d_is_dir(mnt->mnt.mnt_root))
+ 		return -ENOTDIR;
+ 
+-	return attach_recursive_mnt(mnt, mp);
++	return attach_recursive_mnt(mnt, mp, NULL);
+ }
+ 
+ static int may_change_propagation(const struct mount *m)
+@@ -3131,7 +3159,7 @@ static int do_loopback(const struct path *path, const char *old_name,
+ 		return PTR_ERR(mnt);
+ 
+ 	/* the copy may carry mount namespace files from below the source */
+-	if (recurse && !check_for_nsfs_mounts(mnt))
++	if (recurse && !check_for_nsfs_mounts(mnt, current->nsproxy->mnt_ns))
+ 		err = -EINVAL;
+ 	else
+ 		err = graft_tree(mnt, &mp);
+@@ -3776,9 +3804,12 @@ static inline bool may_use_mount(struct mount *mnt)
+ 
+ static int do_move_mount(const struct path *old_path,
+ 			 const struct path *new_path,
+-			 enum mnt_tree_flags_t flags)
++			 enum mnt_tree_flags_t flags,
++			 struct mnt_namespace *target_mnt_ns)
  {
  	struct mount *old = real_mount(old_path->mnt);
- 	struct user_namespace *src_user_ns = NULL;
-+	struct mount *cloned = NULL;
- 	struct mnt_namespace *dest_mnt_ns;
++	struct user_namespace *src_user_ns = NULL;
++	struct mnt_namespace *dest_mnt_ns;
  	int err;
  	bool beneath = flags & MNT_TREE_BENEATH;
  
--	if (!path_mounted(old_path))
-+	if (!(flags & MNT_TREE_CLONE) && !path_mounted(old_path))
- 		return -EINVAL;
- 
- 	if (d_is_dir(new_path->dentry) != d_is_dir(old_path->dentry))
- 		return -EINVAL;
- 
-+	if ((flags & MNT_TREE_CLONE) &&
-+	    mnt_ns_loop_target(old_path->dentry, target_mnt_ns))
-+		return -EINVAL;
-+
- 	LOCK_MOUNT_MAYBE_BENEATH(mp, new_path, beneath);
+@@ -3792,7 +3823,30 @@ static int do_move_mount(const struct path *old_path,
  	if (IS_ERR(mp.parent))
  		return PTR_ERR(mp.parent);
  
- 	if (flags & MNT_TREE_MNTNS) {
--		u64 seq;
--
--		if (!anon_ns_root(old) || old->mnt_ns == mp.parent->mnt_ns ||
--		    mp.parent->mnt_ns != target_mnt_ns)
--			return -EINVAL;
--		seq = old->mnt_ns->seq_origin;
--		if (seq && seq != target_mnt_ns->ns.ns_id &&
--		    seq != current->nsproxy->mnt_ns->ns.ns_id)
-+		if (mp.parent->mnt_ns != target_mnt_ns)
- 			return -EINVAL;
--		src_user_ns = old->mnt_ns->user_ns;
- 		if (flags & MNT_TREE_MNTNS_INIT) {
- 			if (mp.parent != target_mnt_ns->root)
- 				return -EBUSY;
-@@ -3846,6 +3844,38 @@ static int do_move_mount(const struct path *old_path,
- 			if (m == target_mnt_ns->root)
- 				return beneath ? -EINVAL : -EBUSY;
- 		}
-+		if (flags & MNT_TREE_CLONE) {
-+			unsigned int copy_flags;
+-	if (check_mnt(old)) {
++	if (flags & MNT_TREE_MNTNS) {
++		u64 seq;
 +
-+			if (!check_mnt(old) || old->mnt_ns == target_mnt_ns ||
-+			    (old->mnt.mnt_sb->s_flags & SB_NOUSER))
-+				return -EINVAL;
-+			src_user_ns = old->mnt_ns->user_ns;
-+			if (!in_userns(target_mnt_ns->user_ns, src_user_ns))
-+				copy_flags = CL_SLAVE | CL_COPY_UNBINDABLE |
-+					     CL_LOCK_SOURCE;
-+			else
-+				copy_flags = CL_COPY_MNT_NS_FILE;
-+			cloned = __do_loopback(old_path, true, copy_flags);
-+			if (IS_ERR(cloned))
-+				return PTR_ERR(cloned);
-+			old = cloned;
-+			if (d_is_symlink(old->mnt.mnt_root)) {
-+				err = -EINVAL;
-+				goto out_cloned;
-+			}
-+		} else {
-+			u64 seq;
++		if (!anon_ns_root(old) || old->mnt_ns == mp.parent->mnt_ns ||
++		    mp.parent->mnt_ns != target_mnt_ns)
++			return -EINVAL;
++		seq = old->mnt_ns->seq_origin;
++		if (seq && seq != target_mnt_ns->ns.ns_id &&
++		    seq != current->nsproxy->mnt_ns->ns.ns_id)
++			return -EINVAL;
++		src_user_ns = old->mnt_ns->user_ns;
++		if (flags & MNT_TREE_MNTNS_INIT) {
++			if (mp.parent != target_mnt_ns->root)
++				return -EBUSY;
++		} else if (mp.mp->m_dentry == mp.parent->mnt.mnt_root) {
++			const struct mount *m = mp.parent;
 +
-+			if (!anon_ns_root(old) ||
-+			    old->mnt_ns == mp.parent->mnt_ns)
-+				return -EINVAL;
-+			seq = old->mnt_ns->seq_origin;
-+			if (seq && seq != target_mnt_ns->ns.ns_id &&
-+			    seq != current->nsproxy->mnt_ns->ns.ns_id)
-+				return -EINVAL;
-+			src_user_ns = old->mnt_ns->user_ns;
++			while (m != target_mnt_ns->root && mnt_has_parent(m) &&
++			       m->mnt_mountpoint == m->mnt_parent->mnt.mnt_root)
++				m = m->mnt_parent;
++			if (m == target_mnt_ns->root)
++				return beneath ? -EINVAL : -EBUSY;
 +		}
- 	} else if (check_mnt(old)) {
++	} else if (check_mnt(old)) {
  		/* if the source is in our namespace... */
  		/* ... it should be detachable from parent */
-@@ -3885,23 +3915,36 @@ static int do_move_mount(const struct path *old_path,
- 			over = mp.parent->overmount;
- 		err = can_move_mount_beneath(old, over, &mp);
- 		if (err)
--			return err;
-+			goto out_cloned;
- 	}
- 
- 	/*
- 	 * Don't move a mount tree containing unbindable mounts to a destination
- 	 * mount which is shared.
+ 		if (!mnt_has_parent(old) || IS_MNT_LOCKED(old))
+@@ -3840,12 +3894,14 @@ static int do_move_mount(const struct path *old_path,
  	 */
--	if (IS_MNT_SHARED(mp.parent) && tree_contains_unbindable(old))
--		return -EINVAL;
-+	if (IS_MNT_SHARED(mp.parent) && tree_contains_unbindable(old)) {
-+		err = -EINVAL;
-+		goto out_cloned;
-+	}
- 	dest_mnt_ns = is_anon_ns(mp.parent->mnt_ns) ?
- 		      current->nsproxy->mnt_ns : mp.parent->mnt_ns;
--	if (!check_for_nsfs_mounts(old, dest_mnt_ns))
--		return -ELOOP;
--	if (mount_is_ancestor(old, mp.parent))
--		return -ELOOP;
-+	if (!check_for_nsfs_mounts(old, dest_mnt_ns)) {
-+		err = -ELOOP;
-+		goto out_cloned;
-+	}
-+	if (mount_is_ancestor(old, mp.parent)) {
-+		err = -ELOOP;
-+		goto out_cloned;
-+	}
+ 	if (IS_MNT_SHARED(mp.parent) && tree_contains_unbindable(old))
+ 		return -EINVAL;
+-	if (!check_for_nsfs_mounts(old))
++	dest_mnt_ns = is_anon_ns(mp.parent->mnt_ns) ?
++		      current->nsproxy->mnt_ns : mp.parent->mnt_ns;
++	if (!check_for_nsfs_mounts(old, dest_mnt_ns))
+ 		return -ELOOP;
+ 	if (mount_is_ancestor(old, mp.parent))
+ 		return -ELOOP;
  
--	return attach_recursive_mnt(old, &mp, src_user_ns);
-+	err = attach_recursive_mnt(old, &mp, src_user_ns);
-+out_cloned:
-+	if (err && cloned) {
-+		lock_mount_hash();
-+		umount_tree(cloned, UMOUNT_SYNC);
-+		unlock_mount_hash();
-+	}
-+	return err;
+-	return attach_recursive_mnt(old, &mp);
++	return attach_recursive_mnt(old, &mp, src_user_ns);
  }
  
  static int do_move_mount_old(const struct path *path, const char *old_name)
-@@ -4834,11 +4877,17 @@ static int lookup_move_mount_from(int from_dfd,
-  * @flags: MOVE_MOUNT_* flags
-  * @mflags: mount tree flags for the attach
-  *
-- * Attach a detached anonymous mount tree to the mount namespace referred to
-- * by @to_dfd. If @to_pathname is "/", the tree becomes the initial root mount
-- * on top of the nullfs root of an empty mount namespace, which can happen only
-- * once. Otherwise @to_pathname must be relative and is resolved beneath the
-- * live root of the target mount namespace.
-+ * Attach a mount tree to the mount namespace referred to by @to_dfd. If
-+ * @to_pathname is "/", the tree becomes the initial root mount on top of the
-+ * nullfs root of an empty mount namespace, which can happen only once.
-+ * Otherwise @to_pathname must be relative and is resolved beneath the live
-+ * root of the target mount namespace.
-+ *
-+ * Without MOVE_MOUNT_CLONE, the source must be a detached anonymous mount
-+ * tree. If it has an origin mount namespace, the origin must be either the
-+ * target or the caller's current mount namespace. With MOVE_MOUNT_CLONE,
-+ * the source is recursively cloned from the caller's mount namespace,
-+ * without requiring OPEN_TREE_CLONE or may_mount() there.
-  *
-  * The caller must have CAP_SYS_ADMIN in the user namespace owning the target
-  * mount namespace. Source trees crossing user namespace boundaries are locked
-@@ -4943,12 +4992,17 @@ SYSCALL_DEFINE5(move_mount,
- 	if (flags & ~MOVE_MOUNT__MASK)
- 		return -EINVAL;
+@@ -3860,7 +3916,7 @@ static int do_move_mount_old(const struct path *path, const char *old_name)
+ 	if (err)
+ 		return err;
  
-+	if ((flags & MOVE_MOUNT_CLONE) && !(flags & MOVE_MOUNT_T_MNTNS))
+-	return do_move_mount(&old_path, path, 0);
++	return do_move_mount(&old_path, path, 0, NULL);
+ }
+ 
+ /*
+@@ -4725,7 +4781,8 @@ SYSCALL_DEFINE3(fsmount, int, fs_fd, unsigned int, flags,
+ 
+ static inline int vfs_move_mount(const struct path *from_path,
+ 				 const struct path *to_path,
+-				 enum mnt_tree_flags_t mflags)
++				 enum mnt_tree_flags_t mflags,
++				 struct mnt_namespace *target_mnt_ns)
+ {
+ 	int ret;
+ 
+@@ -4736,7 +4793,128 @@ static inline int vfs_move_mount(const struct path *from_path,
+ 	if (mflags & MNT_TREE_PROPAGATION)
+ 		return do_set_group(from_path, to_path);
+ 
+-	return do_move_mount(from_path, to_path, mflags);
++	return do_move_mount(from_path, to_path, mflags, target_mnt_ns);
++}
++
++static int lookup_move_mount_from(int from_dfd,
++				  const char __user *from_pathname,
++				  unsigned int flags, struct path *from_path)
++{
++	unsigned int uflags = 0;
++	unsigned int lflags = 0;
++
++	if (flags & MOVE_MOUNT_F_EMPTY_PATH)
++		uflags = AT_EMPTY_PATH;
++
++	CLASS(filename_maybe_null, from_name)(from_pathname, uflags);
++	if (!from_name && from_dfd >= 0) {
++		CLASS(fd_raw, f_from)(from_dfd);
++		if (fd_empty(f_from))
++			return -EBADF;
++
++		*from_path = fd_file(f_from)->f_path;
++		path_get(from_path);
++		return 0;
++	}
++
++	if (flags & MOVE_MOUNT_F_SYMLINKS)
++		lflags |= LOOKUP_FOLLOW;
++	if (flags & MOVE_MOUNT_F_AUTOMOUNTS)
++		lflags |= LOOKUP_AUTOMOUNT;
++	return filename_lookup(from_dfd, from_name, lflags, from_path, NULL);
++}
++
++/**
++ * move_mount_mntns - move a mount tree into a target mount namespace
++ * @from_dfd: directory file descriptor for @from_pathname
++ * @from_pathname: path to the source mount tree
++ * @to_dfd: nsfs file descriptor of the target mount namespace
++ * @to_pathname: mountpoint in the target mount namespace
++ * @flags: MOVE_MOUNT_* flags
++ * @mflags: mount tree flags for the attach
++ *
++ * Attach a detached anonymous mount tree to the mount namespace referred to
++ * by @to_dfd. If @to_pathname is "/", the tree becomes the initial root mount
++ * on top of the nullfs root of an empty mount namespace, which can happen only
++ * once. Otherwise @to_pathname must be relative and is resolved beneath the
++ * live root of the target mount namespace.
++ *
++ * The caller must have CAP_SYS_ADMIN in the user namespace owning the target
++ * mount namespace. Source trees crossing user namespace boundaries are locked
++ * with MNT_LOCKED and locked mount flags.
++ *
++ * Return: 0 on success, negative error code on failure.
++ */
++static int move_mount_mntns(int from_dfd, const char __user *from_pathname,
++			    int to_dfd, const char __user *to_pathname,
++			    unsigned int flags, enum mnt_tree_flags_t mflags)
++{
++	struct path from_path __free(path_put) = {};
++	struct path to_path __free(path_put) = {};
++	struct mnt_namespace *target_mnt_ns;
++	unsigned int lflags;
++	struct ns_common *ns;
++	bool is_root;
++	int ret;
++
++	CLASS(filename_maybe_null, to_name)(to_pathname, AT_EMPTY_PATH);
++	if (IS_ERR(to_name))
++		return PTR_ERR(to_name);
++	if (!to_name)
 +		return -EINVAL;
 +
- 	if ((flags & (MOVE_MOUNT_BENEATH | MOVE_MOUNT_SET_GROUP)) ==
- 	    (MOVE_MOUNT_BENEATH | MOVE_MOUNT_SET_GROUP))
- 		return -EINVAL;
++	CLASS(fd, f_mntns)(to_dfd);
++	if (fd_empty(f_mntns))
++		return -EBADF;
++	if (!proc_ns_file(fd_file(f_mntns)))
++		return -EINVAL;
++
++	ns = get_proc_ns(file_inode(fd_file(f_mntns)));
++	if (ns->ns_type != CLONE_NEWNS)
++		return -EINVAL;
++
++	target_mnt_ns = to_mnt_ns(ns);
++	if (is_anon_ns(target_mnt_ns))
++		return -EINVAL;
++	if (!ns_capable(target_mnt_ns->user_ns, CAP_SYS_ADMIN))
++		return -EPERM;
++
++	is_root = to_name->name[0] == '/' && to_name->name[1] == '\0';
++	if (is_root) {
++		if (flags & MOVE_MOUNT_BENEATH)
++			return -EINVAL;
++
++		to_path.mnt = mntget(&target_mnt_ns->root->mnt);
++		to_path.dentry = dget(target_mnt_ns->root->mnt.mnt_root);
++		mflags |= MNT_TREE_MNTNS_INIT;
++	} else {
++		struct path mntns_root __free(path_put) = {};
++
++		if (to_name->name[0] == '/')
++			return -EINVAL;
++
++		ret = mnt_ns_get_root(target_mnt_ns, &mntns_root);
++		if (ret)
++			return ret;
++
++		lflags = LOOKUP_IN_ROOT;
++		if (flags & MOVE_MOUNT_T_SYMLINKS)
++			lflags |= LOOKUP_FOLLOW;
++		if (flags & MOVE_MOUNT_T_AUTOMOUNTS)
++			lflags |= LOOKUP_AUTOMOUNT;
++		ret = filename_lookup(AT_FDCWD, to_name, lflags, &to_path,
++				      &mntns_root);
++		if (ret)
++			return ret;
++	}
++
++	ret = lookup_move_mount_from(from_dfd, from_pathname, flags,
++				     &from_path);
++	if (ret)
++		return ret;
++
++	return vfs_move_mount(&from_path, &to_path, mflags | MNT_TREE_MNTNS,
++			      target_mnt_ns);
+ }
  
+ /*
+@@ -4758,7 +4936,7 @@ SYSCALL_DEFINE5(move_mount,
+ 	enum mnt_tree_flags_t mflags = 0;
+ 	int ret = 0;
+ 
+-	if (!may_mount())
++	if (!(flags & MOVE_MOUNT_T_MNTNS) && !may_mount())
+ 		return -EPERM;
+ 
+ 	if (flags & ~MOVE_MOUNT__MASK)
+@@ -4771,6 +4949,13 @@ SYSCALL_DEFINE5(move_mount,
  	if (flags & MOVE_MOUNT_SET_GROUP)	mflags |= MNT_TREE_PROPAGATION;
  	if (flags & MOVE_MOUNT_BENEATH)		mflags |= MNT_TREE_BENEATH;
-+	if (flags & MOVE_MOUNT_CLONE)
-+		mflags |= MNT_TREE_CLONE;
  
- 	if (unlikely(flags & MOVE_MOUNT_T_MNTNS)) {
- 		if (flags & (MOVE_MOUNT_T_EMPTY_PATH | MOVE_MOUNT_SET_GROUP))
++	if (unlikely(flags & MOVE_MOUNT_T_MNTNS)) {
++		if (flags & (MOVE_MOUNT_T_EMPTY_PATH | MOVE_MOUNT_SET_GROUP))
++			return -EINVAL;
++		return move_mount_mntns(from_dfd, from_pathname,
++					to_dfd, to_pathname, flags, mflags);
++	}
++
+ 	uflags = 0;
+ 	if (flags & MOVE_MOUNT_T_EMPTY_PATH)
+ 		uflags = AT_EMPTY_PATH;
+@@ -4794,29 +4979,12 @@ SYSCALL_DEFINE5(move_mount,
+ 			return ret;
+ 	}
+ 
+-	uflags = 0;
+-	if (flags & MOVE_MOUNT_F_EMPTY_PATH)
+-		uflags = AT_EMPTY_PATH;
+-
+-	CLASS(filename_maybe_null,from_name)(from_pathname, uflags);
+-	if (!from_name && from_dfd >= 0) {
+-		CLASS(fd_raw, f_from)(from_dfd);
+-		if (fd_empty(f_from))
+-			return -EBADF;
+-
+-		return vfs_move_mount(&fd_file(f_from)->f_path, &to_path, mflags);
+-	}
+-
+-	lflags = 0;
+-	if (flags & MOVE_MOUNT_F_SYMLINKS)
+-		lflags |= LOOKUP_FOLLOW;
+-	if (flags & MOVE_MOUNT_F_AUTOMOUNTS)
+-		lflags |= LOOKUP_AUTOMOUNT;
+-	ret = filename_lookup(from_dfd, from_name, lflags, &from_path, NULL);
++	ret = lookup_move_mount_from(from_dfd, from_pathname, flags,
++				     &from_path);
+ 	if (ret)
+ 		return ret;
+ 
+-	return vfs_move_mount(&from_path, &to_path, mflags);
++	return vfs_move_mount(&from_path, &to_path, mflags, NULL);
+ }
+ 
+ /*
+diff --git a/fs/pnode.c b/fs/pnode.c
+index 5f07fa14099b..967188f37df7 100644
+--- a/fs/pnode.c
++++ b/fs/pnode.c
+@@ -9,6 +9,7 @@
+ #include <linux/mount.h>
+ #include <linux/fs.h>
+ #include <linux/nsproxy.h>
++#include <linux/user_namespace.h>
+ #include <uapi/linux/mount.h>
+ #include "internal.h"
+ #include "pnode.h"
+@@ -271,6 +272,32 @@ static bool need_secondary(struct mount *m, struct mountpoint *dest_mp)
+ 	return true;
+ }
+ 
++/*
++ * A secondary in a user namespace without privilege over @src_user_ns must not
++ * reveal what non-expiring submounts of the source tree cover. Copies chain
++ * from earlier copies, so decide once for the whole propagation: a copy that
++ * silently dropped a submount for a privileged peer must not become the
++ * source for an unprivileged one.
++ */
++static bool need_lock_source(struct mount *dest_mnt, struct mountpoint *dest_mp,
++			     struct user_namespace *src_user_ns)
++{
++	struct mount *m, *n;
++
++	if (!src_user_ns)
++		return false;
++
++	for (m = dest_mnt; m; m = next_group(m, dest_mnt)) {
++		n = m;
++		do {
++			if (n != dest_mnt && need_secondary(n, dest_mp) &&
++			    !in_userns(n->mnt_ns->user_ns, src_user_ns))
++				return true;
++		} while ((n = next_peer(n)) != m);
++	}
++	return false;
++}
++
+ static struct mount *find_master(struct mount *m,
+ 				struct mount *last_copy,
+ 				struct mount *original)
+@@ -302,6 +329,7 @@ static struct mount *find_master(struct mount *m,
+  * @dest_mp:     destination mountpoint.
+  * @source_mnt:  source mount.
+  * @tree_list:   list of secondaries to be attached.
++ * @src_user_ns: owning user namespace of a foreign @source_mnt, or NULL.
+  *
+  * Create secondary copies for attaching a tree with root @source_mnt
+  * at mount @dest_mnt with mountpoint @dest_mp.  Link all new mounts
+@@ -309,10 +337,14 @@ static struct mount *find_master(struct mount *m,
+  * link their roots into @tree_list via ->mnt_hash.
+  */
+ int propagate_mnt(struct mount *dest_mnt, struct mountpoint *dest_mp,
+-		  struct mount *source_mnt, struct hlist_head *tree_list)
++		  struct mount *source_mnt, struct hlist_head *tree_list,
++		  struct user_namespace *src_user_ns)
+ {
+ 	struct mount *m, *n, *copy, *this;
+-	int err = 0, type;
++	int err = 0, type, lock_flag;
++
++	lock_flag = need_lock_source(dest_mnt, dest_mp, src_user_ns) ?
++		    CL_LOCK_SOURCE : 0;
+ 
+ 	if (dest_mnt->mnt_master)
+ 		SET_MNT_MARK(dest_mnt->mnt_master);
+@@ -337,7 +369,8 @@ int propagate_mnt(struct mount *dest_mnt, struct mountpoint *dest_mp,
+ 				continue;
+ 			if (type & CL_SLAVE) // first in this peer group
+ 				copy = find_master(n, copy, source_mnt);
+-			this = copy_tree(copy, copy->mnt.mnt_root, type);
++			this = copy_tree(copy, copy->mnt.mnt_root,
++					 type | lock_flag);
+ 			if (IS_ERR(this)) {
+ 				err = PTR_ERR(this);
+ 				break;
+diff --git a/fs/pnode.h b/fs/pnode.h
+index b029db225f33..72be9cbfb998 100644
+--- a/fs/pnode.h
++++ b/fs/pnode.h
+@@ -26,6 +26,7 @@
+ #define CL_MAKE_SHARED 		0x08
+ #define CL_PRIVATE 		0x10
+ #define CL_COPY_MNT_NS_FILE	0x40
++#define CL_LOCK_SOURCE		0x80
+ 
+ /*
+  * EXCL[namespace_sem]
+@@ -44,7 +45,7 @@ static inline bool peers(const struct mount *m1, const struct mount *m2)
+ void change_mnt_propagation(struct mount *, int);
+ void bulk_make_private(struct list_head *);
+ int propagate_mnt(struct mount *, struct mountpoint *, struct mount *,
+-		struct hlist_head *);
++		struct hlist_head *, struct user_namespace *);
+ void propagate_umount(struct list_head *);
+ int propagate_mount_busy(struct mount *, int);
+ void propagate_mount_unlock(struct mount *);
 diff --git a/include/uapi/linux/mount.h b/include/uapi/linux/mount.h
-index 7d413418426a..cb4f7175db02 100644
+index ac865edac517..7d413418426a 100644
 --- a/include/uapi/linux/mount.h
 +++ b/include/uapi/linux/mount.h
-@@ -78,7 +78,8 @@
- #define MOVE_MOUNT_T_MNTNS		0x00000080 /* Resolve to_dfd as mntns fd */
+@@ -75,9 +75,10 @@
+ #define MOVE_MOUNT_T_SYMLINKS		0x00000010 /* Follow symlinks on to path */
+ #define MOVE_MOUNT_T_AUTOMOUNTS		0x00000020 /* Follow automounts on to path */
+ #define MOVE_MOUNT_T_EMPTY_PATH		0x00000040 /* Empty to path permitted */
++#define MOVE_MOUNT_T_MNTNS		0x00000080 /* Resolve to_dfd as mntns fd */
  #define MOVE_MOUNT_SET_GROUP		0x00000100 /* Set sharing group instead */
  #define MOVE_MOUNT_BENEATH		0x00000200 /* Mount beneath top mount */
--#define MOVE_MOUNT__MASK		0x000003f7
-+#define MOVE_MOUNT_CLONE		0x00000400 /* Recursively clone from path */
-+#define MOVE_MOUNT__MASK		0x000007f7
+-#define MOVE_MOUNT__MASK		0x00000377
++#define MOVE_MOUNT__MASK		0x000003f7
  
  /*
   * fsopen() flags.
