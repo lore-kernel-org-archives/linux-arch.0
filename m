@@ -1,100 +1,143 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796610020;
-	b=gALF/swvTFUqAFuIHZJuTXva9dByHKgp5eqAkLcyVoWr3RIGXImpfrcnPEOUsv0k9pop
-	 dQQeInvnzOUZjnHDIXlHEfHlUk2Q70bdCopf2DgBRNS4ZdCdxgJXAuf3FC82myBc0Avve
-	 yj73E3qF/qKqc89N+5JBjKoZXW6ouWB8g7TuxY3cBhhjSgWrhmU13UZJngrF+8voLxD1E
-	 Z4VSBP1+MaDi+lzCPsN7GP2xyzw8V/vLeB8OEMz2MYrcge5v+Km0/gActANfvWETpUzuW
-	 CuZ1IYfYTtFJbWx1VYo30n5L+ebdhjvEvgFsVd7xNzu2aH283BWOtZoX2x6KzvJGgiQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796610020;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796611066;
+	b=B6c7ZwGOMUg2odflN3dnNcIu8sCCof72rx061LC9ZcQJ8l44gGxnMAt4PcxBp8275JN4
+	 Zo28gWt1qWIDI1szXGfZOjcTxLL88tbIFc70Dprl++eNbRrYy+vBzZAzaKcicTbe9ifFX
+	 M7mcqqgscIwtcsHxPpx6Aq/tTNlzDgDqi6SD7nvdUMk7v0jQqUsn1yuuqMWUz5V0DDbwu
+	 Ovhw5W+hpzHfn6nxXiAWKwhSa0BMvO6xoQueIPMCqO4HVBSrwz1OT9CzDqxOaO5E85Gbr
+	 KSAg4aCR7RFgre+aAkeZtf1RrMLOR4Z8E+Y2MhiICqIQyhf7mmnabPaex8YmdF09JGA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796611066;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=dGM+4p7jUfo8CgpVEAMzenQYwKHf0UE/49NTPK1Z6Kc=;
-	b=bSFF9XuusBjUmXZBTn3d7PcNj+u8CrJp81hTDxjNv6PVUvRCTrDuDVi3mX7EsqfDCfT8
-	 iR0qGVTomy4goNSzIvpzE/TCHgx+mGVq3QRQ/3LrHtXebh8K+XilHqXcYTt0fYKjN1ol4
-	 k7DDKHa3melXmrBvWcV3mVRXNx8MB/a8kLwdCWQAvn4GM3s6u/gJdxqjKySG5ETYqtdzy
-	 IfcwfOdxW8w226CuberPjxtVOetYn0u8GSBQ2Yd2WjT7pKkYFJSTeHMKka2b78ZcMlN1a
-	 9fi57WU2GrTolffCsuNE3WB2maOG6NQIHN3nRo+Ft7uXH3+oU9pcAecuTCHoUqGVw0w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=n1s8MY0lT559AU82k63iJ9jiJ07RpDyaFiZ3kWad5sY=;
+	b=SIFXHauCw+8IdxrmDIcs9DxB0PsaejMztMpxLvI1AKPeSySMHb+E2uRFWc45nj8XnkhU
+	 hYsPDhBP0l/6oadEYYgEELcQPXH/4PBatVIwn1Ock9A9ybN+kw9TQ9tyJ4UWttN/c2QJf
+	 T6b0Oa1G9i7xi2B3m3Ro/pCOWzYu6iNyZ5xYKcPIPnlOImD72mCe5cRdYdel/W1pGQppr
+	 GkS5bTOpTxrKBg/c7w389Vfx5X8KeL8YiGQEzv9QH0riLvFEW6zF6R7gGAPm9tk92sAIV
+	 oJrZwmCDbBHjnqNip+PEITZAL/SuXIZKzQRdEldqe0i7oKM+h5kdv9QgKxcM5I1SOrg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bytedance.com;
 	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=NnWUXA7q;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.46
-Received: from mail-oo1-f46.google.com (mail-oo1-f46.google.com [209.85.161.46])
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=kD5hzdAO;
+	arc=none smtp.remote-ip=74.125.82.169
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FC4E606A322
-	for <linux-arch@vger.kernel.org>; Mon,  7 Dec 2026 02:20:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FC4E606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71DE4606A31F
+	for <linux-arch@vger.kernel.org>; Mon,  7 Dec 2026 02:37:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71DE4606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=NnWUXA7q
-Received: by mail-oo1-f46.google.com with SMTP id 006d021491bc7-703be215729so1147396eaf.1
-        for <linux-arch@vger.kernel.org>; Sun, 06 Dec 2026 18:20:19 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796610018; cv=none;
-        d=google.com; s=arc-20260327;
-        b=dhpZKI+pXBRjWFj/g8MD1TgvAkBxoFpRXl3rcQZrM+OCPhQKIQPtbp2rtH9xSd4HWa
-         UdbbQHgwKBkNRREHRVUljKVOCEtb19mNcZuMzzcw8umOKrUeQeGNhcORrKhei1MkHQVi
-         499dD7z3LJKEHVKVgTlv1tbh4W2bPT2tkckcHbmPGKoRxW5KlyYOPwm83g72l1ir+h5m
-         uaDPj7nG2QozC6Kw+Os4ZMOf9I0Zadv8RY1HivnAhrW4Z1stnxvSbXSs4iSWsy81+Qp2
-         BK7GZLJP0hT1/B156XF65NdqcpwVt7Dvsq/U3QHCQKYCrKlaWmFNgC87aReJ7RxgUgj+
-         nbJQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=dGM+4p7jUfo8CgpVEAMzenQYwKHf0UE/49NTPK1Z6Kc=;
-        fh=O75jaBnh+F25jnmFLM8EjFESb52F09QBXFv/LpPKro4=;
-        b=q1JhidXROyIEyHrOKUm+B2U36Wwt67QVH+i0Lq7iiEIudVApa3qxE6DKINocPBVds3
-         uyWfCn+9ewZxkRoUM3PcE+EpQK4UDYDSfzrXh6/6tOwgVzZ3m9bBj5THILzOqQ5Rs8Fr
-         H59cJtc6DKNNsV8R/ww0k/Akk7AmTeoiD7/sHwJWm2iqHRWKu9r8/uthbExLEINrJbjb
-         gFhF/aMWaOlKccnDx26vIy8TJWntN57w+dIj0Z5HeqioXSiCi+tLCZHnmffIoKDNUiTA
-         gVmMaBvD6pi28TKwbHlUhuiT1MHls059WMOu4j5BH3VAZm9T4fAYjWpKpnZDVY4ioBio
-         1V1w==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=kD5hzdAO
+Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-3874cf7625cso3565081eec.0
+        for <linux-arch@vger.kernel.org>; Sun, 06 Dec 2026 18:37:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1796610018; x=1797214818; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=dGM+4p7jUfo8CgpVEAMzenQYwKHf0UE/49NTPK1Z6Kc=;
-        b=NnWUXA7qQKHZkfxf/qMIrvjpjXRAbYRM/M+MPg1d/t1YH6cS9fvzAr4M231nV1EiRU
-         VJFDDZK0VVSUQxOamueix9K/vyUxyN0xhs5AQO5o6ZeR1WgdsG8hYYo6pWchLK91o3Cm
-         ULUhqCsh2dvfeQIbSWAU+97VW+87WSWuyEYfgjcYvDH+vZpcxh43e1+TMvNTStVz0+Gd
-         sm0FvmuVSZb5La1CW0WAKcA0AAFqCtDkF4MntDqcN4JaqInBFV1SptPfdee4cNrrzvku
-         5DWJS4NH0g4baHLs6n4vjuIadJZGwfV5oLySh7VYQI5FSdsf7nYZ7/VlehYbem8Fg/Xj
-         SLAA==
+        d=bytedance.com; s=google; t=1796611063; x=1797215863; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=n1s8MY0lT559AU82k63iJ9jiJ07RpDyaFiZ3kWad5sY=;
+        b=kD5hzdAO4pGqR2NSK1LEAeJg0gyzhRYiSxpfhQcDhZUJpt+NFMjipp352OiOs10zCe
+         CvBxZera88afblHez9pI1g1unJhk9RkctB0qFrV/Q9/91+brNDHkMgkjNmmywNOVLrG/
+         twbXlCJB6SgrRkcCfGWFWmvTbPx7MiU3rmqvU9WPmd53nqjJVZrtz+rbB2M12UMHanYd
+         tglOIPGYp2tnwaENgrLGYL5JRQS/Wb9LpvrK3yLFncfmqVqW4KdpDHHYKAB+a4tf7zPW
+         RqBS4fEY2a0CNlXYFBB1+4x03OiXdyVYm3pLDDx0D+vUEyLoU/rrrJy3io02Z4IwLrGa
+         sTug==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796610018; x=1797214818;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dGM+4p7jUfo8CgpVEAMzenQYwKHf0UE/49NTPK1Z6Kc=;
-        b=P+X/DAqE8mqSOwunML8cWCK1dt8wXN3HYUZMqR30blBaX1RTU79kNgUrlggzw6r0G6
-         QlHCTjSxjO3F3boDrY9IVl/AYboyX8B3MGsdB6cLa/91IbNAMf9ozg0MWnl7z+H8cTOm
-         DEqh6M1BH27J8z7kHV/VNePDQlSrgLdz3otkLkA9wj3kurqsmexQa+nGvV34+BwDVztv
-         izSyWquD82rmuRGf5zG5JFuwVC0hnH3f7hBon5OHdOhzFSuAbUNteGX2DMqE/J1WA49Y
-         auTaZsdaFKBFd9G3Q8lrL7fVmZdGt+/+r0Qjq42cE+MMDisXzQxJsMIe/xiBBz8jgSih
-         IajQ==
-X-Forwarded-Encrypted: i=1; AL+hErFB5psolx+YmgXH85WmAUNTnGHkb+STq1nKBa6+mT48VG+9UEj5iTg1vYaS7k6z6HUaXiu1RLbp/rTT@vger.kernel.org
-X-Gm-Message-State: APuU4Z9tpGN7kpRtiY7RhvoAcjVzpoMA3P4Sz9tesmbI8HDNE7ECQ6t5
-	jB1mLlO87GF7wbZmg/uEkNB/H3AfqAHncm3FmPK1Oxw6SyLWWBDFn/1Y5Evoxa07K8xo7igU3q4
-	K0FcGFXKEYVB4Ll11wTBzQzqZhHmscYPSeX+W4C80MA==
-X-Gm-Gg: AZFdTZeWcgPa2u/qlTYX4V1VtuLRlAmiXdu3Af/949dd7twJjmOImbImXCSf3Cb0Oyl
-	NVvqgG8IqdvAvJ3hoi1YLrH3Y4XEoNQ/IOycA5UMyQYabKnHo2vDPJddxT4LS8E4Af05Z38OUeT
-	8s8Bbz0oMSagcqSQeglBecac2YwIcnfoBqFo6iaopnIgeIyZMksfNjko4Kxe7rQ8cqHblZgNDv9
-	LiQCgDm096F8OcMky2NH09nslg0+qgM9embacAUsA23Dx3GsrD+Ii9Jfv/5teYzLhRdC7lkPWab
-	8X+47Acva6aoV6TpnfrH56MVrniZnVP/z9+o9eaEeEw2bwcrNxMpYwU/wS9m+/rduoqT6UA413w
-	b4wo55liA+ddS4e3vggnLUiEmvj2BQvZU/GGqcc4=
-X-Received: by 2002:a05:6820:821:b0:71b:79df:90c with SMTP id
- 006d021491bc7-71bf20a3726mr7149571eaf.79.1796610018195; Sun, 06 Dec 2026
- 18:20:18 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796611063; x=1797215863;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=n1s8MY0lT559AU82k63iJ9jiJ07RpDyaFiZ3kWad5sY=;
+        b=gN2/zFbNPpe1Q+pmYZCBKVHCBepJP7FX2FuiIB8U6OoMHXGVSX+c12snugwhDxET/H
+         vnT6pqe6+bcmQyf+YZMMnIXg2RYmF20huh4wkbabH5WkGZdJZquUNsUudIImLRzN2/Bx
+         YeBquwoX+XqYAROpf8oOBPwvIuvSYVQGr52nfw9mhDOYAlWz04K4ck5hNkRyUI9J/gLo
+         8dagFIGkbjzu1yOpy1GCY2GyyI/FW5toaakF1flFoeLAwY1iHxnh3ZiEejMEWvOD0Qk6
+         y0okGq7wgIrKuP0FQ8KwZKie5LsiA133yuLGIcUr7AOY0pVhpujFI+dfLNdlNnsHBx97
+         YcUA==
+X-Forwarded-Encrypted: i=1; AL+hErHALg3jKCpBQ25HQf4Kxl+HckDy4NVcFIOJppmg/NMvNQqdB6G0I1gQpofjU5ng8fJZKqlbGx5N88Ta@vger.kernel.org
+X-Gm-Message-State: AB4q+uFv6xa+PyeSoPs4iEpaeIjyLhqSCspR7YGcnhXgoRkYGyqZHKt+
+	S9zsRlzXvV8s8r8SYDLw0k0uPwMgdBJ6UqOMBfmZcn5mr+nNmwDrwXxz4cpkIlwrcco=
+X-Gm-Gg: AZFdTZcBAkwNHWKIgnSkI7z7d4KhQPFbedNDhJt170VHWG20HtxZV0xC278h7IpEq4v
+	BJH1DtGEnyHFs7fiXBIDj2tNUYBgKUoRrZmGLRH6oc1lqRZeNTwg0NA1kLdYY7Seg31pKASyWAn
+	aMOFXM/SalmCLjXbBlSa2MYwYWdSFPJFnMQPhRkQerEHxSsVWLGR3Uvax+89ubYFToOZ5C/drcz
+	vYKcWJh1ywXYL5K5RxzyhBexeZUPLqgeHmdQDmJa314G6UAsiot9CSB4JcXqXZXo8ghYgOfKrsw
+	B4Z+rLE6JocJ+4cuQo+uOMfe1lwKdjbY3nyjui9qvPfAPaZHsdD5x9FBxKGFUngG3f1SM+IZAdq
+	Su01uOb2NM1c8B1qpGKmJNaCbyT7zD8jJjOiszjx6yutbOousXun92VidrVuVBerXPvrfiQn1sK
+	/Zm1ugSny2qzLzJO0vVfta758hvjSR4HuCMSklbnJKs5uLY/IFKguOjgUs8xVe83yegcTYHUYAU
+	Bq7g9WCMLH3uPzLzZ3abLm3n+tPzeo0mURGESRboLBDyaMkAZECVppCuTd8v7IONQNvboltpj+Y
+	/aqaevvGXDHhSwLk2qSYsMo8/DymXoIfuI+hLGZUgFQshsFnv3+qZh/fVAUsrE8uOK8MMYd/Eow
+	cUq9nbVfn6KSEIw==
+X-Received: by 2002:a05:7300:d214:b0:387:422c:fe14 with SMTP id 5a478bee46e88-387521e34b4mr9300452eec.40.1796611063094;
+        Sun, 06 Dec 2026 18:37:43 -0800 (PST)
+Received: from FR9WL0RHKY.bytedance.net ([139.177.225.245])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875224895asm36386314eec.27.2026.12.06.18.37.26
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 06 Dec 2026 18:37:42 -0800 (PST)
+From: Yunhui Cui <cuiyunhui@bytedance.com>
+To: pjw@kernel.org,
+	palmer@dabbelt.com,
+	aou@eecs.berkeley.edu,
+	alex@ghiti.fr,
+	dennis@kernel.org,
+	tj@kernel.org,
+	cl@gentwo.org,
+	oleg@redhat.com,
+	ast@kernel.org,
+	daniel@iogearbox.net,
+	andrii@kernel.org,
+	eddyz87@gmail.com,
+	memxor@gmail.com,
+	martin.lau@linux.dev,
+	song@kernel.org,
+	yonghong.song@linux.dev,
+	jolsa@kernel.org,
+	emil@etsalapatis.com,
+	ihor.solodrai@linux.dev,
+	bjorn@kernel.org,
+	pulehui@huawei.com,
+	puranjay@kernel.org,
+	broonie@kernel.org,
+	cuiyunhui@bytedance.com,
+	dave@stgolabs.net,
+	david.laight.linux@gmail.com,
+	jszhang@kernel.org,
+	tglx@kernel.org,
+	conor.dooley@microchip.com,
+	thuth@redhat.com,
+	ajones@ventanamicro.com,
+	ben.dooks@codethink.co.uk,
+	rkrcmar@ventanamicro.com,
+	samuel.holland@sifive.com,
+	zong.li@sifive.com,
+	debug@rivosinc.com,
+	seanwascoding@gmail.com,
+	andybnac@gmail.com,
+	menglong8.dong@gmail.com,
+	cyrilbur@tenstorrent.com,
+	wangruikang@iscas.ac.cn,
+	atishp@rivosinc.com,
+	apatel@ventanamicro.com,
+	arnd@arndb.de,
+	nathan@kernel.org,
+	nick.desaulniers+lkml@gmail.com,
+	morbo@google.com,
+	justinstitt@google.com,
+	qingfang.deng@siflower.com.cn,
+	linux-riscv@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	linux-mm@kvack.org,
+	bpf@vger.kernel.org,
+	linux-arch@vger.kernel.org,
+	llvm@lists.linux.dev
+Subject: [PATCH v13 00/10] riscv: optimize percpu access
+Date: Mon,  7 Dec 2026 10:35:43 +0800
+Message-Id: <20261207023553.4591-1-cuiyunhui@bytedance.com>
+X-Mailer: git-send-email 2.39.2 (Apple Git-143)
 X-Mailing-List: linux-arch@vger.kernel.org
 List-Id: <linux-arch.vger.kernel.org>
 List-Post: <mailto:linux-arch@vger.kernel.org>
@@ -104,431 +147,415 @@ List-Unsubscribe: <mailto:linux-arch+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arch+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204085859.42277-1-cuiyunhui@bytedance.com>
- <20261204085859.42277-3-cuiyunhui@bytedance.com> <20261204100934.41d214ff@pumpkin>
-In-Reply-To: <20261204100934.41d214ff@pumpkin>
-From: yunhui cui <cuiyunhui@bytedance.com>
-Date: Mon, 7 Dec 2026 10:20:06 +0800
-X-Gm-Features: Aa3M54p68VILgoO9QnsB9po3ggMmNF4TNh7-jftxQAvrBmCLmfl_zx09HEHt5xA
-Message-ID: <CAEEQ3w=+mRwnqw+grEvzJe_WVoF7uG_4w67Hy35eBFTz4MBCDA@mail.gmail.com>
-Subject: Re: [External] Re: [PATCH v12 02/10] riscv: add infrastructure for
- preemptible this_cpu operations
-To: David Laight <david.laight.linux@gmail.com>
-Cc: pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, 
-	dennis@kernel.org, tj@kernel.org, cl@gentwo.org, oleg@redhat.com, 
-	ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, 
-	memxor@gmail.com, martin.lau@linux.dev, song@kernel.org, 
-	yonghong.song@linux.dev, jolsa@kernel.org, emil@etsalapatis.com, 
-	ihor.solodrai@linux.dev, bjorn@kernel.org, pulehui@huawei.com, 
-	puranjay@kernel.org, broonie@kernel.org, dave@stgolabs.net, 
-	jszhang@kernel.org, tglx@kernel.org, conor.dooley@microchip.com, 
-	thuth@redhat.com, ajones@ventanamicro.com, ben.dooks@codethink.co.uk, 
-	rkrcmar@ventanamicro.com, samuel.holland@sifive.com, zong.li@sifive.com, 
-	debug@rivosinc.com, seanwascoding@gmail.com, andybnac@gmail.com, 
-	menglong8.dong@gmail.com, cyrilbur@tenstorrent.com, wangruikang@iscas.ac.cn, 
-	atishp@rivosinc.com, apatel@ventanamicro.com, arnd@arndb.de, 
-	nathan@kernel.org, nick.desaulniers+lkml@gmail.com, morbo@google.com, 
-	justinstitt@google.com, qingfang.deng@siflower.com.cn, 
-	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	linux-mm@kvack.org, bpf@vger.kernel.org, linux-arch@vger.kernel.org, 
-	llvm@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi David,
+RISC-V derives the current per-CPU offset from the CPU number and
+__per_cpu_offset[], and uses generic this_cpu fallbacks that disable
+local interrupts for read-modify-write operations.
 
-On Fri, Dec 4, 2026 at 6:09=E2=80=AFPM David Laight
-<david.laight.linux@gmail.com> wrote:
->
-> On Fri,  4 Dec 2026 16:58:50 +0800
-> Yunhui Cui <cuiyunhui@bytedance.com> wrote:
->
-> > Generic this_cpu operations disable preemption or local interrupts to
-> > keep per-CPU accesses on the current CPU. Provide infrastructure for
-> > RISC-V operations to remain preemptible.
-> >
-> > Track the registers used for per-CPU address generation so exception
-> > return can repair an interrupted operation after CPU migration.
-> >
-> > Preserve this state across exception handlers so handlers can use
-> > per-CPU operations independently. Make the entry/exit protocol availabl=
-e
-> > to NMI-like paths, including SBI Supervisor Software Events.
-> >
-> > Suggested-by: David Laight <david.laight.linux@gmail.com>
-> > Link: https://lore.kernel.org/r/20261108213254.67805ef0@pumpkin
-> > Suggested-by: Jisheng Zhang <jszhang@kernel.org>
-> > Link: https://lore.kernel.org/r/avG07pmpcLGkq5i-@xhacker
-> > Signed-off-by: Yunhui Cui <cuiyunhui@bytedance.com>
-> > ---
-> >  arch/riscv/include/asm/asm.h         | 21 ++++++++++++
-> >  arch/riscv/include/asm/percpu.h      | 50 +++++++++++++++++++++++++++-
-> >  arch/riscv/include/asm/ptrace.h      | 26 +++++++++++++++
-> >  arch/riscv/include/asm/thread_info.h |  3 ++
-> >  arch/riscv/kernel/Makefile           |  6 ++++
-> >  arch/riscv/kernel/asm-offsets.c      |  4 +++
-> >  arch/riscv/kernel/entry-common.c     | 30 +++++++++++++++++
-> >  arch/riscv/kernel/entry.S            | 17 ++++++++++
-> >  arch/riscv/mm/extable.c              | 18 ----------
-> >  9 files changed, 156 insertions(+), 19 deletions(-)
-> >  create mode 100644 arch/riscv/kernel/entry-common.c
-> >
-> > diff --git a/arch/riscv/include/asm/asm.h b/arch/riscv/include/asm/asm.=
-h
-> > index 06ac38f733b0a..6515adb29dc60 100644
-> > --- a/arch/riscv/include/asm/asm.h
-> > +++ b/arch/riscv/include/asm/asm.h
-> > @@ -81,6 +81,27 @@
-> >
-> >  /* Common assembly source macros */
-> >
-> > +#ifdef CONFIG_SMP
-> > +/*
-> > + * Save and clear the active per-CPU GPR state on exception entry. Ent=
-ry
-> > + * paths which bypass handle_exception, such as SBI Supervisor Softwar=
-e
-> > + * Events (SSE), must pair this with pcpu_gprs_exit around their handl=
-ers.
-> > + */
-> > +.macro pcpu_gprs_entry tsk regs tmp
-> > +     lhu \tmp, TASK_TI_PCPU_GPRS(\tsk)
-> > +     REG_S \tmp, PT_PCPU_GPRS(\regs)
-> > +     sh zero, TASK_TI_PCPU_GPRS(\tsk)
-> > +.endm
-> > +
-> > +/*
-> > + * Restore the saved state before resuming the interrupted context. tm=
-p must
-> > + * contain PT_PCPU_GPRS from the interrupted frame.
-> > + */
-> > +.macro pcpu_gprs_exit tsk tmp
-> > +     sh \tmp, TASK_TI_PCPU_GPRS(\tsk)
-> > +.endm
-> > +#endif
-> > +
-> >  /*
-> >   * NOP sequence
-> >   */
-> > diff --git a/arch/riscv/include/asm/percpu.h b/arch/riscv/include/asm/p=
-ercpu.h
-> > index bbb88a42b48f8..4d88c6830a7e5 100644
-> > --- a/arch/riscv/include/asm/percpu.h
-> > +++ b/arch/riscv/include/asm/percpu.h
-> > @@ -3,13 +3,61 @@
-> >  #ifndef __ASM_PERCPU_H
-> >  #define __ASM_PERCPU_H
-> >
-> > +#include <linux/bits.h>
-> > +#include <linux/stringify.h>
-> >  #include <linux/thread_info.h>
-> >
-> > +#include <asm/asm.h>
-> >  #include <asm/current.h>
-> > +#include <asm/gpr-num.h>
-> >
-> >  #ifdef CONFIG_SMP
-> >  #define __my_cpu_offset (((struct thread_info *)current)->pcpu_offset)
-> > -#endif
-> > +
-> > +#define PCPU_GPR_PCP_SHIFT   0
-> > +#define PCPU_GPR_PCP         GENMASK(4, 0)
-> > +#define PCPU_GPR_OFF_SHIFT   5
-> > +#define PCPU_GPR_OFF         GENMASK(9, 5)
-> > +#define PCPU_GPR_ADDR_SHIFT  10
-> > +#define PCPU_GPR_ADDR                GENMASK(14, 10)
-> > +
-> > +#define __PCPU_GPR_NUM(gpr)  ".L__gpr_num_%[" __stringify(gpr) "]"
-> > +
-> > +#define __PCPU_GPRS_VALUE                                            \
-> > +     "("                                                             \
-> > +             "(.L__pcpu_gpr_pcp << " __stringify(PCPU_GPR_PCP_SHIFT) "=
-) | " \
-> > +             "(.L__pcpu_gpr_off << " __stringify(PCPU_GPR_OFF_SHIFT) "=
-) | " \
-> > +             "(.L__pcpu_gpr_addr << " __stringify(PCPU_GPR_ADDR_SHIFT)=
- ")" \
-> > +     ")"
-> > +
-> > +#define __PCPU_GPRS_ASSERT_DISTINCT(pcp, off, addr)                  \
-> > +     ".set .L__pcpu_gpr_pcp, " __PCPU_GPR_NUM(pcp) "\n" \
-> > +     ".set .L__pcpu_gpr_off, " __PCPU_GPR_NUM(off) "\n" \
-> > +     ".set .L__pcpu_gpr_addr, " __PCPU_GPR_NUM(addr) "\n" \
-> > +     ".if ((.L__pcpu_gpr_pcp =3D=3D .L__pcpu_gpr_off) || " \
-> > +           "(.L__pcpu_gpr_pcp =3D=3D .L__pcpu_gpr_addr) || " \
-> > +           "(.L__pcpu_gpr_off =3D=3D .L__pcpu_gpr_addr))\n" \
-> > +     ".error \"PCPU GPRs overlap\"\n" \
-> > +     ".endif\n"
-> > +
-> > +/*
-> > + * Mark a region where the per-CPU offset and address registers may ne=
-ed to
-> > + * be rewritten by exception return after migration.  The three regist=
-ers
-> > + * must remain distinct for the whole region.
-> > + */
-> > +#define __PCPU_GPRS_BEGIN(gprs, pcp, off, addr, pcpu_offset)         \
-> > +     __DEFINE_ASM_GPR_NUMS                                           \
-> > +     __PCPU_GPRS_ASSERT_DISTINCT(pcp, off, addr)                     \
-> > +     "li %[" __stringify(off) "], " __PCPU_GPRS_VALUE "\n"   \
-> > +     "sh %[" __stringify(off) "], %[" __stringify(gprs) "]\n"        \
-> > +     REG_L " %[" __stringify(off) "], %[" __stringify(pcpu_offset) "]\=
-n" \
-> > +     "add %[" __stringify(addr) "], %[" __stringify(pcp) "], "       \
-> > +          "%[" __stringify(off) "]\n"
-> > +
-> > +#define __PCPU_GPRS_END(gprs)                                         =
-       \
-> > +     "sh zero, %[" __stringify(gprs) "]\n"
-> > +
-> > +#endif /* CONFIG_SMP */
-> >
-> >  #include <asm-generic/percpu.h>
-> >
-> > diff --git a/arch/riscv/include/asm/ptrace.h b/arch/riscv/include/asm/p=
-trace.h
-> > index addc8188152f7..338612cb5d28d 100644
-> > --- a/arch/riscv/include/asm/ptrace.h
-> > +++ b/arch/riscv/include/asm/ptrace.h
-> > @@ -53,6 +53,10 @@ struct pt_regs {
-> >       unsigned long cause;
-> >       /* a0 value before the syscall */
-> >       unsigned long orig_a0;
-> > +#ifdef CONFIG_SMP
-> > +     /* Active preemptible per-CPU operation, if any. */
-> > +     unsigned long pcpu_gprs;
-> > +#endif
-> >  };
-> >
-> >  #define PTRACE_SYSEMU                        0x1f
-> > @@ -145,6 +149,28 @@ static inline unsigned long regs_get_register(stru=
-ct pt_regs *regs,
-> >       return *(unsigned long *)((unsigned long)regs + offset);
-> >  }
-> >
-> > +static __always_inline unsigned long
-> > +regs_get_gpr(struct pt_regs *regs, unsigned int offset)
-> > +{
-> > +     if (unlikely_notrace(!offset || offset > MAX_REG_OFFSET))
-> > +             return 0;
-> > +
-> > +     return *(unsigned long *)((unsigned long)regs + offset);
-> > +}
-> > +
-> > +static __always_inline void regs_set_gpr(struct pt_regs *regs,
-> > +                                      unsigned int offset, unsigned lo=
-ng val)
-> > +{
-> > +     if (unlikely_notrace(!offset || offset > MAX_REG_OFFSET))
-> > +             return;
-> > +
-> > +     *(unsigned long *)((unsigned long)regs + offset) =3D val;
-> > +}
-> > +
-> > +#ifdef CONFIG_SMP
-> > +void noinstr riscv_pcpu_regs_fixup(struct pt_regs *regs);
-> > +#endif
-> > +
-> >  /**
-> >   * regs_get_kernel_argument() - get Nth function argument in kernel
-> >   * @regs:       pt_regs of that context
-> > diff --git a/arch/riscv/include/asm/thread_info.h b/arch/riscv/include/=
-asm/thread_info.h
-> > index 523e95c1eedb8..4a123d40fbf4d 100644
-> > --- a/arch/riscv/include/asm/thread_info.h
-> > +++ b/arch/riscv/include/asm/thread_info.h
-> > @@ -79,6 +79,9 @@ struct thread_info {
-> >  #ifdef CONFIG_RISCV_USER_CFI
-> >       struct cfi_state        user_cfi_state;
-> >  #endif
-> > +#ifdef CONFIG_SMP
-> > +     unsigned short          pcpu_gprs;
-> > +#endif
->
-> While the value is only 16 bits, making this 'short' starts looking like
-> a 'recipe for disaster', especially since the field name is the same as
-> 64bit fields in other structures and the local variables are 'long'
-> not even 'int'.
-> It isn't as though you've dropped into some padding.
+Cache the per-CPU offset in thread_info and implement preemptible this_cpu
+operations using recoverable GPR critical sections. Record the registers
+used to form the per-CPU address so exception return can repair them if
+the task resumes on a different CPU. Use native-width AMOs, Zabha for
+subword operations when available, and masked LR/SC sequences otherwise.
+Select HAVE_CMPXCHG_LOCAL for common per-CPU counter users.
 
-Okay. In v13, I'll use unsigned long for pcpu_gprs with matching assembly
-accesses, and place it next to pcpu_offset in the first cacheline.
+The recoverable-GPR scheme follows the arm64 design. Only the protocol is
+common, however: RISC-V uses a cached offset in thread_info, its own GPR
+encoding and exception entry code, and AMO/LR/SC operation sequences.
+Factoring these pieces into generic code would share little beyond the
+field layout while coupling architecture entry paths, so keep the
+implementation under arch/riscv.
 
-Thanks,
-Yunhui
+As with arm64's SDEI path, independent NMI-like entry paths must
+participate in the entry-state protocol directly. Keep the save, clear and
+restore operations in common RISC-V assembly macros so SBI Supervisor
+Software Events (SSE) can preserve an interrupted per-CPU operation. SBI
+SSE support is developed separately and is not a dependency of this
+series.
 
->
-> David
->
-> >  };
-> >
-> >  #ifdef CONFIG_SHADOW_CALL_STACK
-> > diff --git a/arch/riscv/kernel/Makefile b/arch/riscv/kernel/Makefile
-> > index f54c336bf547c..1f0639d807f1a 100644
-> > --- a/arch/riscv/kernel/Makefile
-> > +++ b/arch/riscv/kernel/Makefile
-> > @@ -3,6 +3,11 @@
-> >  # Makefile for the RISC-V Linux kernel
-> >  #
-> >
-> > +KASAN_SANITIZE_entry-common.o :=3D n
-> > +UBSAN_SANITIZE_entry-common.o :=3D n
-> > +KCOV_INSTRUMENT_entry-common.o :=3D n
-> > +CFLAGS_entry-common.o +=3D -DDISABLE_BRANCH_PROFILING
-> > +
-> >  CFLAGS_syscall_table.o       +=3D $(call cc-disable-warning, override-=
-init)
-> >  CFLAGS_compat_syscall_table.o +=3D $(call cc-disable-warning, override=
--init)
-> >
-> > @@ -52,6 +57,7 @@ obj-y       +=3D alternative.o
-> >  obj-y        +=3D cpu.o
-> >  obj-y        +=3D cpufeature.o
-> >  obj-y        +=3D entry.o
-> > +obj-$(CONFIG_SMP) +=3D entry-common.o
-> >  obj-y        +=3D irq.o
-> >  obj-y        +=3D process.o
-> >  obj-y        +=3D ptrace.o
-> > diff --git a/arch/riscv/kernel/asm-offsets.c b/arch/riscv/kernel/asm-of=
-fsets.c
-> > index 50fdfe75eaf78..9cfd0ee8e6316 100644
-> > --- a/arch/riscv/kernel/asm-offsets.c
-> > +++ b/arch/riscv/kernel/asm-offsets.c
-> > @@ -40,6 +40,7 @@ void asm_offsets(void)
-> >       OFFSET(TASK_TI_CPU, task_struct, thread_info.cpu);
-> >  #ifdef CONFIG_SMP
-> >       OFFSET(TASK_TI_PCPU_OFFSET, task_struct, thread_info.pcpu_offset)=
-;
-> > +     OFFSET(TASK_TI_PCPU_GPRS, task_struct, thread_info.pcpu_gprs);
-> >  #endif
-> >       OFFSET(TASK_TI_PREEMPT_COUNT, task_struct, thread_info.preempt_co=
-unt);
-> >       OFFSET(TASK_TI_KERNEL_SP, task_struct, thread_info.kernel_sp);
-> > @@ -132,6 +133,9 @@ void asm_offsets(void)
-> >       OFFSET(PT_STATUS, pt_regs, status);
-> >       OFFSET(PT_BADADDR, pt_regs, badaddr);
-> >       OFFSET(PT_CAUSE, pt_regs, cause);
-> > +#ifdef CONFIG_SMP
-> > +     OFFSET(PT_PCPU_GPRS, pt_regs, pcpu_gprs);
-> > +#endif
-> >
-> >       OFFSET(SUSPEND_CONTEXT_REGS, suspend_context, regs);
-> >
-> > diff --git a/arch/riscv/kernel/entry-common.c b/arch/riscv/kernel/entry=
--common.c
-> > new file mode 100644
-> > index 0000000000000..164505962d131
-> > --- /dev/null
-> > +++ b/arch/riscv/kernel/entry-common.c
-> > @@ -0,0 +1,30 @@
-> > +// SPDX-License-Identifier: GPL-2.0-only
-> > +
-> > +#include <linux/bitfield.h>
-> > +#include <linux/compiler.h>
-> > +#include <linux/percpu.h>
-> > +
-> > +#include <asm/current.h>
-> > +#include <asm/ptrace.h>
-> > +
-> > +/*
-> > + * If the interrupted context had an active per-CPU operation, rewrite=
- its
-> > + * saved offset and address registers for the CPU on which it will res=
-ume.
-> > + */
-> > +void noinstr riscv_pcpu_regs_fixup(struct pt_regs *regs)
-> > +{
-> > +     unsigned long pcpu_offset =3D __my_cpu_offset;
-> > +     unsigned long gprs =3D regs->pcpu_gprs;
-> > +     unsigned long pcp;
-> > +     unsigned int reg_pcp;
-> > +     unsigned int reg_off;
-> > +     unsigned int reg_addr;
-> > +
-> > +     reg_pcp =3D FIELD_GET(PCPU_GPR_PCP, gprs);
-> > +     reg_off =3D FIELD_GET(PCPU_GPR_OFF, gprs);
-> > +     reg_addr =3D FIELD_GET(PCPU_GPR_ADDR, gprs);
-> > +
-> > +     pcp =3D regs_get_gpr(regs, reg_pcp * sizeof(unsigned long));
-> > +     regs_set_gpr(regs, reg_off * sizeof(unsigned long), pcpu_offset);
-> > +     regs_set_gpr(regs, reg_addr * sizeof(unsigned long), pcp + pcpu_o=
-ffset);
-> > +}
-> > diff --git a/arch/riscv/kernel/entry.S b/arch/riscv/kernel/entry.S
-> > index 628b85e3915a7..bb50317deecc5 100644
-> > --- a/arch/riscv/kernel/entry.S
-> > +++ b/arch/riscv/kernel/entry.S
-> > @@ -198,6 +198,10 @@ SYM_CODE_START(handle_exception)
-> >       REG_S s4, PT_CAUSE(sp)
-> >       REG_S s5, PT_TP(sp)
-> >
-> > +#ifdef CONFIG_SMP
-> > +     pcpu_gprs_entry tp sp s0
-> > +#endif
-> > +
-> >       /*
-> >        * Set the scratch register to 0, so that if a recursive exceptio=
-n
-> >        * occurs, the exception vector knows it came from the kernel
-> > @@ -281,6 +285,16 @@ SYM_CODE_START_NOALIGN(ret_from_exception)
-> >       move a0, sp
-> >       call riscv_v_context_nesting_end
-> >  #endif
-> > +#ifdef CONFIG_SMP
-> > +     REG_L t0, PT_PCPU_GPRS(sp)
-> > +     beqz t0, .Lpcpu_regs_restored
-> > +     move a0, sp
-> > +     call riscv_pcpu_regs_fixup
-> > +     REG_L t0, PT_PCPU_GPRS(sp)
-> > +     pcpu_gprs_exit tp t0
-> > +.Lpcpu_regs_restored:
-> > +#endif
-> > +
-> >       REG_L a0, PT_STATUS(sp)
-> >       restore_userssp s3, a0
-> >       /*
-> > @@ -341,6 +355,9 @@ SYM_CODE_START_LOCAL(handle_kernel_stack_overflow)
-> >       REG_S x3,  PT_GP(sp)
-> >       REG_S x5,  PT_T0(sp)
-> >       save_from_x6_to_x31
-> > +#ifdef CONFIG_SMP
-> > +     pcpu_gprs_entry tp sp s0
-> > +#endif
-> >
-> >       REG_L s0, TASK_TI_KERNEL_SP(tp)
-> >       csrr s1, CSR_STATUS
-> > diff --git a/arch/riscv/mm/extable.c b/arch/riscv/mm/extable.c
-> > index e252eba55edec..cb64c58148a83 100644
-> > --- a/arch/riscv/mm/extable.c
-> > +++ b/arch/riscv/mm/extable.c
-> > @@ -27,24 +27,6 @@ static bool ex_handler_fixup(const struct exception_=
-table_entry *ex,
-> >       return true;
-> >  }
-> >
-> > -static inline unsigned long regs_get_gpr(struct pt_regs *regs, unsigne=
-d int offset)
-> > -{
-> > -     if (unlikely(!offset || offset > MAX_REG_OFFSET))
-> > -             return 0;
-> > -
-> > -     return *(unsigned long *)((unsigned long)regs + offset);
-> > -}
-> > -
-> > -static inline void regs_set_gpr(struct pt_regs *regs, unsigned int off=
-set,
-> > -                             unsigned long val)
-> > -{
-> > -     if (unlikely(offset > MAX_REG_OFFSET))
-> > -             return;
-> > -
-> > -     if (offset)
-> > -             *(unsigned long *)((unsigned long)regs + offset) =3D val;
-> > -}
-> > -
-> >  static bool ex_handler_uaccess_err_zero(const struct exception_table_e=
-ntry *ex,
-> >                                       struct pt_regs *regs)
-> >  {
->
->
+This version is based on next-20261204.
+
+Previous version (v12):
+https://lore.kernel.org/r/20261204085859.42277-1-cuiyunhui@bytedance.com
+
+Changes since v12:
+
+- Rebase onto next-20261204.
+- Keep pcpu_offset and pcpu_gprs in the first thread_info cacheline to
+  address Sashiko's reports, while keeping the SCS pointers adjacent.
+- Use unsigned long for pcpu_gprs and matching assembly accesses, as
+  suggested by David Laight.
+- Share the subword LR/SC sequence across RMW, exchange and
+  compare-and-exchange, and consolidate the field setup helpers.
+- Simplify helper names, wrapper arguments and cmpxchg suffix parameters.
+- Fix value conversions in void RMW and add-return interfaces to avoid
+  RV32 overflow warnings from unused size-dispatch cases.
+
+Changes since v11:
+
+All changes below address issues reported by Sashiko:
+
+- Fix the remaining RISC-V BPF private-stack prologue to use the cached
+  per-CPU offset.
+- Fix the migration-state layout to preserve existing thread_info field
+  offsets, remove UP overhead, cover stack-overflow entry, prevent
+  instrumentation of the noinstr return-path fixup, and avoid a redundant
+  zero-state restore.
+- Fix the GPR operand interface and avoid shadowed locals in common and
+  exchange subword helpers.
+- Fix typed wrappers and pointer-valued write, exchange and
+  compare-and-exchange conversions for sparse.
+- Fix the 128-bit compare-and-exchange fallback to preserve generic per-CPU
+  pointer relocation and IRQ-state semantics.
+
+Changes since v10:
+
+- Rebase onto next-20261202.
+- Share always-inline GPR helpers with exception-table handling and keep
+  x0 distinct from the epc slot in pt_regs, as reported by Sashiko.
+- Pass GPR protocol operand names explicitly, as suggested by David Laight.
+- Share the RMW implementation between void and add-return operations;
+  use the common AMO primitive for exchange as well. Preserve typed
+  outputs and the original pointer-to-integer input conversions.
+- Split common helpers into patch 3, followed by the operation classes.
+- Update the cmpxchg-local support table in the same patch as Kconfig.
+
+Additional benchmark results (v9 vs. v10):
+
+Compared with v9, which disables preemption around per-CPU RMW
+operations, the preemptible v10 implementation was better in 125 of
+174 full-suite results, worse in 41, and unchanged in 8.
+
+Full-suite results:
+
++-------------------------+----------------------------------------------------------+--------+----------------+----------------+------------------+
+| Benchmark               | Result Class                                             | Better | v9             | v10            | Value change     |
++-------------------------+----------------------------------------------------------+--------+----------------+----------------+------------------+
+| lmbench/lat-mem-rd      | size:4MB P:1 stride:128B rnd_read_lat (ns)               | Lower  |        26.6190 |        24.6890 |    -7.25% better |
+|                         | size:4MB P:1 stride:128B seq_read_lat (ns)               | Lower  |        14.4920 |        14.3700 |    -0.84% better |
+|                         | size:16MB P:1 stride:128B rnd_read_lat (ns)              | Lower  |        32.8840 |        33.3580 |     +1.44% worse |
+|                         | size:16MB P:1 stride:128B seq_read_lat (ns)              | Lower  |        14.1460 |        13.5610 |    -4.14% better |
+|                         | size:64MB P:1 stride:128B rnd_read_lat (ns)              | Lower  |        60.6420 |        60.4600 |    -0.30% better |
+|                         | size:64MB P:1 stride:128B seq_read_lat (ns)              | Lower  |        22.6720 |        23.6330 |     +4.24% worse |
+|                         | size:256MB P:1 stride:128B rnd_read_lat (ns)             | Lower  |       112.5330 |       111.3480 |    -1.05% better |
+|                         | size:256MB P:1 stride:128B seq_read_lat (ns)             | Lower  |        33.7700 |        35.6260 |     +5.50% worse |
++-------------------------+----------------------------------------------------------+--------+----------------+----------------+------------------+
+| micromm/fork            | fork: p:1, d:10 (seconds)                                | Lower  |       0.009629 |       0.008324 |   -13.55% better |
+|                         | fork: p:512, d:10 (seconds)                              | Lower  |       0.005628 |       0.005571 |    -1.01% better |
++-------------------------+----------------------------------------------------------+--------+----------------+----------------+------------------+
+| micromm/munmap          | munmap: p:1, d:10 (seconds)                              | Lower  |       0.049843 |       0.044534 |   -10.65% better |
+|                         | munmap: p:512, d:10 (seconds)                            | Lower  |       0.016619 |       0.014086 |   -15.24% better |
++-------------------------+----------------------------------------------------------+--------+----------------+----------------+------------------+
+| micromm/vmalloc         | fix_align_alloc_test: p:1, h:0, l:500000 (usec)          | Lower  |      730413.00 |      728697.00 |    -0.23% better |
+|                         | fix_size_alloc_test: p:1, h:0, l:500000 (usec)           | Lower  |      474259.00 |      465960.00 |    -1.75% better |
+|                         | fix_size_alloc_test: p:4, h:0, l:500000 (usec)           | Lower  |      563186.00 |      550898.00 |    -2.18% better |
+|                         | fix_size_alloc_test: p:16, h:0, l:500000 (usec)          | Lower  |     1155390.00 |     1101303.00 |    -4.68% better |
+|                         | fix_size_alloc_test: p:16, h:1, l:500000 (usec)          | Lower  |     1155940.00 |     1104025.00 |    -4.49% better |
+|                         | fix_size_alloc_test: p:64, h:0, l:100000 (usec)          | Lower  |      663881.00 |      616397.00 |    -7.15% better |
+|                         | fix_size_alloc_test: p:64, h:1, l:100000 (usec)          | Lower  |      665416.00 |      617008.00 |    -7.27% better |
+|                         | fix_size_alloc_test: p:256, h:0, l:100000 (usec)         | Lower  |     2916658.00 |     2643424.00 |    -9.37% better |
+|                         | fix_size_alloc_test: p:256, h:1, l:100000 (usec)         | Lower  |     3041097.00 |     2802723.00 |    -7.84% better |
+|                         | fix_size_alloc_test: p:512, h:0, l:100000 (usec)         | Lower  |     6653643.00 |     6193891.00 |    -6.91% better |
+|                         | fix_size_alloc_test: p:512, h:1, l:100000 (usec)         | Lower  |     5768634.00 |     5254692.00 |    -8.91% better |
+|                         | full_fit_alloc_test: p:1, h:0, l:500000 (usec)           | Lower  |      704128.00 |      687529.00 |    -2.36% better |
+|                         | kvfree_rcu_1_arg_vmalloc_test: p:1, h:0, l:500000 (usec) | Lower  |      645524.00 |      619581.00 |    -4.02% better |
+|                         | kvfree_rcu_2_arg_vmalloc_test: p:1, h:0, l:500000 (usec) | Lower  |      649019.00 |      629164.00 |    -3.06% better |
+|                         | long_busy_list_alloc_test: p:1, h:0, l:500000 (usec)     | Lower  |     5795539.00 |     5465925.00 |    -5.69% better |
+|                         | pcpu_alloc_test: p:1, h:0, l:500000 (usec)               | Lower  |      112804.00 |      106390.00 |    -5.69% better |
+|                         | random_size_align_alloc_test: p:1, h:0, l:500000 (usec)  | Lower  |      874236.00 |      838639.00 |    -4.07% better |
+|                         | random_size_alloc_test: p:1, h:0, l:500000 (usec)        | Lower  |     3025540.00 |     2821929.00 |    -6.73% better |
+|                         | vm_map_ram_test: p:1, h:0, l:500000 (usec)               | Lower  |      152701.00 |      128499.00 |   -15.85% better |
++-------------------------+----------------------------------------------------------+--------+----------------+----------------+------------------+
+| mmtests/hackbench       | hackbench-process-pipes-1 (seconds)                      | Lower  |       0.254000 |       0.263000 |     +3.54% worse |
+|                         | hackbench-process-pipes-4 (seconds)                      | Lower  |       0.781000 |       0.809000 |     +3.59% worse |
+|                         | hackbench-process-pipes-7 (seconds)                      | Lower  |         1.1930 |         1.1500 |    -3.60% better |
+|                         | hackbench-process-pipes-12 (seconds)                     | Lower  |         1.8080 |         1.8340 |     +1.44% worse |
+|                         | hackbench-process-pipes-21 (seconds)                     | Lower  |         2.7880 |         2.7690 |    -0.68% better |
+|                         | hackbench-process-pipes-30 (seconds)                     | Lower  |         3.7400 |         3.7250 |    -0.40% better |
+|                         | hackbench-process-pipes-48 (seconds)                     | Lower  |         5.6080 |         5.5810 |    -0.48% better |
+|                         | hackbench-process-pipes-79 (seconds)                     | Lower  |         8.7140 |         8.7000 |    -0.16% better |
+|                         | hackbench-process-pipes-110 (seconds)                    | Lower  |        11.9490 |        11.8520 |    -0.81% better |
+|                         | hackbench-process-pipes-141 (seconds)                    | Lower  |        15.0550 |        14.9920 |    -0.42% better |
+|                         | hackbench-process-pipes-172 (seconds)                    | Lower  |        18.2490 |        18.0760 |    -0.95% better |
+|                         | hackbench-process-pipes-203 (seconds)                    | Lower  |        21.4070 |        21.2500 |    -0.73% better |
+|                         | hackbench-process-pipes-234 (seconds)                    | Lower  |        24.5750 |        24.3840 |    -0.78% better |
+|                         | hackbench-process-pipes-256 (seconds)                    | Lower  |        26.7710 |        26.6390 |    -0.49% better |
+|                         | hackbench-process-sockets-1 (seconds)                    | Lower  |       0.511000 |       0.520000 |     +1.76% worse |
+|                         | hackbench-process-sockets-4 (seconds)                    | Lower  |         1.1670 |         1.1760 |     +0.77% worse |
+|                         | hackbench-process-sockets-7 (seconds)                    | Lower  |         1.8470 |         1.8320 |    -0.81% better |
+|                         | hackbench-process-sockets-12 (seconds)                   | Lower  |         3.0650 |         3.0500 |    -0.49% better |
+|                         | hackbench-process-sockets-21 (seconds)                   | Lower  |         5.4300 |         5.4170 |    -0.24% better |
+|                         | hackbench-process-sockets-30 (seconds)                   | Lower  |         7.9250 |         7.9030 |    -0.28% better |
+|                         | hackbench-process-sockets-48 (seconds)                   | Lower  |        13.0520 |        12.9270 |    -0.96% better |
+|                         | hackbench-process-sockets-79 (seconds)                   | Lower  |        21.9220 |        21.8600 |    -0.28% better |
+|                         | hackbench-process-sockets-110 (seconds)                  | Lower  |        31.1200 |        30.9530 |    -0.54% better |
+|                         | hackbench-process-sockets-141 (seconds)                  | Lower  |        40.4780 |        40.3250 |    -0.38% better |
+|                         | hackbench-process-sockets-172 (seconds)                  | Lower  |        50.1010 |        49.9360 |    -0.33% better |
+|                         | hackbench-process-sockets-203 (seconds)                  | Lower  |        59.8770 |        59.6810 |    -0.33% better |
+|                         | hackbench-process-sockets-234 (seconds)                  | Lower  |        69.7730 |        69.4610 |    -0.45% better |
+|                         | hackbench-process-sockets-256 (seconds)                  | Lower  |        76.7300 |        76.3810 |    -0.45% better |
+|                         | hackbench-thread-pipes-1 (seconds)                       | Lower  |       0.283000 |       0.260000 |    -8.13% better |
+|                         | hackbench-thread-pipes-4 (seconds)                       | Lower  |       0.856000 |       0.870000 |     +1.64% worse |
+|                         | hackbench-thread-pipes-7 (seconds)                       | Lower  |         1.3550 |         1.3250 |    -2.21% better |
+|                         | hackbench-thread-pipes-12 (seconds)                      | Lower  |         1.9980 |         2.0130 |     +0.75% worse |
+|                         | hackbench-thread-pipes-21 (seconds)                      | Lower  |         3.0800 |         3.0970 |     +0.55% worse |
+|                         | hackbench-thread-pipes-30 (seconds)                      | Lower  |         4.1150 |         4.1310 |     +0.39% worse |
+|                         | hackbench-thread-pipes-48 (seconds)                      | Lower  |         6.0770 |         6.0240 |    -0.87% better |
+|                         | hackbench-thread-pipes-79 (seconds)                      | Lower  |         9.3780 |         9.2730 |    -1.12% better |
+|                         | hackbench-thread-pipes-110 (seconds)                     | Lower  |        12.7690 |        12.6950 |    -0.58% better |
+|                         | hackbench-thread-pipes-141 (seconds)                     | Lower  |        16.1010 |        15.9940 |    -0.66% better |
+|                         | hackbench-thread-pipes-172 (seconds)                     | Lower  |        19.3980 |        19.0990 |    -1.54% better |
+|                         | hackbench-thread-pipes-203 (seconds)                     | Lower  |        22.7110 |        22.3700 |    -1.50% better |
+|                         | hackbench-thread-pipes-234 (seconds)                     | Lower  |        25.9580 |        25.9340 |    -0.09% better |
+|                         | hackbench-thread-pipes-256 (seconds)                     | Lower  |        28.3330 |        28.0820 |    -0.89% better |
+|                         | hackbench-thread-sockets-1 (seconds)                     | Lower  |       0.496000 |       0.468000 |    -5.65% better |
+|                         | hackbench-thread-sockets-4 (seconds)                     | Lower  |         1.2080 |         1.2010 |    -0.58% better |
+|                         | hackbench-thread-sockets-7 (seconds)                     | Lower  |         1.9020 |         1.9130 |     +0.58% worse |
+|                         | hackbench-thread-sockets-12 (seconds)                    | Lower  |         3.0880 |         3.0740 |    -0.45% better |
+|                         | hackbench-thread-sockets-21 (seconds)                    | Lower  |         5.4020 |         5.3330 |    -1.28% better |
+|                         | hackbench-thread-sockets-30 (seconds)                    | Lower  |         7.8620 |         7.7810 |    -1.03% better |
+|                         | hackbench-thread-sockets-48 (seconds)                    | Lower  |        12.9010 |        12.8100 |    -0.71% better |
+|                         | hackbench-thread-sockets-79 (seconds)                    | Lower  |        21.7640 |        21.6060 |    -0.73% better |
+|                         | hackbench-thread-sockets-110 (seconds)                   | Lower  |        30.7970 |        30.5640 |    -0.76% better |
+|                         | hackbench-thread-sockets-141 (seconds)                   | Lower  |        40.1350 |        39.8600 |    -0.69% better |
+|                         | hackbench-thread-sockets-172 (seconds)                   | Lower  |        49.4890 |        49.2010 |    -0.58% better |
+|                         | hackbench-thread-sockets-203 (seconds)                   | Lower  |        59.1620 |        58.6650 |    -0.84% better |
+|                         | hackbench-thread-sockets-234 (seconds)                   | Lower  |        68.7690 |        68.3610 |    -0.59% better |
+|                         | hackbench-thread-sockets-256 (seconds)                   | Lower  |        75.6150 |        75.0600 |    -0.73% better |
++-------------------------+----------------------------------------------------------+--------+----------------+----------------+------------------+
+| mmtests/kernbench       | kernbench-elsp-32 (seconds)                              | Lower  |       866.6114 |       865.3174 |    -0.15% better |
+|                         | kernbench-syst-32 (seconds)                              | Lower  |       994.1059 |       967.4799 |    -2.68% better |
+|                         | kernbench-user-32 (seconds)                              | Lower  |       24849.41 |       24837.62 |    -0.05% better |
++-------------------------+----------------------------------------------------------+--------+----------------+----------------+------------------+
+| mmtests/sysbench-cpu    | sysbenchcpu-1 (ops/second)                               | Higher |       631.7800 |       631.5800 |     -0.03% worse |
+|                         | sysbenchcpu-4 (ops/second)                               | Higher |        2526.93 |        2526.96 |  +0.0012% better |
+|                         | sysbenchcpu-7 (ops/second)                               | Higher |        4422.28 |        4422.45 |  +0.0038% better |
+|                         | sysbenchcpu-12 (ops/second)                              | Higher |        7581.49 |        7581.41 |   -0.0011% worse |
+|                         | sysbenchcpu-21 (ops/second)                              | Higher |       13267.27 |       13267.25 |   -0.0002% worse |
+|                         | sysbenchcpu-30 (ops/second)                              | Higher |       18948.00 |       18952.26 |    +0.02% better |
+|                         | sysbenchcpu-48 (ops/second)                              | Higher |       20198.14 |       20181.18 |     -0.08% worse |
+|                         | sysbenchcpu-79 (ops/second)                              | Higher |       20191.20 |       20189.42 |     -0.01% worse |
+|                         | sysbenchcpu-110 (ops/second)                             | Higher |       20190.79 |       20197.18 |    +0.03% better |
+|                         | sysbenchcpu-128 (ops/second)                             | Higher |       20193.14 |       20193.02 |   -0.0006% worse |
++-------------------------+----------------------------------------------------------+--------+----------------+----------------+------------------+
+| mmtests/sysbench-mutex  | sysbenchmutex-1 (ms)                                     | Lower  |       169.4300 |       169.4100 |    -0.01% better |
+|                         | sysbenchmutex-4 (ms)                                     | Lower  |       180.0300 |       179.9900 |    -0.02% better |
+|                         | sysbenchmutex-7 (ms)                                     | Lower  |       180.6400 |       181.1000 |     +0.25% worse |
+|                         | sysbenchmutex-12 (ms)                                    | Lower  |       181.7300 |       181.8200 |     +0.05% worse |
+|                         | sysbenchmutex-21 (ms)                                    | Lower  |       182.3100 |       182.2200 |    -0.05% better |
+|                         | sysbenchmutex-30 (ms)                                    | Lower  |       180.6600 |       180.5600 |    -0.06% better |
+|                         | sysbenchmutex-48 (ms)                                    | Lower  |       248.5800 |       249.6300 |     +0.42% worse |
+|                         | sysbenchmutex-79 (ms)                                    | Lower  |       417.2400 |       416.1900 |    -0.25% better |
+|                         | sysbenchmutex-110 (ms)                                   | Lower  |       581.3000 |       581.4300 |     +0.02% worse |
+|                         | sysbenchmutex-128 (ms)                                   | Lower  |       685.5700 |       654.6700 |    -4.51% better |
++-------------------------+----------------------------------------------------------+--------+----------------+----------------+------------------+
+| mmtests/sysbench-thread | sysbenchthread-1 (ms)                                    | Lower  |       0.340000 |       0.350000 |     +2.94% worse |
+|                         | sysbenchthread-4 (ms)                                    | Lower  |       0.460000 |       0.430000 |    -6.52% better |
+|                         | sysbenchthread-7 (ms)                                    | Lower  |         2.8600 |         2.6600 |    -6.99% better |
+|                         | sysbenchthread-12 (ms)                                   | Lower  |         4.6500 |         3.6800 |   -20.86% better |
+|                         | sysbenchthread-21 (ms)                                   | Lower  |        15.2700 |        15.5500 |     +1.83% worse |
+|                         | sysbenchthread-30 (ms)                                   | Lower  |        23.9500 |        23.9500 | +0.00% unchanged |
+|                         | sysbenchthread-48 (ms)                                   | Lower  |        84.4700 |        81.4800 |    -3.54% better |
+|                         | sysbenchthread-79 (ms)                                   | Lower  |       186.5400 |       158.6300 |   -14.96% better |
+|                         | sysbenchthread-110 (ms)                                  | Lower  |       297.9200 |       235.7400 |   -20.87% better |
+|                         | sysbenchthread-128 (ms)                                  | Lower  |       397.3900 |       356.7000 |   -10.24% better |
++-------------------------+----------------------------------------------------------+--------+----------------+----------------+------------------+
+| perf/futex              | hash (ops/sec)                                           | Higher |     2067692.00 |      304671.00 |    -85.27% worse |
+|                         | lock-pi (ops/sec)                                        | Higher |       541.0000 |       541.0000 | +0.00% unchanged |
+|                         | requeue (ms)                                             | Lower  |       0.017600 |       0.016900 |    -3.98% better |
+|                         | wake (ms)                                                | Lower  |       0.037800 |       0.047000 |    +24.34% worse |
+|                         | wake-parallel (ms)                                       | Lower  |       0.002500 |       0.002300 |    -8.00% better |
++-------------------------+----------------------------------------------------------+--------+----------------+----------------+------------------+
+| perf/mem                | memset -k 1GB -f default -s 16GB (bytes/sec)             | Higher | 36656487161.92 | 36609462638.74 |     -0.13% worse |
+|                         | mmap -p 1GB -f demand -s 32GB -l 5 (bytes/sec)           | Higher | 47179232199.05 | 51227254981.66 |    +8.58% better |
+|                         | mmap -p 4KB -f demand -s 32GB -l 5 (bytes/sec)           | Higher |  1743560227.42 |  1559118225.60 |    -10.58% worse |
++-------------------------+----------------------------------------------------------+--------+----------------+----------------+------------------+
+| perf/sched              | messaging -l 10000 (sec)                                 | Lower  |         2.5860 |         2.5500 |    -1.39% better |
+|                         | pipe (ops/sec)                                           | Higher |      409742.00 |      482570.00 |   +17.77% better |
+|                         | seccomp-notify (ops/sec)                                 | Higher |      173488.00 |      175578.00 |    +1.20% better |
++-------------------------+----------------------------------------------------------+--------+----------------+----------------+------------------+
+| perf/syscall            | basic (ops/sec)                                          | Higher |     8613932.00 |     8534993.00 |     -0.92% worse |
+|                         | execve (ops/sec)                                         | Higher |        3177.00 |        3197.00 |    +0.63% better |
+|                         | fork (ops/sec)                                           | Higher |        8837.00 |        9098.00 |    +2.95% better |
+|                         | getpgid (ops/sec)                                        | Higher |     8627107.00 |     8622726.00 |     -0.05% worse |
++-------------------------+----------------------------------------------------------+--------+----------------+----------------+------------------+
+| sockperf/echo-lat-tcp   | ping-pong m:64B t:10s, avg_latency (usec)                | Lower  |         6.2880 |         6.1970 |    -1.45% better |
+|                         | ping-pong m:64B t:10s, latency_p99 (usec)                | Lower  |         6.4940 |         6.4050 |    -1.37% better |
+|                         | ping-pong m:256B t:10s, avg_latency (usec)               | Lower  |         6.3740 |         6.1720 |    -3.17% better |
+|                         | ping-pong m:256B t:10s, latency_p99 (usec)               | Lower  |         6.7850 |         6.5700 |    -3.17% better |
+|                         | ping-pong m:1024B t:10s, avg_latency (usec)              | Lower  |         6.6480 |         6.3580 |    -4.36% better |
+|                         | ping-pong m:1024B t:10s, latency_p99 (usec)              | Lower  |         7.0250 |         6.7740 |    -3.57% better |
++-------------------------+----------------------------------------------------------+--------+----------------+----------------+------------------+
+| sockperf/echo-lat-udp   | ping-pong m:64B t:10s, avg_latency (usec)                | Lower  |         4.8730 |         4.8540 |    -0.39% better |
+|                         | ping-pong m:64B t:10s, latency_p99 (usec)                | Lower  |         4.9690 |         4.9340 |    -0.70% better |
+|                         | ping-pong m:256B t:10s, avg_latency (usec)               | Lower  |         4.8530 |         4.7940 |    -1.22% better |
+|                         | ping-pong m:256B t:10s, latency_p99 (usec)               | Lower  |         4.9250 |         4.8750 |    -1.02% better |
+|                         | ping-pong m:1024B t:10s, avg_latency (usec)              | Lower  |         5.1370 |         4.9760 |    -3.13% better |
+|                         | ping-pong m:1024B t:10s, latency_p99 (usec)              | Lower  |         5.2200 |         5.0500 |    -3.26% better |
++-------------------------+----------------------------------------------------------+--------+----------------+----------------+------------------+
+| sockperf/packet-tp-tcp  | throughput m:64B t:10s, msg_rate (msg/sec)               | Higher |     1148912.00 |     1009929.00 |    -12.10% worse |
+|                         | throughput m:64B t:10s, throughput_mbps (Mbps)           | Higher |       560.9920 |       493.1290 |    -12.10% worse |
+|                         | throughput m:256B t:10s, msg_rate (msg/sec)              | Higher |     2008960.00 |     1983810.00 |     -1.25% worse |
+|                         | throughput m:256B t:10s, throughput_mbps (Mbps)          | Higher |        3923.75 |        3874.63 |     -1.25% worse |
+|                         | throughput m:1024B t:10s, msg_rate (msg/sec)             | Higher |     1491569.00 |     1488793.00 |     -0.19% worse |
+|                         | throughput m:1024B t:10s, throughput_mbps (Mbps)         | Higher |       11652.88 |       11631.19 |     -0.19% worse |
+|                         | throughput m:1472B t:10s, msg_rate (msg/sec)             | Higher |     1262055.00 |     1278946.00 |    +1.34% better |
+|                         | throughput m:1472B t:10s, throughput_mbps (Mbps)         | Higher |       14173.47 |       14363.16 |    +1.34% better |
++-------------------------+----------------------------------------------------------+--------+----------------+----------------+------------------+
+| sockperf/packet-tp-udp  | throughput m:64B t:10s, msg_rate (msg/sec)               | Higher |      485145.00 |      490886.00 |    +1.18% better |
+|                         | throughput m:64B t:10s, throughput_mbps (Mbps)           | Higher |       236.8870 |       239.6900 |    +1.18% better |
+|                         | throughput m:256B t:10s, msg_rate (msg/sec)              | Higher |      482665.00 |      487222.00 |    +0.94% better |
+|                         | throughput m:256B t:10s, throughput_mbps (Mbps)          | Higher |       942.7050 |       951.6050 |    +0.94% better |
+|                         | throughput m:1024B t:10s, msg_rate (msg/sec)             | Higher |      438805.00 |      455347.00 |    +3.77% better |
+|                         | throughput m:1024B t:10s, throughput_mbps (Mbps)         | Higher |        3428.16 |        3557.40 |    +3.77% better |
+|                         | throughput m:1472B t:10s, msg_rate (msg/sec)             | Higher |      431885.00 |      448922.00 |    +3.94% better |
+|                         | throughput m:1472B t:10s, throughput_mbps (Mbps)         | Higher |        4850.27 |        5041.60 |    +3.94% better |
++-------------------------+----------------------------------------------------------+--------+----------------+----------------+------------------+
+| speedometer/v2.0        | score (runs/min)                                         | Higher |       104.0000 |       103.0000 |     -0.96% worse |
++-------------------------+----------------------------------------------------------+--------+----------------+----------------+------------------+
+| speedometer/v2.1        | score (runs/min)                                         | Higher |       103.0000 |       104.0000 |    +0.97% better |
++-------------------------+----------------------------------------------------------+--------+----------------+----------------+------------------+
+| syscall/getpid          | mean (ns)                                                | Lower  |       132.0000 |       133.0000 |     +0.76% worse |
+|                         | p99 (ns)                                                 | Lower  |       140.0000 |       140.0000 | +0.00% unchanged |
+|                         | p99.9 (ns)                                               | Lower  |       140.0000 |       140.0000 | +0.00% unchanged |
++-------------------------+----------------------------------------------------------+--------+----------------+----------------+------------------+
+| syscall/getppid         | mean (ns)                                                | Lower  |       136.0000 |       137.0000 |     +0.74% worse |
+|                         | p99 (ns)                                                 | Lower  |       140.0000 |       140.0000 | +0.00% unchanged |
+|                         | p99.9 (ns)                                               | Lower  |       140.0000 |       140.0000 | +0.00% unchanged |
++-------------------------+----------------------------------------------------------+--------+----------------+----------------+------------------+
+| syscall/invalid         | mean (ns)                                                | Lower  |       125.0000 |       128.0000 |     +2.40% worse |
+|                         | p99 (ns)                                                 | Lower  |       130.0000 |       130.0000 | +0.00% unchanged |
+|                         | p99.9 (ns)                                               | Lower  |       130.0000 |       130.0000 | +0.00% unchanged |
++-------------------------+----------------------------------------------------------+--------+----------------+----------------+------------------+
+
+Focused follow-up results:
+
++------------------------+----------------------------------------------------------+--------+---------------+---------------+------------------+
+| Benchmark              | Result Class                                             | Better | v9 median     | v10 median    | Value change     |
++------------------------+----------------------------------------------------------+--------+---------------+---------------+------------------+
+| lmbench/lat-mem-rd     | size:16MB P:1 stride:128B seq_read_lat (ns)              | Lower  |        5.5695 |        3.8965 |   -30.04% better |
+|                        | size:256MB P:1 stride:128B seq_read_lat (ns)             | Lower  |       32.5340 |       32.5300 |    -0.01% better |
++------------------------+----------------------------------------------------------+--------+---------------+---------------+------------------+
+| micromm/munmap         | munmap: p:1, d:10 (seconds)                              | Lower  |      0.047575 |      0.044289 |    -6.91% better |
++------------------------+----------------------------------------------------------+--------+---------------+---------------+------------------+
+| micromm/vmalloc        | fix_align_alloc_test: p:1, h:0, l:500000 (usec)          | Lower  |     754962.50 |     736697.00 |    -2.42% better |
+|                        | fix_size_alloc_test: p:1, h:0, l:500000 (usec)           | Lower  |     483472.50 |     477528.50 |    -1.23% better |
+|                        | fix_size_alloc_test: p:4, h:0, l:500000 (usec)           | Lower  |     571667.50 |     559921.50 |    -2.05% better |
+|                        | fix_size_alloc_test: p:16, h:0, l:500000 (usec)          | Lower  |    1160889.50 |    1106664.50 |    -4.67% better |
+|                        | fix_size_alloc_test: p:16, h:1, l:500000 (usec)          | Lower  |    1159897.00 |    1107734.00 |    -4.50% better |
+|                        | fix_size_alloc_test: p:64, h:0, l:100000 (usec)          | Lower  |     665350.50 |     618978.00 |    -6.97% better |
+|                        | fix_size_alloc_test: p:64, h:1, l:100000 (usec)          | Lower  |     667655.00 |     621521.50 |    -6.91% better |
+|                        | fix_size_alloc_test: p:256, h:0, l:100000 (usec)         | Lower  |    2901193.00 |    2657711.50 |    -8.39% better |
+|                        | fix_size_alloc_test: p:256, h:1, l:100000 (usec)         | Lower  |    3031306.50 |    2770959.00 |    -8.59% better |
+|                        | fix_size_alloc_test: p:512, h:0, l:100000 (usec)         | Lower  |    6608133.50 |    6233210.00 |    -5.67% better |
+|                        | fix_size_alloc_test: p:512, h:1, l:100000 (usec)         | Lower  |    5731815.50 |    5373078.00 |    -6.26% better |
+|                        | full_fit_alloc_test: p:1, h:0, l:500000 (usec)           | Lower  |     763408.50 |     745992.50 |    -2.28% better |
+|                        | kvfree_rcu_1_arg_vmalloc_test: p:1, h:0, l:500000 (usec) | Lower  |     632521.50 |     640865.50 |     +1.32% worse |
+|                        | kvfree_rcu_2_arg_vmalloc_test: p:1, h:0, l:500000 (usec) | Lower  |     624654.50 |     629378.00 |     +0.76% worse |
+|                        | long_busy_list_alloc_test: p:1, h:0, l:500000 (usec)     | Lower  |    5936540.50 |    5615995.50 |    -5.40% better |
+|                        | pcpu_alloc_test: p:1, h:0, l:500000 (usec)               | Lower  |     113027.00 |     106170.50 |    -6.07% better |
+|                        | random_size_align_alloc_test: p:1, h:0, l:500000 (usec)  | Lower  |     866112.00 |     851073.00 |    -1.74% better |
+|                        | random_size_alloc_test: p:1, h:0, l:500000 (usec)        | Lower  |    3036474.00 |    2842874.50 |    -6.38% better |
+|                        | vm_map_ram_test: p:1, h:0, l:500000 (usec)               | Lower  |     148239.50 |     133500.50 |    -9.94% better |
++------------------------+----------------------------------------------------------+--------+---------------+---------------+------------------+
+| mmtests/sysbench-cpu   | sysbenchcpu-30 (ops/second)                              | Higher |      18950.26 |      18949.75 |   -0.0027% worse |
++------------------------+----------------------------------------------------------+--------+---------------+---------------+------------------+
+| perf/futex             | hash (ops/sec)                                           | Higher |     569218.50 |    2437354.00 |  +328.19% better |
+|                        | wake (ms)                                                | Lower  |      0.041650 |      0.038600 |    -7.32% better |
+|                        | wake-parallel (ms)                                       | Lower  |      0.002100 |      0.001950 |    -7.14% better |
++------------------------+----------------------------------------------------------+--------+---------------+---------------+------------------+
+| perf/mem               | mmap -p 4KB -f demand -s 32GB -l 5 (bytes/sec)           | Higher | 3403421742.79 | 3510746533.07 |    +3.15% better |
++------------------------+----------------------------------------------------------+--------+---------------+---------------+------------------+
+| perf/sched             | pipe (ops/sec)                                           | Higher |     485044.00 |     507518.00 |    +4.63% better |
++------------------------+----------------------------------------------------------+--------+---------------+---------------+------------------+
+| perf/syscall           | basic (ops/sec)                                          | Higher |    8615089.50 |    8535332.50 |     -0.93% worse |
++------------------------+----------------------------------------------------------+--------+---------------+---------------+------------------+
+| sockperf/packet-tp-tcp | throughput m:64B t:10s, msg_rate (msg/sec)               | Higher |    1068231.00 |    1070331.50 |    +0.20% better |
+|                        | throughput m:64B t:10s, throughput_mbps (Mbps)           | Higher |      521.5970 |      522.6230 |    +0.20% better |
++------------------------+----------------------------------------------------------+--------+---------------+---------------+------------------+
+| syscall/getpid         | mean (ns)                                                | Lower  |      132.0000 |      133.0000 |     +0.76% worse |
+|                        | p99 (ns)                                                 | Lower  |      140.0000 |      140.0000 | +0.00% unchanged |
+|                        | p99.9 (ns)                                               | Lower  |      140.0000 |      140.0000 | +0.00% unchanged |
++------------------------+----------------------------------------------------------+--------+---------------+---------------+------------------+
+| syscall/getppid        | mean (ns)                                                | Lower  |      135.5000 |      137.0000 |     +1.11% worse |
+|                        | p99 (ns)                                                 | Lower  |      140.0000 |      140.0000 | +0.00% unchanged |
+|                        | p99.9 (ns)                                               | Lower  |      140.0000 |      140.0000 | +0.00% unchanged |
++------------------------+----------------------------------------------------------+--------+---------------+---------------+------------------+
+| syscall/invalid        | mean (ns)                                                | Lower  |      125.0000 |      127.0000 |     +1.60% worse |
+|                        | p99 (ns)                                                 | Lower  |      130.0000 |      130.0000 | +0.00% unchanged |
+|                        | p99.9 (ns)                                               | Lower  |      130.0000 |      130.0000 | +0.00% unchanged |
++------------------------+----------------------------------------------------------+--------+---------------+---------------+------------------+
+
+Changes since v9 (v10):
+
+- Rework the this_cpu operations to remain preemptible using recoverable
+  GPR critical sections, as suggested by David Laight and Jisheng Zhang.
+- Put the cached per-CPU offset first, then split the exception/fixup
+  infrastructure and operation classes into independently reviewable
+  patches.
+- Keep GPR-state save and restore in reusable assembly macros for NMI-like
+  entry paths such as SBI SSE.
+- Keep masked LR/SC cmpxchg operands XLEN-wide so RV64 high-byte and
+  high-halfword comparisons are not affected by LR.W sign extension.
+- Force both halves of the AMOCAS.Q new value into fixed registers so the
+  implicit register pair remains valid when either half is zero.
+- Use TYPEOF_UNQUAL() in wrappers and fully parenthesize this_cpu_write()
+  values.
+
+Changes since v8 (v9):
+
+- Drop the PIO helper patch, which has already been merged.
+- Rename the first patch and update its changelog as suggested by
+  Davidlohr Bueso.
+- Use value-returning AMOs instead of rd=x0 for CPU-local operations.
+- Remove unnecessary memory clobbers from the new relaxed AMO and LR/SC
+  code.
+- Use .option arch,+zabha for the Zabha inline asm, matching the
+  existing RISC-V cmpxchg implementation.
+- Isolate arch_cmpxchg_relaxed() behind typed always-inline helpers to
+  avoid macro variable capture while preserving atomic instrumentation.
+- Make the cmpxchg128 fallback use the already resolved per-CPU pointer,
+  avoiding the same macro variable capture.
+- Copy the cached per-CPU offset from prev to next during context switch,
+  as suggested by Thomas Gleixner.
+- Initialize secondary idle tasks in the common startup path, covering
+  parallel bringup and CPU hotplug, and remove the duplicate initialization
+  from smp_callin(), as reported by Sashiko.
+- Select HAVE_CMPXCHG_LOCAL in a separate patch.
+
+Yunhui Cui (10):
+  riscv: store percpu offset into thread_info
+  riscv: add infrastructure for preemptible this_cpu operations
+  riscv: add common helpers for preemptible this_cpu operations
+  riscv: implement preemptible this_cpu read and write operations
+  riscv: implement preemptible this_cpu void RMW operations
+  riscv: implement preemptible this_cpu add_return operations
+  riscv: implement preemptible this_cpu xchg operations
+  riscv: implement preemptible this_cpu cmpxchg operations
+  riscv: implement preemptible this_cpu cmpxchg128
+  riscv: select HAVE_CMPXCHG_LOCAL
+
+ .../locking/cmpxchg-local/arch-support.txt    |   2 +-
+ arch/riscv/Kconfig                            |   1 +
+ arch/riscv/include/asm/asm.h                  |  27 +-
+ arch/riscv/include/asm/percpu.h               | 545 ++++++++++++++++++
+ arch/riscv/include/asm/ptrace.h               |  26 +
+ arch/riscv/include/asm/switch_to.h            |   9 +
+ arch/riscv/include/asm/thread_info.h          |  13 +-
+ arch/riscv/kernel/Makefile                    |   6 +
+ arch/riscv/kernel/asm-offsets.c               |   8 +-
+ arch/riscv/kernel/entry-common.c              |  30 +
+ arch/riscv/kernel/entry.S                     |  17 +
+ arch/riscv/kernel/smpboot.c                   |  10 +-
+ arch/riscv/mm/extable.c                       |  18 -
+ arch/riscv/net/bpf_jit_comp64.c               |  15 +-
+ 14 files changed, 686 insertions(+), 41 deletions(-)
+ create mode 100644 arch/riscv/include/asm/percpu.h
+ create mode 100644 arch/riscv/kernel/entry-common.c
+
+
+base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
+-- 
+2.39.5
+
