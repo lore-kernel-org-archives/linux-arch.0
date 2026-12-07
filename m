@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.141
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796657016;
-	b=g1zTFvsGWwlaf0H/dqYsp3Q2MXDWFXZX1MfY+OQuV9Ak/5A2Q5+1ro8NfmNM+AetB8+q
-	 ARocdepU9rCrpO0j/WtmWhVeFfV5uuCbdYTmc3dyvdrAiwqruYeb6JzgBaXeDkEEuirf0
-	 NjrfOhCbzh3Dzqwgb89Mm3/ddsNmbEialCZb2N57fa5Tdo9Fu2p2Ih0Emr5DkstgNUkE7
-	 YHKrk4d+UARCpzKqrIYsy+L3ufs8imMDkexDLSzyndSmEzquXpKooTYTamrDGVUlRvYb5
-	 +QWezOquh9h/+ynhslvwgm4RLi0r6y03QJNjxuDBnb3vdGyXpwKgx3zXZ2ejXR8jazg==
+	t=1796657019;
+	b=sBVaZkMDtotGIHK9UMkXYlHkhc65OC37iz/CwzhCeqHoH+zD/mwUn+oe1LPjg78Go+So
+	 e+lSHCRGUH5gg0Bj63opviVcEeH4on85r8ibOdsdl4s/jF4Pb6RO3kGm9MJFuz7UB0POm
+	 hYQl2wp4nu0AbpJBojOH2IOqz6Zy+BH4BqRLycwNscl+ful0FnggrbKiBQWBpsaBoqGBl
+	 RTI9RadcAG890u4cPQNZSfjFt5K1AafuYBRT77Pa0Q5WOD767VVE7UHWPe5d7RFmA+DSP
+	 RvEJW+esnOSsfo3oWGuUBka4uSKl36mWvrAAzyzth0VspNIFR/3FhDDsvPG1c+db0hw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796657016;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796657019;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:X-ME-Sender:
 	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
 	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
 	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=C9APfFVBhcZLMOmPIrcc6I1Olb7UvrVXYr8bx2q9Y5s=;
-	b=h+88sx4vDDKraPsOarY34H1ZltUQkHQNm7yjruhSBgqntS8NzHyjrFVWI8DW3BVAAxRy
-	 uLuUew0JGnTXGwvwJ1JQFGWMvGC4HviF3yg8pIyNRWEi0MRG+sW0u5AyXU3T3LSiDJLsO
-	 hY2AbDoCm+gTsEILvPeqXfoamggi9eL5PtI8zS+xbBuoYsROdJ+xvjIPhZ/3zj1Wldw+n
-	 5iCUqJRP7QN6xmkZwCXouyq9Oyjk2c5QdZCza7QNeKFoVpTe7qTSjRncxkizLPF2YGLcG
-	 c7nWa5DPRc0fFVRV751K88hMg2n8TtAagub8WRAlYg+Q2WW3gQCQb36c0DNk9iqsGWA==
+	bh=O9lQIUbj5/mfbF32lHIk1CeA+s1aqfIhZlt4pvjmHkI=;
+	b=Fppe/nYvI4iIEG/tViBDkD5L34QT2xjpKY/S+n+XNDFmvV0LlgyLM7bRizIFpQijR3lW
+	 1J+MY7k3i8y7hDcAa1gexwBPCdXGW9lMKJCXqRIkd3isS4p73gxVAYWjHbxjkeWRWellX
+	 66T6iWlR94ZR5Uwl7XTAdkUu+h9y9DYl4CEXLMxEwhGH8hMFi2t5HJVPPZuwx2adlb+wj
+	 8tMKkphWGbxGHncElTN8YXsKNuZnkU0RSpPHLlxDeg/PCvSiZgOgfsq0GbhCpQOXiF63+
+	 fD3zIYpfvBVsSsI/q2SgAawChDPj+jAP2RAC4S4z2N8anqtmYCfgcMfQQKq3x/dkiPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=fail header.from=linux-m68k.org;
 	spf=none smtp.mailfrom=linux-m68k.org;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=UKRIzvsG;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=vLwlQQUV;
 	arc=none smtp.remote-ip=103.168.172.141
 Received: from flow-a6-smtp.messagingengine.com (flow-a6-smtp.messagingengine.com [103.168.172.141])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7A6B606A695;
-	Mon,  7 Dec 2026 15:23:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7A6B606A695
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CCBD606A33D;
+	Mon,  7 Dec 2026 15:23:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CCBD606A33D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux-m68k.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=UKRIzvsG
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=vLwlQQUV
 Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailflow.phl.internal (Postfix) with ESMTP id 276201380106;
-	Mon,  7 Dec 2026 10:23:34 -0500 (EST)
+	by mailflow.phl.internal (Postfix) with ESMTP id DF2E11380100;
+	Mon,  7 Dec 2026 10:23:37 -0500 (EST)
 Received: from ams-imap-13 ([10.64.2.33])
-  by ams-compute-02.internal (MEProxy); Mon, 07 Dec 2026 10:23:34 -0500
+  by ams-compute-02.internal (MEProxy); Mon, 07 Dec 2026 10:23:38 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:content-type:date:date:feedback-id:feedback-id
 	:from:from:in-reply-to:in-reply-to:message-id:mime-version
 	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796657013; x=
-	1796660613; bh=C9APfFVBhcZLMOmPIrcc6I1Olb7UvrVXYr8bx2q9Y5s=; b=U
-	KRIzvsG3b3vjb6Fvt63I65mDFQZ6EMO3+h407XhLpapg969+QSIYyOIBwb8ULt8V
-	mTbA5pCQONyKwF0+jGg0xVbJdjUh6Zaa+FbMSwBVBObJ0SIMN+lcIj0SiN1BcjXD
-	veP5Ih61rwhs9iJI3176G6jicPRJCUDKANUo/J18Mo6Xx7OcZbj2JjXBEIEkJOjU
-	RbxPlSajrl0qliM0vVcdF4BHbIfk+BwqvvppaM7Af8YpwBgovtx4Jl2d4Db+oPIs
-	Sx2iVQwZGWgEVDssepkkeBUILPratr8dd7PBFQ1Ps9Bf01UfnFkg/el4QolhSso9
-	Qp9PBdmtJbnkt29XK96hQ==
-X-ME-Sender: <xms:cs8Wa1k1rIUCgvlvzkvfjbQzIuj6ah05Awfe1oJBWn1Fj-ohT0dCmg>
-    <xme:cs8Wa7qA29mRXgO8xO__GUwvHyX0QP93Dt8tNC4uGQbFG30XHC-4Tbhy3etB_tJYv
-    AxDQO04TwfXb2YGJUhHwSCDI3ieW-j6xbHkopivP9aPHlHztZIlP2HYYg>
-X-ME-Proxy-Cause: dmFkZTEYCuB6SLIXqKBd1oB6Ye1JDJ1ABxlEqTpO/pThHGkSOXN8TLg2XgU2meR0QHJLFM
-    fg4bIhnrNIyRnTyCWHMsK45ZjaQ24DLcBQyqZi25+lJYQReIeZbD+1rRWVBeT/v57Qdl5c
-    iwbaG0g67lp6rh4YLOh0F9ituoDfh2kzdhLhm79Em/6i5sHNTRX/dkEiejP03VDaVioBhX
-    63RDN3+p/Le6rCUd8ari1cwdZZgM7FLHqftmeoEBG3+10k3UFUyB27BsdApGmIMaD/jaBI
-    ISSMkcHLV+ZR3rlmK3UNK54C0JE9LtHHBYXzj4iUNEeLXkVnQvS6rVJ8XOzLc3cde5aiOh
-    AWQyz+nWAxIUzkof7Ls+rgqoK3vy+qfgmnBy3B1DD0MmzVNdh7Z4EyhCdU5LsNXEL5YiP6
-    Ttls4ejHRXns2ovmZutbRX0UZYweIW+LHwSdWoBny6bQse7tqL4DAMUo1l5kQuXTFCorK5
-    VO7+MenjoeisFlg6zQNWsV0bNRtZaHege1jW9t9Nic2bDXQDPq2zt2Jy1ANKBbKoi7iw3g
-    luPHX1x0gvzPCJmdwUM0OwlYPJiq/I1zZE9kG2q5768UsMO5thcfThsYl7yAQZ4B4I7+zx
-    Nui+qTvEL3mr3M0netvBo8NLpofYVahbZOV9pvqgue8kqrsOl+maqVId58ng
-X-ME-Proxy: <xmx:dM8Wa-VgVhMNezP3P8eIrJzYQAlaOgfAbG5KqPBh7mHLXZ05Wl1Jzg>
-    <xmx:dM8Wa9LfpPLFILNBVV2GbcLMqYaimxAJNQx_C8AQs3EpUaz2EcN9hg>
-    <xmx:dM8Wa2DN_2l-5Nb6NoZjciUNpuZIF7i7iwTsUDF-d91gCN7T7Cevzg>
-    <xmx:dM8Wa1dne5ZH4U_qzftvbVsJqaiYVpLZYoY1ruIiWVQfqLh24VhCIA>
-    <xmx:dc8Wa6wawcZuBIFqsSq4dzxxUzb-hCl4LHvJbiT6kmPML1sUjKGBubv6>
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796657017; x=
+	1796660617; bh=O9lQIUbj5/mfbF32lHIk1CeA+s1aqfIhZlt4pvjmHkI=; b=v
+	LwlQQUVITUZUJ+bZj5nkxyRTvBy53spRl47rKoEljg8ZnNJCCoeW8hXmYupQJZiY
+	iIUDxzRMwjlY+dqcjR65NowYIm/LIvkkFp58wVBa1yulDEmL11QXsyJfULZSc84i
+	+SeutIsEN6QHRaRQr9rAwjOpGFJDOpE0YK73owVsFYRSINWGl7+Wdsz+GwfBdpy+
+	t10sfRvcgg+udsGioKBHcey0LyYwIGYyNO9DW6n9U0JvYCYTDeVX21Sbfu1nXaq2
+	eUQwPb7G4htQKYEz1uj0feElr6jDYAfI88LvQ6Srr7w+Q71NolSRny7rgj+MAvQf
+	U1Swb+bC/tWwfUWrAtcjQ==
+X-ME-Sender: <xms:eM8Wa5Z1BPDRocQm1DZ0Tr0p9-HnSrdvntqFduiXhOIOZMPKQtPvnA>
+    <xme:eM8Wa7OoYYkzfks_mqDD02Dd0zu9rb_yvn3tAE4DS78QvphfMQLoI-WSnVLDWYX_0
+    sJxCZ0fvfQK28rUa9afZdFx5YPtzbrRYMNxTLwtzLu2PmifYKFL0wiw>
+X-ME-Proxy-Cause: dmFkZTEJ9sA/+AOPqoVcVnCBLvAj0s3h0lD7VdMMSTto7Nn//BumFC0/S2rhOhYUwgMXtf
+    o/BMctty/kEt/HlI1Hn2dbwifvC14vjFGYdvXraUVomeR+zYrydr0d5l1iBCDT1ySv4Z0w
+    PUFe96oa2Hqx3soV6pjxaUiBndE4V1CuYy/Y4kdeqcbOc+BWNkpRyZNuPI5wmgmuoSVkSa
+    Xq5ZB+qZK3TW0R9Px/y8zRGZcTQ4plKJ5n0/0gHwPISZuQ8v1QrOfNCuo2dzxnvSX/ZZE5
+    ueu+ccYCt/dXpsJ+yTeJ5B862YvRuJGmPxAwpCW6sdAKQXyp2lNN1WmZjtAcblxe1fEkLs
+    UpIsxSIMvZ5INtlRvkFU9hSY3vIj+yivPur4hkhVxZWSvtgzHRN5RYzmp6DHzXWigciwcf
+    il+dTq6MGrLHfaOGZxElcCNSvmlZN2MJyJtUF3KZKnQCASc4wKB1rgoRjgOmyAvvRMXO9t
+    DRltVp9fwZO6N/yCdaqjLz+zIPyvyA/eu2RHRu8KYNaZroJCFLJY9sUG7JB3pWHSBAsoI0
+    rQF6asRC1wWUax+6IDzjENTjg/Ij8q8YZGQTyv7gBmtVkLPsus522vBaDh1/SeCjJUHCqp
+    3DplzDMMRCnZfg8JkpqufVX4fWDYdgnMZL27qkukzGM+orcFCieChhhS67yA
+X-ME-Proxy: <xmx:ec8Wa4JPi8Mz29cgy-YUH7y4M75CVutfY9r6IVN230FG0bu2eUH6Hg>
+    <xmx:ec8Wa6uGS6YDPZynIMm1TFKJYkFtAlypg6PmSZuPhaspZFDyiQiLKA>
+    <xmx:ec8Wa8XN558g3d6nSp7ZNiZ73Hyp-OYwKxp37IG_F6mAMyg8bBbRHw>
+    <xmx:ec8Wa1hQuu3Aujm_ssdmudY-uA5Fx-Iftwz3VhXn2IcxPk1DvFFE8g>
+    <xmx:ec8Waymzs7-Wjt4srxxfDzz6zED1FrmLtDsFP85CqV3oH35yZjvMJaEO>
 Feedback-ID: i59e84a84:Fastmail
 Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 3D00BF8009C; Mon,  7 Dec 2026 10:23:30 -0500 (EST)
+	id 913B8F8009C; Mon,  7 Dec 2026 10:23:36 -0500 (EST)
 X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-arch@vger.kernel.org
 List-Id: <linux-arch.vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-arch+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-ThreadId: AGa_ltzesZ8Z
-Date: Mon, 07 Dec 2026 16:23:10 +0100
+Date: Mon, 07 Dec 2026 16:23:16 +0100
 From: "Geert Uytterhoeven" <geert@linux-m68k.org>
 To: "Thorsten Blum" <blum@kernel.org>
 Cc: linux-alpha@vger.kernel.org, linux-m68k@lists.linux-m68k.org,
@@ -92,16 +92,17 @@ Cc: linux-alpha@vger.kernel.org, linux-m68k@lists.linux-m68k.org,
  "Richard Henderson" <richard.henderson@linaro.org>,
  "Matt Turner" <mattst88@gmail.com>, "Magnus Lindholm" <linmag7@gmail.com>,
  "Arnd Bergmann" <arnd@arndb.de>
-Message-Id: <a66a88fa-d63b-4338-979f-9709e8d26f4c@app.fastmail.com>
-In-Reply-To: <20261205122309.104396-12-blum@kernel.org>
+Message-Id: <0b841195-69d1-4a11-a1bf-311f95b53edc@app.fastmail.com>
+In-Reply-To: <20261205122309.104396-11-blum@kernel.org>
 References: <20261205122309.104396-7-blum@kernel.org>
- <20261205122309.104396-12-blum@kernel.org>
-Subject: Re: [PATCH 5/5] m68k: q40: Use shared legacy UART I/O port constants
+ <20261205122309.104396-11-blum@kernel.org>
+Subject: Re: [PATCH 4/5] m68k/serial: Use shared legacy UART I/O port constants
 Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
 
 On Sat, Dec 5, 2026, at 13:23, Thorsten Blum wrote:
-> Replace the hard-coded port addresses with PORT_TTYS*.
+> Replace the hard-coded port addresses in SERIAL_PORT_DFNS with
+> PORT_TTYS*. Drop the redundant ttyS comments and align the columns.
 >
 > Signed-off-by: Thorsten Blum <blum@kernel.org>
 
