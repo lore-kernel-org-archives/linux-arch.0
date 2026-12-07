@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796618488;
-	b=KVYbSPkKBC14f4mWI7eCH8kmMiE8IP/PV3G4Y6y/LCtgYafwiBDOewsHEapoajP3hu/p
-	 nE9EbQ9X47WqtIuapDIqGEzTkB+/Ob9/LTEEAWcLPibjr1CPY1ZBPtVzpXrQdE65MJCcO
-	 oXvc0zpaDLJrgMyxUSH1tTwXk5OTIdVTbk351bIFDmUNPDQJBFINAcofsq36KpjWR7WXM
-	 ZXHGAOYdbyMqFZEcmgw153Z7hYuCSu3bLUqHWnaJWGN+CpP6sXc7+m7di+ykoaVtxoiWh
-	 HZnnz7rQHGjdVuRJs18rt47QV9j3gfbTJPT/B8qu+uZ/C/CuyQVaX/wk8N0UCwlHPnA==
+	t=1796618500;
+	b=HstdeKw1LOTjo+xwiqxn00A+2rFzYUmPcQmMV3W5jm5O7nC0EuyJRdeZdBjMp6POOYb/
+	 vFnu+T7H5VE2ghBYhnFj26dkziqiXrYENhmGI3DovmSnlfyct7+tHzpnbaJqEaPUllSrw
+	 h+ZgW17NteiXrcd5g87AVDs3WGfVD/biMTgKwVWxPwN/OOSjoPz6+qgtJbeoJmSd75Bcs
+	 REdLrFV/OEgkIbdTvqRqUoLrk/FMGDqWGSVfYk7930TrI9+iKIrQNaVBNeiIDs4s2CRWd
+	 xXc9OWS7/atsX07IT22SRjskDEVfR9tRTjaLaVkdzChONHiHXE091OpFuC7JORhMNlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796618488;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796618500;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=wvy/9I9tW2OUD8Dca+qmbvjQN+lCkoqlLVI2hChesSw=;
-	b=Sk9i8l38oLPm+t6eDDg8pys4Yi+8mf9+f18+Gu5SeaeeNZBGzIYeWk0d1aMkVT0gJwUe
-	 lphHtyxF+Tukv23c3bonJ4+ONuHTLSP1JCQSIgTwzH3kulXo6ssmwtrjvEabuwE+PZ7aN
-	 cNSVs7R4WqfzcJksPGmWpWCDz22by+IBC1XORPyrAEYIRj2GIwDsqntATHbvSU5v6iVUU
-	 HcujoH8YyWORbFw5Um8z6tSZjW4JWrc8JMDaxaZCN+RUWcau+WjjQKlL5sp6mk1RYIb9R
-	 DMDIpmDrfWImzTNQBLRKbzaBZm6wFV9QcOM7pPP2vuEZvG2mXN2yDsAzQSlNM/bgSsA==
+	bh=Ce7UtxtVecDScK9A8H4uu/iUZMeth+ndBTK8iwKeKrI=;
+	b=3THVvnk7054xRS1e3pZzBhNMMNsPk+nF4XnrBCEx33ePBdHgOYvZEj/V78Ua/j+1IN1q
+	 PcdV51WmiswJ1LEuLiVPFYcbK0lQr1r0Rj673dqXQgVbiAgZGDCS7gL+gYfcOyyUJGULZ
+	 G/vbhFPB1dt/dd3oi4IQPJG7bwnYFojmqV+f67SvGedEhAv4xveksug2B9TbmG3urIT4S
+	 snqI5CRgqgOD26YmOmYF582Ixh6ldaKtEgS5OIAvXsroTiAO3maHIBsdsdoATOhIAyKUh
+	 zI0BOLrGpcQ0sUxsHKxp6jKmGcW+4pru2kL8pOdX6dJi9atULI7pGzvncNQAhj+hPmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LsP6RXcm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gYd25PH6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id D1F8B606A330;
-	Mon,  7 Dec 2026 04:41:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 9426C606A6B1;
+	Mon,  7 Dec 2026 04:41:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LsP6RXcm
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id B7D011F00936;
-	Mon,  7 Dec 2026 04:41:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gYd25PH6
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 8992E1F00A13;
+	Mon,  7 Dec 2026 04:41:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796618488;
-	bh=wvy/9I9tW2OUD8Dca+qmbvjQN+lCkoqlLVI2hChesSw=;
+	s=k20260515; t=1796618500;
+	bh=Ce7UtxtVecDScK9A8H4uu/iUZMeth+ndBTK8iwKeKrI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LsP6RXcmjToJG4jtKPz4cKmnjRjocZbExS7bSu4jl5b7dq7sD5starHwvRDiwLRAr
-	 HBvgVB9NEJv/X+I6pkTUmHp8+kn7aZso0LEKrZmr2y4UKEplE0OkaQ6FMCskOSH8T3
-	 ztQxogDsYhOAh+cMmWrHJJQuexn5DUm1LdAEbdZi+xtt0EsRFkqKW9r/YhDXZUcid1
-	 RG+wlu8V6C79i/F5jMc9EPJ/tbNCyYTTNMDSyvSCKiE9s0LWPsqURzTqUZZGMM70fk
-	 EOWg6X8aEisMH94m2PKePigC08IBbA9F1OttW9asAw9EtxpU6TBzlnucTmXfKv8uDU
-	 qi+Jt3FjbO1aw==
+	b=gYd25PH6+L1IhRKH8ftGDUmQAs3JOwc5ELm50RCdulLMUYOAD/LB0r5JKDcBpAJzz
+	 QfnZFeg76NivZeMKjL8Z8A6bi2jqDfrO+1PX/KAs/5lYC+WQb8GHR2wuSXCFZ4Wral
+	 zY9mS+PXE6ThfTiEJRKGv6oiu4thI9VASBx1m6PooFA9PZQySrB2MO+fVGNzgXLfhR
+	 kkdIVX001GQlHQ9V9Y9hf3CCY8yYFPUIkZpjvNCthjAv9vzsU7pj+M/llD79Lo3v9K
+	 oz78qMKi1Z+g0xv49ObjKFhqUXlklNalLxdvkpfNTRFaEF7CasbMyuoxRxxOj5ENCM
+	 cZ+kIYrsgOOTQ==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -117,9 +117,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Vincent Guittot <vincent.guittot@linaro.org>,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v11 08/29] apparmor: Mediate MOVE_MOUNT_CLONE as recursive bind
-Date: Mon,  7 Dec 2026 06:40:21 +0200
-Message-ID: <20261207044042.3902629-9-jarkko@kernel.org>
+Subject: [RFC PATCH v11 11/29] security: Add namespace_use hook
+Date: Mon,  7 Dec 2026 06:40:24 +0200
+Message-ID: <20261207044042.3902629-12-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261207044042.3902629-1-jarkko@kernel.org>
 References: <20261207044042.3902629-1-jarkko@kernel.org>
@@ -134,105 +134,108 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When move_mount() is invoked with MOVE_MOUNT_CLONE, the source mount is
-recursively loopback-cloned from the caller's mount namespace into a
-target mount namespace file descriptor rather than moved or attached
-from a detached anonymous mount.
+namespace_install is called only from setns() and receives the nsset
+being configured, so policies cannot use it to mediate other ways of
+using an existing namespace that do not go through setns().
 
-Pass flags through aa_move_mount(), mediate MOVE_MOUNT_CLONE as
-MS_BIND | MS_REC while keeping from_path, reject detached or foreign
-MOVE_MOUNT_CLONE sources with -EINVAL. Keep existing chroot and
-disconnected-path policy for the destination.
+Add a namespace_use hook that takes only the namespace, call it from
+security_namespace_install() before namespace_install, and mark it
+sleepable for BPF LSM programs.
 
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- security/apparmor/include/mount.h |  2 +-
- security/apparmor/lsm.c           |  2 +-
- security/apparmor/mount.c         | 20 +++++++++++++-------
- 3 files changed, 15 insertions(+), 9 deletions(-)
+ include/linux/lsm_hook_defs.h |  1 +
+ include/linux/security.h      |  6 ++++++
+ kernel/bpf/bpf_lsm.c          |  1 +
+ security/security.c           | 20 ++++++++++++++++++++
+ 4 files changed, 28 insertions(+)
 
-diff --git a/security/apparmor/include/mount.h b/security/apparmor/include/mount.h
-index 46834f828179..d771ee240d42 100644
---- a/security/apparmor/include/mount.h
-+++ b/security/apparmor/include/mount.h
-@@ -43,7 +43,7 @@ int aa_move_mount_old(const struct cred *subj_cred,
- 		      const char *old_name);
- int aa_move_mount(const struct cred *subj_cred,
- 		  struct aa_label *label, const struct path *from_path,
--		  const struct path *to_path);
-+		  const struct path *to_path, unsigned int flags);
- 
- int aa_new_mount(const struct cred *subj_cred,
- 		 struct aa_label *label, const char *dev_name,
-diff --git a/security/apparmor/lsm.c b/security/apparmor/lsm.c
-index aefa71bc1cd2..797944de8273 100644
---- a/security/apparmor/lsm.c
-+++ b/security/apparmor/lsm.c
-@@ -751,7 +751,7 @@ static int apparmor_move_mount(const struct path *from_path,
- 	label = __begin_current_label_crit_section(&needput);
- 	if (!unconfined(label))
- 		error = aa_move_mount(current_cred(), label, from_path,
--				      to_path);
-+				      to_path, flags);
- 	__end_current_label_crit_section(label, needput);
- 
- 	return error;
-diff --git a/security/apparmor/mount.c b/security/apparmor/mount.c
-index 4ed7b9136beb..d246491bf293 100644
---- a/security/apparmor/mount.c
-+++ b/security/apparmor/mount.c
-@@ -423,30 +423,36 @@ int aa_mount_change_type(const struct cred *subj_cred,
- 
- int aa_move_mount(const struct cred *subj_cred,
- 		  struct aa_label *label, const struct path *from_path,
--		  const struct path *to_path)
-+		  const struct path *to_path, unsigned int flags)
+diff --git a/include/linux/lsm_hook_defs.h b/include/linux/lsm_hook_defs.h
+index 005a350681c3..8ab37fead906 100644
+--- a/include/linux/lsm_hook_defs.h
++++ b/include/linux/lsm_hook_defs.h
+@@ -269,6 +269,7 @@ LSM_HOOK(int, 0, userns_create, const struct cred *cred)
+ LSM_HOOK(int, 0, namespace_init, struct ns_common *ns)
+ LSM_HOOK(void, LSM_RET_VOID, namespace_free, struct ns_common *ns)
+ LSM_HOOK(int, 0, namespace_install, const struct nsset *nsset, struct ns_common *ns)
++LSM_HOOK(int, 0, namespace_use, struct ns_common *ns)
+ LSM_HOOK(int, 0, ipc_permission, struct kern_ipc_perm *ipcp, short flag)
+ LSM_HOOK(void, LSM_RET_VOID, ipc_getlsmprop, struct kern_ipc_perm *ipcp,
+ 	 struct lsm_prop *prop)
+diff --git a/include/linux/security.h b/include/linux/security.h
+index 9c8f8da83251..bcfc6806413a 100644
+--- a/include/linux/security.h
++++ b/include/linux/security.h
+@@ -550,6 +550,7 @@ int security_create_user_ns(const struct cred *cred);
+ int security_namespace_init(struct ns_common *ns);
+ void security_namespace_free(struct ns_common *ns);
+ int security_namespace_install(const struct nsset *nsset, struct ns_common *ns);
++int security_namespace_use(struct ns_common *ns);
+ int security_ipc_permission(struct kern_ipc_perm *ipcp, short flag);
+ void security_ipc_getlsmprop(struct kern_ipc_perm *ipcp, struct lsm_prop *prop);
+ int security_msg_msg_alloc(struct msg_msg *msg);
+@@ -1457,6 +1458,11 @@ static inline void security_namespace_free(struct ns_common *ns)
  {
- 	struct aa_profile *profile;
- 	char *to_buffer = NULL, *from_buffer = NULL;
-+	unsigned long mnt_flags = (flags & MOVE_MOUNT_CLONE) ?
-+				  (MS_BIND | MS_REC) : MS_MOVE;
- 	int error;
- 	DEFINE_AUDIT_MOUNT(ad, OP_MOUNT, subj_cred);
--	ad.mnt.flags = MS_MOVE;
-+	ad.mnt.flags = mnt_flags;
+ }
  
- 	AA_BUG(!label);
- 	AA_BUG(!from_path);
- 	AA_BUG(!to_path);
- 
-+	if (!our_mnt(from_path->mnt)) {
-+		if (flags & MOVE_MOUNT_CLONE)
-+			return -EINVAL;
-+		/* moving a mount detached from the namespace */
-+		from_path = NULL;
-+	}
++static inline int security_namespace_use(struct ns_common *ns)
++{
++	return 0;
++}
 +
- 	to_buffer = aa_get_buffer(false);
- 	from_buffer = aa_get_buffer(false);
- 	error = -ENOMEM;
- 	if (!to_buffer || !from_buffer)
- 		goto out;
+ static inline int security_namespace_install(const struct nsset *nsset,
+ 					     struct ns_common *ns)
+ {
+diff --git a/kernel/bpf/bpf_lsm.c b/kernel/bpf/bpf_lsm.c
+index ae23511fd811..d24fa8952c79 100644
+--- a/kernel/bpf/bpf_lsm.c
++++ b/kernel/bpf/bpf_lsm.c
+@@ -404,6 +404,7 @@ BTF_ID(func, bpf_lsm_task_setscheduler)
+ BTF_ID(func, bpf_lsm_userns_create)
+ BTF_ID(func, bpf_lsm_bdev_alloc_security)
+ BTF_ID(func, bpf_lsm_bdev_setintegrity)
++BTF_ID(func, bpf_lsm_namespace_use)
+ BTF_SET_END(sleepable_lsm_hooks)
  
--	if (!our_mnt(from_path->mnt))
--		/* moving a mount detached from the namespace */
--		from_path = NULL;
- 	error = fn_for_each(label, profile,
- 			match_mnt(profile, to_path, to_buffer, from_path,
--				  from_buffer, NULL, MS_MOVE, NULL, false,
-+				  from_buffer, NULL, mnt_flags, NULL, false,
- 				  &ad));
- out:
- 	aa_put_buffer(to_buffer);
-@@ -467,7 +473,7 @@ int aa_move_mount_old(const struct cred *subj_cred, struct aa_label *label,
- 	if (error)
- 		return error;
+ BTF_SET_START(untrusted_lsm_hooks)
+diff --git a/security/security.c b/security/security.c
+index c93c94103d2e..edef3bb3b939 100644
+--- a/security/security.c
++++ b/security/security.c
+@@ -3431,6 +3431,20 @@ void security_namespace_free(struct ns_common *ns)
+ 	ns->ns_security = NULL;
+ }
  
--	error = aa_move_mount(subj_cred, label, &old_path, path);
-+	error = aa_move_mount(subj_cred, label, &old_path, path, 0);
- 	path_put(&old_path);
++/**
++ * security_namespace_use() - Check permission to use an existing namespace
++ * @ns: the namespace being used
++ *
++ * Check permission before allowing an existing namespace to be used, such as
++ * by installing it via setns(2).
++ *
++ * Return: Returns 0 if permission is granted, otherwise < 0 error code.
++ */
++int security_namespace_use(struct ns_common *ns)
++{
++	return call_int_hook(namespace_use, ns);
++}
++
+ /**
+  * security_namespace_install() - Check permission to install a namespace
+  * @nsset: the target nsset being configured
+@@ -3443,6 +3457,12 @@ void security_namespace_free(struct ns_common *ns)
+  */
+ int security_namespace_install(const struct nsset *nsset, struct ns_common *ns)
+ {
++	int ret;
++
++	ret = security_namespace_use(ns);
++	if (ret)
++		return ret;
++
+ 	return call_int_hook(namespace_install, nsset, ns);
+ }
  
- 	return error;
 -- 
 2.47.3
 
