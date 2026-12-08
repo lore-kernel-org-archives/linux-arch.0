@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796764928;
-	b=go5Y8k6K3K8TQvhE3vIy3OBAdgIsjCnqaVT0cDBEN8NIwkqHsYw4WGFt6rtLVhuevy0B
-	 9xc7mB2nXek80Yh3oU1Qm/urnvjtUSYNKtj5vt+piSiSTV4x7o8a3N0bd9NNn4/nEuTDM
-	 ZFDumYLMFOSvo4102XvBIO02lQHcsfP9sL99/4Ird1ULkZGKAQL6TXQqIIewfXva8Dlrx
-	 JOTDZxErIln8ihbuvZW3uLmwEZYZCDkRmGGhgZTzNd/DX/7Ag2w4X1HyXIlo8JPn3NcJK
-	 03Db1HSneYtPN2ZZpuQ33wEwPK3gbZISMmXmAOUSB3nwchcSNTpdHLzYxWx+0et93Zw==
+	t=1796764941;
+	b=U+SyBSXoUxX2lmqIqVOmSUlJkza0ljcu2x26U6ARCdd3Qhv/CuT0lgT9fKgycGdMESAn
+	 bKG50Y7/9/DjGhzpX3D6v9my7FIuO7hzdgVZQ+gVLM8487OXX5VsrnGHrp7laFrjlIP9i
+	 XRQs170VP/YBEGfbChB5/GUwhOfZrLQfcqcyQsUjuA6CaGKzPETu5hkSSZFAnUT3X/8K6
+	 7dQAGJUxot7rX1G/vfyvOS1DdSqtxw+j3PNwDXaNoYhmivB1oSv4rBNTvZyVIPpi6Emdm
+	 gKje0GzbX/wUEmqjflKS8jg4hy0HwjThxSaxoPARrRFZebq0x7iFp85Nd++gA7hrQGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796764928;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796764941;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=x5HgXVtWbjfc0907m1S1dlV7nAeahY5upIZXxzXipMk=;
-	b=vJ+IV3etqjfiTlGifiJZFMzl+VD7dpaaxeeXHaUmJk+DXIu6fXeUfdvrXRW3oT4aeLQq
-	 rj/40PjnOb7lwra/01+8AkzaVyJQZCm9nDVihuCjvI/dFNlbmz9QyJeh7sC6lPHk3bBs5
-	 cSH8LNnswmdXyFoMc0g+2NUGWoM32mTqrW/yRNRBlwt11o27tDBcyRyIU5jShryiBT9TY
-	 dUEVUuA5kyCE2I0xZbP8LNgiFoqJWunHdFPaSKgCqqzY4yS9vIJBOSGYeDlFxnFBIAgAk
-	 RZ0N0ezL5TobPiFFtjs0tXArNYf7p3hYqK2+VgeGdKqskn1yRnUq4tZQ2JkQAbgIMiw==
+	bh=/fFFfxILjqCk4JGXRyj6XxivePFfhvS8v6XGU+32Chk=;
+	b=gLWTM5t5/xTvhIhCI+AtXlc9gUYS7OPNiQ5mRxZMW7V0HsTBrKcidxUMD2DJe1waVBSH
+	 J+WulAIGxWwHHqtoZoLRxXnahqF1kzK1NO39Y9sFwRgXyy1y960P7+ahZODScz+rcIaFO
+	 K3J1f0UzlbQ+IJU1I27aUgbjHCr9wwOqICDck2Zum9uDfYa4iusEx5UuPq4mn8s6hI4uX
+	 N4wKD7vL2387Sn2qbj6KGWVH07eqoItpOLW9ViZvKwDCoCcL7dGjzyRUv2grlFdEXmZgp
+	 z76sW6/4q11t3+feK3s453z6XYL5Ld99acHXyIbUC2U4Fa27AtLCVRc0RaRK5IYp4Dw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="bg1/wE2p";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cD1pNdcF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78BED606A32F;
-	Tue,  8 Dec 2026 21:22:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB398606A31D;
+	Tue,  8 Dec 2026 21:22:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bg1/wE2p
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F3CAF1F00A06;
-	Tue,  8 Dec 2026 21:22:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cD1pNdcF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 357FA1F0092B;
+	Tue,  8 Dec 2026 21:22:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796764928;
-	bh=x5HgXVtWbjfc0907m1S1dlV7nAeahY5upIZXxzXipMk=;
+	s=k20260515; t=1796764940;
+	bh=/fFFfxILjqCk4JGXRyj6XxivePFfhvS8v6XGU+32Chk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bg1/wE2pENBciS+L+U9bEehjtG48tidnMaQMTRm9lvO6oTJtVUvfMj34+RCBdcb5f
-	 MEoCDreMBjuRk0xHd88W5yZB18emk+Z10po7SWNLg7EB2sA3Nc9A9a6o28EBcukTRo
-	 0Qsg/37yVHiqELq8K3QahHnKG0AFLd1jvIvNJ4g8jEGe3pbL8NeuLWrtLOtXR2Zofd
-	 1vLq3x9AsTzGkC7c48gShqkKme/IG1+f3QYj/cc5Y5i+dYeXU3GZuOEld+mqjqe04R
-	 L5fDG1UZlN6JdjZn9ZRlFqcK5rCvE79JXC3Ap3MrUO/Ux5eh/GrqJHxQJA/leTQuSD
-	 quYsSc96tIm0g==
+	b=cD1pNdcFGLIyZ20JFn70kfo1k6RMmL2QzDmOMXg09mzGMlm0hD95eXmLQ6nkJIBoW
+	 oOX6rQu9meuc83CtUZqu9bkstInL4Upk/93zLZVmm6ywX6Ps1DRwJ8fXxn2/SflwRl
+	 a9HeeL0UoGqiQOPUi8Jlzn13ksXdGESACkJQZGCcoT74Xqpj1p4cOqGrF1ZPZcd6G+
+	 dODSzOHLDF1gK1YZm+JcclgPkJI3aVuozt7e0v/jmnLrE6BabaVzty10jeM3Rpt9nm
+	 iWbc1chtMulTfHv+95o+Phhr3sLjUSiifoeaK3p6aQvVxJAgrxyuHZp8iWeLFdkcSE
+	 JFMGyIqeBWQXQ==
 From: Song Liu <song@kernel.org>
 To: linux-kernel@vger.kernel.org,
 	linux-trace-kernel@vger.kernel.org,
@@ -52,12 +52,34 @@ Cc: rostedt@goodmis.org,
 	david.laight.linux@gmail.com,
 	kernel-team@meta.com,
 	Song Liu <song@kernel.org>,
-	"Paul E. McKenney" <paulmck@kernel.org>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	rcu@vger.kernel.org
-Subject: [PATCH v4 16/31] rcu: Make the Tiny RCU rcu_is_watching() __always_inline
-Date: Tue,  8 Dec 2026 13:20:08 -0800
-Message-ID: <20261208212023.2149318-17-song@kernel.org>
+	Russell King <linux@armlinux.org.uk>,
+	linux-arm-kernel@lists.infradead.org,
+	Guo Ren <guoren@kernel.org>,
+	linux-csky@vger.kernel.org,
+	Huacai Chen <chenhuacai@kernel.org>,
+	WANG Xuerui <kernel@xen0n.name>,
+	loongarch@lists.linux.dev,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	linux-mips@vger.kernel.org,
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	Helge Deller <deller@gmx.de>,
+	linux-parisc@vger.kernel.org,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	Christophe Leroy <chleroy@kernel.org>,
+	linuxppc-dev@lists.ozlabs.org,
+	Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	linux-riscv@lists.infradead.org,
+	Chris Zankel <chris@zankel.net>,
+	Max Filippov <jcmvbkbc@gmail.com>,
+	Arnd Bergmann <arnd@arndb.de>
+Subject: [PATCH v4 18/31] irqflags: Make the arch irqflags helpers __always_inline
+Date: Tue,  8 Dec 2026 13:20:10 -0800
+Message-ID: <20261208212023.2149318-19-song@kernel.org>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <20261208212023.2149318-1-song@kernel.org>
 References: <20261208212023.2149318-1-song@kernel.org>
@@ -72,35 +94,677 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ftrace_test_recursion_trylock() calls rcu_is_watching() before it has
-taken the recursion lock. The Tree RCU version is a notrace function,
-but the Tiny RCU version is a plain inline function. An out-of-line copy
-of it is untraced only because inline implies notrace.
+tracing_gen_ctx() and tracing_gen_ctx_flags() are notrace. They read
+the interrupt state with arch_local_save_flags() and
+arch_irqs_disabled_flags(), and function_test_events_call() calls them
+before it checks for recursion. The generic this_cpu_*() operations
+disable interrupts with arch_local_irq_save() and
+arch_local_irq_restore(). Architectures without their own per-CPU
+operations use them in code that must not be traced, for example
+bpf_prog_get_recursion_context(), the recursion check of the BPF
+trampoline.
 
-Make it __always_inline, which implies notrace. No functional change.
+On arm, csky, loongarch, mips, parisc, powerpc, riscv and xtensa, and
+in <asm-generic/irqflags.h>, most of these helpers are plain inline
+functions, so an out-of-line copy is untraced only because inline
+implies notrace. If it were traced, the tracer could recurse before its
+recursion protection is taken.
 
-Reviewed-by: Paul E. McKenney <paulmck@kernel.org>
-Cc: Frederic Weisbecker <frederic@kernel.org>
-Cc: rcu@vger.kernel.org
+Make the irqflags helpers on these architectures __always_inline, which
+implies notrace, as they already are on x86, arm64 and s390. On
+powerpc, do the same for __hard_irq_enable(), __hard_irq_disable() and
+wrtee(), which the 32-bit versions call. On microblaze and sparc the
+irqflags helpers are already notrace. No functional change.
+
+Cc: Russell King <linux@armlinux.org.uk>
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: Guo Ren <guoren@kernel.org>
+Cc: linux-csky@vger.kernel.org
+Cc: Huacai Chen <chenhuacai@kernel.org>
+Cc: WANG Xuerui <kernel@xen0n.name>
+Cc: loongarch@lists.linux.dev
+Cc: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
+Cc: linux-mips@vger.kernel.org
+Cc: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>
+Cc: Helge Deller <deller@gmx.de>
+Cc: linux-parisc@vger.kernel.org
+Cc: Madhavan Srinivasan <maddy@linux.ibm.com>
+Cc: Michael Ellerman <mpe@ellerman.id.au>
+Cc: Nicholas Piggin <npiggin@gmail.com>
+Cc: Christophe Leroy <chleroy@kernel.org>
+Cc: linuxppc-dev@lists.ozlabs.org
+Cc: Paul Walmsley <pjw@kernel.org>
+Cc: Palmer Dabbelt <palmer@dabbelt.com>
+Cc: Albert Ou <aou@eecs.berkeley.edu>
+Cc: Alexandre Ghiti <alex@ghiti.fr>
+Cc: linux-riscv@lists.infradead.org
+Cc: Chris Zankel <chris@zankel.net>
+Cc: Max Filippov <jcmvbkbc@gmail.com>
+Cc: Arnd Bergmann <arnd@arndb.de>
 Assisted-by: Claude:claude-opus-5
 Signed-off-by: Song Liu <song@kernel.org>
 ---
- include/linux/rcutiny.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ arch/arm/include/asm/irqflags.h       | 18 ++++++++--------
+ arch/csky/include/asm/irqflags.h      | 12 +++++------
+ arch/loongarch/include/asm/irqflags.h | 14 ++++++-------
+ arch/mips/include/asm/irqflags.h      | 14 ++++++-------
+ arch/parisc/include/asm/irqflags.h    | 14 ++++++-------
+ arch/powerpc/include/asm/hw_irq.h     | 30 +++++++++++++--------------
+ arch/powerpc/include/asm/reg.h        |  2 +-
+ arch/riscv/include/asm/irqflags.h     | 14 ++++++-------
+ arch/xtensa/include/asm/irqflags.h    | 14 ++++++-------
+ include/asm-generic/irqflags.h        | 10 ++++-----
+ 10 files changed, 71 insertions(+), 71 deletions(-)
 
-diff --git a/include/linux/rcutiny.h b/include/linux/rcutiny.h
-index e56ded733b1b..3f01ae1cdafd 100644
---- a/include/linux/rcutiny.h
-+++ b/include/linux/rcutiny.h
-@@ -123,7 +123,7 @@ static inline void rcu_preempt_deferred_qs(struct task_struct *t) { }
- void rcu_scheduler_starting(void);
- static inline void rcu_end_inkernel_boot(void) { }
- static inline bool rcu_inkernel_boot_has_ended(void) { return true; }
--static inline bool rcu_is_watching(void) { return true; }
-+static __always_inline bool rcu_is_watching(void) { return true; }
- static inline void rcu_momentary_eqs(void) { }
+diff --git a/arch/arm/include/asm/irqflags.h b/arch/arm/include/asm/irqflags.h
+index aeec7f24eb75..5770a8c2e4aa 100644
+--- a/arch/arm/include/asm/irqflags.h
++++ b/arch/arm/include/asm/irqflags.h
+@@ -22,7 +22,7 @@
+ #if __LINUX_ARM_ARCH__ >= 6
  
- /* Avoid RCU read-side critical sections leaking across. */
+ #define arch_local_irq_save arch_local_irq_save
+-static inline unsigned long arch_local_irq_save(void)
++static __always_inline unsigned long arch_local_irq_save(void)
+ {
+ 	unsigned long flags;
+ 
+@@ -34,7 +34,7 @@ static inline unsigned long arch_local_irq_save(void)
+ }
+ 
+ #define arch_local_irq_enable arch_local_irq_enable
+-static inline void arch_local_irq_enable(void)
++static __always_inline void arch_local_irq_enable(void)
+ {
+ 	asm volatile(
+ 		"	cpsie i			@ arch_local_irq_enable"
+@@ -44,7 +44,7 @@ static inline void arch_local_irq_enable(void)
+ }
+ 
+ #define arch_local_irq_disable arch_local_irq_disable
+-static inline void arch_local_irq_disable(void)
++static __always_inline void arch_local_irq_disable(void)
+ {
+ 	asm volatile(
+ 		"	cpsid i			@ arch_local_irq_disable"
+@@ -69,7 +69,7 @@ static inline void arch_local_irq_disable(void)
+  * Save the current interrupt enable state & disable IRQs
+  */
+ #define arch_local_irq_save arch_local_irq_save
+-static inline unsigned long arch_local_irq_save(void)
++static __always_inline unsigned long arch_local_irq_save(void)
+ {
+ 	unsigned long flags, temp;
+ 
+@@ -87,7 +87,7 @@ static inline unsigned long arch_local_irq_save(void)
+  * Enable IRQs
+  */
+ #define arch_local_irq_enable arch_local_irq_enable
+-static inline void arch_local_irq_enable(void)
++static __always_inline void arch_local_irq_enable(void)
+ {
+ 	unsigned long temp;
+ 	asm volatile(
+@@ -103,7 +103,7 @@ static inline void arch_local_irq_enable(void)
+  * Disable IRQs
+  */
+ #define arch_local_irq_disable arch_local_irq_disable
+-static inline void arch_local_irq_disable(void)
++static __always_inline void arch_local_irq_disable(void)
+ {
+ 	unsigned long temp;
+ 	asm volatile(
+@@ -153,7 +153,7 @@ static inline void arch_local_irq_disable(void)
+  * Save the current interrupt enable state.
+  */
+ #define arch_local_save_flags arch_local_save_flags
+-static inline unsigned long arch_local_save_flags(void)
++static __always_inline unsigned long arch_local_save_flags(void)
+ {
+ 	unsigned long flags;
+ 	asm volatile(
+@@ -166,7 +166,7 @@ static inline unsigned long arch_local_save_flags(void)
+  * restore saved IRQ & FIQ state
+  */
+ #define arch_local_irq_restore arch_local_irq_restore
+-static inline void arch_local_irq_restore(unsigned long flags)
++static __always_inline void arch_local_irq_restore(unsigned long flags)
+ {
+ 	asm volatile(
+ 		"	msr	" IRQMASK_REG_NAME_W ", %0	@ local_irq_restore"
+@@ -176,7 +176,7 @@ static inline void arch_local_irq_restore(unsigned long flags)
+ }
+ 
+ #define arch_irqs_disabled_flags arch_irqs_disabled_flags
+-static inline int arch_irqs_disabled_flags(unsigned long flags)
++static __always_inline int arch_irqs_disabled_flags(unsigned long flags)
+ {
+ 	return flags & IRQMASK_I_BIT;
+ }
+diff --git a/arch/csky/include/asm/irqflags.h b/arch/csky/include/asm/irqflags.h
+index 9e3a569a55d6..ab6fe0aaa5bd 100644
+--- a/arch/csky/include/asm/irqflags.h
++++ b/arch/csky/include/asm/irqflags.h
+@@ -4,7 +4,7 @@
+ #define __ASM_CSKY_IRQFLAGS_H
+ #include <abi/reg_ops.h>
+ 
+-static inline unsigned long arch_local_irq_save(void)
++static __always_inline unsigned long arch_local_irq_save(void)
+ {
+ 	unsigned long flags;
+ 
+@@ -14,31 +14,31 @@ static inline unsigned long arch_local_irq_save(void)
+ }
+ #define arch_local_irq_save arch_local_irq_save
+ 
+-static inline void arch_local_irq_enable(void)
++static __always_inline void arch_local_irq_enable(void)
+ {
+ 	asm volatile("psrset ee, ie\n":::"memory");
+ }
+ #define arch_local_irq_enable arch_local_irq_enable
+ 
+-static inline void arch_local_irq_disable(void)
++static __always_inline void arch_local_irq_disable(void)
+ {
+ 	asm volatile("psrclr ie\n":::"memory");
+ }
+ #define arch_local_irq_disable arch_local_irq_disable
+ 
+-static inline unsigned long arch_local_save_flags(void)
++static __always_inline unsigned long arch_local_save_flags(void)
+ {
+ 	return mfcr("psr");
+ }
+ #define arch_local_save_flags arch_local_save_flags
+ 
+-static inline void arch_local_irq_restore(unsigned long flags)
++static __always_inline void arch_local_irq_restore(unsigned long flags)
+ {
+ 	mtcr("psr", flags);
+ }
+ #define arch_local_irq_restore arch_local_irq_restore
+ 
+-static inline int arch_irqs_disabled_flags(unsigned long flags)
++static __always_inline int arch_irqs_disabled_flags(unsigned long flags)
+ {
+ 	return !(flags & (1<<6));
+ }
+diff --git a/arch/loongarch/include/asm/irqflags.h b/arch/loongarch/include/asm/irqflags.h
+index 620163628a7f..229a1454af8c 100644
+--- a/arch/loongarch/include/asm/irqflags.h
++++ b/arch/loongarch/include/asm/irqflags.h
+@@ -11,7 +11,7 @@
+ #include <linux/stringify.h>
+ #include <asm/loongarch.h>
+ 
+-static inline void arch_local_irq_enable(void)
++static __always_inline void arch_local_irq_enable(void)
+ {
+ 	u32 flags = CSR_CRMD_IE;
+ 	register u32 mask asm("t0") = CSR_CRMD_IE;
+@@ -23,7 +23,7 @@ static inline void arch_local_irq_enable(void)
+ 		: "memory");
+ }
+ 
+-static inline void arch_local_irq_disable(void)
++static __always_inline void arch_local_irq_disable(void)
+ {
+ 	u32 flags = 0;
+ 	register u32 mask asm("t0") = CSR_CRMD_IE;
+@@ -35,7 +35,7 @@ static inline void arch_local_irq_disable(void)
+ 		: "memory");
+ }
+ 
+-static inline unsigned long arch_local_irq_save(void)
++static __always_inline unsigned long arch_local_irq_save(void)
+ {
+ 	u32 flags = 0;
+ 	register u32 mask asm("t0") = CSR_CRMD_IE;
+@@ -48,7 +48,7 @@ static inline unsigned long arch_local_irq_save(void)
+ 	return flags;
+ }
+ 
+-static inline void arch_local_irq_restore(unsigned long flags)
++static __always_inline void arch_local_irq_restore(unsigned long flags)
+ {
+ 	register u32 mask asm("t0") = CSR_CRMD_IE;
+ 
+@@ -59,7 +59,7 @@ static inline void arch_local_irq_restore(unsigned long flags)
+ 		: "memory");
+ }
+ 
+-static inline unsigned long arch_local_save_flags(void)
++static __always_inline unsigned long arch_local_save_flags(void)
+ {
+ 	u32 flags;
+ 	__asm__ __volatile__(
+@@ -70,12 +70,12 @@ static inline unsigned long arch_local_save_flags(void)
+ 	return flags;
+ }
+ 
+-static inline int arch_irqs_disabled_flags(unsigned long flags)
++static __always_inline int arch_irqs_disabled_flags(unsigned long flags)
+ {
+ 	return !(flags & CSR_CRMD_IE);
+ }
+ 
+-static inline int arch_irqs_disabled(void)
++static __always_inline int arch_irqs_disabled(void)
+ {
+ 	return arch_irqs_disabled_flags(arch_local_save_flags());
+ }
+diff --git a/arch/mips/include/asm/irqflags.h b/arch/mips/include/asm/irqflags.h
+index 70e5b05fd88b..f7db51bc751d 100644
+--- a/arch/mips/include/asm/irqflags.h
++++ b/arch/mips/include/asm/irqflags.h
+@@ -20,7 +20,7 @@
+ 
+ #if defined(CONFIG_CPU_HAS_DIEI)
+ 
+-static inline void arch_local_irq_disable(void)
++static __always_inline void arch_local_irq_disable(void)
+ {
+ 	__asm__ __volatile__(
+ 	"	.set	push						\n"
+@@ -33,7 +33,7 @@ static inline void arch_local_irq_disable(void)
+ 	: "memory");
+ }
+ 
+-static inline unsigned long arch_local_irq_save(void)
++static __always_inline unsigned long arch_local_irq_save(void)
+ {
+ 	unsigned long flags;
+ 
+@@ -57,7 +57,7 @@ static inline unsigned long arch_local_irq_save(void)
+ 	return flags;
+ }
+ 
+-static inline void arch_local_irq_restore(unsigned long flags)
++static __always_inline void arch_local_irq_restore(unsigned long flags)
+ {
+ 	unsigned long __tmp1;
+ 
+@@ -96,7 +96,7 @@ unsigned long arch_local_irq_save(void);
+ void arch_local_irq_restore(unsigned long flags);
+ #endif /* CONFIG_CPU_HAS_DIEI */
+ 
+-static inline void arch_local_irq_enable(void)
++static __always_inline void arch_local_irq_enable(void)
+ {
+ 	__asm__ __volatile__(
+ 	"	.set	push						\n"
+@@ -117,7 +117,7 @@ static inline void arch_local_irq_enable(void)
+ 	: "memory");
+ }
+ 
+-static inline unsigned long arch_local_save_flags(void)
++static __always_inline unsigned long arch_local_save_flags(void)
+ {
+ 	unsigned long flags;
+ 
+@@ -132,12 +132,12 @@ static inline unsigned long arch_local_save_flags(void)
+ }
+ 
+ 
+-static inline int arch_irqs_disabled_flags(unsigned long flags)
++static __always_inline int arch_irqs_disabled_flags(unsigned long flags)
+ {
+ 	return !(flags & 1);
+ }
+ 
+-static inline int arch_irqs_disabled(void)
++static __always_inline int arch_irqs_disabled(void)
+ {
+ 	return arch_irqs_disabled_flags(arch_local_save_flags());
+ }
+diff --git a/arch/parisc/include/asm/irqflags.h b/arch/parisc/include/asm/irqflags.h
+index 00fd87724588..c08243a2141a 100644
+--- a/arch/parisc/include/asm/irqflags.h
++++ b/arch/parisc/include/asm/irqflags.h
+@@ -5,31 +5,31 @@
+ #include <linux/types.h>
+ #include <asm/psw.h>
+ 
+-static inline unsigned long arch_local_save_flags(void)
++static __always_inline unsigned long arch_local_save_flags(void)
+ {
+ 	unsigned long flags;
+ 	asm volatile("ssm 0, %0" : "=r" (flags) : : "memory");
+ 	return flags;
+ }
+ 
+-static inline void arch_local_irq_disable(void)
++static __always_inline void arch_local_irq_disable(void)
+ {
+ 	asm volatile("rsm %0,%%r0\n" : : "i" (PSW_I) : "memory");
+ }
+ 
+-static inline void arch_local_irq_enable(void)
++static __always_inline void arch_local_irq_enable(void)
+ {
+ 	asm volatile("ssm %0,%%r0\n" : : "i" (PSW_I) : "memory");
+ }
+ 
+-static inline unsigned long arch_local_irq_save(void)
++static __always_inline unsigned long arch_local_irq_save(void)
+ {
+ 	unsigned long flags;
+ 	asm volatile("rsm %1,%0" : "=r" (flags) : "i" (PSW_I) : "memory");
+ 	return flags;
+ }
+ 
+-static inline void arch_local_irq_restore(unsigned long flags)
++static __always_inline void arch_local_irq_restore(unsigned long flags)
+ {
+ 	/* warn if IRQs are on although they should be off */
+ 	if (IS_ENABLED(CONFIG_LIGHTWEIGHT_SPINLOCK_CHECK))
+@@ -39,12 +39,12 @@ static inline void arch_local_irq_restore(unsigned long flags)
+ 	asm volatile("mtsm %0" : : "r" (flags) : "memory");
+ }
+ 
+-static inline bool arch_irqs_disabled_flags(unsigned long flags)
++static __always_inline bool arch_irqs_disabled_flags(unsigned long flags)
+ {
+ 	return (flags & PSW_I) == 0;
+ }
+ 
+-static inline bool arch_irqs_disabled(void)
++static __always_inline bool arch_irqs_disabled(void)
+ {
+ 	return arch_irqs_disabled_flags(arch_local_save_flags());
+ }
+diff --git a/arch/powerpc/include/asm/hw_irq.h b/arch/powerpc/include/asm/hw_irq.h
+index ddb850e62abd..f5ae8cab7630 100644
+--- a/arch/powerpc/include/asm/hw_irq.h
++++ b/arch/powerpc/include/asm/hw_irq.h
+@@ -61,7 +61,7 @@
+ 
+ #ifndef __ASSEMBLER__
+ 
+-static inline void __hard_irq_enable(void)
++static __always_inline void __hard_irq_enable(void)
+ {
+ 	if (IS_ENABLED(CONFIG_BOOKE))
+ 		wrtee(MSR_EE);
+@@ -73,7 +73,7 @@ static inline void __hard_irq_enable(void)
+ 		mtmsr(mfmsr() | MSR_EE);
+ }
+ 
+-static inline void __hard_irq_disable(void)
++static __always_inline void __hard_irq_disable(void)
+ {
+ 	if (IS_ENABLED(CONFIG_BOOKE))
+ 		wrtee(0);
+@@ -184,34 +184,34 @@ static inline notrace unsigned long irq_soft_mask_andc_return(unsigned long mask
+ 	return flags;
+ }
+ 
+-static inline unsigned long arch_local_save_flags(void)
++static __always_inline unsigned long arch_local_save_flags(void)
+ {
+ 	return irq_soft_mask_return();
+ }
+ 
+-static inline void arch_local_irq_disable(void)
++static __always_inline void arch_local_irq_disable(void)
+ {
+ 	irq_soft_mask_set(IRQS_DISABLED);
+ }
+ 
+ extern void arch_local_irq_restore(unsigned long);
+ 
+-static inline void arch_local_irq_enable(void)
++static __always_inline void arch_local_irq_enable(void)
+ {
+ 	arch_local_irq_restore(IRQS_ENABLED);
+ }
+ 
+-static inline unsigned long arch_local_irq_save(void)
++static __always_inline unsigned long arch_local_irq_save(void)
+ {
+ 	return irq_soft_mask_or_return(IRQS_DISABLED);
+ }
+ 
+-static inline bool arch_irqs_disabled_flags(unsigned long flags)
++static __always_inline bool arch_irqs_disabled_flags(unsigned long flags)
+ {
+ 	return flags & IRQS_DISABLED;
+ }
+ 
+-static inline bool arch_irqs_disabled(void)
++static __always_inline bool arch_irqs_disabled(void)
+ {
+ 	return arch_irqs_disabled_flags(arch_local_save_flags());
+ }
+@@ -417,12 +417,12 @@ static inline notrace unsigned long irq_soft_mask_return(void)
+ 	return 0;
+ }
+ 
+-static inline unsigned long arch_local_save_flags(void)
++static __always_inline unsigned long arch_local_save_flags(void)
+ {
+ 	return mfmsr();
+ }
+ 
+-static inline void arch_local_irq_restore(unsigned long flags)
++static __always_inline void arch_local_irq_restore(unsigned long flags)
+ {
+ 	if (IS_ENABLED(CONFIG_BOOKE))
+ 		wrtee(flags);
+@@ -430,7 +430,7 @@ static inline void arch_local_irq_restore(unsigned long flags)
+ 		mtmsr(flags);
+ }
+ 
+-static inline unsigned long arch_local_irq_save(void)
++static __always_inline unsigned long arch_local_irq_save(void)
+ {
+ 	unsigned long flags = arch_local_save_flags();
+ 
+@@ -444,22 +444,22 @@ static inline unsigned long arch_local_irq_save(void)
+ 	return flags;
+ }
+ 
+-static inline void arch_local_irq_disable(void)
++static __always_inline void arch_local_irq_disable(void)
+ {
+ 	__hard_irq_disable();
+ }
+ 
+-static inline void arch_local_irq_enable(void)
++static __always_inline void arch_local_irq_enable(void)
+ {
+ 	__hard_irq_enable();
+ }
+ 
+-static inline bool arch_irqs_disabled_flags(unsigned long flags)
++static __always_inline bool arch_irqs_disabled_flags(unsigned long flags)
+ {
+ 	return (flags & MSR_EE) == 0;
+ }
+ 
+-static inline bool arch_irqs_disabled(void)
++static __always_inline bool arch_irqs_disabled(void)
+ {
+ 	return arch_irqs_disabled_flags(arch_local_save_flags());
+ }
+diff --git a/arch/powerpc/include/asm/reg.h b/arch/powerpc/include/asm/reg.h
+index 541a493e13bf..48a6358ff010 100644
+--- a/arch/powerpc/include/asm/reg.h
++++ b/arch/powerpc/include/asm/reg.h
+@@ -1417,7 +1417,7 @@ static inline void mtmsr_isync(unsigned long val)
+ #define wrtspr(rn)	asm volatile("mtspr " __stringify(rn) ",2" : : : "memory")
+ #define wrtspr_sync(rn)	asm volatile("mtspr " __stringify(rn) ",2; sync" : : : "memory")
+ 
+-static inline void wrtee(unsigned long val)
++static __always_inline void wrtee(unsigned long val)
+ {
+ 	if (__builtin_constant_p(val))
+ 		asm volatile("wrteei %0" : : "i" ((val & MSR_EE) ? 1 : 0) : "memory");
+diff --git a/arch/riscv/include/asm/irqflags.h b/arch/riscv/include/asm/irqflags.h
+index 6fd8cbfcfcc7..0478ea545ceb 100644
+--- a/arch/riscv/include/asm/irqflags.h
++++ b/arch/riscv/include/asm/irqflags.h
+@@ -10,43 +10,43 @@
+ #include <asm/csr.h>
+ 
+ /* read interrupt enabled status */
+-static inline unsigned long arch_local_save_flags(void)
++static __always_inline unsigned long arch_local_save_flags(void)
+ {
+ 	return csr_read(CSR_STATUS);
+ }
+ 
+ /* unconditionally enable interrupts */
+-static inline void arch_local_irq_enable(void)
++static __always_inline void arch_local_irq_enable(void)
+ {
+ 	csr_set(CSR_STATUS, SR_IE);
+ }
+ 
+ /* unconditionally disable interrupts */
+-static inline void arch_local_irq_disable(void)
++static __always_inline void arch_local_irq_disable(void)
+ {
+ 	csr_clear(CSR_STATUS, SR_IE);
+ }
+ 
+ /* get status and disable interrupts */
+-static inline unsigned long arch_local_irq_save(void)
++static __always_inline unsigned long arch_local_irq_save(void)
+ {
+ 	return csr_read_clear(CSR_STATUS, SR_IE);
+ }
+ 
+ /* test flags */
+-static inline int arch_irqs_disabled_flags(unsigned long flags)
++static __always_inline int arch_irqs_disabled_flags(unsigned long flags)
+ {
+ 	return !(flags & SR_IE);
+ }
+ 
+ /* test hardware interrupt enable bit */
+-static inline int arch_irqs_disabled(void)
++static __always_inline int arch_irqs_disabled(void)
+ {
+ 	return arch_irqs_disabled_flags(arch_local_save_flags());
+ }
+ 
+ /* set interrupt enabled status */
+-static inline void arch_local_irq_restore(unsigned long flags)
++static __always_inline void arch_local_irq_restore(unsigned long flags)
+ {
+ 	csr_set(CSR_STATUS, flags & SR_IE);
+ }
+diff --git a/arch/xtensa/include/asm/irqflags.h b/arch/xtensa/include/asm/irqflags.h
+index 12890681587b..cc671fdcbc8f 100644
+--- a/arch/xtensa/include/asm/irqflags.h
++++ b/arch/xtensa/include/asm/irqflags.h
+@@ -16,14 +16,14 @@
+ #include <linux/types.h>
+ #include <asm/processor.h>
+ 
+-static inline unsigned long arch_local_save_flags(void)
++static __always_inline unsigned long arch_local_save_flags(void)
+ {
+ 	unsigned long flags;
+ 	asm volatile("rsr %0, ps" : "=a" (flags));
+ 	return flags;
+ }
+ 
+-static inline unsigned long arch_local_irq_save(void)
++static __always_inline unsigned long arch_local_irq_save(void)
+ {
+ 	unsigned long flags;
+ #if XTENSA_FAKE_NMI
+@@ -50,24 +50,24 @@ static inline unsigned long arch_local_irq_save(void)
+ 	return flags;
+ }
+ 
+-static inline void arch_local_irq_disable(void)
++static __always_inline void arch_local_irq_disable(void)
+ {
+ 	arch_local_irq_save();
+ }
+ 
+-static inline void arch_local_irq_enable(void)
++static __always_inline void arch_local_irq_enable(void)
+ {
+ 	unsigned long flags;
+ 	asm volatile("rsil %0, 0" : "=a" (flags) :: "memory");
+ }
+ 
+-static inline void arch_local_irq_restore(unsigned long flags)
++static __always_inline void arch_local_irq_restore(unsigned long flags)
+ {
+ 	asm volatile("wsr %0, ps; rsync"
+ 		     :: "a" (flags) : "memory");
+ }
+ 
+-static inline bool arch_irqs_disabled_flags(unsigned long flags)
++static __always_inline bool arch_irqs_disabled_flags(unsigned long flags)
+ {
+ #if XCHAL_EXCM_LEVEL < LOCKLEVEL || (1 << PS_EXCM_BIT) < LOCKLEVEL
+ #error "XCHAL_EXCM_LEVEL and 1<<PS_EXCM_BIT must be no less than LOCKLEVEL"
+@@ -75,7 +75,7 @@ static inline bool arch_irqs_disabled_flags(unsigned long flags)
+ 	return (flags & (PS_INTLEVEL_MASK | (1 << PS_EXCM_BIT))) >= LOCKLEVEL;
+ }
+ 
+-static inline bool arch_irqs_disabled(void)
++static __always_inline bool arch_irqs_disabled(void)
+ {
+ 	return arch_irqs_disabled_flags(arch_local_save_flags());
+ }
+diff --git a/include/asm-generic/irqflags.h b/include/asm-generic/irqflags.h
+index 19ccbf483a24..3d676022c6e9 100644
+--- a/include/asm-generic/irqflags.h
++++ b/include/asm-generic/irqflags.h
+@@ -23,7 +23,7 @@ void arch_local_irq_restore(unsigned long flags);
+ 
+ /* get status and disable interrupts */
+ #ifndef arch_local_irq_save
+-static inline unsigned long arch_local_irq_save(void)
++static __always_inline unsigned long arch_local_irq_save(void)
+ {
+ 	unsigned long flags;
+ 	flags = arch_local_save_flags();
+@@ -34,7 +34,7 @@ static inline unsigned long arch_local_irq_save(void)
+ 
+ /* test flags */
+ #ifndef arch_irqs_disabled_flags
+-static inline int arch_irqs_disabled_flags(unsigned long flags)
++static __always_inline int arch_irqs_disabled_flags(unsigned long flags)
+ {
+ 	return flags == ARCH_IRQ_DISABLED;
+ }
+@@ -42,7 +42,7 @@ static inline int arch_irqs_disabled_flags(unsigned long flags)
+ 
+ /* unconditionally enable interrupts */
+ #ifndef arch_local_irq_enable
+-static inline void arch_local_irq_enable(void)
++static __always_inline void arch_local_irq_enable(void)
+ {
+ 	arch_local_irq_restore(ARCH_IRQ_ENABLED);
+ }
+@@ -50,7 +50,7 @@ static inline void arch_local_irq_enable(void)
+ 
+ /* unconditionally disable interrupts */
+ #ifndef arch_local_irq_disable
+-static inline void arch_local_irq_disable(void)
++static __always_inline void arch_local_irq_disable(void)
+ {
+ 	arch_local_irq_restore(ARCH_IRQ_DISABLED);
+ }
+@@ -58,7 +58,7 @@ static inline void arch_local_irq_disable(void)
+ 
+ /* test hardware interrupt enable bit */
+ #ifndef arch_irqs_disabled
+-static inline int arch_irqs_disabled(void)
++static __always_inline int arch_irqs_disabled(void)
+ {
+ 	return arch_irqs_disabled_flags(arch_local_save_flags());
+ }
 -- 
 2.53.1-Meta
 
