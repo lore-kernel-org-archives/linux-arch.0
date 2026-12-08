@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796764912;
-	b=jyqI0z58YzkISmE0EfU0CWPj5vmotkzDTqfLbZBDsAsh7FPmgp+JnseTbr/+dzXTBb6B
-	 Bdzrc8SJOD3nn8kFnk5s9sDupXPGm3584BomDsaJeL1G7DwabGsah12d7xSrWCT/yIJhI
-	 GmRNtiltsCwBf9zVbCJT3UBLvEanDpGxBHdS69GIQv59NeczcXUQozNqUbG7hg/a5EqnI
-	 ls9RvinuumMzcQhpEMRu26ffh2Zoaq9cvvvl0STwSymkl6oqzoI45vabBXS8XAWR+/4Ef
-	 mNSMi8DMBR+iEXAK9HiKRIwIaX08XzFoRwb/3wvf4N/H52xLy606c+4bQBuxeWzlhsg==
+	t=1796764918;
+	b=E3Dwv1jc/JNsT8aYefk7S9hp/ZETTIJyb3O2+sKnjuo2UbI+FLYI4jwDVE0Z22HyVchj
+	 WXtV7MqdYRoBV65qIE1B7H0NuUQQixo1sYF2oTO6BteBPiGt9057lLV+7XT5OKvLxuvPg
+	 ZAouhUUlB3nFPvMD3vMcyV+j/Y/Vpv9t8hMfD0lLPCGhwoTmkzb2mju8laPILJnBRPW3G
+	 CsS4WZertS9j56vwYZFjW+JT9EIXxzSiMsf+7+MX7LcYm74Gw3+SjxVSet/XCNnPR5MxK
+	 RWXQQttYU4ZPizfa6Fghogq3PUVJkNLjIO3zP3FP4eKY9+chmscc1WosEkLFV0NQGNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796764912;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796764918;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=WyEx+1WCJo8mZc4osHKbWUdnPQhbqyxNZWiAmh6klqA=;
-	b=OXBIl37rDWS8pJBWQ1Fgsasj/pmiBBwi+JkU9G+GRAMlyWnfQm2CRKzysLdTeALGcQeT
-	 mkVq0tgopsMHMIXtUiKZNWov743QoIjPBza7DJ/aoXycGS01RbQApUrx3MPu8bYaTS0ks
-	 m2fC16E9JVXBSVpQxaCiKqBq2jsbC/JvUBuecN7+FWUD4FquDyuRmOV/vd4RwS9mEDWdv
-	 Y3t3F67I/ReitajlrkJqHZ7/I3RrDbHheDcZHafTXjriP9t55C6bA+Nzb2MlWCtJnAgMd
-	 JP1Wn6WYRs2EkO00PhheXLlqVvUzRvqLhjyXMio88P6mdO3hce6Mbrbihe64+16UcrQ==
+	bh=YLhIkSG/e+2IMMjLWzPmg0arWcfS9RClxVZ5HTifhd4=;
+	b=2JznGS4jRtryz/UXaqKhbWuz+vcW3HaUnKrMI2eSuGdAa3es5pT3IztttD7hUl980V2+
+	 3os7EZDVf3Xi9UZYGMSL+YSc6i7XrYiA//bLaC9cXp252Sp9j8HbPmBznF25wjEsPFx+m
+	 HUL9jj7EuS1xTc/t08jT1qVI4sLVyD7hRGzz5P5X3yYKn5VzFiPn1GKgU49uTIMXTX6It
+	 DZBg+dLbcbpChw6p4pD7+MSyJ2NSednF90hdAHQ+RdkcONraX6qon3MVLZHv+ha13JLk2
+	 wm5xXKyyR3ZfVrJxpqbybzz7TphBdslMMRKBBZu/pvRkhXx8SLhfNNjuncFC3FjXPWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GWK71eY6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TFdElwZ8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66ABB606A32D;
-	Tue,  8 Dec 2026 21:21:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 517DE606A339;
+	Tue,  8 Dec 2026 21:21:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GWK71eY6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8BAA21F0092B;
-	Tue,  8 Dec 2026 21:21:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TFdElwZ8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C29731F0092B;
+	Tue,  8 Dec 2026 21:21:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796764911;
-	bh=WyEx+1WCJo8mZc4osHKbWUdnPQhbqyxNZWiAmh6klqA=;
+	s=k20260515; t=1796764918;
+	bh=YLhIkSG/e+2IMMjLWzPmg0arWcfS9RClxVZ5HTifhd4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GWK71eY68U6tTRNEfloK1zbGBXsjZRbU/XDbeVvw/XBNmZHGVm1iGF0w3K4RVGloD
-	 ko+J5wU1Nu/FP1ps80+eUYmbCMt2n/xmoyk3zJW+4KgQzSVsF0pTO8HAsIOExjz4ik
-	 aMfbiD7d6inOImVsg16HbSJeAtVKl0eXqKdw423SBBL5oxh00MAUiHE9LOkZCzEJkI
-	 zv0Bqg8nN+tGO/mB8aXHPAthEOrcilGokowIxNLr1ftcq9FvQRMHWmj7TxWfiW/352
-	 svVVVFn9BXUvIcL5TJxvX4w56MkNfMw6IbK9zvp4LOgMsgRdHc/D7CR0tMFxyuPppw
-	 YeS0+qz6ZF95A==
+	b=TFdElwZ8vgJ0kbHrECcdrQZ+WBt40JxA1R49+LNi4sCiq0U1bHlrEWi1D3fsgbRaP
+	 KuQouPOH9tQVJN0EuB9GUe8ChF9uO7ysLKSaaPfiJr2M6vfcwHBO4CBBBtmK/IU6B2
+	 3/RMIJSDy52P6u4BgWElxfoEcMiLal2NLMFlicTJVi0Fdf9QPCF/6mjwkN/lhKoWJv
+	 EfWrq5ZQLp5Rv5i22/gQVDlrW15bh1CUxVjgBDvP4Dw8GoRaFWREm9XFMrU4qsjVo/
+	 muJp409vrbp3hSGacgI+JofdUjPNCE+H0KTgxyszhJnkftciRLrFbEsArcdN8R4EPy
+	 IJPEb1kVxht0w==
 From: Song Liu <song@kernel.org>
 To: linux-kernel@vger.kernel.org,
 	linux-trace-kernel@vger.kernel.org,
@@ -52,12 +52,22 @@ Cc: rostedt@goodmis.org,
 	david.laight.linux@gmail.com,
 	kernel-team@meta.com,
 	Song Liu <song@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH v4 13/31] arm64: Make the preempt count helpers __always_inline
-Date: Tue,  8 Dec 2026 13:20:05 -0800
-Message-ID: <20261208212023.2149318-14-song@kernel.org>
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	Christophe Leroy <chleroy@kernel.org>,
+	linuxppc-dev@lists.ozlabs.org,
+	Guo Ren <guoren@kernel.org>,
+	linux-csky@vger.kernel.org,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	linux-mips@vger.kernel.org,
+	Yoshinori Sato <ysato@users.sourceforge.jp>,
+	Rich Felker <dalias@libc.org>,
+	John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
+	linux-sh@vger.kernel.org
+Subject: [PATCH v4 14/31] powerpc, csky, mips, sh: Make the current accessors __always_inline
+Date: Tue,  8 Dec 2026 13:20:06 -0800
+Message-ID: <20261208212023.2149318-15-song@kernel.org>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <20261208212023.2149318-1-song@kernel.org>
 References: <20261208212023.2149318-1-song@kernel.org>
@@ -72,80 +82,93 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ftrace_test_recursion_trylock() reads preempt_count() to find the
-current context, and preempt_disable_notrace() and
-preempt_enable_notrace() use __preempt_count_add(),
-__preempt_count_sub(), __preempt_count_dec_and_test() and
-should_resched(). On arm64 these are plain inline functions. If the
-compiler emits one of them out of line, that copy is untraced only
-because inline implies notrace, and tracing it would recurse before the
-recursion check takes effect.
+ftrace_test_recursion_trylock() reads current->trace_recursion before
+it knows whether it is safe to trace, so reading current must never be
+a traced call. On powerpc, get_current() is a plain inline function. On
+csky, mips and sh, current comes from the generic get_current(), which
+calls current_thread_info(), and current_thread_info() is a plain inline
+function. An out-of-line copy of any of these is untraced only because
+inline implies notrace.
 
-Make them, and preempt_count_set(), __always_inline, which implies
-notrace, as the x86 and generic versions already are. No functional
+Make them __always_inline, which implies notrace. On the other
+architectures that support the function tracer, current is a register
+variable or get_current() is already __always_inline. No functional
 change.
 
-Cc: Catalin Marinas <catalin.marinas@arm.com>
-Cc: Will Deacon <will@kernel.org>
-Cc: linux-arm-kernel@lists.infradead.org
+Cc: Madhavan Srinivasan <maddy@linux.ibm.com>
+Cc: Michael Ellerman <mpe@ellerman.id.au>
+Cc: Nicholas Piggin <npiggin@gmail.com>
+Cc: Christophe Leroy <chleroy@kernel.org>
+Cc: linuxppc-dev@lists.ozlabs.org
+Cc: Guo Ren <guoren@kernel.org>
+Cc: linux-csky@vger.kernel.org
+Cc: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
+Cc: linux-mips@vger.kernel.org
+Cc: Yoshinori Sato <ysato@users.sourceforge.jp>
+Cc: Rich Felker <dalias@libc.org>
+Cc: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
+Cc: linux-sh@vger.kernel.org
 Assisted-by: Claude:claude-opus-5
 Signed-off-by: Song Liu <song@kernel.org>
 ---
- arch/arm64/include/asm/preempt.h | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ arch/csky/include/asm/thread_info.h | 2 +-
+ arch/mips/include/asm/thread_info.h | 2 +-
+ arch/powerpc/include/asm/current.h  | 2 +-
+ arch/sh/include/asm/thread_info.h   | 2 +-
+ 4 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/arch/arm64/include/asm/preempt.h b/arch/arm64/include/asm/preempt.h
-index 75a592b7f47f..9c521131ab99 100644
---- a/arch/arm64/include/asm/preempt.h
-+++ b/arch/arm64/include/asm/preempt.h
-@@ -7,12 +7,12 @@
- #define PREEMPT_NEED_RESCHED	BIT(32)
- #define PREEMPT_ENABLED	(PREEMPT_NEED_RESCHED)
+diff --git a/arch/csky/include/asm/thread_info.h b/arch/csky/include/asm/thread_info.h
+index fdd4f8ad45ac..a253a1e7d14d 100644
+--- a/arch/csky/include/asm/thread_info.h
++++ b/arch/csky/include/asm/thread_info.h
+@@ -42,7 +42,7 @@ struct thread_info {
+ #define thread_saved_lr(tsk) \
+ 	((unsigned long)(((struct switch_stack *)(tsk->thread.sp))->r15))
  
--static inline int preempt_count(void)
-+static __always_inline int preempt_count(void)
+-static inline struct thread_info *current_thread_info(void)
++static __always_inline struct thread_info *current_thread_info(void)
  {
- 	return READ_ONCE(current_thread_info()->preempt.count);
+ 	unsigned long sp;
+ 
+diff --git a/arch/mips/include/asm/thread_info.h b/arch/mips/include/asm/thread_info.h
+index 2707dad260dd..9c7ad32177f6 100644
+--- a/arch/mips/include/asm/thread_info.h
++++ b/arch/mips/include/asm/thread_info.h
+@@ -64,7 +64,7 @@ extern struct thread_info *__current_thread_info;
+ register struct thread_info *__current_thread_info __asm__("$28");
+ #endif
+ 
+-static inline struct thread_info *current_thread_info(void)
++static __always_inline struct thread_info *current_thread_info(void)
+ {
+ 	return __current_thread_info;
  }
+diff --git a/arch/powerpc/include/asm/current.h b/arch/powerpc/include/asm/current.h
+index bbfb94800415..035cb715b75a 100644
+--- a/arch/powerpc/include/asm/current.h
++++ b/arch/powerpc/include/asm/current.h
+@@ -12,7 +12,7 @@ struct task_struct;
+ #include <linux/stddef.h>
+ #include <asm/paca.h>
  
--static inline void preempt_count_set(u64 pc)
-+static __always_inline void preempt_count_set(u64 pc)
+-static inline struct task_struct *get_current(void)
++static __always_inline struct task_struct *get_current(void)
  {
- 	/* Preserve existing value of PREEMPT_NEED_RESCHED */
- 	WRITE_ONCE(current_thread_info()->preempt.count, pc);
-@@ -41,14 +41,14 @@ static inline bool test_preempt_need_resched(void)
- 	return !current_thread_info()->preempt.need_resched;
- }
+ 	struct task_struct *task;
  
--static inline void __preempt_count_add(int val)
-+static __always_inline void __preempt_count_add(int val)
- {
- 	u32 pc = READ_ONCE(current_thread_info()->preempt.count);
- 	pc += val;
- 	WRITE_ONCE(current_thread_info()->preempt.count, pc);
- }
+diff --git a/arch/sh/include/asm/thread_info.h b/arch/sh/include/asm/thread_info.h
+index 471db5173036..55b2b12c321e 100644
+--- a/arch/sh/include/asm/thread_info.h
++++ b/arch/sh/include/asm/thread_info.h
+@@ -63,7 +63,7 @@ struct thread_info {
+ register unsigned long current_stack_pointer asm("r15") __used;
  
--static inline void __preempt_count_sub(int val)
-+static __always_inline void __preempt_count_sub(int val)
+ /* how to get the thread information struct from C */
+-static inline struct thread_info *current_thread_info(void)
++static __always_inline struct thread_info *current_thread_info(void)
  {
- 	u32 pc = READ_ONCE(current_thread_info()->preempt.count);
- 	pc -= val;
-@@ -75,13 +75,13 @@ static inline int __preempt_count_sub_return(int val)
- 	return pc;
- }
- 
--static inline bool should_resched(int preempt_offset)
-+static __always_inline bool should_resched(int preempt_offset)
- {
- 	u64 pc = READ_ONCE(current_thread_info()->preempt_count);
- 	return unlikely(pc == preempt_offset);
- }
- 
--static inline bool __preempt_count_dec_and_test(void)
-+static __always_inline bool __preempt_count_dec_and_test(void)
- {
- 	/*
- 	 * We must load the combined 'preempt_count' after decrementing
+ 	struct thread_info *ti;
+ #if defined(CONFIG_CPU_HAS_SR_RB)
 -- 
 2.53.1-Meta
 
