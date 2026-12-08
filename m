@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796764957;
-	b=sxobjTdMI0awgygS1nq15j+3jSGLyyAlLYXtQ5MiFOHnyI4/ntbk+Cjx4dZ/rY9yTzjj
-	 eWeQZiuikezAbbkvg8RxQCv3qu8DIcYSNK23KGsWGL0Yj9ttCae4K4t4cGy3J6o2hQ72a
-	 a3NfgbIDqRRMQBfpOmo/W07H9PjVSHwkTQqcoQjd9ufkBVN/S5MsWuBFH7+7vcfFytOOA
-	 2pIYKMomd5ntPMWC9zEI533mV1buSz7UCpucFqwP2GMnE6kTHMYS9TFsUf2di3Wqzeiay
-	 jtLuj15nQZJdkveOWELC9FV0VTgnlhFSIOJ/PkV2vCrjbPqEIsiHTdlTVkv9WqziKfQ==
+	t=1796764961;
+	b=CHz7MdptXS9lyZTlI5huRXV+r/EQtOAuBNPntr4Svn8lXOUkADU2W/Mbk1Cmm4Rk51QM
+	 aDYszNbxROper6b8YvAiUaKn6FKTztolwC5HsbZL+rAChOPQEjBs0FnkPvQlczu9VVVGs
+	 wMikEjwAGB+piojnKy/Z4M8tRkMJ2Bndh61u7GGUExW1H88eAVcVDSXnnofr8huXclNbL
+	 cjxwBIxsflNf9s0YYHulXwEN3EamA3eY3m9JBGCj/nDEq6+dR1NRFVzlKrJON92wkPZU1
+	 xoyB8P8JO5JtoP3zmxUM4zaadi8Uiss1ekiAnQcdHzjG2J6dbrccEtUW2UkhBkI0xuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796764957;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796764961;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=hsl54qJ2mdLxqZLuuqJgBnAV2M7Khb4Zinxc4MGIovM=;
-	b=F+8TySSrG1yK+8XWGa9ZGXqFVNvTrKo8bJc1/2IZxshVk845jAieLxfhrnTRu1/IV7Kt
-	 UgS1vkXWU1t/QJdGk0eznW1IfE9FhYh1rlQmBtZ2UF4CrHChvBSyOW+n93hBlKJ1+gRxG
-	 s7ZJjObf6nCClxLfk76iep/mIPCKJ7Nzk/uaiMCRKEAzKPjPGyrDyrctOq4nbZpUQ7x5e
-	 aJdKzQ5GsSq2B9sPeXR/tYQPFzPJniUBbN8bkyYUwf6l//Po+zhkyY/P3KOLQSe7XvBAO
-	 x9rYFAIa0vVEAGmJquCNFlQRajB+fmisR7DZQdsAUUU2FfOZ9JTL/WrP6Aelt+H1TJQ==
+	bh=EYTCfqOYeQ07h3a9OIGU8J36KHEvy02egogV97MvUeU=;
+	b=nPnAqTNT8Yj7cW04fbT08Vi/eKAC+KEbMgFI958V/CT4mXlVGRTnZ0dN11fNQZMTuiSp
+	 0hdfhcoKFun1LLfu1HGxjrYMJPdUQ4Cvn+Ge5Y87/64NvorNl9BUsqc6UoGbyNJDNjLD3
+	 5Thd1eyc+tArPviBtsbKxpv/QvPryZcl4klclmPrWlh4Y0lM5fqMTxtUgP7PB0SQ3xwXS
+	 GGD9RbhA/g9mCIlWdPsoJd9RXKOBpMlyoOCzuu3s9xsHTJwj4VvWenljv2tmpIftBF6K0
+	 sUkF5pxgJ8d+7O+zsCDJNZ/QqPfhqn//Eh5nBT1OmSqP04kzAcfJWqNvzusvizD8wGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="NaDSIyd/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EfZ79n4+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0ED47606A335;
-	Tue,  8 Dec 2026 21:22:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1D13606A333;
+	Tue,  8 Dec 2026 21:22:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NaDSIyd/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CED021F0092B;
-	Tue,  8 Dec 2026 21:22:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EfZ79n4+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D7D31F0092B;
+	Tue,  8 Dec 2026 21:22:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796764956;
-	bh=hsl54qJ2mdLxqZLuuqJgBnAV2M7Khb4Zinxc4MGIovM=;
+	s=k20260515; t=1796764961;
+	bh=EYTCfqOYeQ07h3a9OIGU8J36KHEvy02egogV97MvUeU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NaDSIyd/KyKYp0ZBLrr46ghzlMsmx21/NTtWutiv4YWWXx0sRhfh/fP+DfwBwBzLO
-	 aN/NbzupdBsv1Kp7ZFauu76R7WHa11QixTFonPU3qG8lOojWHOOGdOpcYAYHvGBZgR
-	 RvXDAOEn03cwFNJm3ZcB/tTmcMFK0idBNXlyK4uB3LnmAj0RltWFIy8PjRgpYBMq+Q
-	 /22oAx/DJ9U0AnE/f6NvrECmVgKuCEuCItQPlPB47PwKm2tYfY4mOoIdkjP45Z8hti
-	 zEvLX7nfUt1JaJU+XK4R0yv+lq7tb4GuekymyuMD8rtLWrUWvL/9iyTvg3EthfQy/e
-	 d2LE4mFK0PjMg==
+	b=EfZ79n4+SJDevyeBAgPPHEOJukd9lgoEGIOegkZPzMzzcAys1DJJuGxQFyVYXwtCO
+	 Xod9ruzclQLiC5N5LSOLLMfrTUGYt+a5TqhqwCzizD+mbfuMNTmfBZtmKOC+NRN5RY
+	 WuvJRjwlImvQHFtA1avVeBYgAR7C5LXCqY9b2MWOi+ChJHH5W5NfRsdAHs/XAZe9Ld
+	 1ku1f6PXP5ExIRHhSyI7xX77wGF7PoiRCzCUKgv2I/P3GxUfm1XeNwDV6bc+YsZ26A
+	 kaFAe6IqcgQ3wqzTZCdxTGXZUL36bMWqlkcgaBEYEO8vRM89x/LExBWL0daTW+sxlx
+	 8bRPRjF4CGaeg==
 From: Song Liu <song@kernel.org>
 To: linux-kernel@vger.kernel.org,
 	linux-trace-kernel@vger.kernel.org,
@@ -52,17 +52,10 @@ Cc: rostedt@goodmis.org,
 	david.laight.linux@gmail.com,
 	kernel-team@meta.com,
 	Song Liu <song@kernel.org>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	Christophe Leroy <chleroy@kernel.org>,
-	linuxppc-dev@lists.ozlabs.org,
-	Huacai Chen <chenhuacai@kernel.org>,
-	WANG Xuerui <kernel@xen0n.name>,
-	loongarch@lists.linux.dev
-Subject: [PATCH v4 21/31] powerpc, loongarch: Make the livepatch IP setters __always_inline
-Date: Tue,  8 Dec 2026 13:20:13 -0800
-Message-ID: <20261208212023.2149318-22-song@kernel.org>
+	Thomas Gleixner <tglx@kernel.org>
+Subject: [PATCH v4 22/31] ktime: Make ktime_to_ns() __always_inline
+Date: Tue,  8 Dec 2026 13:20:14 -0800
+Message-ID: <20261208212023.2149318-23-song@kernel.org>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <20261208212023.2149318-1-song@kernel.org>
 References: <20261208212023.2149318-1-song@kernel.org>
@@ -77,68 +70,34 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-klp_ftrace_handler() is the notrace ftrace callback that redirects a
-livepatched function to its new version. It calls
-ftrace_regs_set_instruction_pointer(), which uses regs_set_return_ip()
-on powerpc and instruction_pointer_set() on loongarch. These are plain
-inline functions, as is set_return_regs_changed(), which
-regs_set_return_ip() calls. An out-of-line copy of any of them is
-untraced only because inline implies notrace.
+The NMI safe accessors used as trace clocks, such as
+ktime_get_mono_fast_ns() and ktime_get_boot_fast_ns(), are notrace and
+call ktime_to_ns(). ktime_to_ns() is a plain inline function, so an
+out-of-line copy is untraced only because inline implies notrace, and
+tracing it would recurse through the trace clock.
 
-Make them __always_inline, which implies notrace. On the other
-architectures with livepatch, ftrace_regs_set_instruction_pointer() sets
-the register directly. No functional change.
+Make it __always_inline, which implies notrace. No functional change.
 
-Cc: Madhavan Srinivasan <maddy@linux.ibm.com>
-Cc: Michael Ellerman <mpe@ellerman.id.au>
-Cc: Nicholas Piggin <npiggin@gmail.com>
-Cc: Christophe Leroy <chleroy@kernel.org>
-Cc: linuxppc-dev@lists.ozlabs.org
-Cc: Huacai Chen <chenhuacai@kernel.org>
-Cc: WANG Xuerui <kernel@xen0n.name>
-Cc: loongarch@lists.linux.dev
+Cc: Thomas Gleixner <tglx@kernel.org>
 Assisted-by: Claude:claude-opus-5
 Signed-off-by: Song Liu <song@kernel.org>
 ---
- arch/loongarch/include/asm/ptrace.h | 2 +-
- arch/powerpc/include/asm/ptrace.h   | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ include/linux/ktime.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/arch/loongarch/include/asm/ptrace.h b/arch/loongarch/include/asm/ptrace.h
-index 2a7ed442d905..ed9def8a003d 100644
---- a/arch/loongarch/include/asm/ptrace.h
-+++ b/arch/loongarch/include/asm/ptrace.h
-@@ -48,7 +48,7 @@ static inline unsigned long kernel_stack_pointer(struct pt_regs *regs)
-  * sense on LoongArch.  We rather want an error if they get invoked.
-  */
+diff --git a/include/linux/ktime.h b/include/linux/ktime.h
+index f247e564602f..beafcab555cd 100644
+--- a/include/linux/ktime.h
++++ b/include/linux/ktime.h
+@@ -75,7 +75,7 @@ static inline ktime_t timespec64_to_ktime(struct timespec64 ts)
+ #define ktime_to_timespec64(kt)		ns_to_timespec64((kt))
  
--static inline void instruction_pointer_set(struct pt_regs *regs, unsigned long val)
-+static __always_inline void instruction_pointer_set(struct pt_regs *regs, unsigned long val)
+ /* Convert ktime_t to nanoseconds */
+-static inline s64 ktime_to_ns(const ktime_t kt)
++static __always_inline s64 ktime_to_ns(const ktime_t kt)
  {
- 	regs->csr_era = val;
+ 	return kt;
  }
-diff --git a/arch/powerpc/include/asm/ptrace.h b/arch/powerpc/include/asm/ptrace.h
-index d53c4dd4d8b6..43c633a8f289 100644
---- a/arch/powerpc/include/asm/ptrace.h
-+++ b/arch/powerpc/include/asm/ptrace.h
-@@ -174,7 +174,7 @@ extern unsigned long profile_pc(struct pt_regs *regs);
- #define profile_pc(regs) instruction_pointer(regs)
- #endif
- 
--static inline void set_return_regs_changed(void)
-+static __always_inline void set_return_regs_changed(void)
- {
- #ifdef CONFIG_PPC_BOOK3S_64
- 	WRITE_ONCE(local_paca->hsrr_valid, 0);
-@@ -182,7 +182,7 @@ static inline void set_return_regs_changed(void)
- #endif
- }
- 
--static inline void regs_set_return_ip(struct pt_regs *regs, unsigned long ip)
-+static __always_inline void regs_set_return_ip(struct pt_regs *regs, unsigned long ip)
- {
- 	regs->nip = ip;
- 	set_return_regs_changed();
 -- 
 2.53.1-Meta
 
