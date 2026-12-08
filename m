@@ -1,145 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796701838;
-	b=hkNzSyZbPYz3gRKZPmFr1/I7Ft37Jt04ZXq+zRpT7TlkUEXbeK/HZEntIeBqBuz76g/d
-	 1OxjJDmYkFKOYbJXa5C4OMiaszM6qX2gMkaZi6+opoaMbTB9Fed0UDB/OeUYdVYk7y65/
-	 5gebRw7jdB/Fi+t3LP1lCO085I/lJ9Ke6qd6Zfx4Y5TJSfecXTtA8V8F9pf/VFdtEQRlC
-	 v1LxgpSIDZUMoSCiw+ycMxTNuahDpbc4/F+6hMQFzvNOBpoZzkhr+wMU5VwIVsNudRYEz
-	 tthfVko4i+Yvm7yjGleTLCygSuxeFEgp/5j4bSSHo69ODkpWZdEUk/Uubc1AhY7xsvw==
+	t=1796703471;
+	b=s0Ku1JOd4f/vCbIbJUkK1GuLmwAqaQTjCwbT5MT2OJBpunB3yzDVVLdi5SQbMCYVvIQP
+	 BTs2tXX8309rk/f79kgt4uiWx23B4wD3wCAjFaO0upuYr4cDJZhc4eIAawazGan2k6X/H
+	 3BDWg2JqG9YR6BJrPn31DqxhA2La1vfxKDKmGt/0DXwu9BOETzx98YC1lZFsisT+EoNid
+	 SCG0xLzJMiG5j1bS5eMAJvTuyE/Tfp3KIwe7VXBFjN6RV9hOn5K7PfcCJcrU6PPsBiy1I
+	 +PgrvNfEwjiiBdzRbs7pNZymcfMNeXiY35juaKh+b4iUylm41u2j6x2+t9ABAz1+49w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796701838;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796703471;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=YXxrfdsKWWlHQLiXccyRlH21PEk6yMnLSp7D/mVdSc4=;
-	b=SJxqbK9jGLeRtT3nB0AlBKFQSEyowZl4E2lWKWH7YgsXlkhtRcJNZPg+RnEEWNvovOMw
-	 xrSSDNE/ugtTrjWgYzc/KbmOWrJ+f1l1pIWJFhPDD+z7hBuHAhzw18xgyia2BKU4wahg5
-	 xblCEnS2xintbQ9LZTNPkarXZniTshF5tQ6OV1/0wpAHVofWvAdWQSvq/LGi5StfaJjVt
-	 tGOaJrrTWof/AFTEWH6vhwirFMD8nqeZWUnX4TF/Lm+1GkQ6CRHiopHv1Gm7lQHa8kXKI
-	 9Oz0tq3rhtg6sFSc4vQIB/8da1w2SP0LEedaReRfXcL1szb6bOuYdY8xHvxmufGcsGg==
+	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
+	 References:Content-Transfer-Encoding:MIME-Version;
+	bh=VcylO7H+t4X3Ihs3I5paKTflitzr0P03Nj6ScyjgpDQ=;
+	b=c1kCVfVZ0EkfJAdTywIn4nHQO1TAdPkCPJPv8lVkkDKeVRejuMRAO4ezMqLpW9bUveWI
+	 5xDJYJyYPy1KSaEaZHfuqX42PaT3g4kwtBtif+2mjFMmtqFV873VTJbiFiCk7O2DrkQXZ
+	 e+UVawF9nlzpWaMPMmTKPFFIvv8nZbl1/ZhwiR4zL6eD2qE0j7u9kL+uzXz/doh+rVi0s
+	 DLpaQXBWRXKap8/0MZdcOoVQ89A2ffTjWL5m7sJeJvGN5p1DMfdKrCiRvEmMzFzi8RLdh
+	 A/KI+fHsrP4V3hFX6cBGJinvmktWf/uw+uIwfXTnp1+noNZNt9900Jk3rLLd4I+bYrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=fhUEOsnL;
-	arc=none smtp.remote-ip=209.85.210.172
-Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r90Kchaa;
+	arc=none smtp.remote-ip=209.85.210.169
+Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D9AF606A330
-	for <linux-arch@vger.kernel.org>; Tue,  8 Dec 2026 03:50:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D9AF606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3C36606A330
+	for <linux-arch@vger.kernel.org>; Tue,  8 Dec 2026 04:17:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3C36606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=fhUEOsnL
-Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8e18dfa8957so1578288b3a.3
-        for <linux-arch@vger.kernel.org>; Mon, 07 Dec 2026 19:50:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r90Kchaa
+Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8e1cd45e26dso1226585b3a.0
+        for <linux-arch@vger.kernel.org>; Mon, 07 Dec 2026 20:17:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1796701838; x=1797306638; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=YXxrfdsKWWlHQLiXccyRlH21PEk6yMnLSp7D/mVdSc4=;
-        b=fhUEOsnLMuvIJegp87/j9ukbriIX4HcGmn4soojq9ClZ1L3k7VV4YXNAVtS2b586Mx
-         +oWO67ZIk8s6O2MPhf1Rlnfiex3i4XWE2Y6wCqpPh9psSf/kympCJjWxAOzTvCPdt370
-         SColBrcrYIX85pnVXOrx26mAbxBuR+riy9iEzOT8dxJfEdTcf7/P2960BUd1+F/pisM9
-         dei6g3PrVbahdtj50x04wBQTQiMLRVn/kDyC0Kq8Fyclg06qBTvpXHOBbgzivxS5QZI1
-         gGMquzvPi2ePT6ysvyWzIIBcFJM0O6a5Ogwc9IOGwiIKzxJN5KZyD0wtWxo2juzLT1Kt
-         aPFg==
+        d=gmail.com; s=20260707; t=1796703470; x=1797308270; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=VcylO7H+t4X3Ihs3I5paKTflitzr0P03Nj6ScyjgpDQ=;
+        b=r90Kchaa6ZoiH2DQnR6ePd0UfxQcvruKAHdB0ddctPWKHaVtLOy5PFb+oMlOBPTGEN
+         xoxIRlr5Aqq5eULMT33do8ch8Dl2gojjYn0O8ctBwamRjSnnlDZXWW8GBL26dQGMcyqA
+         wr/D6x6hjJVx5gGVpgYospyxInHW1vl6doVawdRokHGAHjR+cRK1uw+yBFLMZpw+UDrl
+         fQfQg1nnm1eNsHgJiHVE5IR6oK3F+zlsiyJl4xkJim8ekmk0r2GH35w438XB66tv0T5B
+         05YATOXCmQhh5nBEynN1JN3r1pQalkWaJn/rkz43QMMxGOxzK6qKcyTrS2q5gnIaoYsI
+         nG3g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796701838; x=1797306638;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=YXxrfdsKWWlHQLiXccyRlH21PEk6yMnLSp7D/mVdSc4=;
-        b=VIsNmMKHIHv6EBXkfI8ygWdRpgyQ7JBDKoX2mmd5tBcQTcbGrM7taXTrGtmpHIflUo
-         qmkKYee9lhxNhLiRcZakbIw6gM0KBGCyZ7OkBkJJsyryxpNcnlPbTG2RBWmV43pxhKTb
-         UX/cDoYX2ChZIoxF5kFImqMCpO3nGwnTn7pRRIALXjB7Dp+KO1/miKt+ItiOwg7CfYVv
-         IK/vxM20UwdYwYJmKpwbh2OgV3EIYm0hgEqAAvhfUx+EM/M7xosLhp7XJv82jHeXswcS
-         Tc8appNdCSvIIAwBPzAkR//SDzPqjgsuecBi7cpZxTsXZmeEj9AeaDLCFSKmBke2vw7O
-         UGHg==
-X-Forwarded-Encrypted: i=1; AL+hErFORyQtQ883eIArJ4U6C9fNdaLurGwjU64Q0pj972xKOS9nEQkSVGRWKRQ/WSVtMBp6oU6T51ir3VVF@vger.kernel.org
-X-Gm-Message-State: APuU4Z+armF6go+YUaURNE4xhQ/hwicegd4Q2NEuE75WybQq0OSdaStK
-	Z9Resq0ByM1UeV+sbOYZQP7R+mK3P7ADYW4Vgs5UxvdAJ9wpMZ5T797UulirzFDaMyE=
-X-Gm-Gg: AZFdTZdOXwN7+xNRKw9kW9tTOCeCpS6DYC0yVRePhsBJmIfEiVPUlgyfFe071CuajKn
-	lxJPkJaFSJkz83qjkPygcj+Pul5aD0zlL72jZ8nNqvuQNO9ClINhkPEEYECJ7iRAYUTe8j6SSmx
-	ZLnl0TCgBeKHwhQ9q/KI2121WJ+hjfMtxmUFb5+6gb333RR+5LJ3v2qTNLhlxdTi7OSHt36Oubp
-	dB5Yfeenm/C4oA6ytwU3knwTwf3/x1y4RrJu3gDWWVriMdJCANX1MAr+gEpszUs++OrFWyAa2p9
-	osB0fMX6YoOmArGOpqPBIUZ+4qQjChnU7XogBJKhrhdjuElcynUj511V6CUgp1596sYLIYfATBL
-	H0ybJhgGkA/Wk7Lq9ATLRSyw+/Ne293e2bI4W09Vn4vJnmWBol2ZJ/iMNLKwaSwf1tjUgJuAeBz
-	vgfuTyEhwGBLHE/cVioGZ841u0zWhxMhHOOSDCkSnZAv/RPhkLd9xYNDSQyMN0iOBn2xth/yvyb
-	yPAvmr4MVyBgU49LKfKXT375DxCZ9S/P9XxH6/YAo0PWVouID5EbN2STEuJ7KUdtTBQxBXONyA1
-	b6n2yn+rFdviy1A+4fHnldUb4Zn/c5xsFqAhia8xQ/zrJ9MdgYprOPUhBJMnButBQDA=
-X-Received: by 2002:a05:6a00:2e97:b0:887:1bcc:3c25 with SMTP id d2e1a72fcca58-8de2e5cdf66mr11771881b3a.51.1796701837583;
-        Mon, 07 Dec 2026 19:50:37 -0800 (PST)
-Received: from FR9WL0RHKY.bytedance.net ([139.177.225.242])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de120fee00sm7043838b3a.18.2026.12.07.19.50.22
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 07 Dec 2026 19:50:37 -0800 (PST)
-From: Yunhui Cui <cuiyunhui@bytedance.com>
-To: pjw@kernel.org,
-	palmer@dabbelt.com,
-	aou@eecs.berkeley.edu,
-	alex@ghiti.fr,
-	dennis@kernel.org,
-	tj@kernel.org,
-	cl@gentwo.org,
-	oleg@redhat.com,
-	ast@kernel.org,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	eddyz87@gmail.com,
-	memxor@gmail.com,
-	martin.lau@linux.dev,
-	song@kernel.org,
-	yonghong.song@linux.dev,
-	jolsa@kernel.org,
-	emil@etsalapatis.com,
-	ihor.solodrai@linux.dev,
-	bjorn@kernel.org,
-	pulehui@huawei.com,
-	puranjay@kernel.org,
-	broonie@kernel.org,
-	cuiyunhui@bytedance.com,
-	dave@stgolabs.net,
-	david.laight.linux@gmail.com,
-	jszhang@kernel.org,
-	tglx@kernel.org,
-	conor.dooley@microchip.com,
-	thuth@redhat.com,
-	ajones@ventanamicro.com,
-	ben.dooks@codethink.co.uk,
-	rkrcmar@ventanamicro.com,
-	samuel.holland@sifive.com,
-	zong.li@sifive.com,
-	debug@rivosinc.com,
-	seanwascoding@gmail.com,
-	andybnac@gmail.com,
-	menglong8.dong@gmail.com,
-	cyrilbur@tenstorrent.com,
-	wangruikang@iscas.ac.cn,
-	atishp@rivosinc.com,
-	apatel@ventanamicro.com,
-	arnd@arndb.de,
-	nathan@kernel.org,
-	nick.desaulniers+lkml@gmail.com,
-	morbo@google.com,
-	justinstitt@google.com,
-	qingfang.deng@siflower.com.cn,
-	linux-riscv@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-mm@kvack.org,
-	bpf@vger.kernel.org,
-	linux-arch@vger.kernel.org,
-	llvm@lists.linux.dev
-Subject: [PATCH] riscv: clean up AMOCAS handling in this_cpu cmpxchg
-Date: Tue,  8 Dec 2026 11:49:23 +0800
-Message-Id: <20261208034923.62248-1-cuiyunhui@bytedance.com>
-X-Mailer: git-send-email 2.39.2 (Apple Git-143)
-In-Reply-To: <20261207023553.4591-9-cuiyunhui@bytedance.com>
-References: <20261207023553.4591-9-cuiyunhui@bytedance.com>
+        d=1e100.net; s=20260707; t=1796703470; x=1797308270;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=VcylO7H+t4X3Ihs3I5paKTflitzr0P03Nj6ScyjgpDQ=;
+        b=ZEEazILCHC2uF32UBXRXBK3F/sQxELA9ARjTSWiX9MmcL+PZOVfY9zt95KKLlAKJh9
+         3rkH7efWLGUTg9RMneWAeFRtAuEIBuiZfqYzU89lZ/lMXZBcz5dbV3YwTc3Fhxs+FYZ9
+         oyszTH5TdZ429h+/s+aiTM0OxECwltNefmrU8m/JfRjXJNHMbtRhXIfHEzwQ8B3Y1vlV
+         dawK/EBzBB9xef5fNjqD1u3GbSvwS1Z3GIEK1xtBxd5wFCQ+LP4Y18Jlge/dzQ7BOt4w
+         LhakZRyRGgC6HwDaqI8s1iAjpNebRHXd6Y9bF+Ew5h83pL8pk7mZwmZ5pVBfA8Fu9Hwr
+         PFPw==
+X-Forwarded-Encrypted: i=1; AL+hErFBIeUb0ejXXnx3Vk5L8DHLcvWEwiWWodO0k5C6qyFGnJ/UN6xMGfg19qsRHLxWCm2L63UUbhD0XPDA@vger.kernel.org
+X-Gm-Message-State: APuU4Z92H32PIww1wjFKdUawWMnu0fYm9TLK/16evaSQ7t49DMgGomWF
+	TAE+2xe9FBLCNgMBZKVpsf/5lmLMpquIWjw8wv++1auyrDaC/207qOMe
+X-Gm-Gg: AZFdTZdaPxd+uiEVItroJMgVgEyg+G5lx/CicbPXY4zpxzAqZumBZ6ylvs/8ZLnt0Pp
+	assRm1pOvk9vyJZfgWNV9EJwAadCRW5Sw24xo7deybDey1QwcRfkVWXM1wk2lC+eFBBtINvBnR4
+	3BZV1GKJ41mkpyLR/iBdrm7Z8o8eHI7vRJUiYLFKxxzOUQYqqPM9HM0aODo30n0x0hprx63nBxQ
+	shX7wuf1Qyu5I+bdcxKkiFmO17YNLgmseoWGtELpbdm75gED7dG3mZvAl9nLlaO6mQfqiHX+vfc
+	XLL+Rm8QrHS9nDlPcgMIlFkhA2bEedFSGoMx3sgw0L3y9npsAXZ4TFHc5+YC2d7dygdUffc9dov
+	iHDvazNpafBCyn63zF7PXAH3wOIrDERasR/7dibMJ5b0us64E1liXkc0Tq24KF5oW477EPKydDw
+	40eRZ46R2OA9Srvrr5AI0GdjN2xp4D3OOt5NmUaG+A+rbzETdOCQF3OkZ7z+miOiCbMW5sWHuPN
+	8PP1kEW0qmueW4NjPmuPfR6JBRIu9ikVDHILGk/iVVz+yCwfLRpEKsDI7WdurYEhJP3T0oS8BnX
+	Hk/eh2eSipPj5ORtqkyMR6nQor3dJTIDj+0Ez7PhXgVLDojET+0Zb+c4dJ+/t17g+jr55SBnAUd
+	9iCR3nxi4svlkoMHvGmLOzXe8YdD0UNoQ63s=
+X-Received: by 2002:a05:6a00:2d87:b0:8e2:80ca:5330 with SMTP id d2e1a72fcca58-8e280ca5516mr3811675b3a.5.1796703469809;
+        Mon, 07 Dec 2026 20:17:49 -0800 (PST)
+Received: from localhost ([153.61.198.244])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e1c8744120sm2672773b3a.28.2026.12.07.20.17.48
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 07 Dec 2026 20:17:49 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 08 Dec 2026 04:17:48 +0000
+Message-Id: <DNF282SFLR8W.3LOU8D4BED8TG@gmail.com>
+Cc: "Aaron Tomlin" <atomlin@atomlin.com>, "Andrew Morton"
+ <akpm@linux-foundation.org>, "Andrii Nakryiko" <andrii@kernel.org>, "Arnd
+ Bergmann" <arnd@arndb.de>, "Daniel Borkmann" <daniel@iogearbox.net>,
+ "Daniel Gomez" <da.gomez@kernel.org>, "Eduard Zingerman"
+ <eddyz87@gmail.com>, "Emil Tsalapatis" <emil@etsalapatis.com>, "Ihor
+ Solodrai" <ihor.solodrai@linux.dev>, "Jiri Olsa" <jolsa@kernel.org>,
+ "Jonathan Corbet" <corbet@lwn.net>, "Kumar Kartikeya Dwivedi"
+ <memxor@gmail.com>, "Luis Chamberlain" <mcgrof@kernel.org>, "Martin KaFai
+ Lau" <martin.lau@linux.dev>, "Nathan Chancellor" <nathan@kernel.org>,
+ "Nicolas Schier" <nsc@kernel.org>, "Petr Pavlu" <petr.pavlu@suse.com>,
+ "Randy Dunlap" <rdunlap@infradead.org>, "Sami Tolvanen"
+ <samitolvanen@google.com>, "Shuah Khan" <shuah@kernel.org>, "Shuah Khan"
+ <skhan@linuxfoundation.org>, "Song Liu" <song@kernel.org>, "Yonghong Song"
+ <yonghong.song@linux.dev>
+Subject: Re: [PATCH bpf-next 0/6] Include all global vars in vmlinux &
+ module BTF
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "Stephen Brennan" <stephen.s.brennan@oracle.com>, <bpf@vger.kernel.org>,
+ <linux-arch@vger.kernel.org>, <linux-debuggers@vger.kernel.org>,
+ <linux-doc@vger.kernel.org>, <linux-kbuild@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
+ <linux-modules@vger.kernel.org>
+In-Reply-To: <20261208010400.2462647-1-stephen.s.brennan@oracle.com>
+References: <20261208010400.2462647-1-stephen.s.brennan@oracle.com>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-arch@vger.kernel.org
 List-Id: <linux-arch.vger.kernel.org>
 List-Post: <mailto:linux-arch@vger.kernel.org>
@@ -149,113 +117,110 @@ List-Unsubscribe: <mailto:linux-arch+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arch+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-The native-width and subword AMOCAS paths duplicate the per-CPU address
-handling and operand constraints. This is a cleanup suggested in review,
-with no functional change.
+On Mon, Dec 07, 2026 at 05:03 PM Stephen Brennan <stephen.s.brennan@oracle.com> wrote:
+> Since this extra BTF data is not expected to be frequently used, we need
+> a way to have it enabled without costing much system memory. We use the
+> same tristate approach as was introduced for BTF inline call site info:
+> a new "vmlinux.global" sysfs file is created. The data itself can be
+> built-in, or built as a module which is loaded on demand.
 
-Factor out the shared assembly while preserving the expected-value
-input/output constraint and helper interfaces.
+Let's put the VARs into .BTF.inline instead.
+vmlinux.inline is loaded on demand already.
+Then no need for the 2nd tristate, ko, ELF section and sysfs file.
+The kernel code doesn't change, and the next kind of debug info can go
+there too.
 
-Link: https://sashiko.dev/#/patchset/20261207023553.4591-1-cuiyunhui%40bytedance.com?part=8
-Signed-off-by: Yunhui Cui <cuiyunhui@bytedance.com>
----
-Please fold this cleanup into [PATCH v13 8/10] "riscv: implement
-preemptible this_cpu cmpxchg operations".
+Also drop DATASECs. kallsyms has the addresses.
+Without the offsets there is nothing to dedup, nothing overlaps, and
+kallsyms can stay where it is.
 
- arch/riscv/include/asm/percpu.h | 51 ++++++++++++++++-----------------
- 1 file changed, 24 insertions(+), 27 deletions(-)
+The cost: a debugger that needs only the VARs loads 11.6 MiB more.
+The name .inline doesn't fit then. It's new in 7.4, so it can still be
+renamed. The diff doesn't do that.
 
-diff --git a/arch/riscv/include/asm/percpu.h b/arch/riscv/include/asm/percpu.h
-index 275abdd1c5a76..1bb2d7e5d992d 100644
---- a/arch/riscv/include/asm/percpu.h
-+++ b/arch/riscv/include/asm/percpu.h
-@@ -290,30 +290,38 @@ __percpu_xchg_case_##sz(void __percpu *pcp, unsigned long val)		\
- __PERCPU_8_16_XCHG_CASE(8, .b)
- __PERCPU_8_16_XCHG_CASE(16, .h)
+It replaces the whole series:
+
+diff --git a/lib/Kconfig.debug b/lib/Kconfig.debug
+index 1d35a99..caad9e7 100644
+--- a/lib/Kconfig.debug
++++ b/lib/Kconfig.debug
+@@ -430,7 +430,7 @@ config DEBUG_INFO_BTF_MODULES
+ 	  Generate compact split BTF type information for kernel modules.
  
-+#define __PERCPU_AMOCAS(sfx, isa, ret_arg, pcp_arg, new_arg)		\
-+do {									\
-+	__PCPU_OP_CONTEXT();						\
-+									\
-+	asm volatile (__PCPU_GPRS_BEGIN(gprs, pcp, off, addr,		\
-+					pcpu_offset)			\
-+		".option push\n"					\
-+		".option arch, +" isa "\n"				\
-+		"amocas" #sfx " %[ret], %[new], 0(%[addr])\n"		\
-+		".option pop\n"						\
-+		__PCPU_GPRS_END(gprs)					\
-+		: [gprs] "=m" (__ti->pcpu_gprs),			\
-+		  [off] "=&r" (__off), [addr] "=&r" (__addr),		\
-+		  [ret] "+&r" (ret_arg)					\
-+		: [pcpu_offset] "m" (__ti->pcpu_offset),		\
-+		  [pcp] "r" (pcp_arg), [new] "r" (new_arg)		\
-+		: "memory");						\
-+} while (0)
-+
- #define __PERCPU_CMPXCHG_CASE(sz, sfx)					\
- static __always_inline unsigned long					\
- __percpu_cmpxchg_case_##sz(void __percpu *pcp, unsigned long old,	\
- 			   unsigned long new)				\
- {									\
--	__PCPU_OP_CONTEXT();						\
- 	u##sz ret = (u##sz)old;						\
- 									\
- 	if (IS_ENABLED(CONFIG_RISCV_ISA_ZACAS) &&			\
- 	    IS_ENABLED(CONFIG_TOOLCHAIN_HAS_ZACAS) &&			\
- 	    riscv_has_extension_unlikely(RISCV_ISA_EXT_ZACAS)) {	\
--		asm volatile (__PCPU_GPRS_BEGIN(gprs, pcp, off, addr, pcpu_offset)\
--			".option push\n"				\
--			".option arch, +zacas\n"			\
--			"amocas" #sfx " %[ret], %[new], 0(%[addr])\n"	\
--			".option pop\n"					\
--			__PCPU_GPRS_END(gprs)				\
--			: [gprs] "=m" (__ti->pcpu_gprs),		\
--			  [off] "=&r" (__off), [addr] "=&r" (__addr),	\
--			  [ret] "+&r" (ret)				\
--			: [pcpu_offset] "m" (__ti->pcpu_offset),	\
--			  [pcp] "r" (pcp), [new] "r" ((u##sz)new)	\
--			: "memory");					\
-+		__PERCPU_AMOCAS(sfx, "zacas", ret, pcp, (u##sz)new);	\
- 	} else {							\
-+		__PCPU_OP_CONTEXT();					\
- 		const long cmp = (long)(s##sz)(u##sz)old;		\
- 		unsigned long rc;					\
- 									\
-@@ -357,20 +365,8 @@ __percpu_cmpxchg_case_##sz(void __percpu *pcp, unsigned long old,	\
- 	    IS_ENABLED(CONFIG_TOOLCHAIN_HAS_ZACAS) &&			\
- 	    riscv_has_extension_unlikely(RISCV_ISA_EXT_ZABHA) &&	\
- 	    riscv_has_extension_unlikely(RISCV_ISA_EXT_ZACAS)) {	\
--		__PCPU_OP_CONTEXT();					\
--									\
--		asm volatile (__PCPU_GPRS_BEGIN(gprs, pcp, off, addr, pcpu_offset)\
--			".option push\n"				\
--			".option arch, +zacas, +zabha\n"		\
--			"amocas" #sfx " %[ret], %[new], 0(%[addr])\n"	\
--			".option pop\n"					\
--			__PCPU_GPRS_END(gprs)				\
--			: [gprs] "=m" (__ti->pcpu_gprs),		\
--			  [off] "=&r" (__off), [addr] "=&r" (__addr),	\
--			  [ret] "+&r" (ret)				\
--			: [pcpu_offset] "m" (__ti->pcpu_offset),	\
--			  [pcp] "r" (pcp), [new] "r" ((u##sz)new)	\
--			: "memory");					\
-+		__PERCPU_AMOCAS(sfx, "zacas, +zabha", ret, pcp,		\
-+				(u##sz)new);				\
- 	} else {							\
- 		__PCPU_8_16_LRSC_CONTEXT(sz, pcp, unsigned long);	\
- 		const unsigned long old_field =				\
-@@ -532,6 +528,7 @@ __percpu_cmpxchg128_case(void __percpu *pcp, u128 old, u128 new)
- #undef __PERCPU_8_16_OP_CASE
- #undef __PERCPU_XCHG_AMO_CASE
- #undef __PERCPU_8_16_XCHG_CASE
-+#undef __PERCPU_AMOCAS
- #undef __PERCPU_CMPXCHG_CASE
- #undef __PERCPU_8_16_CMPXCHG_CASE
- #undef __PCPU_8_16_LRSC_CONTEXT
+ config DEBUG_INFO_BTF_INLINE
+-	tristate "Provide information about inline sites in BTF"
++	tristate "Provide information about inline sites and variables in BTF"
+ 	default n
+ 	depends on DEBUG_INFO_BTF && PAHOLE_HAS_INLINE && SYSFS
+ 	select DEBUG_INFO_BTF_MODULES if MODULES
+@@ -439,7 +439,7 @@ config DEBUG_INFO_BTF_INLINE
+ 	  These sections contain split BTF relative to the kernel or module BTF
+ 	  and are made available in /sys/kernel/btf with a ".inline" suffix.
+ 	  The information describes inline locations and how to retrieve their
+-	  associated parameters.
++	  associated parameters. It also has the types of global variables.
+ 
+ config MODULE_ALLOW_BTF_MISMATCH
+ 	bool "Allow loading modules with non-matching BTF type info"
+diff --git a/scripts/Makefile.btf b/scripts/Makefile.btf
+index 8cd8c88..7c2513a 100644
+--- a/scripts/Makefile.btf
++++ b/scripts/Makefile.btf
+@@ -24,7 +24,7 @@ pahole-flags-y						+= --lang_exclude=rust
+ 
+ btf-inline := $(CONFIG_DEBUG_INFO_BTF_INLINE)
+ ifneq ($(btf-inline),)
+-btf-inline-feat := inline
++btf-inline-feat := inline,global_var
+ pahole-flags-$(call test-ge, $(pahole-ver), 132) += --btf_features=$(btf-inline-feat)
+ endif
+ 
+diff --git a/tools/bpf/resolve_btfids/btf_colors.c b/tools/bpf/resolve_btfids/btf_colors.c
+index 5d307d7..5f61d27 100644
+--- a/tools/bpf/resolve_btfids/btf_colors.c
++++ b/tools/bpf/resolve_btfids/btf_colors.c
+@@ -126,6 +126,9 @@ int btf_split_by_color(struct btf *src, const __u8 *colors,
+ 	for (i = start_id; i < type_cnt; i++) {
+ 		if (colors[i] != BTF_COLOR_LOC)
+ 			continue;
++		/* VARs are enough, kallsyms has the addresses */
++		if (btf_is_datasec(btf__type_by_id(src, i)))
++			continue;
+ 		err = btf__add_type(inline_btf, src, btf__type_by_id(src, i));
+ 		if (err < 0)
+ 			goto out;
+diff --git a/tools/bpf/resolve_btfids/main.c b/tools/bpf/resolve_btfids/main.c
+index 919b301..1ea5671 100644
+--- a/tools/bpf/resolve_btfids/main.c
++++ b/tools/bpf/resolve_btfids/main.c
+@@ -1787,7 +1787,12 @@ static bool keep_in_base_btf(struct object *obj, const struct btf_type *t)
+ 	case BTF_KIND_LOC_PARAM:
+ 	case BTF_KIND_LOC_PROTO:
+ 	case BTF_KIND_LOCSEC:
++	case BTF_KIND_VAR:
+ 		return false;
++	case BTF_KIND_DATASEC:
++		/* The verifier needs percpu variables only */
++		name = btf__name_by_offset(obj->btf, t->name_off);
++		return !strcmp(name, ".data..percpu");
+ 	default:
+ 		/*
+ 		 * Ordinary types stay in base btf even if only inline records use them.
+@@ -1809,11 +1814,12 @@ static int color_btf(struct object *obj, __u8 *colors)
+ 	worklist = malloc((type_cnt - start_id ?: 1) * sizeof(*worklist));
+ 	if (!worklist)
+ 		return -ENOMEM;
+-	/* First, mark all types reachable from LOC BTF entries. */
++	/* First, mark all types reachable from LOC BTF entries and variables. */
+ 	for (i = start_id; i < type_cnt; i++) {
+ 		const struct btf_type *t = btf__type_by_id(btf, i);
+ 
+-		if (!btf_is_locsec(t) && !btf_is_loc_proto(t) && !btf_is_loc_param(t))
++		if (!btf_is_locsec(t) && !btf_is_loc_proto(t) && !btf_is_loc_param(t) &&
++		    !btf_is_var(t) && !btf_is_datasec(t))
+ 			continue;
+ 		btf_mark_reachable(btf, i, BTF_COLOR_LOC, colors, worklist);
+ 	}
 
-base-commit: 3e9715c757358569d1fadd1231c04667139d0055
--- 
-2.39.5
-
+pw-bot: cr
