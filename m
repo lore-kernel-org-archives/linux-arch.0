@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796764961;
-	b=CHz7MdptXS9lyZTlI5huRXV+r/EQtOAuBNPntr4Svn8lXOUkADU2W/Mbk1Cmm4Rk51QM
-	 aDYszNbxROper6b8YvAiUaKn6FKTztolwC5HsbZL+rAChOPQEjBs0FnkPvQlczu9VVVGs
-	 wMikEjwAGB+piojnKy/Z4M8tRkMJ2Bndh61u7GGUExW1H88eAVcVDSXnnofr8huXclNbL
-	 cjxwBIxsflNf9s0YYHulXwEN3EamA3eY3m9JBGCj/nDEq6+dR1NRFVzlKrJON92wkPZU1
-	 xoyB8P8JO5JtoP3zmxUM4zaadi8Uiss1ekiAnQcdHzjG2J6dbrccEtUW2UkhBkI0xuw==
+	t=1796764967;
+	b=34U9sxtcPgESN/0rP5xUjr4oTboDo+J8DA52FA6GitHdOK7in3lSlLZfOnJIq9Cf/nlY
+	 vYcLUJFToAhMU7zUhiJAVATfA/0Ismk1GdQG3ZSJ6bpSbGABDaEk4ETqv2VYKqbyH6tYy
+	 dEROQgHqnj2zYef3xRS3vfet8WKplIL/HkBv9zI+JG+T+dPGZAGRED3dx21nGNXeskJDH
+	 GicFTt8PZ93oVLwJHnpoCrlsbdZVhgNqWE1coMQ59WVKgetUZI4vBPVQbVq8BOy9cnecm
+	 BBARU460KVrg/i5+0Jwv0SKsPBaKtWMICt99O+ZAYpNqIPFsOOJRU2MQpmnZeRmtfyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796764961;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796764967;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=EYTCfqOYeQ07h3a9OIGU8J36KHEvy02egogV97MvUeU=;
-	b=nPnAqTNT8Yj7cW04fbT08Vi/eKAC+KEbMgFI958V/CT4mXlVGRTnZ0dN11fNQZMTuiSp
-	 0hdfhcoKFun1LLfu1HGxjrYMJPdUQ4Cvn+Ge5Y87/64NvorNl9BUsqc6UoGbyNJDNjLD3
-	 5Thd1eyc+tArPviBtsbKxpv/QvPryZcl4klclmPrWlh4Y0lM5fqMTxtUgP7PB0SQ3xwXS
-	 GGD9RbhA/g9mCIlWdPsoJd9RXKOBpMlyoOCzuu3s9xsHTJwj4VvWenljv2tmpIftBF6K0
-	 sUkF5pxgJ8d+7O+zsCDJNZ/QqPfhqn//Eh5nBT1OmSqP04kzAcfJWqNvzusvizD8wGA==
+	bh=1rqIpYozsAV7EOnvP68WNilHXw0EvhyJ0C+u56kJqiI=;
+	b=x/ClCNdI2f+fg76BArXMhv1N8xWkTXffjC9NuGEwPxWRE/jBeoVP+/w6JPJG+wUXSQjj
+	 wdm5FAN1fQwIy9s/oTrC038PiNiXuWA7mxgrr5/g8wO/vHBzV9e+FGvGXesCTMF8lX9pP
+	 BROMiaHLGx0QryH0jam3zyCSunoiy83FYUQbmSCusUAv7NvausRkNVz4oGeMt48qDvnwB
+	 53EmKLDHkG18PXbMxTmGWFGSnBTdf0voqF2+WXIBseFIMrbjwRNYg/l+pDAdBfUPqGSht
+	 cN6ImPpUTn688B3EPH0nhRiKYPWxCmQCv8bHcS0HOKaYjrc1hxo50QHZTndL1JXGdfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EfZ79n4+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D2oXqiM7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1D13606A333;
-	Tue,  8 Dec 2026 21:22:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BF6E606A31D;
+	Tue,  8 Dec 2026 21:22:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EfZ79n4+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D7D31F0092B;
-	Tue,  8 Dec 2026 21:22:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D2oXqiM7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A2441F00A04;
+	Tue,  8 Dec 2026 21:22:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796764961;
-	bh=EYTCfqOYeQ07h3a9OIGU8J36KHEvy02egogV97MvUeU=;
+	s=k20260515; t=1796764966;
+	bh=1rqIpYozsAV7EOnvP68WNilHXw0EvhyJ0C+u56kJqiI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EfZ79n4+SJDevyeBAgPPHEOJukd9lgoEGIOegkZPzMzzcAys1DJJuGxQFyVYXwtCO
-	 Xod9ruzclQLiC5N5LSOLLMfrTUGYt+a5TqhqwCzizD+mbfuMNTmfBZtmKOC+NRN5RY
-	 WuvJRjwlImvQHFtA1avVeBYgAR7C5LXCqY9b2MWOi+ChJHH5W5NfRsdAHs/XAZe9Ld
-	 1ku1f6PXP5ExIRHhSyI7xX77wGF7PoiRCzCUKgv2I/P3GxUfm1XeNwDV6bc+YsZ26A
-	 kaFAe6IqcgQ3wqzTZCdxTGXZUL36bMWqlkcgaBEYEO8vRM89x/LExBWL0daTW+sxlx
-	 8bRPRjF4CGaeg==
+	b=D2oXqiM7MIdxIZUTjKPG8jyNXKBBNISKlWfXyPyaBMkPuJPc6Tu7RxVejBRhPFycv
+	 4BqWLIiHxc6VIxICkx5Qser54dttCE2UvSqPOJp6twrhBhn3kO8Kliqt2ag6+FqrVK
+	 oBGUjYWPUzHiPsh7TuwaZlI/Rf3FYLgyXUX+KC3I/n2GkgDHBZ+j76tapuqr6vdnh7
+	 A+Wm/LdeHXf5GkoxM9/0gFgPMdN3sZNEKfWEgl1HGOAzjKgV0N2Yue6kix2CngKTIq
+	 qeBMROF+5yQbC8EWfrwFFkIhE5DmpZ6RiXw0kCbfBTyHnccokGMhkff0qb+spY7ALk
+	 fGSEf2eagJRSA==
 From: Song Liu <song@kernel.org>
 To: linux-kernel@vger.kernel.org,
 	linux-trace-kernel@vger.kernel.org,
@@ -52,10 +52,12 @@ Cc: rostedt@goodmis.org,
 	david.laight.linux@gmail.com,
 	kernel-team@meta.com,
 	Song Liu <song@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>
-Subject: [PATCH v4 22/31] ktime: Make ktime_to_ns() __always_inline
-Date: Tue,  8 Dec 2026 13:20:14 -0800
-Message-ID: <20261208212023.2149318-23-song@kernel.org>
+	David Hildenbrand <david@kernel.org>,
+	linux-mm@kvack.org,
+	Arnd Bergmann <arnd@arndb.de>
+Subject: [PATCH v4 23/31] kallsyms: Make the kernel text address checks __always_inline
+Date: Tue,  8 Dec 2026 13:20:15 -0800
+Message-ID: <20261208212023.2149318-24-song@kernel.org>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <20261208212023.2149318-1-song@kernel.org>
 References: <20261208212023.2149318-1-song@kernel.org>
@@ -70,34 +72,76 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The NMI safe accessors used as trace clocks, such as
-ktime_get_mono_fast_ns() and ktime_get_boot_fast_ns(), are notrace and
-call ktime_to_ns(). ktime_to_ns() is a plain inline function, so an
-out-of-line copy is untraced only because inline implies notrace, and
-tracing it would recurse through the trace clock.
+Commit c0d80ddab899 ("kernel/extable.c: mark core_kernel_text notrace")
+made core_kernel_text() notrace, because the MIPS function graph tracer
+calls it and tracing it recursed without bound. core_kernel_text()
+calls is_kernel_text() and is_kernel_inittext(). is_kernel_text()
+calls __is_kernel_text() and, on architectures that do not define
+__HAVE_ARCH_GATE_AREA, such as MIPS, the in_gate_area_no_mm() stub.
+These are plain inline functions, so an out-of-line copy of any of them
+is untraced only because inline implies notrace.
 
-Make it __always_inline, which implies notrace. No functional change.
+Make them __always_inline, which implies notrace. No functional change.
 
-Cc: Thomas Gleixner <tglx@kernel.org>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: linux-mm@kvack.org
+Cc: Arnd Bergmann <arnd@arndb.de>
 Assisted-by: Claude:claude-opus-5
 Signed-off-by: Song Liu <song@kernel.org>
 ---
- include/linux/ktime.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ include/asm-generic/sections.h | 4 ++--
+ include/linux/kallsyms.h       | 2 +-
+ include/linux/mm.h             | 2 +-
+ 3 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/include/linux/ktime.h b/include/linux/ktime.h
-index f247e564602f..beafcab555cd 100644
---- a/include/linux/ktime.h
-+++ b/include/linux/ktime.h
-@@ -75,7 +75,7 @@ static inline ktime_t timespec64_to_ktime(struct timespec64 ts)
- #define ktime_to_timespec64(kt)		ns_to_timespec64((kt))
- 
- /* Convert ktime_t to nanoseconds */
--static inline s64 ktime_to_ns(const ktime_t kt)
-+static __always_inline s64 ktime_to_ns(const ktime_t kt)
+diff --git a/include/asm-generic/sections.h b/include/asm-generic/sections.h
+index 0755bc39b0d8..a40baf2122d5 100644
+--- a/include/asm-generic/sections.h
++++ b/include/asm-generic/sections.h
+@@ -193,7 +193,7 @@ static inline bool is_kernel_ro_after_init(unsigned long addr)
+  *
+  * Returns: true if the address is located in .init.text, false otherwise.
+  */
+-static inline bool is_kernel_inittext(unsigned long addr)
++static __always_inline bool is_kernel_inittext(unsigned long addr)
  {
- 	return kt;
+ 	return addr >= (unsigned long)_sinittext &&
+ 	       addr < (unsigned long)_einittext;
+@@ -208,7 +208,7 @@ static inline bool is_kernel_inittext(unsigned long addr)
+  * Returns: true if the address is located in .text, false otherwise.
+  * Note: an internal helper, only check the range of _stext to _etext.
+  */
+-static inline bool __is_kernel_text(unsigned long addr)
++static __always_inline bool __is_kernel_text(unsigned long addr)
+ {
+ 	return addr >= (unsigned long)_stext &&
+ 	       addr < (unsigned long)_etext;
+diff --git a/include/linux/kallsyms.h b/include/linux/kallsyms.h
+index d5dd54c53ace..2bf4c10adf56 100644
+--- a/include/linux/kallsyms.h
++++ b/include/linux/kallsyms.h
+@@ -24,7 +24,7 @@
+ struct cred;
+ struct module;
+ 
+-static inline int is_kernel_text(unsigned long addr)
++static __always_inline int is_kernel_text(unsigned long addr)
+ {
+ 	if (__is_kernel_text(addr))
+ 		return 1;
+diff --git a/include/linux/mm.h b/include/linux/mm.h
+index 040cff64381b..722d5a8565b5 100644
+--- a/include/linux/mm.h
++++ b/include/linux/mm.h
+@@ -5378,7 +5378,7 @@ static inline struct vm_area_struct *get_gate_vma(struct mm_struct *mm)
+ {
+ 	return NULL;
  }
+-static inline int in_gate_area_no_mm(unsigned long addr) { return 0; }
++static __always_inline int in_gate_area_no_mm(unsigned long addr) { return 0; }
+ static inline int in_gate_area(struct mm_struct *mm, unsigned long addr)
+ {
+ 	return 0;
 -- 
 2.53.1-Meta
 
