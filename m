@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796764839;
-	b=Sf3R5j1mdJJLbnBp0SgODnM9QKpRcIa2NQLoY47v6ST7HJO4dvuuj/QR8abJQYcNURZ/
-	 K8XyowRNerl2F9tjtb3eZXWocI5iZ9oVdj+lqwt/OTe4b7KnB+4XX2NbdzzYS5Ac0dmdH
-	 pUKzGe2oogkax8KUwo2UUGWFCxVAyZBYxWq0pyFlbB9vF/Wt6crIoZMY1gQpqGEqme9ou
-	 ftbKFRCRr3miLaZhnFy6iTbicGQV2aywUdbRXxofWDe3rnGbpKyctaCmgWYprgcyhnv55
-	 ltHsS+0DBCad1fKaCqrsDEPsEq/5Ba8B+VN4daWEqWtrZy9/yDn2cyAvf/5g0ptBrVw==
+	t=1796764845;
+	b=4KkUOa/B4BMPSTMhneCCFY84tnxy/aA8lmqcaJXVz+zVKKs9iAsNb7sVmQ1Vg/smDhg5
+	 s0HX8Ml6JQHuL8hSMlBYJvBpnFsxekXCoNJehk8jLbWFZvy3OeFELFcpy0JHbFO97iaE2
+	 JrWKgeBdFyOkg0UkYYPiCXT/OFl7yJRmfw1dv/OySgqamP67dDdFZxpjvTOnQpkirxdTe
+	 LLY9FHmVo57hBR4061DGcAZ6GeFjms6h9BfeKNVtFx3EcbG4d2bEkku1z85GT2YmJfQWT
+	 QvhGEJZ/sQybOPrVrsEBHEacb0N1zaCBAYxTXqr98bp8AKol4QZPs+i7AvTaunbUSfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796764839;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796764845;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=RIzGZhJ6assMvmfAqH8iEYPOSm4MsYHDKmLDsRlVTJU=;
-	b=rdo4l+yKKUb6JyJkA+9IACY9Az9Dosegm0smLOvbej2olsN4U14SG3LPLe5GJk2HsO5C
-	 JxiaAhbf9ZjS9GhuSFhN5vst8cDcPMyBcRD1f1ps7bML+YVN/m+qH5j4kXKEOWBNXIlrp
-	 BJkSmGG7tbMYcz43ko0s4qzuwxQTsE3KHYc/bnCsGIHetu0bpsRH17b2FiZW4VqCxIt08
-	 iPr+mlE3X7PRltrZS5eoHDlc3mLWkZpTMEr1UQEmuiVYAOHHkxRSomXBJVh0+4zYJWKf4
-	 PPIVTDc8Sj8zLv9lzZlshbC8fQKBfdoHz/9NK3FZl9v0VVZHzUc1rDKLNI70Mc1UCfw==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=PoIy3Zajp6Db0PDMn1+334advBkEtGQwcj4kthFkd4A=;
+	b=l0zol8n2bYWZh96pKBhkFN2jW5SdJpjSWagUMs0mSsrhVvmGG8WsLXoNUXKQ3tpv8fGV
+	 jBK+FH0c2PqjRk8QSuJ4eJYw1CaFa9Kc9WAI8vqodbwVtmK1TsaqUh2eTYW6FzYJtzCn7
+	 iimth6QDL5pO8DNCwioV4OJ5YJcf7U+d9BR/qXcaiSGUnPlkljm5d/twTyVjAN3lX871N
+	 kug9cQ5O5/rDLTtG2lntjyJH9GyRpQq6PNdyM0m/yHSP4g3TvsgV38/csOWJa4p9jcNGA
+	 8gHAPLDX2PEG1H6Amj0TN4X0r9x26JMdHdzy6OzI6fRvYZotqNtlcAc/L0502vahi8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=On90ZWEU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M7lD2cy9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6CDC606A31D;
-	Tue,  8 Dec 2026 21:20:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CD37606A333;
+	Tue,  8 Dec 2026 21:20:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=On90ZWEU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33E411F0092B;
-	Tue,  8 Dec 2026 21:20:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M7lD2cy9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 143161F0092B;
+	Tue,  8 Dec 2026 21:20:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796764839;
-	bh=RIzGZhJ6assMvmfAqH8iEYPOSm4MsYHDKmLDsRlVTJU=;
-	h=From:To:Cc:Subject:Date;
-	b=On90ZWEULA5hWo1/woPo7zWCujCrX8yOLNryVOoQ4T7xMsibEvwcYZ2Nor8S43h+X
-	 YvaIi2194rTZ9Z3lPbujLCJQCu6LwgQbrkrO6dupeJsblkoYQU06ChoZuNlkz/nNYB
-	 hRkr/bfsX/WBKxpjdARgIlg7YRs5oclQh0JmCn9a6Pmo5xHS2ENzRBgScNJjURzC/s
-	 g8i0UODIXQ6vwy3B1ERXC9JjyEXZ83pGC/47X7EJm8udnGbaLq8wtlU7yBRnkJNirB
-	 xQHzF3GqpGwOHnoVoHU6LWkwm5yEHQbzvlV4CnxDVmHJ/W4NAzGUjN9SaPaYYOJBvc
-	 TvoeE6XAIwNUw==
+	s=k20260515; t=1796764844;
+	bh=PoIy3Zajp6Db0PDMn1+334advBkEtGQwcj4kthFkd4A=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=M7lD2cy9gbgejGeZa1GXIL5mHDUIB9Qj0GGCaBX5IrxVch6zde1NrSoCIhjASETea
+	 Gf8IHpjDjy4f1+/NptsPTPvQ/JOco4O76SVH4xBOFAroZyADiExLBFWRABMs7UiZ/c
+	 94xYjnSYciU93hv0evNuiBc7AtdGDjkowCWQuKrhPvK1t6DzIam051wV4jI5WHgaVR
+	 2rlVBSYU8+61OjV85wo5r0Z/exTKCiZnK95e8MhR7mlrZUAs85LDVCPD3cmwaI51AP
+	 yafa6HGn+3NIx+lzpc/6JLj+GM9rDKRusptgWDwokAuvTHys8PcPVPomQutMIm6daY
+	 Wh14TSx6dnmeA==
 From: Song Liu <song@kernel.org>
 To: linux-kernel@vger.kernel.org,
 	linux-trace-kernel@vger.kernel.org,
@@ -58,58 +58,13 @@ Cc: rostedt@goodmis.org,
 	Dave Hansen <dave.hansen@linux.intel.com>,
 	"H. Peter Anvin" <hpa@zytor.com>,
 	x86@kernel.org,
-	Juergen Gross <jgross@suse.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	bpf@vger.kernel.org,
-	"Paul E. McKenney" <paulmck@kernel.org>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	rcu@vger.kernel.org,
-	Tejun Heo <tj@kernel.org>,
-	Dennis Zhou <dennis@kernel.org>,
-	Will Deacon <will@kernel.org>,
-	Boqun Feng <boqun@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	linux-arm-kernel@lists.infradead.org,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	Christophe Leroy <chleroy@kernel.org>,
-	linuxppc-dev@lists.ozlabs.org,
-	Huacai Chen <chenhuacai@kernel.org>,
-	WANG Xuerui <kernel@xen0n.name>,
-	loongarch@lists.linux.dev,
-	Russell King <linux@armlinux.org.uk>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	linux-mips@vger.kernel.org,
-	Yoshinori Sato <ysato@users.sourceforge.jp>,
-	Rich Felker <dalias@libc.org>,
-	John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
-	linux-sh@vger.kernel.org,
-	Arnd Bergmann <arnd@arndb.de>,
-	Guo Ren <guoren@kernel.org>,
-	linux-csky@vger.kernel.org,
-	Michal Simek <monstr@monstr.eu>,
-	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
-	Helge Deller <deller@gmx.de>,
-	linux-parisc@vger.kernel.org,
-	Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>,
-	Alexandre Ghiti <alex@ghiti.fr>,
-	linux-riscv@lists.infradead.org,
-	Chris Zankel <chris@zankel.net>,
-	Max Filippov <jcmvbkbc@gmail.com>,
-	David Hildenbrand <david@kernel.org>,
-	linux-mm@kvack.org,
-	Marc Zyngier <maz@kernel.org>,
-	Anup Patel <anup@brainfault.org>,
-	linux-pm@vger.kernel.org
-Subject: [PATCH v4 00/31] Move notrace from inline to __always_inline
-Date: Tue,  8 Dec 2026 13:19:52 -0800
-Message-ID: <20261208212023.2149318-1-song@kernel.org>
+	Juergen Gross <jgross@suse.com>
+Subject: [PATCH v4 01/31] x86/paravirt: Make the native pv_ops helpers __always_inline
+Date: Tue,  8 Dec 2026 13:19:53 -0800
+Message-ID: <20261208212023.2149318-2-song@kernel.org>
 X-Mailer: git-send-email 2.53.1
+In-Reply-To: <20261208212023.2149318-1-song@kernel.org>
+References: <20261208212023.2149318-1-song@kernel.org>
 X-Mailing-List: linux-arch@vger.kernel.org
 List-Id: <linux-arch.vger.kernel.org>
 List-Post: <mailto:linux-arch@vger.kernel.org>
@@ -121,260 +76,276 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Since commit 45959ee7aa64 ("ftrace: Do not function trace inlined
-functions"), every function marked inline is also notrace. When the
-compiler does not inline such a function, the out-of-line copy cannot
-be traced with ftrace, cannot be a BPF fentry/fexit target, and cannot
-be livepatched. This series moves notrace from inline to
-__always_inline, so these copies become traceable. __always_inline
-functions, which are mostly low-level helpers, stay untraced.
+The native implementations of several pv_ops are static inline functions
+in headers. pv_ops stores their address, so with CONFIG_PARAVIRT_XXL the
+compiler emits an out-of-line copy of each one, and pv_ops calls go to
+that copy. Today these copies are not traced only because the inline
+macro implies notrace.
 
-In v3, patches 1-21 added notrace to the inline helpers that must stay
-untraced. Peter pointed out that nothing checks these annotations, and
-Steven suggested making the helpers __always_inline instead, since they
-are on hot paths anyway. v4 does that: patches 1-30 make the helpers
-__always_inline, which implies notrace, so they are inlined into their
-callers and no traceable copy can appear when the compiler changes its
-inlining decisions. An out-of-line copy of an __always_inline function
-exists only when its address is taken (for example by pv_ops) or when
-it has external linkage, and it stays untraced because notrace stays on
-__always_inline, as Masami and Steven agreed. Only __do_trace_##name(),
-the slow path of a tracepoint, gets notrace instead, because always
-inlining it would copy the SRCU read-side section and the probe call
-into every tracepoint call site.
-
- - 1-2: x86 paravirt native helpers, and the helpers used by resume and
-   kexec.
- - 3-6: helpers used by bpf_spin_lock, the BPF trampoline and
-   bpf_mem_alloc, where an fentry program on one of them could
-   deadlock, recurse without bound or corrupt the free lists.
- - 7-10 (new): the per-CPU, atomic and local_t helpers that these BPF
-   paths and the NMI-safe SRCU readers use on arm64, powerpc,
-   loongarch, arm, mips and sh.
- - 11-12: tracepoint and SRCU helpers used by tracing.
- - 13-17: helpers used by ftrace recursion protection: the accessors
-   behind preempt_count() and current on arm64, powerpc, csky, mips, sh
-   and microblaze, the Tiny RCU rcu_is_watching(), and the
-   tracing_gen_ctx helpers.
- - 18-21 (new): the arch irqflags helpers, function_graph_enter() and
-   related helpers, the powerpc NMI ftrace state helpers, and the
-   livepatch instruction pointer setters on powerpc and loongarch.
- - 22-24: helpers called by notrace code in the trace clocks,
-   core_kernel_text() and the nofault accessors.
- - 25-30: helpers that noinstr code calls while RCU is not watching or
-   before NMI entry: exception_enter(), the thread flag helpers, and
-   helpers on arm64, powerpc and riscv, including the arm64 stack
-   unwinder helpers.
- - 31: move notrace from inline to __always_inline.
-
-To find these helpers, I compared builds with and without patch 31, and
-listed the functions that become traceable and are called from code
-without an fentry call (notrace, noinstr, cpuidle, or built without
--pg). I did this on x86_64 (gcc), and arm64, powerpc, riscv and s390
-(clang), both with normal builds and with -fno-inline, so the list also
-covers helpers that the compiler happens to inline today. For
-architectures I cannot build here (loongarch, arm, mips, sh, csky,
-microblaze, parisc, xtensa), I followed the calls from the generic
-ftrace recursion paths and the arch notrace functions in the source.
-The remaining untraced callers are noinstr code that calls the helpers
-while RCU is watching or inside instrumentation_begin()/end(),
-__schedule(), the TRACE_EVENT() output functions, and code built
+Some callers of these helpers must not be traced:
+restore_processor_state() is notrace and runs during resume,
+__switch_to() is __notrace_funcgraph, and arch/x86/kernel/cpu/common.c
+and arch/x86/kernel/tsc.c, which call several of them, are built
 without -pg.
 
-Making the helpers __always_inline changes code generation. vmlinux
-function bytes change by -2027 (x86_64 gcc, CONFIG_PARAVIRT_XXL), -1176
-(x86_64 gcc defconfig), -697 (x86_64 clang), +464 (arm64), -714
-(riscv), +5108 (ppc64le) and -312 (s390). With the whole series, 740,
-1467, 1432, 1156 and 1669 more functions are traceable on x86_64
-(CONFIG_PARAVIRT_XXL, gcc 11.5), arm64, powerpc, riscv and s390
-defconfigs (clang 22). The compiler now fully inlines a few static
-functions that it did not inline before, e.g. get_cpuid_mode() on
-x86_64, so they are no longer traceable, and patch 28 makes the arm64
-unwind_find_stack() __always_inline.
+Make these helpers __always_inline, like native_load_idt(),
+native_write_cr3() and the other native helpers that are already
+__always_inline. Direct calls are then always inlined, and the
+out-of-line copy that pv_ops points to stays untraced because
+__always_inline implies notrace.
 
-In QEMU, on x86_64 with CONFIG_PARAVIRT_XXL (gcc 11.5) and the whole
-series, S3 suspend/resume, CPU hotplug and the hibernation snapshot
-path (there is no swap, so the image is not written) pass with ftrace
-on all native_* functions; kexec repeated 144 times in 200 seconds
-passes with ftrace on all functions; and the function and
-function_graph tracers on the newly traceable functions and on all
-functions show no warnings. The series builds without warnings for
-x86_64 (gcc and clang), i386, arm64, riscv, powerpc and s390, and
-ppc32 compiles. I could not build loongarch, arm, mips, sh, csky,
-microblaze, parisc or xtensa.
+Cc: Thomas Gleixner <tglx@kernel.org>
+Cc: Ingo Molnar <mingo@redhat.com>
+Cc: Borislav Petkov <bp@alien8.de>
+Cc: Dave Hansen <dave.hansen@linux.intel.com>
+Cc: "H. Peter Anvin" <hpa@zytor.com>
+Cc: x86@kernel.org
+Cc: Juergen Gross <jgross@suse.com>
+Assisted-by: Claude:claude-opus-5
+Signed-off-by: Song Liu <song@kernel.org>
+---
+ arch/x86/include/asm/cpuid/api.h     |  4 ++--
+ arch/x86/include/asm/desc.h          | 17 +++++++++--------
+ arch/x86/include/asm/gsseg.h         |  2 +-
+ arch/x86/include/asm/io_bitmap.h     |  2 +-
+ arch/x86/include/asm/msr.h           |  6 +++---
+ arch/x86/include/asm/pgalloc.h       |  2 +-
+ arch/x86/include/asm/pgtable_64.h    | 10 +++++-----
+ arch/x86/include/asm/processor.h     |  2 +-
+ arch/x86/include/asm/special_insns.h |  2 +-
+ 9 files changed, 24 insertions(+), 23 deletions(-)
 
-Changes v3 => v4:
- - Make the helpers __always_inline instead of adding notrace (Peter
-   Zijlstra, Steven Rostedt). Only __do_trace_##name() is marked
-   notrace.
- - Cover inline helpers in non-tracing headers that ftrace callbacks
-   call before recursion protection (Masami Hiramatsu): the arch
-   irqflags helpers, microblaze current_thread_info(), and
-   in_gate_area_no_mm(). Also function_graph_enter(),
-   ftrace_graph_is_dead() and arch_ftrace_get_regs() in
-   <linux/ftrace.h> (Steven Rostedt).
- - Add the per-CPU, atomic and local_t helpers used by the BPF paths
-   and the NMI-safe SRCU readers on arm64, powerpc, loongarch, arm,
-   mips and sh, the seqcount write helpers used by u64_stats, Tiny
-   SRCU, the powerpc NMI ftrace state helpers, and the livepatch
-   instruction pointer setters on powerpc and loongarch.
- - Keep <linux/compiler_attributes.h> standalone: define
-   __always_inline in <linux/compiler_types.h> after notrace, and
-   define it again for the powerpc boot wrapper (Miguel Ojeda, kernel
-   test robot).
- - Update Documentation/trace/ftrace.rst in patch 31.
- - Replace __inline__ on the changed lines (Christophe Leroy).
- - Add Reviewed-by from Paul E. McKenney to patch 16. The patch now
-   uses __always_inline instead of notrace, with the same effect on
-   this one-line stub.
-
-v3: https://lore.kernel.org/all/20261201042201.3199928-1-song@kernel.org/
-v2: https://lore.kernel.org/all/20261023011049.1164625-1-song@kernel.org/
-v1: https://lore.kernel.org/all/20261021222255.3124940-1-song@kernel.org/
-
-Song Liu (31):
-  x86/paravirt: Make the native pv_ops helpers __always_inline
-  x86: Make the CPU state helpers used by resume and kexec
-    __always_inline
-  bpf: Make bpf_spin_lock helpers __always_inline
-  bpf: Make the BPF trampoline helpers __always_inline
-  bpf: Make the bpf_mem_alloc fast path helpers __always_inline
-  u64_stats: Make the update helpers used by BPF __always_inline
-  arm64: Make the percpu and cmpxchg helpers __always_inline
-  powerpc: Make the atomic and local_t helpers __always_inline
-  loongarch: Make the atomic and local_t helpers __always_inline
-  arm, mips, sh: Make the atomic helpers __always_inline
-  tracepoint: Mark __do_trace_##name() notrace
-  srcu: Make the fast notrace read-side helpers __always_inline
-  arm64: Make the preempt count helpers __always_inline
-  powerpc, csky, mips, sh: Make the current accessors __always_inline
-  microblaze: Make current_thread_info() __always_inline
-  rcu: Make the Tiny RCU rcu_is_watching() __always_inline
-  tracing: Make the tracing_gen_ctx helpers __always_inline
-  irqflags: Make the arch irqflags helpers __always_inline
-  ftrace: Make function_graph_enter() and related helpers
-    __always_inline
-  powerpc: Make the NMI ftrace state helpers __always_inline
-  powerpc, loongarch: Make the livepatch IP setters __always_inline
-  ktime: Make ktime_to_ns() __always_inline
-  kallsyms: Make the kernel text address checks __always_inline
-  uaccess: Make pagefault_disable() and pagefault_enable()
-    __always_inline
-  context_tracking: Make exception_enter() and exception_exit()
-    __always_inline
-  thread_info: Make the thread flag helpers __always_inline
-  arm64: Make helpers called from noinstr code __always_inline
-  arm64: Make the stack unwinder helpers __always_inline
-  powerpc: Make helpers called from noinstr code __always_inline
-  riscv: Make helpers called from noinstr code __always_inline
-  compiler_types: Move notrace from inline to __always_inline
-
- Documentation/trace/ftrace.rst             |  6 +-
- arch/arm/include/asm/atomic.h              | 43 +++++++-------
- arch/arm/include/asm/irqflags.h            | 18 +++---
- arch/arm/include/asm/processor.h           |  2 +-
- arch/arm64/include/asm/arch_gicv3.h        |  2 +-
- arch/arm64/include/asm/cmpxchg.h           | 18 +++---
- arch/arm64/include/asm/cpufeature.h        |  6 +-
- arch/arm64/include/asm/memory.h            |  2 +-
- arch/arm64/include/asm/mmu.h               |  2 +-
- arch/arm64/include/asm/percpu.h            | 17 +++---
- arch/arm64/include/asm/preempt.h           | 12 ++--
- arch/arm64/include/asm/ptrace.h            |  2 +-
- arch/arm64/include/asm/stacktrace.h        | 18 +++---
- arch/arm64/include/asm/stacktrace/common.h | 24 ++++----
- arch/arm64/include/asm/vdso/processor.h    |  2 +-
- arch/arm64/include/asm/virt.h              |  4 +-
- arch/csky/include/asm/irqflags.h           | 12 ++--
- arch/csky/include/asm/thread_info.h        |  2 +-
- arch/loongarch/include/asm/atomic-amo.h    | 16 +++--
- arch/loongarch/include/asm/atomic-llsc.h   |  8 ++-
- arch/loongarch/include/asm/atomic.h        |  8 +--
- arch/loongarch/include/asm/irqflags.h      | 14 ++---
- arch/loongarch/include/asm/local.h         | 14 ++---
- arch/loongarch/include/asm/ptrace.h        |  2 +-
- arch/microblaze/include/asm/thread_info.h  |  2 +-
- arch/mips/include/asm/atomic.h             |  8 +--
- arch/mips/include/asm/irqflags.h           | 14 ++---
- arch/mips/include/asm/smp.h                |  2 +-
- arch/mips/include/asm/thread_info.h        |  2 +-
- arch/parisc/include/asm/irqflags.h         | 14 ++---
- arch/powerpc/boot/decompress.c             |  1 +
- arch/powerpc/include/asm/atomic.h          | 40 +++++++------
- arch/powerpc/include/asm/bitops.h          | 39 +++++++------
- arch/powerpc/include/asm/cmpxchg.h         |  5 +-
- arch/powerpc/include/asm/current.h         |  2 +-
- arch/powerpc/include/asm/entry-common.h    | 38 ++++++------
- arch/powerpc/include/asm/ftrace.h          |  8 +--
- arch/powerpc/include/asm/hw_irq.h          | 68 +++++++++++-----------
- arch/powerpc/include/asm/interrupt.h       |  2 +-
- arch/powerpc/include/asm/io.h              | 32 ++++++----
- arch/powerpc/include/asm/local.h           | 16 ++---
- arch/powerpc/include/asm/plpar_wrappers.h  |  2 +-
- arch/powerpc/include/asm/ptrace.h          | 22 +++----
- arch/powerpc/include/asm/reg.h             |  4 +-
- arch/powerpc/include/asm/rtas.h            | 10 ++--
- arch/powerpc/include/asm/synch.h           |  6 +-
- arch/powerpc/include/asm/thread_info.h     |  4 +-
- arch/riscv/include/asm/cpuidle.h           |  2 +-
- arch/riscv/include/asm/irqflags.h          | 14 ++---
- arch/riscv/include/asm/processor.h         |  2 +-
- arch/riscv/include/asm/vdso/processor.h    |  2 +-
- arch/riscv/include/asm/vector.h            |  8 +--
- arch/sh/include/asm/atomic-grb.h           |  7 ++-
- arch/sh/include/asm/atomic-irq.h           |  7 ++-
- arch/sh/include/asm/atomic-llsc.h          |  7 ++-
- arch/sh/include/asm/cmpxchg-cas.h          |  2 +-
- arch/sh/include/asm/cmpxchg.h              |  2 +-
- arch/sh/include/asm/thread_info.h          |  2 +-
- arch/x86/include/asm/cpuid/api.h           |  4 +-
- arch/x86/include/asm/desc.h                | 21 +++----
- arch/x86/include/asm/gsseg.h               |  4 +-
- arch/x86/include/asm/io.h                  |  2 +-
- arch/x86/include/asm/io_bitmap.h           |  2 +-
- arch/x86/include/asm/local.h               |  8 +--
- arch/x86/include/asm/msr.h                 |  8 +--
- arch/x86/include/asm/paravirt-spinlock.h   |  2 +-
- arch/x86/include/asm/paravirt.h            | 20 +++----
- arch/x86/include/asm/pgalloc.h             |  2 +-
- arch/x86/include/asm/pgtable_64.h          | 10 ++--
- arch/x86/include/asm/processor.h           |  2 +-
- arch/x86/include/asm/segment.h             |  4 +-
- arch/x86/include/asm/special_insns.h       |  8 +--
- arch/xtensa/include/asm/irqflags.h         | 14 ++---
- drivers/cpuidle/cpuidle-riscv-sbi.c        |  4 +-
- include/asm-generic/atomic.h               | 16 +++--
- include/asm-generic/irqflags.h             | 10 ++--
- include/asm-generic/mmiowb.h               |  2 +-
- include/asm-generic/sections.h             |  4 +-
- include/linux/bpf.h                        |  8 +--
- include/linux/compiler_attributes.h        | 11 ----
- include/linux/compiler_types.h             | 18 +++++-
- include/linux/context_tracking.h           |  8 +--
- include/linux/ftrace.h                     |  8 +--
- include/linux/kallsyms.h                   |  2 +-
- include/linux/ktime.h                      |  2 +-
- include/linux/llist.h                      | 16 ++---
- include/linux/mm.h                         |  2 +-
- include/linux/percpu-refcount.h            | 12 ++--
- include/linux/rcupdate.h                   | 14 ++---
- include/linux/rcupdate_trace.h             |  4 +-
- include/linux/rcutiny.h                    |  2 +-
- include/linux/sched.h                      |  8 +--
- include/linux/seqlock.h                    | 16 ++---
- include/linux/srcu.h                       | 10 ++--
- include/linux/srcutiny.h                   | 12 ++--
- include/linux/srcutree.h                   |  2 +-
- include/linux/thread_info.h                | 14 ++---
- include/linux/trace_events.h               |  6 +-
- include/linux/tracepoint.h                 |  4 +-
- include/linux/u64_stats_sync.h             | 30 +++++-----
- include/linux/uaccess.h                    |  4 +-
- kernel/bpf/helpers.c                       | 12 ++--
- 102 files changed, 532 insertions(+), 490 deletions(-)
-
-
-base-commit: 36727e33dc6a7655d52370afb22696a0b418d70c
+diff --git a/arch/x86/include/asm/cpuid/api.h b/arch/x86/include/asm/cpuid/api.h
+index 759b12d94bbf..547bb5dd6220 100644
+--- a/arch/x86/include/asm/cpuid/api.h
++++ b/arch/x86/include/asm/cpuid/api.h
+@@ -23,8 +23,8 @@ static inline bool cpuid_feature(void)
+ }
+ #endif
+ 
+-static inline void native_cpuid(u32 *eax, u32 *ebx,
+-				u32 *ecx, u32 *edx)
++static __always_inline void native_cpuid(u32 *eax, u32 *ebx,
++					 u32 *ecx, u32 *edx)
+ {
+ 	/* ecx is often an input as well as an output. */
+ 	asm volatile("cpuid"
+diff --git a/arch/x86/include/asm/desc.h b/arch/x86/include/asm/desc.h
+index 00aeae843529..f2510475b0d3 100644
+--- a/arch/x86/include/asm/desc.h
++++ b/arch/x86/include/asm/desc.h
+@@ -134,17 +134,18 @@ static inline void paravirt_free_ldt(struct desc_struct *ldt, unsigned entries)
+ 
+ #define store_ldt(ldt) asm("sldt %0" : "=m"(ldt))
+ 
+-static inline void native_write_idt_entry(gate_desc *idt, int entry, const gate_desc *gate)
++static __always_inline void native_write_idt_entry(gate_desc *idt, int entry, const gate_desc *gate)
+ {
+ 	memcpy(&idt[entry], gate, sizeof(*gate));
+ }
+ 
+-static inline void native_write_ldt_entry(struct desc_struct *ldt, int entry, const void *desc)
++static __always_inline void
++native_write_ldt_entry(struct desc_struct *ldt, int entry, const void *desc)
+ {
+ 	memcpy(&ldt[entry], desc, 8);
+ }
+ 
+-static inline void
++static __always_inline void
+ native_write_gdt_entry(struct desc_struct *gdt, int entry, const void *desc, int type)
+ {
+ 	unsigned int size;
+@@ -189,7 +190,7 @@ static inline void __set_tss_desc(unsigned cpu, unsigned int entry, struct x86_h
+ 
+ #define set_tss_desc(cpu, addr) __set_tss_desc(cpu, GDT_ENTRY_TSS, addr)
+ 
+-static inline void native_set_ldt(const void *addr, unsigned int entries)
++static __always_inline void native_set_ldt(const void *addr, unsigned int entries)
+ {
+ 	if (likely(entries == 0))
+ 		asm volatile("lldt %w0"::"q" (0));
+@@ -205,7 +206,7 @@ static inline void native_set_ldt(const void *addr, unsigned int entries)
+ 	}
+ }
+ 
+-static inline void native_load_gdt(const struct desc_ptr *dtr)
++static __always_inline void native_load_gdt(const struct desc_ptr *dtr)
+ {
+ 	asm volatile("lgdt %0"::"m" (*dtr));
+ }
+@@ -251,7 +252,7 @@ static inline void native_idt_invalidate(void)
+  * original writeable version when needed.
+  */
+ #ifdef CONFIG_X86_64
+-static inline void native_load_tr_desc(void)
++static __always_inline void native_load_tr_desc(void)
+ {
+ 	struct desc_ptr gdt;
+ 	int cpu = raw_smp_processor_id();
+@@ -280,7 +281,7 @@ static inline void native_load_tr_desc(void)
+ }
+ #endif
+ 
+-static inline unsigned long native_store_tr(void)
++static __always_inline unsigned long native_store_tr(void)
+ {
+ 	unsigned long tr;
+ 
+@@ -289,7 +290,7 @@ static inline unsigned long native_store_tr(void)
+ 	return tr;
+ }
+ 
+-static inline void native_load_tls(struct thread_struct *t, unsigned int cpu)
++static __always_inline void native_load_tls(struct thread_struct *t, unsigned int cpu)
+ {
+ 	struct desc_struct *gdt = get_cpu_gdt_rw(cpu);
+ 	unsigned int i;
+diff --git a/arch/x86/include/asm/gsseg.h b/arch/x86/include/asm/gsseg.h
+index ab6a595cea70..bf645b7759da 100644
+--- a/arch/x86/include/asm/gsseg.h
++++ b/arch/x86/include/asm/gsseg.h
+@@ -25,7 +25,7 @@ static inline void native_lkgs(unsigned int selector)
+ 			    : [sel] "+D" (sel));
+ }
+ 
+-static inline void native_load_gs_index(unsigned int selector)
++static __always_inline void native_load_gs_index(unsigned int selector)
+ {
+ 	if (cpu_feature_enabled(X86_FEATURE_LKGS)) {
+ 		native_lkgs(selector);
+diff --git a/arch/x86/include/asm/io_bitmap.h b/arch/x86/include/asm/io_bitmap.h
+index 7f080f5c7def..f617da134790 100644
+--- a/arch/x86/include/asm/io_bitmap.h
++++ b/arch/x86/include/asm/io_bitmap.h
+@@ -19,7 +19,7 @@ struct task_struct;
+ void io_bitmap_share(struct task_struct *tsk);
+ void io_bitmap_exit(struct task_struct *tsk);
+ 
+-static inline void native_tss_invalidate_io_bitmap(void)
++static __always_inline void native_tss_invalidate_io_bitmap(void)
+ {
+ 	/*
+ 	 * Invalidate the I/O bitmap by moving io_bitmap_base outside the
+diff --git a/arch/x86/include/asm/msr.h b/arch/x86/include/asm/msr.h
+index 2f41a9289d79..ce4dfde39014 100644
+--- a/arch/x86/include/asm/msr.h
++++ b/arch/x86/include/asm/msr.h
+@@ -101,7 +101,7 @@ static __always_inline u64 native_rdmsrq(u32 msr)
+ #define native_wrmsrq(msr, val)				\
+ 	__wrmsrq((msr), (val))
+ 
+-static inline u64 native_read_msr(u32 msr)
++static __always_inline u64 native_read_msr(u32 msr)
+ {
+ 	u64 val;
+ 
+@@ -113,7 +113,7 @@ static inline u64 native_read_msr(u32 msr)
+ 	return val;
+ }
+ 
+-static inline int native_read_msr_safe(u32 msr, u64 *p)
++static __always_inline int native_read_msr_safe(u32 msr, u64 *p)
+ {
+ 	int err;
+ 	EAX_EDX_DECLARE_ARGS(val, low, high);
+@@ -159,7 +159,7 @@ static inline int notrace native_write_msr_safe(u32 msr, u64 val)
+ extern int rdmsr_safe_regs(u32 regs[8]);
+ extern int wrmsr_safe_regs(u32 regs[8]);
+ 
+-static inline u64 native_read_pmc(int counter)
++static __always_inline u64 native_read_pmc(int counter)
+ {
+ 	EAX_EDX_DECLARE_ARGS(val, low, high);
+ 
+diff --git a/arch/x86/include/asm/pgalloc.h b/arch/x86/include/asm/pgalloc.h
+index c88691b15f3c..c06c95bcc5ac 100644
+--- a/arch/x86/include/asm/pgalloc.h
++++ b/arch/x86/include/asm/pgalloc.h
+@@ -12,7 +12,7 @@
+ #define __HAVE_ARCH_PGD_FREE
+ #include <asm-generic/pgalloc.h>
+ 
+-static inline int  __paravirt_pgd_alloc(struct mm_struct *mm) { return 0; }
++static __always_inline int __paravirt_pgd_alloc(struct mm_struct *mm) { return 0; }
+ 
+ #ifdef CONFIG_PARAVIRT_XXL
+ #include <asm/paravirt.h>
+diff --git a/arch/x86/include/asm/pgtable_64.h b/arch/x86/include/asm/pgtable_64.h
+index c861f3832bed..bf843fde2d00 100644
+--- a/arch/x86/include/asm/pgtable_64.h
++++ b/arch/x86/include/asm/pgtable_64.h
+@@ -40,7 +40,7 @@ static inline bool mm_p4d_folded(struct mm_struct *mm)
+ void set_pte_vaddr_p4d(p4d_t *p4d_page, unsigned long vaddr, pte_t new_pte);
+ void set_pte_vaddr_pud(pud_t *pud_page, unsigned long vaddr, pte_t new_pte);
+ 
+-static inline void native_set_pte(pte_t *ptep, pte_t pte)
++static __always_inline void native_set_pte(pte_t *ptep, pte_t pte)
+ {
+ 	WRITE_ONCE(*ptep, pte);
+ }
+@@ -56,7 +56,7 @@ static inline void native_set_pte_atomic(pte_t *ptep, pte_t pte)
+ 	native_set_pte(ptep, pte);
+ }
+ 
+-static inline void native_set_pmd(pmd_t *pmdp, pmd_t pmd)
++static __always_inline void native_set_pmd(pmd_t *pmdp, pmd_t pmd)
+ {
+ 	WRITE_ONCE(*pmdp, pmd);
+ }
+@@ -92,7 +92,7 @@ static inline pmd_t native_pmdp_get_and_clear(pmd_t *xp)
+ #endif
+ }
+ 
+-static inline void native_set_pud(pud_t *pudp, pud_t pud)
++static __always_inline void native_set_pud(pud_t *pudp, pud_t pud)
+ {
+ 	WRITE_ONCE(*pudp, pud);
+ }
+@@ -117,7 +117,7 @@ static inline pud_t native_pudp_get_and_clear(pud_t *xp)
+ #endif
+ }
+ 
+-static inline void native_set_p4d(p4d_t *p4dp, p4d_t p4d)
++static __always_inline void native_set_p4d(p4d_t *p4dp, p4d_t p4d)
+ {
+ 	pgd_t pgd;
+ 
+@@ -137,7 +137,7 @@ static inline void native_p4d_clear(p4d_t *p4d)
+ 	native_set_p4d(p4d, native_make_p4d(0));
+ }
+ 
+-static inline void native_set_pgd(pgd_t *pgdp, pgd_t pgd)
++static __always_inline void native_set_pgd(pgd_t *pgdp, pgd_t pgd)
+ {
+ 	WRITE_ONCE(*pgdp, pti_set_user_pgtbl(pgdp, pgd));
+ }
+diff --git a/arch/x86/include/asm/processor.h b/arch/x86/include/asm/processor.h
+index 77488ff5eb8c..68e784c14ce1 100644
+--- a/arch/x86/include/asm/processor.h
++++ b/arch/x86/include/asm/processor.h
+@@ -548,7 +548,7 @@ static inline void arch_thread_struct_whitelist(unsigned long *offset,
+ 	fpu_thread_struct_whitelist(offset, size);
+ }
+ 
+-static inline void
++static __always_inline void
+ native_load_sp0(unsigned long sp0)
+ {
+ 	this_cpu_write(cpu_tss_rw.x86_tss.sp0, sp0);
+diff --git a/arch/x86/include/asm/special_insns.h b/arch/x86/include/asm/special_insns.h
+index 6c80f69cf62b..6d341707dc14 100644
+--- a/arch/x86/include/asm/special_insns.h
++++ b/arch/x86/include/asm/special_insns.h
+@@ -12,7 +12,7 @@
+ 
+ void native_write_cr0(unsigned long val);
+ 
+-static inline unsigned long native_read_cr0(void)
++static __always_inline unsigned long native_read_cr0(void)
+ {
+ 	unsigned long val;
+ 	asm volatile("mov %%cr0,%0" : "=r" (val));
 -- 
 2.53.1-Meta
 
