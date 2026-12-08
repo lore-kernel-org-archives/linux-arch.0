@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796764972;
-	b=Bg4kNRQqoEfWMydknn2pgQvQORx3bLY0w4Ja498245quOW+v+s2w9Kk0pvu4T5ZqENJq
-	 /FFGI544ye0gt9ULORElxA3Watgb1LjgjgjOQaRSF2RVOnTPK7p87MYnf7fR4LqCocVYK
-	 bK5IES5095dtWJ4gT6n2vg2Dd7ruH6iP1NXkigqGEuqPAmPWA+N6Gvl/Qela76H8noogs
-	 8CVshPZ9BZYU2j1WGF5H7X/6Iwb3FmHP5KXaeAKMVnT6OWTo5wfsZWXaScVdlpRYlxNK8
-	 alODrj7XgI8hFgQdm0b838U8Y5l/ioXgnVY74gmMoTrz9hFp3l6KrPleg92+W8DoUww==
+	t=1796764977;
+	b=Xr/AcI6DpGqaMO5KiCYHrb+YJd9/IALjZCV0VzUZieoXcb4JbQx/dhmWk6OlB6Vh1Mdp
+	 ze/pROhVVQouGCIq8itUWiehCFFtAuCGHFAKldnbHm3UZM8ecaVaLgsT+dUYPuqI5b2Tp
+	 7dspV13QiUv/143A9yM3xoIO0gRz0KKXFyzg+Tu2Azky9afwTLV+Sb9Kkh4HQR6Qm22/E
+	 P7ZOhPP84WQ9sV8ueycZDR/fekTBW44k3f045/rogEX5EStvSCIUd1YmrKHDph3jY7zhn
+	 rDSs1aCpcgNGhdGVXKpdkUjBwJv160wtPFxXPeGYXkVtBXunak9Dsdxzypsz166ioHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796764972;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796764977;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=O+CJS5SSSTJrbArrd0IIjdnU2HHOtmuHyj68KI22CRg=;
-	b=RSE0Xt88RUSBBWJUnbi1ws8cltorQPEqvP+yjyJCKy5cXdOYeQP2PuoGtIh1WIthH8s5
-	 F4mIvR/i5vSxt7adLSAjaltBLBD2jIE+PRR4c9aSwP2X8JjDmJ//M3rLDjttqrOMPQLGI
-	 iOMGxE6QlxNjH3qSX5ftcNBWBFxD9vLLEBIVqqIOg905uiqsI+gg1ps+3ShOULM9Z0Vmz
-	 sCF5METAPKnDBU3bnNQuBrnKxBlfAIAvlRgIHzDpEB5MrMTWelgL5lnjjkGCpd03b+bu2
-	 STOk8Iwc7rWA6J0uNYge3eNikZyy7cPcn5i/nqMbG431QY9J9Y/5WPOWekxUFzG99qA==
+	bh=0WF7k54spdlan8GUYxfSoBAsJXtOTFoSFFAMB2Yza00=;
+	b=2WIdHLCVg3sLp2C7oGr+slWP2SCfjwu8zUkQnFWFGGCJfSbpHTirHW30Fq08sWl4BsCx
+	 6/FlsAmRdmKjxkytnAeUMAoWvoofU0irW0FpjjdUbULFlPOuAox65KO42HzPuavfZ6DaW
+	 z3SVTuVB/SUSfaID68B0wbJtzrtVqFOHN0E2wubAp7a6diNzoeIDxW4SNfVaMzvMiCibK
+	 NJCZ2wSNGhsARedb0luF2isLVcj422z67vcADE25fOC1LSohCVDumm7tn5ipSno9avx0f
+	 /r4NXr0WcFRwTTvafYbiyNlmxdLfjlJfwkxCtb/tMOWeVE9NX9x3T05YPVtJUUu/r7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ocehJcyS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ts3YDySg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09911606A31D;
-	Tue,  8 Dec 2026 21:22:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36FCA606A338;
+	Tue,  8 Dec 2026 21:22:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ocehJcyS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C0E731F0092B;
-	Tue,  8 Dec 2026 21:22:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ts3YDySg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B51BF1F00936;
+	Tue,  8 Dec 2026 21:22:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796764971;
-	bh=O+CJS5SSSTJrbArrd0IIjdnU2HHOtmuHyj68KI22CRg=;
+	s=k20260515; t=1796764977;
+	bh=0WF7k54spdlan8GUYxfSoBAsJXtOTFoSFFAMB2Yza00=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ocehJcySn1Z84Xs2eqRlpwRb1yYVv+rtSQr4EAeD+7U9TRcNRNxtGIch5MG1ntS6X
-	 kzTgpxNpul3Wgph0n6nFvvEu8x8b9QC8uY8e6vmWlNgyArbuH5wIZhWCJaUtmgLdbU
-	 5oh/8YjZZ0g6ocqnoZnZBLEpc4yOcexT+yEMfci9Li4Ct2cd6zyLBGwvKcwRcbYqVw
-	 SB4iDHM99D1Upn8A7qy9nEmvfsvDtX/4CyuCeGrhdOfKIkWH91BM94cgJoZSrajSZ+
-	 1hM4ZV05JjbNMnBlU3BQMX/sJfygH6tjhRDGAEdOupbIuJo6Vl3k8wA6/GOJ5qKowl
-	 LIHDxU56n7Qqw==
+	b=Ts3YDySg+uVBDmQKYDt9gNHqneF4O/DmeTvL+Wf0hEFMMkKxYzHppeD/A03XcUEx6
+	 OatGkjeUWYTXPkqJXA+4pbEbiL4Hr/RFhTTh3HiSYf7KdbILt9FOdtw7Hn9Nu192MY
+	 Bo+amlQhvk2j1vA16jJI1W9U9VhZvc9gb9WuC2mPViN6i1TAMpuO3r+0nJYkBRiO/W
+	 REUplo7qelQvUiP7i4g7m4NxNZk+R8fsGFxvjtpyZ7KuxJgB0oXO4m8IhvaxJY5HgZ
+	 LXJHDeFuJW/bExSv7rSkK2w4VSA/g1w52RAdXJZyGjtffcefjNYLy5C/pOwwqC4wH1
+	 fczZndILTP1wQ==
 From: Song Liu <song@kernel.org>
 To: linux-kernel@vger.kernel.org,
 	linux-trace-kernel@vger.kernel.org,
@@ -51,10 +51,12 @@ Cc: rostedt@goodmis.org,
 	ojeda@kernel.org,
 	david.laight.linux@gmail.com,
 	kernel-team@meta.com,
-	Song Liu <song@kernel.org>
-Subject: [PATCH v4 24/31] uaccess: Make pagefault_disable() and pagefault_enable() __always_inline
-Date: Tue,  8 Dec 2026 13:20:16 -0800
-Message-ID: <20261208212023.2149318-25-song@kernel.org>
+	Song Liu <song@kernel.org>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	"Paul E. McKenney" <paulmck@kernel.org>
+Subject: [PATCH v4 25/31] context_tracking: Make exception_enter() and exception_exit() __always_inline
+Date: Tue,  8 Dec 2026 13:20:17 -0800
+Message-ID: <20261208212023.2149318-26-song@kernel.org>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <20261208212023.2149318-1-song@kernel.org>
 References: <20261208212023.2149318-1-song@kernel.org>
@@ -69,41 +71,60 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-copy_to_kernel_nofault() and copy_to_user_nofault() are declared
-notrace in <linux/uaccess.h>. They call pagefault_disable() and
-pagefault_enable(), which are plain inline functions, so an out-of-line
-copy is untraced only because inline implies notrace.
+The tracing code uses preempt_enable_notrace(), which calls
+preempt_schedule_notrace(). Tracing can happen before the kernel has
+left user context, so preempt_schedule_notrace() calls exception_enter()
+to leave it before calling the scheduler. exception_enter() therefore
+runs while RCU may not be watching. exception_enter() and
+exception_exit() are plain inline functions, so an out-of-line copy is
+untraced only because inline implies notrace. With clang, a powerpc
+ppc64le_defconfig build has such a copy of exception_enter(), called
+from preempt_schedule_notrace().
 
-Make them __always_inline, which implies notrace. No functional change.
+Make them, and their !CONFIG_CONTEXT_TRACKING_USER stubs,
+__always_inline, which implies notrace. No functional change.
 
+Cc: Frederic Weisbecker <frederic@kernel.org>
+Cc: "Paul E. McKenney" <paulmck@kernel.org>
 Assisted-by: Claude:claude-opus-5
 Signed-off-by: Song Liu <song@kernel.org>
 ---
- include/linux/uaccess.h | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ include/linux/context_tracking.h | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/include/linux/uaccess.h b/include/linux/uaccess.h
-index 67cdb0a4f583..2a1f7a2ab167 100644
---- a/include/linux/uaccess.h
-+++ b/include/linux/uaccess.h
-@@ -260,7 +260,7 @@ static __always_inline void pagefault_disabled_dec(void)
-  * User access methods will not sleep when called from a pagefault_disabled()
-  * environment.
-  */
--static inline void pagefault_disable(void)
-+static __always_inline void pagefault_disable(void)
- {
- 	pagefault_disabled_inc();
- 	/*
-@@ -270,7 +270,7 @@ static inline void pagefault_disable(void)
- 	barrier();
+diff --git a/include/linux/context_tracking.h b/include/linux/context_tracking.h
+index af9fe87a0922..c700f723b754 100644
+--- a/include/linux/context_tracking.h
++++ b/include/linux/context_tracking.h
+@@ -48,7 +48,7 @@ static __always_inline void user_exit_irqoff(void)
+ 		__ct_user_exit(CT_STATE_USER);
  }
  
--static inline void pagefault_enable(void)
-+static __always_inline void pagefault_enable(void)
+-static inline enum ctx_state exception_enter(void)
++static __always_inline enum ctx_state exception_enter(void)
  {
- 	/*
- 	 * make sure to issue those last loads/stores before enabling
+ 	enum ctx_state prev_ctx;
+ 
+@@ -63,7 +63,7 @@ static inline enum ctx_state exception_enter(void)
+ 	return prev_ctx;
+ }
+ 
+-static inline void exception_exit(enum ctx_state prev_ctx)
++static __always_inline void exception_exit(enum ctx_state prev_ctx)
+ {
+ 	if (!IS_ENABLED(CONFIG_HAVE_CONTEXT_TRACKING_USER_OFFSTACK) &&
+ 	    context_tracking_enabled()) {
+@@ -95,8 +95,8 @@ static inline void user_enter(void) { }
+ static inline void user_exit(void) { }
+ static inline void user_enter_irqoff(void) { }
+ static inline void user_exit_irqoff(void) { }
+-static inline int exception_enter(void) { return 0; }
+-static inline void exception_exit(enum ctx_state prev_ctx) { }
++static __always_inline int exception_enter(void) { return 0; }
++static __always_inline void exception_exit(enum ctx_state prev_ctx) { }
+ static inline int ct_state(void) { return -1; }
+ static inline int __ct_state(void) { return -1; }
+ static __always_inline bool context_tracking_guest_enter(void) { return false; }
 -- 
 2.53.1-Meta
 
