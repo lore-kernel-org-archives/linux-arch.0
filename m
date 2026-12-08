@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796765004;
-	b=mVgw1TI6hn7UELB5zpY6wkqXYafutmWaLMxnwRQXTayAzPm6qfcaZkMacDWbm8jI2z9c
-	 /tfaHsvNsqpRFRt09dIF4xzTY2YgUcS898Gxgkzun8KUcFdtqBkrua1TQMvqIHqMyRday
-	 37wpwQlzkmYE+YC058hF2NVHH3r2TaXuXeBJ7LEjD/k1CTqiKxmIFu1lrjoh+4527iYCx
-	 9XFVGO8Iz7UDv8f4bKcU6SkEL3BXozSL7ir9KrDvcUMR5NfQbus4U12YDYmMCp6qCyTeJ
-	 kh6Lm8RtlAguJ+IBdeH7KTkIIiwL18sJYSS4rXk0oKf0UwpH8yeGIjjJZFrqtMpBhEg==
+	t=1796765009;
+	b=mcvzB+SCXKMA8TmBuHiZ7sNgOhCEdURvaoxRRIG3QOkD5iNN2LeXZIlFPydpsynKNu0V
+	 DsRSrXymHfPEkx6A0CKJyaKvk8xt5wKgR1X84s9k+SKEaCRtqICuzmjj5BvEDOFLI230T
+	 6u/hgAZQaIc3PM1IIisQ5S7PnlISDpdP4AH1i3QqQ5Yu8vKsdu2cnzOGFaDNBxjK5/h3D
+	 dLEacl4iNEDsvIXiapy2kjfyHYueknUUtCUXxLsWQjFKEHI9CtbUIr11F0vIjoUOKXn1T
+	 k0LeM5ObRG9pFgZ6i0+d3TZlhBIUFp/eS423KEa5jldosZ0RKilongCAYiYMM6WYH2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796765004;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796765009;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=GK5Bv/gjWRQB3anaywiu2tcSsRZ287S09EOMI8Eb1x4=;
-	b=TfdUyxNbRkVwEO7RNTjIsvzK+keTw6XSL855jz04pCrMYz50K2T7rLyNft4nawniOr1N
-	 prBDLOVwZao6FHu64JjGW9mCGzWjIzhJcHltcFoEGIVcezXaKis6QhuSUnfNeKuII5zX0
-	 BO02ZpwD5ja0h1m0spIeuN/tjt0/YK2u8zEK0W2M4DTRbWiupn/9PHeuGLyW4m9IV2+XY
-	 ZA0UI5/gYg8rUyVxVEIUgYDguuoe9ki1g1ZMIwITUPM+ZHIxRP9rJTOoLMYNEzAVnhLqB
-	 DV1loDifEszXM64e0lDCxhXde95K9+5SXjCs5p8H6m1sGbuISBuVBqX85NDdCv/cueg==
+	bh=ogA/LUO7wiFCpLgkuOjYRx8uGD3DpjsMd5AMd4b7wk0=;
+	b=0XeGUY8yAfCtOS444enHm7G5IKRdyhOdugXVyJQsA818A3gxQCK9gyT6mJhE/P2h2owq
+	 avN93NfPYVwtvftqJhWztzz6QvatLmb3uZuXpJM31DhmabDbk2NoHwl2MT34j4FCG+3sn
+	 hS5LnWKA5vGsPDzcE6Ufgzh25lMWvIHIt7O1prGaboP0EF7CyhTKFiw7i8sWB3Rtwquwz
+	 sy0gst/XOEFRIQWd6khhMvfcHcUBZpMY/3ldOuGqhaxBc4qKrFvev3iQhAv75Wa1HLk9X
+	 BgTtaZJGyn9JjpVMqHAxAHp6N6H8J6+3EQ9vvHQj+0iy6DyzSDHeZiG9qpkdh16cGYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YfKaHITD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k7MCf6Np;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3017F606A32F;
-	Tue,  8 Dec 2026 21:23:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68100606A33B;
+	Tue,  8 Dec 2026 21:23:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YfKaHITD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 006C21F00A1B;
-	Tue,  8 Dec 2026 21:23:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k7MCf6Np
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A69B41F00A12;
+	Tue,  8 Dec 2026 21:23:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796765003;
-	bh=GK5Bv/gjWRQB3anaywiu2tcSsRZ287S09EOMI8Eb1x4=;
+	s=k20260515; t=1796765009;
+	bh=ogA/LUO7wiFCpLgkuOjYRx8uGD3DpjsMd5AMd4b7wk0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YfKaHITDehE0VMRTeKQkZIWWkCEmOO7JgP8oFDhiTORRGyyzbtAZuSLo+PpfBvc+F
-	 zrK1+iDg7T1CWRp4OrLKY6SkBpxjqgGYogJLgoe/yZogJZ+KSmugCTAHrqq4bwwxnv
-	 pSf3OLKnoFr86Fz9b/CT1TiVtCrXqBgXAd2NW9O4FDr0OTPbxngw9xEhFdclhZgqS7
-	 m08TSJcbyFBh1rRfGFe2cT9CUI2AePc+ou5alQ0ryK0l81eB+FyMEO10ttEisUnIxe
-	 C6w88wL1ei8NyFgwEw5SLxgZ48331Xv9CnlZ5ezmsCOpxXOHt1FhSoxjrxTfeZyHbm
-	 5BTooZk8zA5rA==
+	b=k7MCf6Np6LNzI1pRSlb8uen1f5sNzFdpMu07bSZl9Zfz3irlgeVaQlNx3K/OoW+NG
+	 7qhcjr3uLqeSC4iK8kjgsq7tFgQn3YcYbwCkJ4hDK9UCck38S/QSr//5z+gHaXJK5g
+	 EylwhXF24lVX7dNcL/9/ryLxbFEH05WvAuM0DmAh2u3QzNFWuuuJb4BRI8oEFvBPzP
+	 JcNx7aV8hrfokJqzkSRmpcxh89DXRw2xB/Q87mmDNRwC05rIILHFPXcipkULeR0rWX
+	 Q3AfJT9ew4q1Q0SYPujuwbjDHm6sQnJZF0FfwpXxPeoEbDP5qosQ9p1MwsQSVJIJc9
+	 i3NP7YfmGI1Pw==
 From: Song Liu <song@kernel.org>
 To: linux-kernel@vger.kernel.org,
 	linux-trace-kernel@vger.kernel.org,
@@ -52,16 +52,14 @@ Cc: rostedt@goodmis.org,
 	david.laight.linux@gmail.com,
 	kernel-team@meta.com,
 	Song Liu <song@kernel.org>,
-	Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>,
-	Alexandre Ghiti <alex@ghiti.fr>,
-	linux-riscv@lists.infradead.org,
-	Anup Patel <anup@brainfault.org>,
-	linux-pm@vger.kernel.org
-Subject: [PATCH v4 30/31] riscv: Make helpers called from noinstr code __always_inline
-Date: Tue,  8 Dec 2026 13:20:22 -0800
-Message-ID: <20261208212023.2149318-31-song@kernel.org>
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	Christophe Leroy <chleroy@kernel.org>,
+	linuxppc-dev@lists.ozlabs.org
+Subject: [PATCH v4 31/31] compiler_types: Move notrace from inline to __always_inline
+Date: Tue,  8 Dec 2026 13:20:23 -0800
+Message-ID: <20261208212023.2149318-32-song@kernel.org>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <20261208212023.2149318-1-song@kernel.org>
 References: <20261208212023.2149318-1-song@kernel.org>
@@ -76,151 +74,163 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Some noinstr code calls plain inline riscv helpers at points where
-tracing is not safe:
+Commit 45959ee7aa64 ("ftrace: Do not function trace inlined functions")
+added notrace to the inline macro. At the time, inline was only a hint
+with CONFIG_OPTIMIZE_INLINING, and whether a given inline function got
+an mcount call depended on the gcc version. Some functions that must
+not be traced, such as the paravirt native_*() helpers, were marked
+inline and relied on being inlined, so a different gcc could silently
+break the function tracer. Making all inline functions notrace removed
+that dependency on the compiler.
 
- - cpu_idle_poll() calls cpu_relax() between ct_cpuidle_enter() and
-   ct_cpuidle_exit(), while RCU is not watching.
+That trade-off no longer makes sense. CONFIG_OPTIMIZE_INLINING was made
+always on by commit ac7c3e4ff401 ("compiler: enable
+CONFIG_OPTIMIZE_INLINING forcibly") and removed by commit 889b3c1245de
+("compiler: remove CONFIG_OPTIMIZE_INLINING entirely"). The compiler
+also inlines static functions that are not marked inline, and creates
+.constprop, .isra and .part clones, so the set of traceable functions
+already depends on the compiler. notrace on inline does not make it
+consistent. It only hides the inline functions that the compiler chose
+not to inline. Hidden functions cannot be traced with ftrace or used
+as BPF fentry/fexit targets. They also cannot be livepatched, because
+livepatch redirects functions through ftrace, so a fix to one of them
+has to be shipped by livepatching its callers instead.
 
- - arch_cpu_idle() calls cpu_do_idle() while RCU is not watching.
+A function that must not be traced should say so. The previous patches
+make the inline helpers that relied on inline implying notrace
+__always_inline, which implies notrace: the x86 paravirt native helpers
+and the helpers used by resume and kexec, the helpers used by
+bpf_spin_lock, the BPF trampoline and bpf_mem_alloc, including the
+per-CPU, atomic and local_t helpers they use, and the helpers used by
+ftrace recursion protection, the function graph entry code, the powerpc
+NMI entry code, livepatch, fast SRCU, the trace clocks, the irqflags
+helpers, core_kernel_text() and the nofault accessors, and the helpers
+that noinstr code calls on arm64, powerpc and riscv, including the
+generic exception_enter(), exception_exit() and thread flag helpers and
+the arm64 stack unwinder helpers. Only __do_trace_##name(), the slow
+path of a tracepoint, is marked notrace instead, because always
+inlining it would copy the SRCU read-side section and the probe call
+into every tracepoint call site.
 
- - __sbi_enter_domain_idle_state() calls
-   sbi_is_domain_state_available() and sbi_get_domain_state() between
-   ct_cpuidle_enter() and ct_cpuidle_exit().
+Keep notrace on __always_inline. Such functions are meant to be inlined
+into their callers. An out-of-line copy exists only when the address of
+the function is taken or when it has external linkage, and those copies
+are mostly low-level helpers used by entry, context switch and tracing
+code. For example, pv_ops points to the x86 native helpers. The previous
+patches rely on this.
 
- - do_trap_ecall_u() calls riscv_v_vstate_discard() before
-   syscall_enter_from_user_mode_randomize_stack(), while RCU is not
-   watching.
+notrace depends on the configuration, and <linux/compiler_attributes.h>
+must not depend on it, so move the __always_inline definition to
+<linux/compiler_types.h>, after notrace. The powerpc boot wrapper
+includes only <linux/compiler_attributes.h>, so define __always_inline
+for the decompressor there again, as it did before commit 77433830ed16
+("powerpc: boot: include compiler_attributes.h").
 
-With clang, a riscv defconfig build has out-of-line copies of
-cpu_do_idle() and riscv_v_vstate_discard(), called from these
-functions. The copies are untraced only because inline implies notrace.
+Update Documentation/trace/ftrace.rst, which says that inline functions
+are not traced.
 
-Make these helpers __always_inline, which implies notrace, together
-with wait_for_interrupt(), which cpu_do_idle() calls, and the helpers
-that riscv_v_vstate_discard() calls. The riscv irqflags helpers, which
-ct_idle_exit() and cpu_idle_poll() also use while RCU is not watching,
-are made __always_inline by an earlier patch in this series. No
-functional change.
-
-Cc: Paul Walmsley <pjw@kernel.org>
-Cc: Palmer Dabbelt <palmer@dabbelt.com>
-Cc: Albert Ou <aou@eecs.berkeley.edu>
-Cc: Alexandre Ghiti <alex@ghiti.fr>
-Cc: linux-riscv@lists.infradead.org
-Cc: Anup Patel <anup@brainfault.org>
-Cc: linux-pm@vger.kernel.org
+Cc: Madhavan Srinivasan <maddy@linux.ibm.com>
+Cc: Michael Ellerman <mpe@ellerman.id.au>
+Cc: Nicholas Piggin <npiggin@gmail.com>
+Cc: Christophe Leroy <chleroy@kernel.org>
+Cc: linuxppc-dev@lists.ozlabs.org
 Assisted-by: Claude:claude-opus-5
 Signed-off-by: Song Liu <song@kernel.org>
 ---
- arch/riscv/include/asm/cpuidle.h        | 2 +-
- arch/riscv/include/asm/processor.h      | 2 +-
- arch/riscv/include/asm/vdso/processor.h | 2 +-
- arch/riscv/include/asm/vector.h         | 8 ++++----
- drivers/cpuidle/cpuidle-riscv-sbi.c     | 4 ++--
- 5 files changed, 9 insertions(+), 9 deletions(-)
+ Documentation/trace/ftrace.rst      |  6 +++---
+ arch/powerpc/boot/decompress.c      |  1 +
+ include/linux/compiler_attributes.h | 11 -----------
+ include/linux/compiler_types.h      | 18 ++++++++++++++++--
+ 4 files changed, 20 insertions(+), 16 deletions(-)
 
-diff --git a/arch/riscv/include/asm/cpuidle.h b/arch/riscv/include/asm/cpuidle.h
-index 71fdc607d4bc..edb064a8d2e5 100644
---- a/arch/riscv/include/asm/cpuidle.h
-+++ b/arch/riscv/include/asm/cpuidle.h
-@@ -10,7 +10,7 @@
- #include <asm/barrier.h>
- #include <asm/processor.h>
+diff --git a/Documentation/trace/ftrace.rst b/Documentation/trace/ftrace.rst
+index 9423722848c6..ac5aa69f28b5 100644
+--- a/Documentation/trace/ftrace.rst
++++ b/Documentation/trace/ftrace.rst
+@@ -2998,9 +2998,9 @@ calls "__fentry__" instead of "mcount". Which is called before
+ the creation of the stack frame.
  
--static inline void cpu_do_idle(void)
-+static __always_inline void cpu_do_idle(void)
- {
- 	/*
- 	 * Add mb() here to ensure that all
-diff --git a/arch/riscv/include/asm/processor.h b/arch/riscv/include/asm/processor.h
-index e9d339bcb7e9..a921c6f2675a 100644
---- a/arch/riscv/include/asm/processor.h
-+++ b/arch/riscv/include/asm/processor.h
-@@ -186,7 +186,7 @@ extern void start_thread(struct pt_regs *regs,
- extern unsigned long __get_wchan(struct task_struct *p);
+ Note, not all sections are traced. They may be prevented by either
+-a notrace, or blocked another way and all inline functions are not
+-traced. Check the "available_filter_functions" file to see what functions
+-can be traced.
++a notrace, or blocked another way, and functions that are inlined into
++their callers or marked __always_inline are not traced. Check the
++"available_filter_functions" file to see what functions can be traced.
  
+ A section called "__mcount_loc" is created that holds
+ references to all the mcount/fentry call sites in the .text section.
+diff --git a/arch/powerpc/boot/decompress.c b/arch/powerpc/boot/decompress.c
+index 6835cb53f034..c59b97694804 100644
+--- a/arch/powerpc/boot/decompress.c
++++ b/arch/powerpc/boot/decompress.c
+@@ -21,6 +21,7 @@
  
--static inline void wait_for_interrupt(void)
-+static __always_inline void wait_for_interrupt(void)
- {
- 	ALT_RISCV_WFI();
- }
-diff --git a/arch/riscv/include/asm/vdso/processor.h b/arch/riscv/include/asm/vdso/processor.h
-index c42f95dc8811..1752eccc8dd5 100644
---- a/arch/riscv/include/asm/vdso/processor.h
-+++ b/arch/riscv/include/asm/vdso/processor.h
-@@ -8,7 +8,7 @@
- #include <asm/errata_list.h>
- #include <asm/insn-def.h>
+ #define STATIC static
+ #define INIT
++#define __always_inline inline __attribute__((__always_inline__))
  
--static inline void cpu_relax(void)
-+static __always_inline void cpu_relax(void)
- {
- #ifdef __riscv_muldiv
- 	int dummy;
-diff --git a/arch/riscv/include/asm/vector.h b/arch/riscv/include/asm/vector.h
-index 3381a535abb4..4132deed8954 100644
---- a/arch/riscv/include/asm/vector.h
-+++ b/arch/riscv/include/asm/vector.h
-@@ -90,7 +90,7 @@ static inline void __riscv_v_vstate_clean(struct pt_regs *regs)
- 	regs->status = __riscv_v_vstate_or(regs->status, CLEAN);
- }
+ /*
+  * The build process will copy the required zlib source files and headers
+diff --git a/include/linux/compiler_attributes.h b/include/linux/compiler_attributes.h
+index 476c4c560d17..369e0d830c53 100644
+--- a/include/linux/compiler_attributes.h
++++ b/include/linux/compiler_attributes.h
+@@ -43,17 +43,6 @@
+  */
+ #define __alloc_size__(x, ...)		__attribute__((__alloc_size__(x, ## __VA_ARGS__)))
  
--static inline void __riscv_v_vstate_dirty(struct pt_regs *regs)
-+static __always_inline void __riscv_v_vstate_dirty(struct pt_regs *regs)
- {
- 	regs->status = __riscv_v_vstate_or(regs->status, DIRTY);
- }
-@@ -105,7 +105,7 @@ static inline void riscv_v_vstate_on(struct pt_regs *regs)
- 	regs->status = __riscv_v_vstate_or(regs->status, INITIAL);
- }
+-/*
+- * Note: users of __always_inline currently do not write "inline" themselves,
+- * which seems to be required by gcc to apply the attribute according
+- * to its docs (and also "warning: always_inline function might not be
+- * inlinable [-Wattributes]" is emitted).
+- *
+- *   gcc: https://gcc.gnu.org/onlinedocs/gcc/Common-Function-Attributes.html#index-always_005finline-function-attribute
+- * clang: mentioned
+- */
+-#define __always_inline                 inline __attribute__((__always_inline__))
+-
+ /*
+  * The second argument is optional (default 0), so we use a variadic macro
+  * to make the shorthand.
+diff --git a/include/linux/compiler_types.h b/include/linux/compiler_types.h
+index c5921f139007..2566f8f9a168 100644
+--- a/include/linux/compiler_types.h
++++ b/include/linux/compiler_types.h
+@@ -217,6 +217,21 @@ struct ftrace_likely_data {
+ #define notrace			__attribute__((__no_instrument_function__))
+ #endif
  
--static inline bool riscv_v_vstate_query(struct pt_regs *regs)
-+static __always_inline bool riscv_v_vstate_query(struct pt_regs *regs)
- {
- 	return !__riscv_v_vstate_check(regs->status, OFF);
- }
-@@ -272,7 +272,7 @@ static inline void __riscv_v_vstate_restore(struct __riscv_v_ext_state *restore_
- 	riscv_v_disable();
- }
++/*
++ * Note: users of __always_inline currently do not write "inline" themselves,
++ * which seems to be required by gcc to apply the attribute according
++ * to its docs (and also "warning: always_inline function might not be
++ * inlinable [-Wattributes]" is emitted).
++ *
++ * The compiler still emits an out-of-line copy of an __always_inline function
++ * when its address is taken or when it has external linkage. These functions
++ * are often used by code that must not be traced, so mark them notrace.
++ *
++ *   gcc: https://gcc.gnu.org/onlinedocs/gcc/Common-Function-Attributes.html#index-always_005finline-function-attribute
++ * clang: mentioned
++ */
++#define __always_inline		inline __attribute__((__always_inline__)) notrace
++
+ /*
+  * it doesn't make sense on ARM (currently the only user of __naked)
+  * to trace naked functions because then mcount is called without
+@@ -230,9 +245,8 @@ struct ftrace_likely_data {
+  * externally visible function. This makes extern inline behave as per gnu89
+  * semantics rather than c99. This prevents multiple symbol definition errors
+  * of extern inline functions at link time.
+- * A lot of inline functions can cause havoc with function tracing.
+  */
+-#define inline inline __gnu_inline __inline_maybe_unused notrace
++#define inline inline __gnu_inline __inline_maybe_unused
  
--static inline void __riscv_v_vstate_discard(void)
-+static __always_inline void __riscv_v_vstate_discard(void)
- {
- 	unsigned long vl, vtype_inval = 1UL << (BITS_PER_LONG - 1);
- 
-@@ -300,7 +300,7 @@ static inline void __riscv_v_vstate_discard(void)
- 	riscv_v_disable();
- }
- 
--static inline void riscv_v_vstate_discard(struct pt_regs *regs)
-+static __always_inline void riscv_v_vstate_discard(struct pt_regs *regs)
- {
- 	if (riscv_v_vstate_query(regs)) {
- 		__riscv_v_vstate_discard();
-diff --git a/drivers/cpuidle/cpuidle-riscv-sbi.c b/drivers/cpuidle/cpuidle-riscv-sbi.c
-index eacffd4c02fe..36f088556a3d 100644
---- a/drivers/cpuidle/cpuidle-riscv-sbi.c
-+++ b/drivers/cpuidle/cpuidle-riscv-sbi.c
-@@ -54,7 +54,7 @@ static inline void sbi_set_domain_state(u32 state)
- 	data->state = state;
- }
- 
--static inline u32 sbi_get_domain_state(void)
-+static __always_inline u32 sbi_get_domain_state(void)
- {
- 	struct sbi_domain_state *data = this_cpu_ptr(&domain_state);
- 
-@@ -68,7 +68,7 @@ static inline void sbi_clear_domain_state(void)
- 	data->available = false;
- }
- 
--static inline bool sbi_is_domain_state_available(void)
-+static __always_inline bool sbi_is_domain_state_available(void)
- {
- 	struct sbi_domain_state *data = this_cpu_ptr(&domain_state);
- 
+ /*
+  * gcc provides both __inline__ and __inline as alternate spellings of
 -- 
 2.53.1-Meta
 
