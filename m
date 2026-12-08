@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796764879;
-	b=iNqGrPsREJcUmqM249mtkaCPE9GLXfZUx6erVDts5O72QSKSWB57/Kb6QmyvL8G5vfmo
-	 R0XVH9TA/2RFtpsHpKeZMklXg/6qhtqDPqWTnW5st3733Kq8UbLUwW9k86lGyE/hDpNb6
-	 mLshRUGOSxZOT8ESNaUKJhaVROY83AcvhVHQy9yaBKhXQ8tm3+I9D7xLNKPnCuJvTg7fI
-	 +xM7aXiFg7lVjw5FSiWa5TPlI6eVqtjrTyjaV1ydrZ9YQuQS4qE+arELzqS9PXtfAUtDo
-	 1AOI1EAE4VrEw5s/BPKMCwAXMPBZ3oGjJBpa7ji5Zevt/KXsLFNpx+Uy6WMUiAkMW5Q==
+	t=1796764885;
+	b=jMB2tGx45esIKe+f9h5BJy9YLo6tPHduXUhKiKngrihNMtn1U/GyV7t2gxJzDscEj+lx
+	 axF38loAvHeiHcayzPFeoBUxLlt+I51z00qFAXYtlzw64DIjksYkRnYZc8TYkbR7Z+qa2
+	 tDrWJIisQQcvbLJ8beGi9/qPqRamJypgrE5dWHzMZcQc69Qq1pLCICHqTA4J7V6fUmBrx
+	 /P+c4shzkpcFPL6Z3jCoCpyeVv96ZflX7RNakRyXM/wLc+l6mYjGPhiHdP2f33cTQFrQC
+	 J2XZvRkfWWorpJ+yyTdon5EvPgIwfVR1rTsIeXoHQhGrVs7cWk/3V3VXr9WEcz25Agw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796764879;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796764885;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=d2V/Yb04V/EqdD2jG6y+/m8OGD7evQGCvSRZMIbJkJs=;
-	b=MKlmFEfhemIqi0qfomhKDGIkBdCvMCCyN8ckhwcqewTgN2uwL1/1qrLQMgCONNuX7Vqe
-	 0TByjDBBPc/OKbVk96+L9J/P8G0AUKTEGq8HmwhQsGu+Ihz3luEK8FFcvuQvZqwUsNe9N
-	 sqIRcvZn6QPXojmfpvDXFXSVB0PzFxd8njXzDrJkDBWSz8GxZ3HH1MvlR22m9t3v2V3ng
-	 5TuKBNRFNXRkY4dPvjfnzAcPeJVOxaufAb0cgP6ShsQqTC2kW5mitGuXl8ReJvIZ8Chz6
-	 tKQ5Y694ct8fT17bGsJJZeIC+aNupGmgfr0mEmXlwdM6EM7YOe5JE7O/Ud3W1zlPHVw==
+	bh=4T6BIeXwmhlbD4A7IN6BEhUVBEthpW93y2rpH/EgOIA=;
+	b=qDwVl9mbpQe7pC3unqQQBP3+owU0BvrSMUz7RXgZ8D38dj82812rRmxKxMYleVNXbtSY
+	 x1poR8MAEIsdGplR2LZSpF/VfKJl4hJ6CPAtc7Pz9TUhIgyCUYkuJpH8O1SCh1FMe+iee
+	 0W0JhJvQruBFtIKEE46/bNNXPmbNFW8tShkKi0fR7iKQG7CHL4d/tB1u0pBupmMiTNOcK
+	 W6rcKEhx02LMBvj96a8hV993qcwmB3kLNWrK75BLJskAYyQ8wp+qSI99CPNrQIbsTtkG+
+	 rKCOFkmdQ9iH6QkVpksYKERXkqoz+Qk+5DhgVeAXXReJm9CzWf3dodN5d/h04DxDt4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B0vNocK5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YU2phuwx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9733606A33C;
-	Tue,  8 Dec 2026 21:21:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7ED35606A32D;
+	Tue,  8 Dec 2026 21:21:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B0vNocK5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 21F9E1F00A18;
-	Tue,  8 Dec 2026 21:21:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YU2phuwx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5FD421F00A1C;
+	Tue,  8 Dec 2026 21:21:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796764879;
-	bh=d2V/Yb04V/EqdD2jG6y+/m8OGD7evQGCvSRZMIbJkJs=;
+	s=k20260515; t=1796764885;
+	bh=4T6BIeXwmhlbD4A7IN6BEhUVBEthpW93y2rpH/EgOIA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=B0vNocK52nwfGFy6rmFFENax/aR9WqjpqFCqfLZ1ymVCeMT7H4w9JC5l8x7LXQTZv
-	 qlJ06QbbomRXCChlMR8HCtVWdSSc/WXwneQd6pU5AvuPev4+ZEHan1mr6iQqq2QkA+
-	 XOvg7ED98fB+OnrW4mZCtex0+fnjd4edOh2VjE4OVnKF5HioGM4wBslWQmsWvHk+jl
-	 WX4IfoxVCCOsfkkvTAAx2BkAUG4eUpZr3pN6ICzz8RxGBqNw9uf57k6Hwz3CRCU6XL
-	 Jk8kmVQU/zFLSNayvCk/RczK8dGYSbFTdcFdWG0yYnrfAzCitv7gXd+NoP6lcTZwiY
-	 uuEaNKDnAIl+g==
+	b=YU2phuwxW50EBKfN+InabbTfH9cxQjYOwMenmnq3TJygl4aITmtHni8Ps/H4wIHcV
+	 BqKdSC2uK2Z/37sZnq9xlP9Dt+KSSWDTHs7tv4HxGMi5n7neEfJ3W96GBo/SmNzyk3
+	 T7F3qTmsH11mtntHD6RpQNkrtENXWvr1HXYrKohZDm31DsmY21AI0vr3C37Gva5g34
+	 PSsNbgeQw26sfIW0q77vtCVcHNpYuZitsT7SotQUvzH0jCdTAfIPtKFHJi8JvrFF34
+	 PGUAommTanLBcuJifaUOsX4blggP/uhkMGXU0NDy9h0VzKhj/CPtGJn9uPQnrCA7GL
+	 h4ChzTdZHAXAA==
 From: Song Liu <song@kernel.org>
 To: linux-kernel@vger.kernel.org,
 	linux-trace-kernel@vger.kernel.org,
@@ -52,12 +52,16 @@ Cc: rostedt@goodmis.org,
 	david.laight.linux@gmail.com,
 	kernel-team@meta.com,
 	Song Liu <song@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	Christophe Leroy <chleroy@kernel.org>,
+	linuxppc-dev@lists.ozlabs.org,
 	Will Deacon <will@kernel.org>,
-	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH v4 07/31] arm64: Make the percpu and cmpxchg helpers __always_inline
-Date: Tue,  8 Dec 2026 13:19:59 -0800
-Message-ID: <20261208212023.2149318-8-song@kernel.org>
+	Boqun Feng <boqun@kernel.org>
+Subject: [PATCH v4 08/31] powerpc: Make the atomic and local_t helpers __always_inline
+Date: Tue,  8 Dec 2026 13:20:00 -0800
+Message-ID: <20261208212023.2149318-9-song@kernel.org>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <20261208212023.2149318-1-song@kernel.org>
 References: <20261208212023.2149318-1-song@kernel.org>
@@ -72,169 +76,289 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On arm64, the this_cpu_*() operations are implemented by the
-__percpu_*() helpers in <asm/percpu.h>, raw_cpu_ptr() reads the per-CPU
-offset with __kern_my_cpu_offset(), and cmpxchg() and xchg() end in the
-__cmpxchg_case_*() and __xchg_case_*() helpers in <asm/cmpxchg.h>.
-These are plain inline functions. Code that must not be traced uses
-them:
+The atomic and local_t helpers in <asm/atomic.h> and <asm/local.h> are
+plain inline functions. Code that must not be traced uses them:
 
- - __bpf_spin_lock() calls queued_spin_lock(), which takes the lock with
-   atomic_try_cmpxchg_acquire(), and unit_free() in bpf_mem_alloc calls
-   llist_add(), which uses try_cmpxchg();
+ - u64_stats_inc() and u64_stats_add(), called from
+   bpf_prog_inc_misses_counter() and from __update_prog_stats() in the
+   BPF trampoline, use local64_inc() and local64_add(), which are
+   local_inc() and local_add() on 64-bit;
 
  - __bpf_tramp_enter() and __bpf_tramp_exit() call percpu_ref_get()
-   and percpu_ref_put(), which use this_cpu_add() and this_cpu_sub();
+   and percpu_ref_put(), which use atomic_long_add() and
+   atomic_long_sub_and_test() in atomic mode;
 
  - __srcu_read_lock_fast() and __srcu_read_unlock_fast(), used by
    tracepoints and by rcu_read_lock_trace() in the BPF trampoline, use
-   this_cpu_inc();
-
- - __migrate_disable() and __migrate_enable(), called by the BPF
-   trampoline before the recursion check, use arch_raw_cpu_ptr().
+   atomic_long_inc() with CONFIG_NEED_SRCU_NMI_SAFE.
 
 An out-of-line copy of any of these helpers is untraced only because
 inline implies notrace. Make them __always_inline, which implies
-notrace, together with __cmpxchg128*() and __cmpwait_case_*() in
-<asm/cmpxchg.h>. No functional change.
+notrace, as the atomic helpers already are on x86, arm64, riscv and
+s390. No functional change.
 
-Cc: Catalin Marinas <catalin.marinas@arm.com>
+Cc: Madhavan Srinivasan <maddy@linux.ibm.com>
+Cc: Michael Ellerman <mpe@ellerman.id.au>
+Cc: Nicholas Piggin <npiggin@gmail.com>
+Cc: Christophe Leroy <chleroy@kernel.org>
+Cc: linuxppc-dev@lists.ozlabs.org
 Cc: Will Deacon <will@kernel.org>
-Cc: linux-arm-kernel@lists.infradead.org
+Cc: Boqun Feng <boqun@kernel.org>
 Assisted-by: Claude:claude-opus-5
 Signed-off-by: Song Liu <song@kernel.org>
 ---
- arch/arm64/include/asm/cmpxchg.h | 18 ++++++++++--------
- arch/arm64/include/asm/percpu.h  | 17 +++++++++--------
- 2 files changed, 19 insertions(+), 16 deletions(-)
+ arch/powerpc/include/asm/atomic.h | 40 ++++++++++++++++---------------
+ arch/powerpc/include/asm/local.h  | 16 ++++++-------
+ 2 files changed, 29 insertions(+), 27 deletions(-)
 
-diff --git a/arch/arm64/include/asm/cmpxchg.h b/arch/arm64/include/asm/cmpxchg.h
-index 6cf3cd6873f5..b8707f052bbf 100644
---- a/arch/arm64/include/asm/cmpxchg.h
-+++ b/arch/arm64/include/asm/cmpxchg.h
-@@ -19,7 +19,8 @@
-  * acquire+release for the latter.
-  */
- #define __XCHG_CASE(w, sfx, name, sz, mb, nop_lse, acq, acq_lse, rel, cl)	\
--static inline u##sz __xchg_case_##name##sz(u##sz x, volatile void *ptr)		\
-+static __always_inline u##sz							\
-+__xchg_case_##name##sz(u##sz x, volatile void *ptr)				\
- {										\
- 	u##sz ret;								\
- 	unsigned long tmp;							\
-@@ -104,9 +105,10 @@ __XCHG_GEN(_mb)
- #define arch_xchg(...)		__xchg_wrapper( _mb, __VA_ARGS__)
+diff --git a/arch/powerpc/include/asm/atomic.h b/arch/powerpc/include/asm/atomic.h
+index d1ea554c33ed..0d447519f84a 100644
+--- a/arch/powerpc/include/asm/atomic.h
++++ b/arch/powerpc/include/asm/atomic.h
+@@ -24,7 +24,7 @@
+ #define __atomic_release_fence()					\
+ 	__asm__ __volatile__(PPC_RELEASE_BARRIER "" : : : "memory")
  
- #define __CMPXCHG_CASE(name, sz)			\
--static inline u##sz __cmpxchg_case_##name##sz(volatile void *ptr,	\
--					      u##sz old,		\
--					      u##sz new)		\
-+static __always_inline u##sz						\
-+__cmpxchg_case_##name##sz(volatile void *ptr,				\
-+			  u##sz old,					\
-+			  u##sz new)					\
- {									\
- 	return __lse_ll_sc_body(_cmpxchg_case_##name##sz,		\
- 				ptr, old, new);				\
-@@ -132,8 +134,8 @@ __CMPXCHG_CASE(mb_, 64)
- #undef __CMPXCHG_CASE
+-static __inline__ int arch_atomic_read(const atomic_t *v)
++static __always_inline int arch_atomic_read(const atomic_t *v)
+ {
+ 	int t;
  
- #define __CMPXCHG128(name)						\
--static inline u128 __cmpxchg128##name(volatile u128 *ptr,		\
--				      u128 old, u128 new)		\
-+static __always_inline u128 __cmpxchg128##name(volatile u128 *ptr,	\
-+					       u128 old, u128 new)	\
- {									\
- 	return __lse_ll_sc_body(_cmpxchg128##name,			\
- 				ptr, old, new);				\
-@@ -211,8 +213,8 @@ __CMPXCHG_GEN(_mb)
- })
+@@ -37,7 +37,7 @@ static __inline__ int arch_atomic_read(const atomic_t *v)
+ 	return t;
+ }
  
- #define __CMPWAIT_CASE(w, sfx, sz)					\
--static inline void __cmpwait_case_##sz(volatile void *ptr,		\
--				       unsigned long val)		\
-+static __always_inline void __cmpwait_case_##sz(volatile void *ptr,	\
-+						unsigned long val)	\
+-static __inline__ void arch_atomic_set(atomic_t *v, int i)
++static __always_inline void arch_atomic_set(atomic_t *v, int i)
+ {
+ 	/* -mprefixed can generate offsets beyond range, fall back hack */
+ 	if (IS_ENABLED(CONFIG_PPC_KERNEL_PREFIXED))
+@@ -47,7 +47,7 @@ static __inline__ void arch_atomic_set(atomic_t *v, int i)
+ }
+ 
+ #define ATOMIC_OP(op, asm_op, suffix, sign, ...)			\
+-static __inline__ void arch_atomic_##op(int a, atomic_t *v)		\
++static __always_inline void arch_atomic_##op(int a, atomic_t *v)	\
  {									\
- 	unsigned long tmp;						\
+ 	int t;								\
  									\
-diff --git a/arch/arm64/include/asm/percpu.h b/arch/arm64/include/asm/percpu.h
-index 3cc316091d66..a0412d7e7a68 100644
---- a/arch/arm64/include/asm/percpu.h
-+++ b/arch/arm64/include/asm/percpu.h
-@@ -37,7 +37,7 @@ static inline unsigned long __hyp_my_cpu_offset(void)
- 		    "mrs " dst ", tpidr_el2",				\
- 		       ARM64_HAS_VIRT_HOST_EXTN)
+@@ -62,7 +62,8 @@ static __inline__ void arch_atomic_##op(int a, atomic_t *v)		\
+ }									\
  
--static inline unsigned long __kern_my_cpu_offset(void)
-+static __always_inline unsigned long __kern_my_cpu_offset(void)
+ #define ATOMIC_OP_RETURN_RELAXED(op, asm_op, suffix, sign, ...)		\
+-static inline int arch_atomic_##op##_return_relaxed(int a, atomic_t *v)	\
++static __always_inline int						\
++arch_atomic_##op##_return_relaxed(int a, atomic_t *v)			\
+ {									\
+ 	int t;								\
+ 									\
+@@ -79,7 +80,8 @@ static inline int arch_atomic_##op##_return_relaxed(int a, atomic_t *v)	\
+ }
+ 
+ #define ATOMIC_FETCH_OP_RELAXED(op, asm_op, suffix, sign, ...)		\
+-static inline int arch_atomic_fetch_##op##_relaxed(int a, atomic_t *v)	\
++static __always_inline int						\
++arch_atomic_fetch_##op##_relaxed(int a, atomic_t *v)			\
+ {									\
+ 	int res, t;							\
+ 									\
+@@ -136,7 +138,7 @@ ATOMIC_OPS(xor, xor, "", K)
+  * Atomically adds @a to @v, so long as it was not @u.
+  * Returns the old value of @v.
+  */
+-static __inline__ int arch_atomic_fetch_add_unless(atomic_t *v, int a, int u)
++static __always_inline int arch_atomic_fetch_add_unless(atomic_t *v, int a, int u)
  {
- 	unsigned long off;
+ 	int t;
  
-@@ -129,7 +129,7 @@ static inline unsigned long __kern_my_cpu_offset(void)
- #endif
- 
- #define PERCPU_RW_OPS(w, sfx, sz)						\
--static inline unsigned long __percpu_read_##sz(void __percpu *pcp)		\
-+static __always_inline unsigned long __percpu_read_##sz(void __percpu *pcp)	\
- {										\
- 	u16 *gprs = &current_thread_info()->pcpu_gprs;				\
- 	unsigned long off;							\
-@@ -149,7 +149,8 @@ static inline unsigned long __percpu_read_##sz(void __percpu *pcp)		\
- 	return val;								\
- }										\
- 										\
--static inline void __percpu_write_##sz(void __percpu *pcp, unsigned long val)	\
-+static __always_inline void							\
-+__percpu_write_##sz(void __percpu *pcp, unsigned long val)			\
- {										\
- 	u16 *gprs = &current_thread_info()->pcpu_gprs;				\
- 	unsigned long off;							\
-@@ -167,7 +168,7 @@ static inline void __percpu_write_##sz(void __percpu *pcp, unsigned long val)	\
- }
- 
- #define __PERCPU_OP_CASE(w, sfx, name, sz, op_llsc, op_lse)		\
--static inline void							\
-+static __always_inline void						\
- __percpu_##name##_case_##sz(void __percpu *pcp, unsigned long val)	\
- {									\
- 	u16 *gprs = &current_thread_info()->pcpu_gprs;			\
-@@ -200,7 +201,7 @@ __percpu_##name##_case_##sz(void __percpu *pcp, unsigned long val)	\
- }
- 
- #define __PERCPU_RET_OP_CASE(w, sfx, name, sz, op_llsc, op_lse)		\
--static inline u##sz							\
-+static __always_inline u##sz						\
- __percpu_##name##_return_case_##sz(void __percpu *pcp, unsigned long val)	\
- {									\
- 	u16 *gprs = &current_thread_info()->pcpu_gprs;			\
-@@ -270,7 +271,7 @@ PERCPU_RET_OP(add, add, ldadd)
- #undef PERCPU_RET_OP
- 
- #define PERCPU_XCHG_OP(w, sfx, sz)					\
--static inline unsigned long						\
-+static __always_inline unsigned long					\
- __percpu_xchg_case_##sz(void __percpu *pcp, u##sz val)			\
- {									\
- 	u16 *gprs = &current_thread_info()->pcpu_gprs;			\
-@@ -307,7 +308,7 @@ __percpu_xchg_case_##sz(void __percpu *pcp, u##sz val)			\
- }
- 
- #define PERCPU_CMPXCHG_OP(w, sfx, sz)					\
--static inline unsigned long						\
-+static __always_inline unsigned long					\
- __percpu_cmpxchg_case_##sz(void __percpu *pcp,				\
- 			   u##sz old,					\
- 			   u##sz new)					\
-@@ -463,7 +464,7 @@ PERCPU_CMPXCHG_OP(x,  , 64)
- 
- #define this_cpu_cmpxchg64(pcp, o, n)	this_cpu_cmpxchg_8(pcp, o, n)
- 
--static inline u128
-+static __always_inline u128
- __percpu_cmpxchg_128(void __percpu *pcp, u128 old, u128 new)
+@@ -164,7 +166,7 @@ static __inline__ int arch_atomic_fetch_add_unless(atomic_t *v, int a, int u)
+  * The function returns the old value of *v minus 1, even if
+  * the atomic variable, v, was not decremented.
+  */
+-static __inline__ int arch_atomic_dec_if_positive(atomic_t *v)
++static __always_inline int arch_atomic_dec_if_positive(atomic_t *v)
  {
- 	u16 *gprs = &current_thread_info()->pcpu_gprs;
+ 	int t;
+ 
+@@ -190,7 +192,7 @@ static __inline__ int arch_atomic_dec_if_positive(atomic_t *v)
+ 
+ #define ATOMIC64_INIT(i)	{ (i) }
+ 
+-static __inline__ s64 arch_atomic64_read(const atomic64_t *v)
++static __always_inline s64 arch_atomic64_read(const atomic64_t *v)
+ {
+ 	s64 t;
+ 
+@@ -203,7 +205,7 @@ static __inline__ s64 arch_atomic64_read(const atomic64_t *v)
+ 	return t;
+ }
+ 
+-static __inline__ void arch_atomic64_set(atomic64_t *v, s64 i)
++static __always_inline void arch_atomic64_set(atomic64_t *v, s64 i)
+ {
+ 	/* -mprefixed can generate offsets beyond range, fall back hack */
+ 	if (IS_ENABLED(CONFIG_PPC_KERNEL_PREFIXED))
+@@ -213,7 +215,7 @@ static __inline__ void arch_atomic64_set(atomic64_t *v, s64 i)
+ }
+ 
+ #define ATOMIC64_OP(op, asm_op)						\
+-static __inline__ void arch_atomic64_##op(s64 a, atomic64_t *v)		\
++static __always_inline void arch_atomic64_##op(s64 a, atomic64_t *v)	\
+ {									\
+ 	s64 t;								\
+ 									\
+@@ -228,7 +230,7 @@ static __inline__ void arch_atomic64_##op(s64 a, atomic64_t *v)		\
+ }
+ 
+ #define ATOMIC64_OP_RETURN_RELAXED(op, asm_op)				\
+-static inline s64							\
++static __always_inline s64						\
+ arch_atomic64_##op##_return_relaxed(s64 a, atomic64_t *v)		\
+ {									\
+ 	s64 t;								\
+@@ -246,7 +248,7 @@ arch_atomic64_##op##_return_relaxed(s64 a, atomic64_t *v)		\
+ }
+ 
+ #define ATOMIC64_FETCH_OP_RELAXED(op, asm_op)				\
+-static inline s64							\
++static __always_inline s64						\
+ arch_atomic64_fetch_##op##_relaxed(s64 a, atomic64_t *v)		\
+ {									\
+ 	s64 res, t;							\
+@@ -295,7 +297,7 @@ ATOMIC64_OPS(xor, xor)
+ #undef ATOMIC64_OP_RETURN_RELAXED
+ #undef ATOMIC64_OP
+ 
+-static __inline__ void arch_atomic64_inc(atomic64_t *v)
++static __always_inline void arch_atomic64_inc(atomic64_t *v)
+ {
+ 	s64 t;
+ 
+@@ -310,7 +312,7 @@ static __inline__ void arch_atomic64_inc(atomic64_t *v)
+ }
+ #define arch_atomic64_inc arch_atomic64_inc
+ 
+-static __inline__ s64 arch_atomic64_inc_return_relaxed(atomic64_t *v)
++static __always_inline s64 arch_atomic64_inc_return_relaxed(atomic64_t *v)
+ {
+ 	s64 t;
+ 
+@@ -326,7 +328,7 @@ static __inline__ s64 arch_atomic64_inc_return_relaxed(atomic64_t *v)
+ 	return t;
+ }
+ 
+-static __inline__ void arch_atomic64_dec(atomic64_t *v)
++static __always_inline void arch_atomic64_dec(atomic64_t *v)
+ {
+ 	s64 t;
+ 
+@@ -341,7 +343,7 @@ static __inline__ void arch_atomic64_dec(atomic64_t *v)
+ }
+ #define arch_atomic64_dec arch_atomic64_dec
+ 
+-static __inline__ s64 arch_atomic64_dec_return_relaxed(atomic64_t *v)
++static __always_inline s64 arch_atomic64_dec_return_relaxed(atomic64_t *v)
+ {
+ 	s64 t;
+ 
+@@ -364,7 +366,7 @@ static __inline__ s64 arch_atomic64_dec_return_relaxed(atomic64_t *v)
+  * Atomically test *v and decrement if it is greater than 0.
+  * The function returns the old value of *v minus 1.
+  */
+-static __inline__ s64 arch_atomic64_dec_if_positive(atomic64_t *v)
++static __always_inline s64 arch_atomic64_dec_if_positive(atomic64_t *v)
+ {
+ 	s64 t;
+ 
+@@ -394,7 +396,7 @@ static __inline__ s64 arch_atomic64_dec_if_positive(atomic64_t *v)
+  * Atomically adds @a to @v, so long as it was not @u.
+  * Returns the old value of @v.
+  */
+-static __inline__ s64 arch_atomic64_fetch_add_unless(atomic64_t *v, s64 a, s64 u)
++static __always_inline s64 arch_atomic64_fetch_add_unless(atomic64_t *v, s64 a, s64 u)
+ {
+ 	s64 t;
+ 
+@@ -424,7 +426,7 @@ static __inline__ s64 arch_atomic64_fetch_add_unless(atomic64_t *v, s64 a, s64 u
+  * Atomically increments @v by 1, so long as @v is non-zero.
+  * Returns non-zero if @v was non-zero, and zero otherwise.
+  */
+-static __inline__ int arch_atomic64_inc_not_zero(atomic64_t *v)
++static __always_inline int arch_atomic64_inc_not_zero(atomic64_t *v)
+ {
+ 	s64 t1, t2;
+ 
+diff --git a/arch/powerpc/include/asm/local.h b/arch/powerpc/include/asm/local.h
+index ec6ced6d7ced..2f823fd86ff1 100644
+--- a/arch/powerpc/include/asm/local.h
++++ b/arch/powerpc/include/asm/local.h
+@@ -17,18 +17,18 @@ typedef struct
+ 
+ #define LOCAL_INIT(i)	{ (i) }
+ 
+-static __inline__ long local_read(const local_t *l)
++static __always_inline long local_read(const local_t *l)
+ {
+ 	return READ_ONCE(l->v);
+ }
+ 
+-static __inline__ void local_set(local_t *l, long i)
++static __always_inline void local_set(local_t *l, long i)
+ {
+ 	WRITE_ONCE(l->v, i);
+ }
+ 
+ #define LOCAL_OP(op, c_op)						\
+-static __inline__ void local_##op(long i, local_t *l)			\
++static __always_inline void local_##op(long i, local_t *l)		\
+ {									\
+ 	unsigned long flags;						\
+ 									\
+@@ -38,7 +38,7 @@ static __inline__ void local_##op(long i, local_t *l)			\
+ }
+ 
+ #define LOCAL_OP_RETURN(op, c_op)					\
+-static __inline__ long local_##op##_return(long a, local_t *l)		\
++static __always_inline long local_##op##_return(long a, local_t *l)	\
+ {									\
+ 	long t;								\
+ 	unsigned long flags;						\
+@@ -76,7 +76,7 @@ LOCAL_OPS(sub, -=)
+ #define local_sub_and_test(a, l)	(local_sub_return((a), (l)) == 0)
+ #define local_dec_and_test(l)		(local_dec_return((l)) == 0)
+ 
+-static __inline__ long local_cmpxchg(local_t *l, long o, long n)
++static __always_inline long local_cmpxchg(local_t *l, long o, long n)
+ {
+ 	long t;
+ 	unsigned long flags;
+@@ -90,7 +90,7 @@ static __inline__ long local_cmpxchg(local_t *l, long o, long n)
+ 	return t;
+ }
+ 
+-static __inline__ bool local_try_cmpxchg(local_t *l, long *po, long n)
++static __always_inline bool local_try_cmpxchg(local_t *l, long *po, long n)
+ {
+ 	long o = *po, r;
+ 
+@@ -101,7 +101,7 @@ static __inline__ bool local_try_cmpxchg(local_t *l, long *po, long n)
+ 	return likely(r == o);
+ }
+ 
+-static __inline__ long local_xchg(local_t *l, long n)
++static __always_inline long local_xchg(local_t *l, long n)
+ {
+ 	long t;
+ 	unsigned long flags;
+@@ -123,7 +123,7 @@ static __inline__ long local_xchg(local_t *l, long n)
+  * Atomically adds @a to @l, if @v was not already @u.
+  * Returns true if the addition was done.
+  */
+-static __inline__ bool local_add_unless(local_t *l, long a, long u)
++static __always_inline bool local_add_unless(local_t *l, long a, long u)
+ {
+ 	unsigned long flags;
+ 	bool ret = false;
 -- 
 2.53.1-Meta
 
