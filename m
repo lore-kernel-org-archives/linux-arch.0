@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796764977;
-	b=Xr/AcI6DpGqaMO5KiCYHrb+YJd9/IALjZCV0VzUZieoXcb4JbQx/dhmWk6OlB6Vh1Mdp
-	 ze/pROhVVQouGCIq8itUWiehCFFtAuCGHFAKldnbHm3UZM8ecaVaLgsT+dUYPuqI5b2Tp
-	 7dspV13QiUv/143A9yM3xoIO0gRz0KKXFyzg+Tu2Azky9afwTLV+Sb9Kkh4HQR6Qm22/E
-	 P7ZOhPP84WQ9sV8ueycZDR/fekTBW44k3f045/rogEX5EStvSCIUd1YmrKHDph3jY7zhn
-	 rDSs1aCpcgNGhdGVXKpdkUjBwJv160wtPFxXPeGYXkVtBXunak9Dsdxzypsz166ioHw==
+	t=1796764982;
+	b=3Gl410UsxJZsD0u0b4+9q0oUpq3U6cI4eaxSD5ebtBDi2OLfJvEtqs8TajXUi1m9TcjU
+	 eHmDPhBCJ6RpSUDiD5adN1dKrgTfdWQjs85xmxbn0lRY3DhZdEc0OPUEWEpUWKgkGUtDv
+	 8mOsjfkV73rV9uRITVaHQ0zMEXYMv+Ep/uRri+AHwpC37iV3/L4BaoPVPqPcu0vDjjXQ4
+	 AXqsZK80HbJN11tXQA9A4jYrB29JhHxnj/wkkdhx7FqKRXsi0iXLTNiwdDZXlpRXGDoVo
+	 pK9DpQp7hEz/+c/UeTlhu38JNNf7ICel4HVIaHh/ntyPUbMTQEhh6Xo/2jV9A4F8nDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796764977;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796764982;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=0WF7k54spdlan8GUYxfSoBAsJXtOTFoSFFAMB2Yza00=;
-	b=2WIdHLCVg3sLp2C7oGr+slWP2SCfjwu8zUkQnFWFGGCJfSbpHTirHW30Fq08sWl4BsCx
-	 6/FlsAmRdmKjxkytnAeUMAoWvoofU0irW0FpjjdUbULFlPOuAox65KO42HzPuavfZ6DaW
-	 z3SVTuVB/SUSfaID68B0wbJtzrtVqFOHN0E2wubAp7a6diNzoeIDxW4SNfVaMzvMiCibK
-	 NJCZ2wSNGhsARedb0luF2isLVcj422z67vcADE25fOC1LSohCVDumm7tn5ipSno9avx0f
-	 /r4NXr0WcFRwTTvafYbiyNlmxdLfjlJfwkxCtb/tMOWeVE9NX9x3T05YPVtJUUu/r7Q==
+	bh=rojtqyI5dsvcxG7wyWnm6h8qb01wiRgvnJwvPp4C1YY=;
+	b=hXyrP85r/+98mOs0XQ5LyXKshVQqn7P5uyPaaP/o50ZCANFAxBf8nwNPAIoVMXVCtRNO
+	 JOLBspERgyxXI7U8bb1UcUF8QWe9htR9+8Z7GR9UkzjKxNouuCUn9W/G+e/3bECDZxZz6
+	 oAnN99pKMSgq5KECSdH2YsTCG6w7AMtir3dP/qyaXzVwECyNPY0KucfTDjllHKXV6Dp5V
+	 xRw3krrLNsA/RAFBFTW5fhaPlnB6a3by6aTsc+baNou6/laLZ43rAtUJW+Tg6eUELDaDU
+	 nx8dIWdGVD267eZUBqEpKnRw92XQUYjBFtGLkb6VtEuVUrLsyOD9nq+6kQlNHAj7Wtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ts3YDySg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h0ublwvP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36FCA606A338;
-	Tue,  8 Dec 2026 21:22:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7448F606A336;
+	Tue,  8 Dec 2026 21:23:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ts3YDySg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B51BF1F00936;
-	Tue,  8 Dec 2026 21:22:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h0ublwvP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E960C1F00A04;
+	Tue,  8 Dec 2026 21:23:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796764977;
-	bh=0WF7k54spdlan8GUYxfSoBAsJXtOTFoSFFAMB2Yza00=;
+	s=k20260515; t=1796764982;
+	bh=rojtqyI5dsvcxG7wyWnm6h8qb01wiRgvnJwvPp4C1YY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Ts3YDySg+uVBDmQKYDt9gNHqneF4O/DmeTvL+Wf0hEFMMkKxYzHppeD/A03XcUEx6
-	 OatGkjeUWYTXPkqJXA+4pbEbiL4Hr/RFhTTh3HiSYf7KdbILt9FOdtw7Hn9Nu192MY
-	 Bo+amlQhvk2j1vA16jJI1W9U9VhZvc9gb9WuC2mPViN6i1TAMpuO3r+0nJYkBRiO/W
-	 REUplo7qelQvUiP7i4g7m4NxNZk+R8fsGFxvjtpyZ7KuxJgB0oXO4m8IhvaxJY5HgZ
-	 LXJHDeFuJW/bExSv7rSkK2w4VSA/g1w52RAdXJZyGjtffcefjNYLy5C/pOwwqC4wH1
-	 fczZndILTP1wQ==
+	b=h0ublwvPNc9wIHfeJqa1Eq/O+iSR0QuAtfEE9sNb6gUunf3RPCBHon+8i4VZGSW7b
+	 YaXoZFj34XbQQOL3fdT3fxcrjKiPh62loe4c3AMWfl151umu1zyb06WnjeAYmOW8UH
+	 Xq7Ti7TTcdH6CvWxok05tXwQrN0Cgbbf4M8uZ8m273VsKTjBldPM3/r9DNcP/pog3k
+	 pGbUMKQW2lbegQShiu6Yrr5zM8KaFb6VgYOcQnpjxCr30oc4CnzjUXe8hHMTs5VvlQ
+	 qonGAOSFX9FL5Kgr+avU7LfXfnO6TeikHpb5XAZmMItDCPU6AhcPPGHFKnEvPwfGHN
+	 kW6kz9N9lbszQ==
 From: Song Liu <song@kernel.org>
 To: linux-kernel@vger.kernel.org,
 	linux-trace-kernel@vger.kernel.org,
@@ -51,12 +51,10 @@ Cc: rostedt@goodmis.org,
 	ojeda@kernel.org,
 	david.laight.linux@gmail.com,
 	kernel-team@meta.com,
-	Song Liu <song@kernel.org>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	"Paul E. McKenney" <paulmck@kernel.org>
-Subject: [PATCH v4 25/31] context_tracking: Make exception_enter() and exception_exit() __always_inline
-Date: Tue,  8 Dec 2026 13:20:17 -0800
-Message-ID: <20261208212023.2149318-26-song@kernel.org>
+	Song Liu <song@kernel.org>
+Subject: [PATCH v4 26/31] thread_info: Make the thread flag helpers __always_inline
+Date: Tue,  8 Dec 2026 13:20:18 -0800
+Message-ID: <20261208212023.2149318-27-song@kernel.org>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <20261208212023.2149318-1-song@kernel.org>
 References: <20261208212023.2149318-1-song@kernel.org>
@@ -71,60 +69,73 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The tracing code uses preempt_enable_notrace(), which calls
-preempt_schedule_notrace(). Tracing can happen before the kernel has
-left user context, so preempt_schedule_notrace() calls exception_enter()
-to leave it before calling the scheduler. exception_enter() therefore
-runs while RCU may not be watching. exception_enter() and
-exception_exit() are plain inline functions, so an out-of-line copy is
-untraced only because inline implies notrace. With clang, a powerpc
-ppc64le_defconfig build has such a copy of exception_enter(), called
-from preempt_schedule_notrace().
+set_ti_thread_flag(), clear_ti_thread_flag() and the other thread flag
+helpers are plain inline functions. Some idle code uses them while RCU
+is not watching: snooze_loop() on pseries is a cpuidle state without
+CPUIDLE_FLAG_RCU_IDLE, so it runs after cpuidle_enter_state() has called
+ct_cpuidle_enter(), and it sets and clears TIF_POLLING_NRFLAG. With
+clang, a powerpc ppc64le_defconfig build has out-of-line copies of
+set_ti_thread_flag() and clear_ti_thread_flag(), called from
+snooze_loop(). The copies are untraced only because inline implies
+notrace.
 
-Make them, and their !CONFIG_CONTEXT_TRACKING_USER stubs,
-__always_inline, which implies notrace. No functional change.
+Make the thread flag helpers __always_inline, which implies notrace.
+No functional change.
 
-Cc: Frederic Weisbecker <frederic@kernel.org>
-Cc: "Paul E. McKenney" <paulmck@kernel.org>
 Assisted-by: Claude:claude-opus-5
 Signed-off-by: Song Liu <song@kernel.org>
 ---
- include/linux/context_tracking.h | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ include/linux/thread_info.h | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/include/linux/context_tracking.h b/include/linux/context_tracking.h
-index af9fe87a0922..c700f723b754 100644
---- a/include/linux/context_tracking.h
-+++ b/include/linux/context_tracking.h
-@@ -48,7 +48,7 @@ static __always_inline void user_exit_irqoff(void)
- 		__ct_user_exit(CT_STATE_USER);
+diff --git a/include/linux/thread_info.h b/include/linux/thread_info.h
+index 307b8390fc67..76a56b7a0f56 100644
+--- a/include/linux/thread_info.h
++++ b/include/linux/thread_info.h
+@@ -99,18 +99,18 @@ static inline long set_restart_fn(struct restart_block *restart,
+  * - pass TIF_xxxx constants to these functions
+  */
+ 
+-static inline void set_ti_thread_flag(struct thread_info *ti, int flag)
++static __always_inline void set_ti_thread_flag(struct thread_info *ti, int flag)
+ {
+ 	set_bit(flag, (unsigned long *)&ti->flags);
  }
  
--static inline enum ctx_state exception_enter(void)
-+static __always_inline enum ctx_state exception_enter(void)
+-static inline void clear_ti_thread_flag(struct thread_info *ti, int flag)
++static __always_inline void clear_ti_thread_flag(struct thread_info *ti, int flag)
  {
- 	enum ctx_state prev_ctx;
- 
-@@ -63,7 +63,7 @@ static inline enum ctx_state exception_enter(void)
- 	return prev_ctx;
+ 	clear_bit(flag, (unsigned long *)&ti->flags);
  }
  
--static inline void exception_exit(enum ctx_state prev_ctx)
-+static __always_inline void exception_exit(enum ctx_state prev_ctx)
+-static inline void update_ti_thread_flag(struct thread_info *ti, int flag,
+-					 bool value)
++static __always_inline void update_ti_thread_flag(struct thread_info *ti, int flag,
++						  bool value)
  {
- 	if (!IS_ENABLED(CONFIG_HAVE_CONTEXT_TRACKING_USER_OFFSTACK) &&
- 	    context_tracking_enabled()) {
-@@ -95,8 +95,8 @@ static inline void user_enter(void) { }
- static inline void user_exit(void) { }
- static inline void user_enter_irqoff(void) { }
- static inline void user_exit_irqoff(void) { }
--static inline int exception_enter(void) { return 0; }
--static inline void exception_exit(enum ctx_state prev_ctx) { }
-+static __always_inline int exception_enter(void) { return 0; }
-+static __always_inline void exception_exit(enum ctx_state prev_ctx) { }
- static inline int ct_state(void) { return -1; }
- static inline int __ct_state(void) { return -1; }
- static __always_inline bool context_tracking_guest_enter(void) { return false; }
+ 	if (value)
+ 		set_ti_thread_flag(ti, flag);
+@@ -118,17 +118,17 @@ static inline void update_ti_thread_flag(struct thread_info *ti, int flag,
+ 		clear_ti_thread_flag(ti, flag);
+ }
+ 
+-static inline int test_and_set_ti_thread_flag(struct thread_info *ti, int flag)
++static __always_inline int test_and_set_ti_thread_flag(struct thread_info *ti, int flag)
+ {
+ 	return test_and_set_bit(flag, (unsigned long *)&ti->flags);
+ }
+ 
+-static inline int test_and_clear_ti_thread_flag(struct thread_info *ti, int flag)
++static __always_inline int test_and_clear_ti_thread_flag(struct thread_info *ti, int flag)
+ {
+ 	return test_and_clear_bit(flag, (unsigned long *)&ti->flags);
+ }
+ 
+-static inline int test_ti_thread_flag(struct thread_info *ti, int flag)
++static __always_inline int test_ti_thread_flag(struct thread_info *ti, int flag)
+ {
+ 	return test_bit(flag, (unsigned long *)&ti->flags);
+ }
 -- 
 2.53.1-Meta
 
