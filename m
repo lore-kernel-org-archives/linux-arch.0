@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796764945;
-	b=0u3aMi5hC/Zbwnk5Xz6h8xaKo3ecgi4bMgUzy6zPWGjBTrsNHqeXLoW9LWqgA/XIfUE6
-	 WMVmOygd5Kt2adn+YvYtMMENYcejSR3u21jQaCPzwNZL5UxfOG8RzVx0DQ9e7JoC3bfr0
-	 9HhtWg1eI87ibT24VTmWe5U7uniq4KvhLOc/TNXw7wFgtnh1gxob6VtUzDU9S++9uwOyS
-	 HpaniqyktamHCcppEO+YbUD6mMKtq3Gt1+DVRMiLASvtmoA6IqADfkrL4wiaZncZKKGZB
-	 rBynP9cdxYqVO1iriM90AVuLe/L9snDQ29iLo6qH6g6s5jfG+b7WLgNWCzJFl64U9WQ==
+	t=1796764951;
+	b=4rcTeC5WDp5pEr4t8u+7PhatPLX4GmbypqgsehK2MWeRmXlKYsFzPtq4Zntm7j4mI2Et
+	 sY5Tnvh8UHKa9XiKlNdCIRtseP7P+tOMHs8Dn4BWcR1iexiOCLUqo/F8ZqyBAUQBDmx3b
+	 cHxzaU3uiIX2baEAIIDueFeAxxpA0ZhpHpWrpwGSYSTYABr6ptk6BVN1ktvefk9bQ2ZM/
+	 6VKSxA7+HguVeiAZhsIzyeRNRX5RDuYt8Euc67dGSOBdRNy+UzuFO+e1W4fNW5Yf5alru
+	 AZB/OPb82/QswksebwPZs3lTYz0Mlu2nv9cQ6DW9UDoaFI3qWV6UddJTLZYY+Vrulgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796764945;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796764951;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=gG0er3WQ2b5vmqVxzCp5C0XaVnHs52+Q7/YFKS/8udY=;
-	b=GJfrlVK01nnk9ToWP4O6GfFSws/EGl3h/xo369ztI2SDLFw8AIX6TQjURkC/4/9DaOv5
-	 uFJSujg4bONyfzGWEyGVK1Z/XigDhnY92RT80Ufo4+twwVLZlNcj5r43lB0hoiFoMUkhA
-	 z28T+/tDtykCZXqlg3lRZKqJqqUgE79eevM/awSvrydl29B5D4EbjE7Yz4fVOn1mNlSXj
-	 usegeZF9uKPAC25bGJ7W5khgGV9jBleg/Y70Dgnh9SNacpveP42/6tV89na1/alevgx7u
-	 m89xc2hCt4xUDanNT3Q/ht267jEjlyOkbPV9EPy4peO3jUWRGe3ezpankLMMwO+s5xQ==
+	bh=YPxkVz6acjgqKtCT0ZnPhSwGMVhQHS3MUelgJIY3Yvw=;
+	b=x2U5h1WeCVeEUkn9F8Y32he1AoPqrZwK1nc3RE79cLNgu0r0B1lLUhQQDO+7u6/mqNEf
+	 AacwVuB65WCySeMixzzT42l/FwhScvEaSB9tEdh5uVw1BmvByezJERXzr2VLZirB25f8K
+	 3XpBBFU9LaSaPE5G39I7MZhaJUhHA1pM9pnTt+qXs6U9mjRJHiu3e8IpBjascIoY0KXsb
+	 SvYaLOfdOJ+SMNA2FQYXhGLwVN2bvnYK9gs9JP9J5Er1BrBNEvAi2vdsAH0gbb0Z7X4ja
+	 ZxG0Ms86hZPRnzj79YEEKY4jMlc/O/AVw21yMLqWkPWPAXNFBvKuVAQoqAbZ6HNn7EA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y5t2zmiO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Eg8J03KZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0371606A334;
-	Tue,  8 Dec 2026 21:22:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20331606A32F;
+	Tue,  8 Dec 2026 21:22:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y5t2zmiO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 64DC01F00A1B;
-	Tue,  8 Dec 2026 21:22:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Eg8J03KZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 641CD1F00A06;
+	Tue,  8 Dec 2026 21:22:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796764945;
-	bh=gG0er3WQ2b5vmqVxzCp5C0XaVnHs52+Q7/YFKS/8udY=;
+	s=k20260515; t=1796764951;
+	bh=YPxkVz6acjgqKtCT0ZnPhSwGMVhQHS3MUelgJIY3Yvw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Y5t2zmiO26/kTbjv0/q6SKOOcdGN1q3yrl6WgTghC4hvbfNYsnqI1fxRRK02MTIFp
-	 04PxyyYOnc8gwjdr8y8EV9kNoCgBTr6T9PRxablKRcORHBOejUSRPEwdu4g9uC0W+m
-	 cq0J4jo6nfz9ymQFAYatRjEn6KB6qa+ElfT/yW/wVbq+MtxbSCZ19c8N2mElEtIR/u
-	 olaixulUsaoIs7THS5yLpjMPhKRnEjQskfj9lhgWcTKuxs46HXYPMWuvjI+jv6c5e9
-	 9pznWd7OpKE7Fir70Sbhy3PCeT1SSvj2rLe3jWusWizz1p/smUTn1Cky7p5bGQfFRA
-	 tEbbNsvGytb/A==
+	b=Eg8J03KZ8Iax4r2eWCx1G+MRSu/gL1myL2+5UmBRzOVosswZ3qB74sjgrpzYs9qn1
+	 8Oxz+BZq3oIT9V0LB7gylwhv5k0S1vhBg7FkYFoQn+FLOHXIlpyHCTNxnzhVWJ0yMI
+	 rAEd3Cs4oyF8ruzqwOuoXMti5SwjQVbfNylWdoL3RO/FG8ScF0nc/8Ec50Ln9ORorp
+	 w/J8IVrC2gBR6vaaHKWjCs8l/8yhFx0e2EGTNIbBGVOxUDqpo2xOLmhYqxH2ckgPy/
+	 +Wk/k4O6td3U09Qq6goyG6r0GxR3RB1xBAz6wIuj4RCNYgv3Pb1wgIg6bH074eJ9bH
+	 K8mFo0vs9m0JQ==
 From: Song Liu <song@kernel.org>
 To: linux-kernel@vger.kernel.org,
 	linux-trace-kernel@vger.kernel.org,
@@ -51,10 +51,15 @@ Cc: rostedt@goodmis.org,
 	ojeda@kernel.org,
 	david.laight.linux@gmail.com,
 	kernel-team@meta.com,
-	Song Liu <song@kernel.org>
-Subject: [PATCH v4 19/31] ftrace: Make function_graph_enter() and related helpers __always_inline
-Date: Tue,  8 Dec 2026 13:20:11 -0800
-Message-ID: <20261208212023.2149318-20-song@kernel.org>
+	Song Liu <song@kernel.org>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	Christophe Leroy <chleroy@kernel.org>,
+	linuxppc-dev@lists.ozlabs.org
+Subject: [PATCH v4 20/31] powerpc: Make the NMI ftrace state helpers __always_inline
+Date: Tue,  8 Dec 2026 13:20:12 -0800
+Message-ID: <20261208212023.2149318-21-song@kernel.org>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <20261208212023.2149318-1-song@kernel.org>
 References: <20261208212023.2149318-1-song@kernel.org>
@@ -69,58 +74,148 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The architecture function graph code, usually prepare_ftrace_return(),
-calls ftrace_graph_is_dead() and function_graph_enter() before
-function_graph_enter_regs() takes the recursion protection. Without
-CONFIG_HAVE_DYNAMIC_FTRACE_WITH_ARGS, ftrace_get_regs(), which ftrace
-callbacks such as kprobe_ftrace_handler() use, calls the generic
-arch_ftrace_get_regs(). These are plain inline functions. Most of
-their callers are in files built without ftrace flags, but the
-function graph helpers run before the recursion protection, and an
-out-of-line copy of arch_ftrace_get_regs() in csky's
-kprobe_ftrace_handler() is untraced only because inline implies
+The powerpc NMI handlers are notrace. They turn off ftrace for the CPU
+in arch_interrupt_nmi_enter_prepare(), which may run in real mode.
+Before that, it calls is_implicit_soft_masked(), __hard_RI_enable(),
+nmi_disables_ftrace() and this_cpu_get_ftrace_enabled(), and then
+this_cpu_set_ftrace_enabled(). On the way out, before ftrace is turned
+back on, arch_interrupt_nmi_exit_prepare() calls regs_irqs_disabled()
+and nmi_disables_ftrace(). These are plain inline functions, so an
+out-of-line copy of any of them is untraced only because inline implies
 notrace.
 
-Make them __always_inline, which implies notrace. No functional change.
+Make them __always_inline, which implies notrace, together with
+this_cpu_disable_ftrace() and this_cpu_enable_ftrace(), which also
+switch ftrace for the CPU.
 
+Cc: Madhavan Srinivasan <maddy@linux.ibm.com>
+Cc: Michael Ellerman <mpe@ellerman.id.au>
+Cc: Nicholas Piggin <npiggin@gmail.com>
+Cc: Christophe Leroy <chleroy@kernel.org>
+Cc: linuxppc-dev@lists.ozlabs.org
 Assisted-by: Claude:claude-opus-5
 Signed-off-by: Song Liu <song@kernel.org>
 ---
- include/linux/ftrace.h | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ arch/powerpc/include/asm/entry-common.h | 14 +++++++-------
+ arch/powerpc/include/asm/ftrace.h       |  8 ++++----
+ arch/powerpc/include/asm/hw_irq.h       |  6 +++---
+ 3 files changed, 14 insertions(+), 14 deletions(-)
 
-diff --git a/include/linux/ftrace.h b/include/linux/ftrace.h
-index bdb6ee6bc3b9..887b21085b28 100644
---- a/include/linux/ftrace.h
-+++ b/include/linux/ftrace.h
-@@ -166,7 +166,7 @@ struct ftrace_regs {
-  * arch_ftrace_get_regs() where it only returns pt_regs *if* it is fully
-  * populated. It should return NULL otherwise.
-  */
--static inline struct pt_regs *arch_ftrace_get_regs(struct ftrace_regs *fregs)
-+static __always_inline struct pt_regs *arch_ftrace_get_regs(struct ftrace_regs *fregs)
- {
- 	return &arch_ftrace_regs(fregs)->regs;
- }
-@@ -1298,8 +1298,8 @@ function_graph_enter_regs(unsigned long ret, unsigned long func,
- 			  unsigned long frame_pointer, unsigned long *retp,
- 			  struct ftrace_regs *fregs);
+diff --git a/arch/powerpc/include/asm/entry-common.h b/arch/powerpc/include/asm/entry-common.h
+index 8e91489fdf2b..037a9b86eb1a 100644
+--- a/arch/powerpc/include/asm/entry-common.h
++++ b/arch/powerpc/include/asm/entry-common.h
+@@ -31,7 +31,7 @@ unsigned long search_kernel_restart_table(unsigned long addr);
  
--static inline int function_graph_enter(unsigned long ret, unsigned long func,
--				       unsigned long fp, unsigned long *retp)
-+static __always_inline int function_graph_enter(unsigned long ret, unsigned long func,
-+						unsigned long fp, unsigned long *retp)
- {
- 	return function_graph_enter_regs(ret, func, fp, retp, NULL);
- }
-@@ -1334,7 +1334,7 @@ extern void unregister_ftrace_graph(struct fgraph_ops *ops);
-  */
- DECLARE_STATIC_KEY_FALSE(kill_ftrace_graph);
+ DECLARE_STATIC_KEY_FALSE(interrupt_exit_not_reentrant);
  
--static inline bool ftrace_graph_is_dead(void)
-+static __always_inline bool ftrace_graph_is_dead(void)
+-static inline bool is_implicit_soft_masked(struct pt_regs *regs)
++static __always_inline bool is_implicit_soft_masked(struct pt_regs *regs)
  {
- 	return static_branch_unlikely(&kill_ftrace_graph);
+ 	if (user_mode(regs))
+ 		return false;
+@@ -53,7 +53,7 @@ static inline unsigned long search_kernel_restart_table(unsigned long addr)
+ 	return 0;
+ }
+ 
+-static inline bool is_implicit_soft_masked(struct pt_regs *regs)
++static __always_inline bool is_implicit_soft_masked(struct pt_regs *regs)
+ {
+ 	return false;
+ }
+@@ -303,7 +303,7 @@ struct interrupt_nmi_state {
+ #endif
+ };
+ 
+-static inline bool nmi_disables_ftrace(struct pt_regs *regs)
++static __always_inline bool nmi_disables_ftrace(struct pt_regs *regs)
+ {
+ 	/* Allow DEC and PMI to be traced when they are soft-NMI */
+ 	if (IS_ENABLED(CONFIG_PPC_BOOK3S_64)) {
+@@ -320,8 +320,8 @@ static inline bool nmi_disables_ftrace(struct pt_regs *regs)
+ 	return true;
+ }
+ 
+-static inline void arch_interrupt_nmi_enter_prepare(struct pt_regs *regs,
+-						    struct interrupt_nmi_state *state)
++static __always_inline void arch_interrupt_nmi_enter_prepare(struct pt_regs *regs,
++							     struct interrupt_nmi_state *state)
+ {
+ #ifdef CONFIG_PPC64
+ 	state->irq_soft_mask = local_paca->irq_soft_mask;
+@@ -358,8 +358,8 @@ static inline void arch_interrupt_nmi_enter_prepare(struct pt_regs *regs,
+ #endif
+ }
+ 
+-static inline void arch_interrupt_nmi_exit_prepare(struct pt_regs *regs,
+-						   struct interrupt_nmi_state *state)
++static __always_inline void arch_interrupt_nmi_exit_prepare(struct pt_regs *regs,
++							    struct interrupt_nmi_state *state)
+ {
+ 	/*
+ 	 * nmi does not call nap_adjust_return because nmi should not create
+diff --git a/arch/powerpc/include/asm/ftrace.h b/arch/powerpc/include/asm/ftrace.h
+index 5984eaa75ce8..2aeeb9b027ef 100644
+--- a/arch/powerpc/include/asm/ftrace.h
++++ b/arch/powerpc/include/asm/ftrace.h
+@@ -112,23 +112,23 @@ static inline bool arch_syscall_match_sym_name(const char *sym, const char *name
+ #if defined(CONFIG_PPC64) && defined(CONFIG_FUNCTION_TRACER)
+ #include <asm/paca.h>
+ 
+-static inline void this_cpu_disable_ftrace(void)
++static __always_inline void this_cpu_disable_ftrace(void)
+ {
+ 	get_paca()->ftrace_enabled = 0;
+ }
+ 
+-static inline void this_cpu_enable_ftrace(void)
++static __always_inline void this_cpu_enable_ftrace(void)
+ {
+ 	get_paca()->ftrace_enabled = 1;
+ }
+ 
+ /* Disable ftrace on this CPU if possible (may not be implemented) */
+-static inline void this_cpu_set_ftrace_enabled(u8 ftrace_enabled)
++static __always_inline void this_cpu_set_ftrace_enabled(u8 ftrace_enabled)
+ {
+ 	get_paca()->ftrace_enabled = ftrace_enabled;
+ }
+ 
+-static inline u8 this_cpu_get_ftrace_enabled(void)
++static __always_inline u8 this_cpu_get_ftrace_enabled(void)
+ {
+ 	return get_paca()->ftrace_enabled;
+ }
+diff --git a/arch/powerpc/include/asm/hw_irq.h b/arch/powerpc/include/asm/hw_irq.h
+index f5ae8cab7630..6a03abfff756 100644
+--- a/arch/powerpc/include/asm/hw_irq.h
++++ b/arch/powerpc/include/asm/hw_irq.h
+@@ -97,7 +97,7 @@ static inline void __hard_EE_RI_disable(void)
+ 		mtmsr(mfmsr() & ~(MSR_EE | MSR_RI));
+ }
+ 
+-static inline void __hard_RI_enable(void)
++static __always_inline void __hard_RI_enable(void)
+ {
+ 	if (IS_ENABLED(CONFIG_BOOKE))
+ 		return;
+@@ -393,7 +393,7 @@ static inline void do_hard_irq_enable(void)
+ 	__hard_irq_enable();
+ }
+ 
+-static inline bool regs_irqs_disabled(struct pt_regs *regs)
++static __always_inline bool regs_irqs_disabled(struct pt_regs *regs)
+ {
+ 	return (regs->softe & IRQS_DISABLED);
+ }
+@@ -466,7 +466,7 @@ static __always_inline bool arch_irqs_disabled(void)
+ 
+ #define hard_irq_disable()		local_irq_disable()
+ 
+-static inline bool regs_irqs_disabled(struct pt_regs *regs)
++static __always_inline bool regs_irqs_disabled(struct pt_regs *regs)
+ {
+ 	return !(regs->msr & MSR_EE);
  }
 -- 
 2.53.1-Meta
