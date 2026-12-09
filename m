@@ -1,62 +1,112 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796774235;
-	b=Kzojhx2hm3AMTjhH/QxbfKzmERrgL8Qahz6aVrPneQ+BIAXDZGgAdWc0wG7ls+TvGmjB
-	 NE0hxy0kcPGnCOoiWIciDHy2MZaXc3I6meo1Cpks8Nivj3sWg+gG41ByASmQ5aU8Cs50j
-	 yj2S/hLtj2WLDdLqSUHILhAeRjc0d2MIwSbXthvKjSaVMCbGO3VmQa6MSWpu3yukzLYaz
-	 viEk4cNWVbJ6pyhIaMC+dWup0jREQSGvLgG2YLRfmBzncHkwSdv5gKcQTqnUF9lBpHFv4
-	 MyCs3qi6oV9+9Fsfkxq6hxxm5UfcMR98LcpPUJ3HLbbhwVhL+NQObfOMyNqtKkotyhg==
+	t=1796778811;
+	b=T5/OtfxVpXPEZRHlM5J1k5Zb707xAOte9PTsM/FM0VH/XNhAckumlvvzhDkoQh6ugpyc
+	 5Q0REHlOl/hfw3P9jVaoPO1BKIdcrndUsnBRIQL6x1/cJGU/gwJbw9nDjkSgbBG50jQZj
+	 UCvy8rTK/JrHY9eXM/X1/Ge5QuXyJYQwiHAKAnZ4EuOzBqtxF+2CiNcCTyNM6Hzk54egf
+	 pecyq64zih5jXmdrR77d27T7gbwMPoIaeAPyvZ/wdmSqKcv8ITBjBz781bhF+Dew+9ClS
+	 e97FHJ/E3tvLi1uXcxMiog/lk0ZdIrqSGtT7iOh2Pztr51mcbicMSeP2UJgxREU7Xsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796774235;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=I/2d1QbjaHHOhGqiqpDf2UYqBKLm4i+k49JsH2nwzJE=;
-	b=bB4ScEHHJiTOMklh53CgPOoJq32FBoYkVQFWXhn7f+tK/oRw4v3TcW+1eIgfOLaGr+kS
-	 8djkslLJjrqrUQ7ZSAAsmHmAmIoPW0RWdj6Hd8dNaRK/ZmjgReiiJHwWieiE3TwYY547b
-	 p2+VIlP5oZi2tKNnHFq6y25VHWio5AS6Dw7/BAhdxvREGU2UJ4Q1ZjMLBWDVLmGvX5AKf
-	 W+MIfo7uJQU+0g+M/5c8pFYxfpr/VPwTDWh7AIkO+0mGVdhYWsk9rZhuNHezo9tyzqEhQ
-	 JSQkAdTJjAdapUk5FAZ9yjyqm6ww1C1TDVfJgjsACjMDXUXqorjJDzTxC1lpmshBoZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796778811;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=0Oe0ywWt1GhcFiiqbYWWlMLHSTGGkjTJ8dRZn3FpmLs=;
+	b=OaBGYO2NNXhk6WHcT1RGZksOWzDes+5mieZPSaQ4qMYQCWqbRohDoFtW6+5eG3BxACWV
+	 hngkj8Mo4VP8jR5frF1/GGyQeDzwnjARTrAG5N9FPhGeAC8d3uuERdDemv1odmSJoyx8z
+	 B4RMzKQUYvxqg3D4zrA2G8ao2bBDpnNi8esR6PIqwrhwXuoECls39WYmwQAPjBt1LpLKR
+	 iGKOZ1mhqaZ4R4eM9Ejwsmdg5JHsNeAFCOt4i1JOpfSlOMje2Ond+bN3KrqlDGDl4IdPK
+	 ptQL/lZvEMVXRBo3tOsqG43Qw2pEkl8K5r7jCvgGOQ+s+U8iOO5EXWDV4gj6PnMlDYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XN4wFLS3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h0VpdZPP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67F50606A31D;
-	Tue,  8 Dec 2026 23:57:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 940B2606A320;
+	Wed,  9 Dec 2026 01:13:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XN4wFLS3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E67DF1F0092B;
-	Tue,  8 Dec 2026 23:57:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h0VpdZPP
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 5DD3A1F00936;
+	Wed,  9 Dec 2026 01:13:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796774235;
-	bh=I/2d1QbjaHHOhGqiqpDf2UYqBKLm4i+k49JsH2nwzJE=;
-	h=Date:From:To:Cc:Subject:Reply-To:References:In-Reply-To;
-	b=XN4wFLS3fH2IUGIklkttAG+bcyK9paQ29DHOJxRIlWeN1SbjrxRfe3xNrQk+ZXodp
-	 D2FdadTdLHrdpLzXHwLBxgPlWMg4JxoD90ZlaZelWlns4fLUFbN7Qky6bZjzrAmNAZ
-	 7PKDbxEJu35CkElY2yocxXU0ZhnRw3OF4T854Ei+GbSERzUniQJqVtPliYR9zfQ8f/
-	 Q15uAd9PhZN8ctdGYqZrPtSQ7IPutjEEy8LoXbkcDI6pEohN1evq6ugrGaTE9K/mpv
-	 G8bPk35BpNOM+HG8T7AzitDAs03wM+8uiKEFozk53Gf5PuBAnwZglJG24Kkgx/LMYz
-	 p4ChBSWgo4QPQ==
-Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
-	id B37EECE0503; Tue,  8 Dec 2026 15:57:14 -0800 (PST)
-Date: Tue, 8 Dec 2026 15:57:14 -0800
-From: "Paul E. McKenney" <paulmck@kernel.org>
-To: Song Liu <song@kernel.org>
-Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
-	linux-arch@vger.kernel.org, live-patching@vger.kernel.org,
-	rostedt@goodmis.org, mhiramat@kernel.org, mark.rutland@arm.com,
-	peterz@infradead.org, ojeda@kernel.org,
-	david.laight.linux@gmail.com, kernel-team@meta.com,
-	Frederic Weisbecker <frederic@kernel.org>, rcu@vger.kernel.org
-Subject: Re: [PATCH v4 16/31] rcu: Make the Tiny RCU rcu_is_watching()
- __always_inline
-Message-ID: <af934a96-156f-4d6e-9a4e-44e79d4af21c@paulmck-laptop>
-Reply-To: paulmck@kernel.org
-References: <20261208212023.2149318-1-song@kernel.org>
- <20261208212023.2149318-17-song@kernel.org>
+	s=k20260515; t=1796778811;
+	bh=0Oe0ywWt1GhcFiiqbYWWlMLHSTGGkjTJ8dRZn3FpmLs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=h0VpdZPPS6IcDa8pHSoYgPOZogZV9d0dbIZsGD1esrRXuOCvTBmnEUT3gPHe37JBI
+	 jG5MaLw1yxWk6sSf7n848Hei7ZCV5dQR7WYdTqbnGCmWQZT53BVbfrxG/yE6D2/8+u
+	 XDbGEvMiqwM2p3OlYoEw8UAssf8G+iBZ58MfqE9ygbdZjrbj0SrsT8ZEFCx46754vG
+	 vcY1ZPNC45cC/pZ0P9ZbEOwDd0Dj2EUp4oIGs9Byoj5PmVGjVDHoNzxHFfpeDaNAEE
+	 1Bai7kljnQ4h3iy9VT5xRB3pcoXAflKulGBonmq13Tir7c/FY8Uo7zJlABoSjc0ay+
+	 6aZ0cnETHdxbg==
+Date: Wed, 9 Dec 2026 03:13:27 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: fsdevel@vger.kernel.org
+Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
+	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
+	linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Ben Segall <bsegall@google.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	David Hildenbrand <david@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
+	Hugh Dickins <hughd@google.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
+	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	KP Singh <kpsingh@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Lennart Poettering <lennart@poettering.net>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
+	Michal Hocko <mhocko@suse.com>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
+	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Valentin Schneider <vschneid@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: Re: [RFC PATCH v12 00/30] runfd: Staged PID 1 execution
+Message-ID: <axirN3FwHMSZ1AYN@kernel.org>
+References: <20261208144501.1176622-1-jarkko@kernel.org>
 X-Mailing-List: linux-arch@vger.kernel.org
 List-Id: <linux-arch.vger.kernel.org>
 List-Post: <mailto:linux-arch@vger.kernel.org>
@@ -68,47 +118,47 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261208212023.2149318-17-song@kernel.org>
+In-Reply-To: <20261208144501.1176622-1-jarkko@kernel.org>
 
-On Tue, Dec 08, 2026 at 01:20:08PM -0800, Song Liu wrote:
-> ftrace_test_recursion_trylock() calls rcu_is_watching() before it has
-> taken the recursion lock. The Tree RCU version is a notrace function,
-> but the Tiny RCU version is a plain inline function. An out-of-line copy
-> of it is untraced only because inline implies notrace.
+On Tue, Dec 08, 2026 at 04:44:30PM +0200, Jarkko Sakkinen wrote:
+> This is an outcome of my own analysis, which I'm quite happy about after
+> all this, as I could understand the role of Cells finaly, and harmonize
+> the architecture accordingly. My personal take is that the sum is better
+> than its parts.
 > 
-> Make it __always_inline, which implies notrace. No functional change.
+> This is a pretty good ending for this season. I think, despite the mayhem,
+> it was good that I took this to the end up to this point. I would never
+> have been able to understand Cells as well as I do now, and get is
+> value, if I had not gone through the rabbit hole. I'll just leave it
+> there.
 > 
-> Reviewed-by: Paul E. McKenney <paulmck@kernel.org>
-> Cc: Frederic Weisbecker <frederic@kernel.org>
-> Cc: rcu@vger.kernel.org
-> Assisted-by: Claude:claude-opus-5
-> Signed-off-by: Song Liu <song@kernel.org>
-
-Reviewed-by: Paul E. McKenney <paulmck@kernel.org>
-
-For both of these, I am guessing that you want to keep them with the
-other patches in the series.  However, if you would instead prefer that
-they go via RCU, just let us know.
-
-							Thanx, Paul
-
-> ---
->  include/linux/rcutiny.h | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
+> Hope this provides some insight, regardless of standing point on this
+> matter. The definition of Cells can be freely corrected as I just wrote
+> down my informal understanding of it.
 > 
-> diff --git a/include/linux/rcutiny.h b/include/linux/rcutiny.h
-> index e56ded733b1b..3f01ae1cdafd 100644
-> --- a/include/linux/rcutiny.h
-> +++ b/include/linux/rcutiny.h
-> @@ -123,7 +123,7 @@ static inline void rcu_preempt_deferred_qs(struct task_struct *t) { }
->  void rcu_scheduler_starting(void);
->  static inline void rcu_end_inkernel_boot(void) { }
->  static inline bool rcu_inkernel_boot_has_ended(void) { return true; }
-> -static inline bool rcu_is_watching(void) { return true; }
-> +static __always_inline bool rcu_is_watching(void) { return true; }
->  static inline void rcu_momentary_eqs(void) { }
->  
->  /* Avoid RCU read-side critical sections leaking across. */
-> -- 
-> 2.53.1-Meta
-> 
+> Thank you.
+
+I can promise to provide 8 month window for as critical issues as this.
+This was the max wait-window.
+
+To have longer windows I would have to stop thinking or reading about
+anything. For me this was more like a frustrating itch than anything
+else.
+
+I would assume that it is very common sense to think kernel having two
+tracks for process containment:
+
+1. A faster track to provide tools that are considered but do not
+   require anything massive for kernel that it already dos not have.
+2. A slower track focused on making the management of containers better
+   and more secure. The faster track should aim not to cause any
+   bottelenecks over here.
+
+Just with vim, patching Chromium sandbox took me 15 minutes, and last
+time I've looked Chromium's source code was 2011. Trace derived
+sequence diagrams for anything I put this on hard to not get in
+balance. They look boringly same.
+
+This tells me that give it to bot and they can mass patch like hell.
+
+Br, Jarkko
