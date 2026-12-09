@@ -1,47 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796847511;
-	b=JTas3sjQgP50z6Y/x3frt9A8sFuCjT9Wv2kpB7HP7LodojchsfrfRe6LoAuV/1kJg8+i
-	 Pl29aE3p6mydQ2JII7OuW79vCz2m7acXrlhbNGEe4SywdcjBazU7pYzUnxtjFHkg23YRp
-	 CpwoC644CkGPTMsWv3uDJZ/BMvlR09mvWn/DCDiZ8tfkS+vqFDZQcxGlTrnsA/msijqvr
-	 gKoz8H/PvZNKsykjm03APWkwZJhOy/Fr2BS+Wq9WileqclinypprWHgd8FGcMEhPW3ttC
-	 fT6vI6vtAJtYHxwqCfFRnBBMNY1flhk6iqjJ8MbNzpNaoKqVhCA1+TtN8NvW4FT5DNA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796847511;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=eDKjkOqFPH0ltj0ammVMLyLki3DMa0VEgheYuXe/00c=;
-	b=Y7x3QHLR414a8SA5sPIJ0yxIQoaiUpTx/CYTY3UnPWe+zuhbtUADAnm47fAd6r0GpYZP
-	 rAlfbnkzHvfoBGfrkpQgnemlbw5c+eNwXaCnBpFOZxojQVdL77kxeHDx/WqfZV2vbVLYh
-	 nlyZt9C2dWWCqwwnKDBrLdZhnTInn+Zwd/hUwRfyd1Vyr0ncml6ie9dw3wiKolDajhB2e
-	 vXmHw6jAdr9baWUqKxaF2NDyqh7qEZQXZZvKav80vFm2gECxEHuxdigdM4bInKK2gqznV
-	 1IfiyZzIh5VlNOdc8pTw3v6P6zRcGpctwr2z6UhRppDeinH8acwgOfqPa0RmaWQZ+NA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iIJAgWoP;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.54
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796849814;
+	b=38Ll+F4XmXxL6WAeVRyzLZ9ZEyjivT8035LoARWD5CkWxrnZPQcOiD3gG2yUBx0HNUMI
+	 e8btpQQkJmqblbCKJtdgGgn9hLweEvQIeVzciwO2wLpLR1qwPz1n0CFMtkXDv6V3kerLM
+	 HwlN104eWiB2vdUs5AAd3yIkgchdqD2+rBSd0A3KwypJbb5tGjXDgQgB1Db2XkrVezBa0
+	 qXX7FzPAJrziTNjlT7WvjZQ2cBJHEbtW+5dFbfqU8t49sQRQhkySB1meeIDYTVLydSTi5
+	 Ctf8RDC1pjl+caq2+KOhcD0CGzbSE7oFL4il7lCGAF+EMdKf+s8uYSA41PDoJAQS5Tw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796849814;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=DGt/ITQCPdg3d9HSMUxNGQOsgxp6+y3vtVr5OT1I56s=;
+	b=LfrgSgfFRMPSp5YGbvi0oJYbB2ZP4BL0DIh8l5zZV2odNVnnJSDh5660de7X6LGF0Llf
+	 mRUkGZKu6ht/dNNnJtIKaDFdCsWjBoycMG0OESXlwzVa3fErDUAPAQjHXk7JEw1hd6l3A
+	 jEK7kHEBd685gpf5yFkIeXfV7J7PMh3fg5B4BmoRsNiisVmUuvfl0FXy3UrzuAbG8aP7P
+	 c//CQogox6hqkDgCWMEDqMnYq3clJM8JWD+5h0DZYAa8K0e0yz+tT1u1AXDdojOHwJAKY
+	 wq6ABHcCMcLWmnqMzUN6V30pMfAqGmkcWhHuFmVgJmqH6XMhJDTPvyViZs6cpQONaLw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jHK6K7Wj;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77F17606A31A;
-	Wed,  9 Dec 2026 20:18:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86AE1606A329
+	for <linux-arch@vger.kernel.org>; Wed,  9 Dec 2026 20:56:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86AE1606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iIJAgWoP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E53191F0092B;
-	Wed,  9 Dec 2026 20:18:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796847511;
-	bh=eDKjkOqFPH0ltj0ammVMLyLki3DMa0VEgheYuXe/00c=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=iIJAgWoP03aKivF8AIve0JvrEarQk49sPK1vif/reS9kFGU1IrKSgpXQ0zAqifcqa
-	 1gIti6a9o8NItokGO1U0nLGzWBQyifFRVO5DLl5PO+nAe7q5VA+TOsHj+Qf+GXhWTt
-	 CGB12cYZ0V+nrqBTJsqSJKgkrM3r1df7yCqxcDr86QM6xgwX+VTjwXU2Zt7/q1aKon
-	 QpqKUKTD1wOBaF4s+rT8Z6KxOEdwPVP7sVkrW9ioWzuyKuBk+4/AeqvRfIIUAiqmAW
-	 7NqwN5UCgu+BctSZGJ/OFhg9qhgZyAJeq9zhcPiFZoxb/2ikvdS8Xx4Wz3Ud8aumlP
-	 QqDxCFrn0fvLQ==
-Message-ID: <1c1729d4-a281-4294-986a-eaf79308ffaf@kernel.org>
-Date: Wed, 9 Dec 2026 20:18:21 +0000
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jHK6K7Wj
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4a9be758734so1128009f8f.1
+        for <linux-arch@vger.kernel.org>; Wed, 09 Dec 2026 12:56:54 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796849813; cv=none;
+        d=google.com; s=arc-20260327;
+        b=L5KCWH9nCxTUHZG9QnXRVYQeasmBAUvGfAKKiWKQvc01vuSwr79nHtM35arbVjsCvE
+         Yaa90tLyHcsZ7IYiXG52qCdtHhehyM3NceJK0+yP9qOYlaOqYrPI8Rt0oudZqmADYG6l
+         vztYFwHKGEWd0Q7zjAZoh1ZVejnDbtjSY0IcBjPJBhZ6Qu2DftkKLS+k4nI2yJ/VECap
+         J6Qqxry/gBOrDAVMj70rgUrHY8DxujLhZ5BbKBUGeXVaNIdO5NtyzDsMIScIf5mwbvp7
+         b3YXNmzDHXkKut0YiSMKo4+WhkVXivy2aN0+F06WUQf8U+PxpUnuy4HHw7OetY11blMQ
+         Arrg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=DGt/ITQCPdg3d9HSMUxNGQOsgxp6+y3vtVr5OT1I56s=;
+        fh=Pr5k89wDkG/H+RhCiZAsVOyGLhp0KAaCiYVAiliYB3M=;
+        b=HP21cCu3ArTN43INJi//bEcmonGvNjAyfWSFLcBa1IuPmb1Z1/OCxTZE707kwyVlC0
+         2+vmeMy9DOP1TAz37i/B0OSpnODAVbo/mG2OIV4T/QhlCX51g+1ItDNetqMT1SmaqTIV
+         hbMmtZO89/PiMa2ExHopoyzudTiEWnZh9xzw5WKj9Q+t/9358xSYtrirCFF/M1D7mf5/
+         t5UMCnT9xLNwCoKealkFolB8+u/nYp3pK+iS55z5hUZ3ivobJRzknZop2CUqk2/8i4J3
+         ++9YK1R/AGLi4WvNCnrgqOY7pBOYYaVv/o7zIOZ4l9j8G4XCzE42sez495iHPdl9Blkc
+         uz2g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796849813; x=1797454613; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=DGt/ITQCPdg3d9HSMUxNGQOsgxp6+y3vtVr5OT1I56s=;
+        b=jHK6K7WjmKDY7jUX4WSmarFmoJfbZbhWBshNKTX+wTkDfiF5Fc1TPV9OOllRMwNrRL
+         q18BXETi07dgHbWWGaEl7AKMZKxHq9XOeDK2OicyheGxDWi7T3FD7Yzm18QqrMm0H+1f
+         /i19odcr2Kprm9YOc2Pc7yiMZ7cuCw+RZ3BvIHbBCvYE5yE0gx/1/Q3u3jKxNWrcjNoS
+         F9L/TvFW0Q4gDiDOfPEkVo3qXOFr7WuoLPSbxVvfgI3LqCwQ+WDZa4L/tLL+T59i2Lyl
+         GuMm3OzT+WIJQjhrDa+irwaVyxKp47rsAkJbuKWpR5pR0e1FTXmv/Pkz5HKnQOdoOP/Z
+         gcHw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796849813; x=1797454613;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=DGt/ITQCPdg3d9HSMUxNGQOsgxp6+y3vtVr5OT1I56s=;
+        b=QL08r3wRCCzeruU4mpEcBY8QZ9+UjBXIXxe4X4KfKVMZB0UAnIjwm5IO6lj4aQ4Cot
+         J2VYZZxk/l5KQLqzYVuC5ZRHrYWu/y2V2pI/evywiVbUSQXYrpgBG5UanlXliG/Nl03Q
+         PsSfwI+Lu27Hd1cSeK+XUsNUqH3RQhcw627XLI7BnHY9QXMAS9ItLk2yShCQgouIBDNY
+         FnDBnj2WnfmS8BGmFhH5q33jUuuC1p4xnOt0uj9vHBGtL5umUFNo6jAPkfVOCHhwgZaH
+         MZSRzbCvsiZNM+vw70M9+WbfeEN8lzMa+adR3Ci1/wWVz5rycXYw+T2I7DVavsn4edcM
+         n2UA==
+X-Forwarded-Encrypted: i=1; AL+hErFSifhDXcnQiKpDDgiynsnX49QyW6SGgRllMy+vWcv08y63PwGInlUC8iOHAioYb35WWxjLSepWd4Tf@vger.kernel.org
+X-Gm-Message-State: AB4q+uHswj5+1lmB4pcGM1TlRYbiyzxfgwvSEk2dCkEgEI9EqW/CvL4E
+	ucE81+9fZv9YGBChTOgNp+hqpbCLWzQainDN/sl5LoLM9Kq23hi3T3wSKSk7aJQemL3elEDE/wV
+	32pZTlywFEH/oO2xSNmUVXU4WQNn/aOPWGbPopCA=
+X-Gm-Gg: AZFdTZfUxjBnYAXn7VEGfn3ulu79yKVQTAIfi0pv/OpoImXGaXpsYLGZ/fF2OB/y2io
+	2Mqtk6aRCp0QTQSt/1prz6aSOR14cnKbjATwoxZvTf4UubYMvrB5SrJ2JrOGcsDIIPXswMqxXSi
+	DXpOD0Z4KPhmmv6L6720gskAW2ZhQQjGvVc7++fF0bbMYGVtQ9cUZq1lgQtCRpP4K97eBJElzMH
+	/pCvytDY8yn6FSn/f17DsPPmuJ8sYzp+A7QB39CiP6Z9udff2oMSDcNo1qanVLXrUxFAMBbMKaV
+	KeDbtxjIXxNdkoPxutF2LQv+qbKs3V9QkL20km10gEfm5Q7DlAfcO+XJ8Vt8Dc6ZoYYicaRIhKh
+	+BnWnKyhpGEJb3VozPrl91HmO4Xn0CDOiTUtbQ3li95b8tvjqzyDD2HQ6Gnkmphp/9XhoFQ5YoR
+	hE9myBmtDURFHWhNLsSUHHY6ySUTQWO5RzftGSL+2ywrq303YhlZ2sg5xFSqBATKosPbRJooOe0
+	aEptuVvNRHB0fRDdGpfetWvCUlIlppWsCtNtgNccxaGrNKjnr3Gno4YQRcsqsjkP5MHwdhh98E=
+X-Received: by 2002:a05:6000:4b06:b0:4b7:75cf:37fc with SMTP id
+ ffacd0b85a97d-4e047fedb77mr7690642f8f.52.1796849812470; Wed, 09 Dec 2026
+ 12:56:52 -0800 (PST)
 X-Mailing-List: linux-arch@vger.kernel.org
 List-Id: <linux-arch.vger.kernel.org>
 List-Post: <mailto:linux-arch@vger.kernel.org>
@@ -51,212 +106,88 @@ List-Unsubscribe: <mailto:linux-arch+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arch+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf-next 0/6] Include all global vars in vmlinux & module
- BTF
-To: Stephen Brennan <stephen.s.brennan@oracle.com>,
- Alexei Starovoitov <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org,
- linux-arch@vger.kernel.org, linux-debuggers@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-kbuild@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
- linux-modules@vger.kernel.org
-Cc: Aaron Tomlin <atomlin@atomlin.com>,
- Andrew Morton <akpm@linux-foundation.org>,
- Andrii Nakryiko <andrii@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
- Daniel Borkmann <daniel@iogearbox.net>, Daniel Gomez <da.gomez@kernel.org>,
- Eduard Zingerman <eddyz87@gmail.com>, Emil Tsalapatis
- <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>,
- Jiri Olsa <jolsa@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>,
- Luis Chamberlain <mcgrof@kernel.org>, Martin KaFai Lau
- <martin.lau@linux.dev>, Nathan Chancellor <nathan@kernel.org>,
- Nicolas Schier <nsc@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>,
- Randy Dunlap <rdunlap@infradead.org>, Sami Tolvanen
- <samitolvanen@google.com>, Shuah Khan <shuah@kernel.org>,
- Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
- Yonghong Song <yonghong.song@linux.dev>
-References: <20261208010400.2462647-1-stephen.s.brennan@oracle.com>
- <DNF282SFLR8W.3LOU8D4BED8TG@gmail.com> <87pkvb4pz7.fsf@oracle.com>
-Content-Language: en-GB
-From: Alan Maguire <almagui@kernel.org>
-In-Reply-To: <87pkvb4pz7.fsf@oracle.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+References: <m2rlaymsgsd4klnonfg323szdnpfmfrj5ljpdre2pab4lhfhaa@xgxxltxmpy4w> <20261209183228.1312235-1-liam@infradead.org>
+In-Reply-To: <20261209183228.1312235-1-liam@infradead.org>
+From: John Stultz <jstultz@google.com>
+Date: Wed, 9 Dec 2026 12:56:40 -0800
+X-Gm-Features: Aa3M54qQSDL843Tl_WeqcR2vmInQQ3twCF1P94l5iJdM2U9sVP8VZAR3Lkmoxgs
+Message-ID: <CANDhNCqPNt9bYZeOOu5TLQn1Xjxa8TQ08P3_E8jdqt1EGcS9qw@mail.gmail.com>
+Subject: Re: [RFC PATCH 0/5] mm/madvise: add MADV_UNFREE
+To: "Liam R. Howlett (Google)" <liam@infradead.org>
+Cc: Hirotaka Yamagata <hiro@pisnp.net>, ljs@kernel.org, david@kernel.org, 
+	akpm@linux-foundation.org, linux-api@vger.kernel.org, chrisl@kernel.org, 
+	kasong@tencent.com, rostedt@goodmis.org, mhiramat@kernel.org, arnd@arndb.de, 
+	hannes@cmpxchg.org, mhocko@kernel.org, roman.gushchin@linux.dev, 
+	shakeel.butt@linux.dev, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+	linux-fsdevel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+	linux-arch@vger.kernel.org, cgroups@vger.kernel.org, minchan@kernel.org, 
+	raging@google.com, ishitatsuyuki@google.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 12/8/26 5:55 PM, Stephen Brennan wrote:
-> Hi Alexei,
-> Thanks for taking a look so quickly.
-> 
-> "Alexei Starovoitov" <alexei.starovoitov@gmail.com> writes:
->> On Mon, Dec 07, 2026 at 05:03 PM Stephen Brennan <stephen.s.brennan@oracle.com> wrote:
->>> Since this extra BTF data is not expected to be frequently used, we need
->>> a way to have it enabled without costing much system memory. We use the
->>> same tristate approach as was introduced for BTF inline call site info:
->>> a new "vmlinux.global" sysfs file is created. The data itself can be
->>> built-in, or built as a module which is loaded on demand.
->>
->> Let's put the VARs into .BTF.inline instead.
->> vmlinux.inline is loaded on demand already.
->> Then no need for the 2nd tristate, ko, ELF section and sysfs file.
->> The kernel code doesn't change, and the next kind of debug info can go
->> there too.
-> 
-> That seems reasonable. I agree there's a cost to adding each new sysfs
-> file (especially per-module).
-> 
-> It is disappointing to lump it in with the vmlinux.inline data, since
-> users lose out on the fine-grained control over which data they keep in
-> memory. Put bluntly, it's a harder sell to dedicate 13 MiB than it is 2
-> MiB.
-> 
+On Wed, Dec 9, 2026 at 10:32=E2=80=AFAM Liam R. Howlett (Google)
+<liam@infradead.org> wrote:
+>
+> The volatile ranges RFC [1] wants a cache to be able to give buffers up
+> to reclaim and take them back before use.  The replies pointed to
+> MAP_DROPPABLE, userfaultfd and MADV_FREE, but the only way to undo
+> MADV_FREE today is to write to every page.
+>
+> This series adds MADV_UNFREE to keep whatever MADV_FREE has not freed
 
-Would it be doable I wonder to keep variable info in the .BTF.global section
-that is associated with the vmlinux inline .ko? (we could rename the module
-without affecting the user-visible sysfs representation if needed). Then
-it would just operate as parallel split BTF relative to vmlinux BTF and users
-would just have to read the 2Mb of variable-related info without having to
-parse the full 10Mb of inline data.
+Very cool!
 
-We'd need to add a BTF_GLOBAL_LINK and second --btf_link specifying
-.BTF.global.link:<carrier>:vmlinux.BTF.global to ensure we record the
-size+SHA (to allow us to create the sysfs representation prior to loading
-the module), but seems possible.
+> yet.  It marks the folios dirty, which reclaim already checks, so there
+> is no vma flag, no vma split or merge, no TLB flush and no change to
+> reclaim.  Pages that are already gone can be found with userfaultfd
+> missing faults.
 
-Downside vs a separate module is that we incur the load size including inline
-info too, but upside is it's a single module containing vmlinux extra BTF
-info. 
+So, my involvement with volatile ranges was about a decade ago, and
+the userfaultd work was just landing back then, so forgive some of my
+ignorance!
 
-> But so long distros are willing to set it to =m, then I suppose that's
-> fine. Drgn can even load the data from the module file on-disk to avoid
-> consuming the memory. Incidentially, in testing I noticed that Fedora
-> rawhide enabled DEBUG_INFO_BTF_INLINE=y, which surprised me. I wonder if
-> they will keep it that way?
-> 
->> Also drop DATASECs. kallsyms has the addresses.
->> Without the offsets there is nothing to dedup, nothing overlaps, and
->> kallsyms can stay where it is.
-> 
-> This is what CTF does in Oracle UEK: it maps variable name to type, but
-> not memory location. We use kallsyms to lookup the location.  It's...
-> totally workable, and I'd be happy enough if that was the way forward.
-> For a debugger, it's ugly and a hack. But then again, debugging with
-> BTF, kallsyms, and ORC was already an ugly hack!
-> 
-> I chose to implement DATASECs because they did add some value:
-> 
-> * They provide a mechanism to distinguish between multiple same-named
->   variables (e.g. from different CUs). Even if a two same-name VARs are
->   both in ".data", their btf_var_secinfo entries distinguish which type
->   applies to which memory location. This ensures that the debugger never
->   confuses the two variables' types. (Though without a mechanism to
->   associate one definition with a CU filename... users don't really see
->   much benefit, because they can't specify WHICH variable by that name
->   they want.)
-> 
-> * Knowing the datasec for certain variables helps understand how to
->   handle them. EG percpu variables, initdata. In practice, this isn't
->   really a huge deal though.
-> 
-> That said, the trade-off of that small value vs the added complexity is
-> not worth it, you're right. And I don't think I had considered that we
-> could just filter out the DATASECs in resolve_btfids, so this change
-> wouldn't even require a pahole update.
-> 
->> The cost: a debugger that needs only the VARs loads 11.6 MiB more.
->> The name .inline doesn't fit then. It's new in 7.4, so it can still be
->> renamed. The diff doesn't do that.
-> 
-> I can come back with a pared down version of the series according to
-> your feedback. It shouldn't take long. The main complexity will be in
-> updating my drgn code to handle the different BTF data.
-> 
-> Thanks,
-> Stephen
-> 
->> It replaces the whole series:
->>
->> diff --git a/lib/Kconfig.debug b/lib/Kconfig.debug
->> index 1d35a99..caad9e7 100644
->> --- a/lib/Kconfig.debug
->> +++ b/lib/Kconfig.debug
->> @@ -430,7 +430,7 @@ config DEBUG_INFO_BTF_MODULES
->>  	  Generate compact split BTF type information for kernel modules.
->>  
->>  config DEBUG_INFO_BTF_INLINE
->> -	tristate "Provide information about inline sites in BTF"
->> +	tristate "Provide information about inline sites and variables in BTF"
->>  	default n
->>  	depends on DEBUG_INFO_BTF && PAHOLE_HAS_INLINE && SYSFS
->>  	select DEBUG_INFO_BTF_MODULES if MODULES
->> @@ -439,7 +439,7 @@ config DEBUG_INFO_BTF_INLINE
->>  	  These sections contain split BTF relative to the kernel or module BTF
->>  	  and are made available in /sys/kernel/btf with a ".inline" suffix.
->>  	  The information describes inline locations and how to retrieve their
->> -	  associated parameters.
->> +	  associated parameters. It also has the types of global variables.
->>  
->>  config MODULE_ALLOW_BTF_MISMATCH
->>  	bool "Allow loading modules with non-matching BTF type info"
->> diff --git a/scripts/Makefile.btf b/scripts/Makefile.btf
->> index 8cd8c88..7c2513a 100644
->> --- a/scripts/Makefile.btf
->> +++ b/scripts/Makefile.btf
->> @@ -24,7 +24,7 @@ pahole-flags-y						+= --lang_exclude=rust
->>  
->>  btf-inline := $(CONFIG_DEBUG_INFO_BTF_INLINE)
->>  ifneq ($(btf-inline),)
->> -btf-inline-feat := inline
->> +btf-inline-feat := inline,global_var
->>  pahole-flags-$(call test-ge, $(pahole-ver), 132) += --btf_features=$(btf-inline-feat)
->>  endif
->>  
->> diff --git a/tools/bpf/resolve_btfids/btf_colors.c b/tools/bpf/resolve_btfids/btf_colors.c
->> index 5d307d7..5f61d27 100644
->> --- a/tools/bpf/resolve_btfids/btf_colors.c
->> +++ b/tools/bpf/resolve_btfids/btf_colors.c
->> @@ -126,6 +126,9 @@ int btf_split_by_color(struct btf *src, const __u8 *colors,
->>  	for (i = start_id; i < type_cnt; i++) {
->>  		if (colors[i] != BTF_COLOR_LOC)
->>  			continue;
->> +		/* VARs are enough, kallsyms has the addresses */
->> +		if (btf_is_datasec(btf__type_by_id(src, i)))
->> +			continue;
->>  		err = btf__add_type(inline_btf, src, btf__type_by_id(src, i));
->>  		if (err < 0)
->>  			goto out;
->> diff --git a/tools/bpf/resolve_btfids/main.c b/tools/bpf/resolve_btfids/main.c
->> index 919b301..1ea5671 100644
->> --- a/tools/bpf/resolve_btfids/main.c
->> +++ b/tools/bpf/resolve_btfids/main.c
->> @@ -1787,7 +1787,12 @@ static bool keep_in_base_btf(struct object *obj, const struct btf_type *t)
->>  	case BTF_KIND_LOC_PARAM:
->>  	case BTF_KIND_LOC_PROTO:
->>  	case BTF_KIND_LOCSEC:
->> +	case BTF_KIND_VAR:
->>  		return false;
->> +	case BTF_KIND_DATASEC:
->> +		/* The verifier needs percpu variables only */
->> +		name = btf__name_by_offset(obj->btf, t->name_off);
->> +		return !strcmp(name, ".data..percpu");
->>  	default:
->>  		/*
->>  		 * Ordinary types stay in base btf even if only inline records use them.
->> @@ -1809,11 +1814,12 @@ static int color_btf(struct object *obj, __u8 *colors)
->>  	worklist = malloc((type_cnt - start_id ?: 1) * sizeof(*worklist));
->>  	if (!worklist)
->>  		return -ENOMEM;
->> -	/* First, mark all types reachable from LOC BTF entries. */
->> +	/* First, mark all types reachable from LOC BTF entries and variables. */
->>  	for (i = start_id; i < type_cnt; i++) {
->>  		const struct btf_type *t = btf__type_by_id(btf, i);
->>  
->> -		if (!btf_is_locsec(t) && !btf_is_loc_proto(t) && !btf_is_loc_param(t))
->> +		if (!btf_is_locsec(t) && !btf_is_loc_proto(t) && !btf_is_loc_param(t) &&
->> +		    !btf_is_var(t) && !btf_is_datasec(t))
->>  			continue;
->>  		btf_mark_reachable(btf, i, BTF_COLOR_LOC, colors, worklist);
->>  	}
->>
->> pw-bot: cr
-> 
+I suspect it might be worth adding some extra explanation here on
+expected usage with userfaultd, since a source of contention with the
+old volatile range series was around the different semantic modes it
+might provide so that userland could know if it needed to re-generate
+data.
 
+Initially it was just a binary return value when the range was marked
+non-volatile (UNFREE here) if the entirety of the range was in-tact or
+not. So applications knew if they needed to re-fill the buffer before
+they used it - lets call this the "simple" method..
+
+Then folks proposed an optional "lazy" method where you didn't
+necessarily need to mark a volatile marked range as  non-volatile, you
+just used the range and we'd hit the task with SIGBUS if it traversed
+a discarded page. From there in the signal handler the application
+could mark the range non-volatile (which still would return that pages
+were discarded) and re-fill.  This method seemed very useful, but also
+was also pretty complex to explain and seemed to give reviewers the
+most pause.
+
+It looks with this series, working with userfaultd would require the
+common usage be closer to the second lazy method, as (if I'm reading
+it right) the UNFREE doesn't seem to return any detail as if a page in
+the range was discarded.
+
+This may be a little more complex for applications to utilize. As it
+seems to require them to always have an async design around the task
+being stopped on a fault (potentially even after UNFREE was called)
+and having the userfautltd thread to id the buffer and do the re-fill
+(or I guess have SIGBUS handler with UFFD_FEATURE_SIGBUS?).
+
+So I wonder if it might still be useful to have some return value from
+MADV_UNFREE to signal pages had been discarded?
+
+That might widen its use for folks who are more comfortable with the
+"simple" method managing things on a per-buffer basis rather than the
+more complex page granular "lazy" method.
+
+Though, I may be just reading this wrong, so apologies for jumping in
+with a very out-dated and foggy memory!  Either way, I'm excited to
+see efforts on this sort of feature continue and very happy to see
+others make progress where I couldn't.
+
+thanks
+-john
