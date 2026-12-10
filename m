@@ -1,106 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910143;
-	b=gQEyeLNgUlBPeKweal+Q7i0xz5XVX28hd9xQJPP25ld2K8WmqDvhGUbcA0gFrfKXde3B
-	 RpcLyevKQ71y285fL7FeSl8ZMY6anxoxV6CuCiQz9W5sk+9PSzCAvOsPMFg8eJZej3kCJ
-	 Cxv/vMqfjqP4xalN9thYmzB6cCUD4u6n/QC4JdZsIrG1mqiY3uW9kikRZ0HALgSeZeios
-	 4IQxcgaIIYWINQ79RIYrJD2WGjX6R6t1ltMxG78z2u64Xc8nKGmJb+pxGnQFq0tnyYzr7
-	 ewJJ8+qLFJYHhhuLMFm3LQWwYbE1239CderETYOUKs61AZb5CIRLr7taGWXzsAmfdnQ==
+	t=1796913504;
+	b=Pz9Ws5B5rDxnWovabYZERORqvWB8TkBrT7vHCkJMGR/pA/Jypm/V/UE2qbTVgkYgXJ+M
+	 nPtC00W9GyHpIOt/i7L3ZChB7Wd5HvXBUEcsrUjsRdFuAJ10q5lUUjXN3JmSeTf/+gV0V
+	 kA+qrjvltfDdCwD516urZV9GuwcD3Z7ls79zZMG8S8SV2+5Jk+b9oE7WNO88/NDMVDIMu
+	 tP7PTOh9yAskywp6m2uME0rRuqZXgIVSxUjSu0GvXnCKJaKMFnChvtCVucvv5uOwXJewr
+	 Af5W94EmUbVgo0QqDMrbOVTUqYU5BaYrxQiAlBfesYE2fRjdxsmlERhBrGzjxVMitXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910143;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=HBZWRWjZU9K0O2JK0IkWmsVnVbDYD+VuWLJcvbTJ5bg=;
-	b=MhJaDoNod09J/9vOy9rou4qlFkJFP8cTkI4SfdHDLUvaJNy5dh/9eL3gU/GQ1Hq5cQgu
-	 X4ar2yOBG5WStDwh2bX6ksvyYN8mulvzOJ/6pew/i6hbUltRpsdfkSj/ZiN+VvYRliTDw
-	 NV8fasez6XdcHZYpWfmGTcxYwSW5QjKbwxOa8TKrOjzakZET/0LWDlxUxYE5CaKFCATyh
-	 +mtgYp8UetLBlzJVCSl0mPkl7BTO8JUcwjHhZL3iQqaxpMf9DGPDFjln5+IXAb02ZxKCX
-	 VSsjew9vbC/9O2x5E3uN0b0kVIqt9Vi+apkXOyhTQbNGQh0HPfHEVBg1y8qJk9vSJ6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913504;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=uZFUsa1N1Se48pOh4QtCY7T0NR7VahQaZdk1T+4Rlo4=;
+	b=NVdlBZQ/eqJQ/Eqb2visU1BOtqaGBkw7AGBUZXkqojTDyVyuJT9fTgPQ0fZd61b0w/GS
+	 2PZGL4Rgd2TWddNrsQZLIEvXr12/5Nom1OKtyq4uN+XSReFHPqtBCRZXuaVZOL8VQ23QD
+	 sK8O0Z5iGGWHVWCEH/sppam+eZzTcL7aRhaRrhbVXqAcsPmfdiLkReGMYtdDO8+eGqZFa
+	 T9nJBv2EX3plTRHWgdhirQcgGYnx90sVCtITMKUdwIehUj0TazsR0BohcLezU+DgW5U+L
+	 4VvXrsjRJYdRjaYBn2XjUD4ye+VIspXRGbUvjbTFyAmoqXySfluQm/k73mXWd8yasGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A3tETKak;
-	arc=none smtp.remote-ip=209.85.215.173
-Received: from mail-pg1-f173.google.com (mail-pg1-f173.google.com [209.85.215.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b="z12B/pnh";
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E516D606A31D
-	for <linux-arch@vger.kernel.org>; Thu, 10 Dec 2026 13:42:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E516D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32419606A31A;
+	Thu, 10 Dec 2026 14:38:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32419606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A3tETKak
-Received: by mail-pg1-f173.google.com with SMTP id 41be03b00d2f7-ce12ecc2af9so544168a12.1
-        for <linux-arch@vger.kernel.org>; Thu, 10 Dec 2026 05:42:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796910142; x=1797514942; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=HBZWRWjZU9K0O2JK0IkWmsVnVbDYD+VuWLJcvbTJ5bg=;
-        b=A3tETKak6MBkebZ1AZ43oYoHYD4lrT1wXkvnpjls9VtgP8whJki54KscIKu4TNHtzT
-         ssKBvgHFWIsutjbLI9+K3nYMJlSjvjbtvtm0M1ayeV5kqqXjdlUbKhhuGUuohvJ+H8bH
-         NS29/0knGUWjqDIoo8GGJ4gr/ejHhgWKRctpFDBB+aF1/lFjlht/m6hV91j2qcEOOB4M
-         kwrJYffaeIr1LDPNS76bqfMlZiNxxf2uJ3Hgyg7szJZgW1uFWdm4EYwOTPWy2t/5TV3U
-         1ai3qCwSIj3/L+LImsq5vBcYZ6w0zcqA4gwjBclKFrfjvkyw4NLC8AcY8NBtlHITh2Ao
-         QcIA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796910142; x=1797514942;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=HBZWRWjZU9K0O2JK0IkWmsVnVbDYD+VuWLJcvbTJ5bg=;
-        b=gCnIEPLySL+r2YnvT4NRlQTgcHVskmqlTBjZ2H2L885B73yF79lpz+R6Uy5LnGPGrL
-         yhaYvzCmBFj/YGQIIUA+s49l540DY67jceiu2VcYzx2RxKVxSX/T+skn9ZwRiWOPEIs7
-         qoVqGVqwIHpseLqGc1nwI2rOdty28zAlBFLqJ4eKygO05/YPwqGpEEN/1/8VNmx7vNu2
-         IC32k4U0dW6wDpL31pq+bbyxD7SFQyogOmsiFiaU6O1Vl3Uj7qT6m8gA4EggKqvd872l
-         +hefq2tjNo//0t2XUYT2w8YL8rfJXoQwQQHnubYcm1LSi1bbiI8Rae1goqefVvoH+cuR
-         NoBw==
-X-Forwarded-Encrypted: i=1; AL+hErHP6aGUcyAU3eoQlmRo8ONS3D+25sPzgoCPLpgRx6LOwvB3IqwrdtLe4fUzVUBtE01LvPOrmpOBVP2/@vger.kernel.org
-X-Gm-Message-State: AB4q+uGuF8vu6Ue2KWzA/lfx5eurTttXdL4g2ro5u+Jc0oU5XTRXUHxO
-	t2fBiWK5lp25lR2kSnUa0BBczSyyBlB9Y9E1N//AoqIQVhtUXSPzmkw1
-X-Gm-Gg: AZFdTZd526YhlYVFLhAo9i1EKLVP0w1uRBHIzHzMUzjjn/CEITepE8mpTcFsH7iVW+A
-	dOA5bTO1k7RYJtGXNLrrfDcJiX41723cSCoIBD75fMLlhphYA8PvBZgizIxxlbfrT0GzrARsgyw
-	+v0EaT5waN2tgx7VN06aGJnKYsna8ayM6EZELb3HPXPWaQKCrmq1951uEBe55UvdlBEKFwHI4uQ
-	J4Dqh8zsnCq71PhlndgyGMMkBGHMkGByZyPAD+jBeI3jA72GDWpl96+fqjPfBPaVjHsYXJQarOs
-	qZOj16dwTqEiCWM18gLfNkmJxbI0+D3cOIdaA/uaLIn+f420zjl9iGAr7zKkCbNR3Vz1vhGso59
-	kY4ct0xP/ISgZq8EISv/rC6szIVuVIX0gE4xCljW1LQETa+iHG4BX8kVVd3hNFU0/ZE1IbcMp1L
-	JVMULlYV9aHSS66YsSyKlP9iAh63JFCwt6nJPaZbOKpo8Wa80nH2FErXr8QNg6tYYe+8SzjYp7a
-	bRYM6av3NsjO0aMJbGTLDRlZWOnUUNdiRSadoimhkfukrMPe46vF8MjloJQAH/HKxJq3e68zmxs
-	Bkakgqt/is5geZjvsGNhbUkiLxZrUDn9RdX8rfGJHmU0qTqi1QrLMVjfOV4m/4WsUpQfctwHJr9
-	uIqxNqm1xtbacBzQcQsZpCrHnTJkMPd1qp/jN0W99iQ==
-X-Received: by 2002:a17:902:e944:b0:2ef:db5d:59a6 with SMTP id d9443c01a7336-2f45734f355mr21798305ad.23.1796910142030;
-        Thu, 10 Dec 2026 05:42:22 -0800 (PST)
-Received: from cchengyang.duckdns.org (36-226-209-114.dynamic-ip.hinet.net. [36.226.209.114])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c331b65sm41304745ad.8.2026.12.10.05.42.15
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 05:42:21 -0800 (PST)
-Date: Thu, 10 Dec 2026 21:42:12 +0800
-From: Cheng-Yang Chou <yphbchou0911@gmail.com>
-To: Andrea Righi <arighi@nvidia.com>
-Cc: Mike Rapoport <rppt@kernel.org>, sched-ext@lists.linux.dev, 
-	Tejun Heo <tj@kernel.org>, David Vernet <void@manifault.com>, 
-	Changwoo Min <changwoo@igalia.com>, linux-mm@kvack.org, Andrew Morton <akpm@linux-foundation.org>, 
-	Ching-Chun Huang <jserv@ccns.ncku.edu.tw>, Chia-Ping Tsai <chia7712@gmail.com>, 
-	Dave Hansen <dave.hansen@linux.intel.com>, Andy Lutomirski <luto@kernel.org>, 
-	Peter Zijlstra <peterz@infradead.org>, Thomas Gleixner <tglx@kernel.org>, 
-	Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
-	"H . Peter Anvin" <hpa@zytor.com>, x86@kernel.org, Arnd Bergmann <arnd@arndb.de>, 
-	linux-arch@vger.kernel.org, chengyang.chou@mediatek.com
-Subject: Re: [PATCH v2 mm and sched_ext/for-7.5 1/2] mm/fake-numa: map each
- CPU only to its own node
-Message-ID: <20261210212707.G974e@cchengyang.duckdns.org>
-References: <20261201091829.16311-1-yphbchou0911@gmail.com>
- <20261201091829.16311-2-yphbchou0911@gmail.com>
- <s4z5aq7jm7j5r4k3tkinfcp2le3yhqtefzdibwmfz6e6fkpyjm@vijelydgggio>
- <axkk5aaTW5ciFR15@kernel.org>
- <20261209223202.G67ae@cchengyang.duckdns.org>
- <axl4ShrTL0u6GhJg@gpd4>
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=z12B/pnh
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
+	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=uZFUsa1N1Se48pOh4QtCY7T0NR7VahQaZdk1T+4Rlo4=; b=z12B/pnhuQ1w8KjE56psJyma32
+	TeTU4lsMCWoqRWkYJyEpOxWIGS8fXhcOvEADp5GtLJ2zn5fI8qsfkcIzJ+DNbBPzhgbLg9ldDAs60
+	mODC+SSZqO9vFC6ECsEh4r74JFyC+GYdMkzA5yKLyj08VeurrwyXg6XuzyOZHaDn6rON14iaRzjm3
+	H23KRm9XJ/CLM+udS+USI515hb8wCo3tm0t0C/bT0wcZ5gdmtD7gt6pbqv/h/c2Dw9WY4bPAeZBMq
+	tRv4p7jNs10DYDFbjIsP0T3z4qitocLATheWZEFo9kMj4f+YB1nVRHLhZ8esMQQxBC0hYaL7YnbrX
+	4HBHhdUg==;
+Received: from [38.23.173.19] (helo=localhost)
+	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xbfHk-0000000FYEk-2f9I;
+	Thu, 10 Dec 2026 14:38:16 +0000
+Date: Thu, 10 Dec 2026 09:38:10 -0500
+From: "Liam R. Howlett (Google)" <liam@infradead.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Hirotaka Yamagata <hiro@pisnp.net>, ljs@kernel.org, 
+	akpm@linux-foundation.org, linux-api@vger.kernel.org, chrisl@kernel.org, kasong@tencent.com, 
+	rostedt@goodmis.org, mhiramat@kernel.org, arnd@arndb.de, hannes@cmpxchg.org, 
+	mhocko@kernel.org, roman.gushchin@linux.dev, shakeel.butt@linux.dev, 
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org, linux-fsdevel@vger.kernel.org, 
+	linux-trace-kernel@vger.kernel.org, linux-arch@vger.kernel.org, cgroups@vger.kernel.org, 
+	jstultz@google.com, minchan@kernel.org, raging@google.com, ishitatsuyuki@google.com
+Subject: Re: [RFC PATCH 1/5] mm/madvise: add MADV_UNFREE to keep what is left
+ after MADV_FREE
+Message-ID: <m3dcg36gq3dlnehkypdng66znrxkvqmtgy54ofwdjiemn4wvzc@uxqsptkwnb6l>
+References: <m2rlaymsgsd4klnonfg323szdnpfmfrj5ljpdre2pab4lhfhaa@xgxxltxmpy4w>
+ <20261209183228.1312235-1-liam@infradead.org>
+ <20261209183228.1312235-2-liam@infradead.org>
+ <11f63899-4729-43ee-b0c6-d6eeb605a1fa@kernel.org>
 X-Mailing-List: linux-arch@vger.kernel.org
 List-Id: <linux-arch.vger.kernel.org>
 List-Post: <mailto:linux-arch@vger.kernel.org>
@@ -112,70 +75,57 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <axl4ShrTL0u6GhJg@gpd4>
+In-Reply-To: <11f63899-4729-43ee-b0c6-d6eeb605a1fa@kernel.org>
 
-Hi Andrea,
-
-On Wed, Dec 09, 2026 at 04:48:26PM +0100, Andrea Righi wrote:
-[...]
-> > > > Hi Andrea and Mike, any thoughs on this patch?
-
-Oops, I meant "Andrew" here. Sorry for the confusion, and thanks for
-the review!
-
-> > > > I do think it's a real problem and can easily reproduce it on an RPi 5.
-> > > 
-> > > fake-numa is a debug feature. Could be that the real problem is actually
-> > > Raspberry Pi 5 firmware adding numa=fake=8 to the kernel command line? ;-)
-> > >
-> > 
-> > I found this patch [0], which explains it right at the beginning:
-> > 
-> >   "Obvious question is why? Short answer - it can bring a significant
-> >   performance uplift on Raspberry Pi 5."
-> > 
-> > So numa=fake=8 alone isn't enough, it also needs numa_policy=interleave,
-> > which the firmware passes as well.
-> > 
-> > [0] https://lore.kernel.org/all/20240625125803.38038-1-tursulin@igalia.com/
+On 26/12/10 01:02PM, David Hildenbrand (Arm) wrote:
+> > index 66600e82605c2..35f2c7f2693c6 100644> --- a/mm/madvise.c
+> > +++ b/mm/madvise.c
+> > @@ -985,6 +985,105 @@ static long madvise_dontneed_free(struct madvise_behavior *madv_behavior)
+> >  		return -EINVAL;
+> >  }
+> >  
+> > +/*
+> > + * madvise_unfree_folio() - Mark an anonymous folio dirty so reclaim keeps it.
+> > + * @folio: The folio
+> > + *
+> > + * Note: MADV_FREE may still have the folio in a per-CPU batch, so it is
+> > + * marked even if it is not lazyfree yet.
+> > + */
+> > +static void madvise_unfree_folio(struct folio *folio)
+> > +{
+> > +	if (!folio_test_anon(folio))
+> > +		return;
+> > +
+> > +	if (!folio_test_dirty(folio))
+> > +		folio_mark_dirty(folio);
 > 
-> Honestly, I'd drop this patch. The fake-node CPU masks expose the CPUs
-> local to each node's backing memory. With 1/2, node 1's CPU mask would
-> be empty on the Pi, so numactl --cpunodebind=1 would fail with EINVAL.
+> Marking the PTE dirty might be cheaper. Any reason we go straight to the folio?
 > 
 
-Yes, I also noted this in the v3 changelog [1]: binding tasks with
-"numactl --cpunodebind=N" no longer works.
+It is, sometimes, but not with threads.  As ASCII tables are awesome, I
+will now use one.
 
-I see your point, but I still don't understand why the emulated nodes
-should list those CPUs at all. For example, on the RPi 5 all eight
-nodes list CPUs 0-3, but cpu_to_node() returns 0 for every CPU. Doesn't
-that look strange?
+                               pte dirty   folio dirty   folio dirty
+                                                          + patch 5
+    64K                              922           683           490
+    1M                              2902          6493          4089
+    16M                            38996        102127         62346
+    64K, 3 other threads           10303          1377          1003
+    1M,  3 other threads           12191         11341          7440
+    16M, 3 other threads           65322        139170         87777
 
-This was added on purpose in commit c1c3443c9c5e ("x86, numa: Fake
-node-to-cpumask for NUMA emulation"), but the changelog only says it
-is necessary, not why.
 
-Or, Peter suggested removing fake NUMA on x86 [2], since QEMU can fake
-NUMA topologies in a more consistent way. Could we do the same on other
-architectures too? The RPi 5 does seem to need it, though. I'm fine with
-dropping this patch, I'm just confused.
 
-[1] https://lore.kernel.org/all/20261209153749.15475-1-yphbchou0911@gmail.com/
-[2] https://lore.kernel.org/all/20261209154039.GV2883950@noisy.programming.kicks-ass.net/
+The pte is cheaper for a large buffer in a single threaded task, but it
+costs a TLB flush on the next MADV_FREE.  With other threads running
+that is ~9us per call regardless of size, so 64K goes from 1.0us to
+10.3us.  The use case in the volatile ranges cover letter is many small
+buffers in a threaded process, so folios seemed to fit better.
 
-> Let's also keep in mind that per-node idle masks are opt-in. If the
-> extra scan matters for a scheduler on the Pi, I'd handle it in its BPF
-> policy or userspace loader. Leaving SCX_OPS_BUILTIN_IDLE_PER_NODE unset
-> uses the global idle mask, which already gave 135 ns per selection on
-> the unpatched Pi.
-> 
-> Thanks,
-> -Andrea
-> 
+I don't have a user for this myself.  Hirotaka, John, does this work for
+what you need?
 
-Got it, that makes sense. Thanks!
+Faster chromium wbn.. less vma code to do it would also be nice.
 
--- 
-Cheers,
-Cheng-Yang
+Thanks,
+Liam
