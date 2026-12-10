@@ -1,67 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914264;
-	b=4x/yFZcQuOUpM1Ym/bFK6WraFODakQh8sXgCgUQCZZcj5QL52J4Uohyq1xruFMKjd6bb
-	 ICAaIEG5/IgHc1gyaJ7UUSOkcd7RyNrV3nQ56kXe833j69e25qdcI791teamyRwyy/61o
-	 QWT30h/hMB4thIqR57ARulrWCJGLs4QHe4xtcA3UWbxAROKkq7b+Ni/6obV7tbQh+DOuO
-	 TVV7WydqV8cQLSSpCuH8qgI2OU+FjLsiIEtvx2EkCNhyVJwjMm97aTDYWbUCOo4ZJmlyy
-	 HejGuEutoM7+vfqF5YvslHMqd6TEKve6zcB6klcfXWqguvV1JmUYNY2cG/3buqzp8sQ==
+	t=1796916831;
+	b=zYmxEhFLy/UafEJ0GoxFB3HE9MpIjpo970mbhaF9sCExsT8GWzoQFFDyXOkaiKY68p/b
+	 DWXarOXFQVEsWvfSsQB05YgIgKDCCrWtl+KkBZ/LigrYz+vk/RkfWRMzZhdCNYoJcre+h
+	 Mdz9E/J/G94JOa/Rnhu3Z7U6N3muCQZRyAPaBiAJMvQVYdLiUpHnPYC9Oo2Cw1qRUUk0j
+	 Q24Kh+uxrHYG2A7bh5JTPgXzYdd8kRMtUaaPP2U640bZJSlfhjWw3+GMhZxGoym9rRKiq
+	 HUkZR0Q6ig1VSYmuKnMdj2TRDJLxP+06ak3XEdjoRh4sv2u4d79UzJp5eGUCLy13LZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914264;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=GxLP3+Zla5mA7vuF6iGJnS8qHuAW2LLwEbDee1qfjrQ=;
-	b=OTPQ40/kq3a5U1zt/fbQXbUVWqKc9RRxROT1WZctYFsumn2SZ/9tbCTZ51T3s+qeySMH
-	 plc+TtIwRkoyxN9B4cfuNtqcgaDRmBGqX0nwPlNclS1EyZNn1rgp9wG+8C9YIQAIs9Xrn
-	 yubivIYn1E/Mb8G4rySEj5EBUsmy7kM+2j1CJ/sz2J4HT/0FugxkN/dEYyDKS3eH8YfyC
-	 fQFoHkuakZZvJpf+7tsawuY7CEVZMcR6z3xdTQ1uEqUnInpte/c1sfJOfAby17I4MgHQS
-	 OeDViUuTB5glWXv1kUeCi2R8J+SJ+j00OhIgm5q5Fm+YvQo1sYlDrUmKNveGN3aMntA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916831;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=QUv+JjoRqzagJK/9p4Oa7ldpYcebqwDligZMPE7krzU=;
+	b=a0FYrOvkQTByQVu/DEp3dn5MeqysGgbxhAG76LNovQ558oRmv8O0H8ZoI6eMwvdNNEJG
+	 ayDlfPXlJWrI2zJ+cL8EuKyU9Vs7Yjb+Db5wupSncAGfQzNmE11jh92KEpJbVzoRY/ibT
+	 EA60RdJzN9QoZhCJij8lJYX86zWj5BKRa//vN4vtYQOerihBlDVYt/+iMHFWIRAhiuCGd
+	 J6E1t/m2aUT5un+SxeLqXHb/uqjkTHc5xxkzDB9b+rArN3y2lsFXjyDYWOJb3Q0+ofbgP
+	 4FtTiXCaCFwdT946/KNK17fLS3qUKmTgAIjENc1hDJyp5Z+RCWnXY4EUtGtem4OLqBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0Y6YiZRx;
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PSXvywMw;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA263606A31A;
-	Thu, 10 Dec 2026 14:51:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA263606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76D02606A31A;
+	Thu, 10 Dec 2026 15:33:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0Y6YiZRx
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Transfer-Encoding
-	:Content-Type:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:
-	Sender:Reply-To:Content-ID:Content-Description;
-	bh=GxLP3+Zla5mA7vuF6iGJnS8qHuAW2LLwEbDee1qfjrQ=; b=0Y6YiZRxVgo5iUYYMzo56udQXv
-	ZQs7F8780LnWIQzFBp6CNXYQpc3FE1QQLeuBeIdwZhsAGy7/10R1X4ns5OwjimKVYobLls75VOWBK
-	sprdDIxTr619NSJSNoGupUA04PGw9l/BozUvuEIKLJG0jxJ55/oXmDvSzvbkUEDZPKmlx9mr5fV9Z
-	LwxVnDz4Z4qFtmIpKL3lnB8iaiwGZGvsB7x3W6NAPDLHLdz6bf78G2Qr4gOl5MPo3dUcQnvFxWJ8Y
-	EJB9z0Pnh9lEJvxCZylfucVwvAOHtuQW4q6XlTqxJS6AAzkY0FyHDvjidTzQTTI2JIydIfiTjE/vn
-	s4S66+9w==;
-Received: from [38.23.173.19] (helo=localhost)
-	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbfTz-0000000Fai3-3y2S;
-	Thu, 10 Dec 2026 14:50:56 +0000
-Date: Thu, 10 Dec 2026 09:50:53 -0500
-From: "Liam R. Howlett (Google)" <liam@infradead.org>
-To: John Stultz <jstultz@google.com>
-Cc: Hirotaka Yamagata <hiro@pisnp.net>, ljs@kernel.org, david@kernel.org, 
-	akpm@linux-foundation.org, linux-api@vger.kernel.org, chrisl@kernel.org, kasong@tencent.com, 
-	rostedt@goodmis.org, mhiramat@kernel.org, arnd@arndb.de, hannes@cmpxchg.org, 
-	mhocko@kernel.org, roman.gushchin@linux.dev, shakeel.butt@linux.dev, 
-	linux-kernel@vger.kernel.org, linux-mm@kvack.org, linux-fsdevel@vger.kernel.org, 
-	linux-trace-kernel@vger.kernel.org, linux-arch@vger.kernel.org, cgroups@vger.kernel.org, 
-	minchan@kernel.org, raging@google.com, ishitatsuyuki@google.com
-Subject: Re: [RFC PATCH 0/5] mm/madvise: add MADV_UNFREE
-Message-ID: <ap45rgsbojf3e7hh5lb3bdjnfn6j6b5svz3fxc6pxkvq6ctmde@qnl3qykjs56k>
-References: <m2rlaymsgsd4klnonfg323szdnpfmfrj5ljpdre2pab4lhfhaa@xgxxltxmpy4w>
- <20261209183228.1312235-1-liam@infradead.org>
- <CANDhNCqPNt9bYZeOOu5TLQn1Xjxa8TQ08P3_E8jdqt1EGcS9qw@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PSXvywMw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C51531F00A12;
+	Thu, 10 Dec 2026 15:33:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796916831;
+	bh=QUv+JjoRqzagJK/9p4Oa7ldpYcebqwDligZMPE7krzU=;
+	h=From:To:Cc:Subject:Date;
+	b=PSXvywMwhHEQoYpnel6c2pX4rSzeWHxCGZHTojHcOPQtfBjYanf5Lnspvcx9bbUA0
+	 0UsI2hqc3A/FxPHQI142Ktp8JOpkGF8o6mYkzcBonu/BfK947TDLz7v4GKQK+sCKZZ
+	 NsENNWAdseKnWSADm6rpd5pv95ohGyAyUrDAzg8O8REp4VGZVSvellD8Xl1Ba8D6rc
+	 ORnpdChjWSI/I1Qv3L2eMiTt9z4F6X4vg+Zb5tfXZyoH+aO22DiE5wgvvXOkRpj4pE
+	 4lZJeWuxh579r1Z6PUWwXPdJCb9pP5jnhTRrE8KeAmGSIbDlqxpzczOCWfyu90VevA
+	 7OzJcFq7mYjvA==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: Naveen N Rao <naveen@kernel.org>, "David S. Miller" <davem@davemloft.net>, linux-trace-kernel@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, x86@kernel.org, "Steven Rostedt" <rostedt@goodmis.org>, linux-arch@vger.kernel.org, linuxppc-dev@lists.ozlabs.org
+Subject: [PATCH v3 0/5] kprobes: Fix optprobe cooling, reuse, and enable_kprobe() when disarmed
+Date: Fri, 11 Dec 2026 00:33:48 +0900
+Message-ID: <20261210152924.65352-1-mhiramat@kernel.org>
+X-Mailer: UndineD 0.1
 X-Mailing-List: linux-arch@vger.kernel.org
 List-Id: <linux-arch.vger.kernel.org>
 List-Post: <mailto:linux-arch@vger.kernel.org>
@@ -72,88 +56,89 @@ List-Owner: <mailto:linux-arch+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <CANDhNCqPNt9bYZeOOu5TLQn1Xjxa8TQ08P3_E8jdqt1EGcS9qw@mail.gmail.com>
 
-On 26/12/09 12:56PM, John Stultz wrote:
-> On Wed, Dec 9, 2026 at 10:32 AM Liam R. Howlett (Google)
-> <liam@infradead.org> wrote:
-> >
-> > The volatile ranges RFC [1] wants a cache to be able to give buffers up
-> > to reclaim and take them back before use.  The replies pointed to
-> > MAP_DROPPABLE, userfaultfd and MADV_FREE, but the only way to undo
-> > MADV_FREE today is to write to every page.
-> >
-> > This series adds MADV_UNFREE to keep whatever MADV_FREE has not freed
-> 
-> Very cool!
-> 
-> > yet.  It marks the folios dirty, which reclaim already checks, so there
-> > is no vma flag, no vma split or merge, no TLB flush and no change to
-> > reclaim.  Pages that are already gone can be found with userfaultfd
-> > missing faults.
-> 
-> So, my involvement with volatile ranges was about a decade ago, and
-> the userfaultd work was just landing back then, so forgive some of my
-> ignorance!
+Hi,
 
-Thank you very much for taking the time to chime back in and
-provide a summary of your proposal outcome.
+This series fixes three corner-case state-transition bugs in kprobes and
+optprobe (`kernel/kprobes.c`), followed by O(1) optprobe queue-state
+tracking and inlining of dummy `arch_trampoline_kprobe()` definitions.
+These issues were found while formally modeling and verifying the
+kprobes/optprobe state machine in Lean 4.
 
-> 
-> I suspect it might be worth adding some extra explanation here on
-> expected usage with userfaultd, since a source of contention with the
-> old volatile range series was around the different semantic modes it
-> might provide so that userland could know if it needed to re-generate
-> data.
-> 
-> Initially it was just a binary return value when the range was marked
-> non-volatile (UNFREE here) if the entirety of the range was in-tact or
-> not. So applications knew if they needed to re-fill the buffer before
-> they used it - lets call this the "simple" method..
-> 
-> Then folks proposed an optional "lazy" method where you didn't
-> necessarily need to mark a volatile marked range as  non-volatile, you
-> just used the range and we'd hit the task with SIGBUS if it traversed
-> a discarded page. From there in the signal handler the application
-> could mark the range non-volatile (which still would return that pages
-> were discarded) and re-fill.  This method seemed very useful, but also
-> was also pretty complex to explain and seemed to give reviewers the
-> most pause.
-> 
-> It looks with this series, working with userfaultd would require the
-> common usage be closer to the second lazy method, as (if I'm reading
-> it right) the UNFREE doesn't seem to return any detail as if a page in
-> the range was discarded.
-> 
-> This may be a little more complex for applications to utilize. As it
-> seems to require them to always have an async design around the task
-> being stopped on a fault (potentially even after UNFREE was called)
-> and having the userfautltd thread to id the buffer and do the re-fill
-> (or I guess have SIGBUS handler with UFFD_FEATURE_SIGBUS?).
-> 
-> So I wonder if it might still be useful to have some return value from
-> MADV_UNFREE to signal pages had been discarded?
+Here is the previous version:
+ https://lore.kernel.org/all/20261209133028.65491-1-mhiramat@kernel.org/
 
-I don't think this is too difficult to add.
+Changes in v3:
+ - Patch 2/5: guard kprobes_all_disarmed with !arch_trampoline_kprobe()
+   in do_unoptimize_kprobes() and unoptimize_kprobe(); also force
+   unoptimize/disarm in reuse_unused_kprobe() when kprobe_disabled(p)
+   && p->post_handler is set.
+ - Patch 3/5: check !kprobe_disabled(kp) before smp_rmb() and
+   READ_ONCE(kprobes_all_disarmed) && !arch_trampoline_kprobe(p) in
+   opt_pre_handler(); add NOKPROBE_SYMBOL(arch_trampoline_kprobe) on
+   x86.
+ - Add patch 5/5 to introduce CONFIG_HAVE_ARCH_TRAMPOLINE_KPROBE and
+   inline dummy arch_trampoline_kprobe() implementations.
 
-...but the migration of entires will delay the call return.
+Summary of changes:
 
-And never written pages would be reported as a lost page (does it
-matter?)
+1. Cool optprobes when dequeuing from `optimizing_list` in
+   `unoptimize_kprobe()`, and promote already-unused `cooling_list`
+   entries to `freeing_list` on dispatch for single-grace-period
+   reclamation.
 
-> 
-> That might widen its use for folks who are more comfortable with the
-> "simple" method managing things on a per-buffer basis rather than the
-> more complex page granular "lazy" method.
-> 
-> Though, I may be just reading this wrong, so apologies for jumping in
-> with a very out-dated and foggy memory!  Either way, I'm excited to
-> see efforts on this sort of feature continue and very happy to see
-> others make progress where I couldn't.
+2. Fix `reuse_unused_kprobe()`, `do_unoptimize_kprobes()`, and
+   `unoptimize_kprobe()` when kprobes are globally disarmed or when the
+   reused probe cannot stay optimized, preserving PowerPC's trampoline
+   kprobe and disabled-first perf/tracefs reuse without calling
+   `arch_disarm_kprobe()` twice.
 
-No apologies at all.  Thanks for chiming in!
+3. Clear `KPROBE_FLAG_DISABLED` on the target probe (or aggregator) in
+   `enable_kprobe()` even when `kprobes_all_disarmed` is true, and guard
+   `opt_pre_handler()` with `smp_rmb()`, `READ_ONCE(kprobes_all_disarmed)`,
+   and `!arch_trampoline_kprobe(p)`.
 
-Cheers,
-Liam
+4. Track optprobe queue membership in `struct optimized_kprobe` so
+   `optprobe_queued_*()` checks are O(1) instead of scanning all
+   generation lists.
+
+5. Introduce `CONFIG_HAVE_ARCH_TRAMPOLINE_KPROBE` so architectures
+   without a kprobe-based trampoline inline `arch_trampoline_kprobe()`
+   as `return 0`.
+
+The patch 1-3 are actual bugfixes, and patch 4 and 5 are follow-up
+patches for performance. So the last 2 will not go to fixes branch.
+
+Thank you,
+
+Masami Hiramatsu (Google) (5):
+  kprobes: Cool optprobe when dequeuing from optimizing_list
+  kprobes: Fix reuse_unused_kprobe() and unoptimization when disarmed
+  kprobes: Clear KPROBE_FLAG_DISABLED in enable_kprobe() when disarmed
+  kprobes: Track optprobe queue state in struct optimized_kprobe
+  kprobes: Inline dummy arch_trampoline_kprobe() implementations
+
+ arch/Kconfig                       |   6 +
+ arch/arc/Kconfig                   |   1 +
+ arch/arm/probes/kprobes/core.c     |   5 -
+ arch/arm64/kernel/probes/kprobes.c |   5 -
+ arch/csky/kernel/probes/kprobes.c  |   5 -
+ arch/loongarch/kernel/kprobes.c    |   6 -
+ arch/mips/Kconfig                  |   1 +
+ arch/parisc/Kconfig                |   1 +
+ arch/powerpc/Kconfig               |   1 +
+ arch/riscv/kernel/probes/kprobes.c |   5 -
+ arch/s390/kernel/kprobes.c         |   6 -
+ arch/sh/Kconfig                    |   1 +
+ arch/sparc/Kconfig                 |   1 +
+ arch/x86/kernel/kprobes/core.c     |   5 -
+ include/linux/kprobes.h            |  23 ++-
+ kernel/kprobes.c                   | 269 ++++++++++++++++++++---------
+ 16 files changed, 216 insertions(+), 125 deletions(-)
+
+
+base-commit: be4c8222d931dc63b69d242b843b44b46fa0b193
+-- 
+Masami Hiramatsu (Google) <mhiramat@kernel.org>
+
