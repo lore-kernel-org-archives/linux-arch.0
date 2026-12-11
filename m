@@ -1,121 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796968419;
-	b=H2zJ0dpx/6Jkkogya4g9eM2kg1QaBDAHr0J5eM5tA+XubF/u+08sF8Xhl8tS63X6aihz
-	 WwS5HmJPaR9FVu5UgMnBV5f1jo3gQ27FPKQz6siJ6LtwI16z3jGtHlXYYk3cO+29Yek2E
-	 X6gPiNpjxaPB+uzTSs5FvHGgtzPTzJV36P3TCnibQop30ZUL3Fq5VCxUuJCz2pbCHFitS
-	 daJNhVfZRO/NWgkAQgo7glJSaCHfAmfrTMFu9052cl1gLrmydLqcXUP6Cp2w1NUtJxhlf
-	 T3194sVsvou3GheZKEm0w+LSb2iz4hcpJw1ukcIH3mUj/h0svjTIHpT4cvy1fnM56bg==
+	t=1796978052;
+	b=qV34siOD+6G04wBrVIhBiJMseuDd0bGk35+/o9Q9XIC3S604qFwP9SK5bZEgFnJ+8+Lf
+	 99xU4mB4nLIIICl0SEI3Wxi4G/4UNvo3eEhh7rmq6wnEHhGuAJQGO2Vb+84ziDTFHG+oD
+	 q0lRgXl+EoGYD+BV6qDzWLg0yRocs4YKJuwJ54kp8p/ajdrbxEX0BKI2xeBZr57wYFIGp
+	 eXqteCYgd77B6wEDHEaWbuigCQGzyevca9jl9nJEFZN5H9QRYtuybQvLl6nimRMAr8jxC
+	 kz+CqNQ/lOOKVd8bTjKjidGIvyHWpVrRkF7pbkI9vuVw1ozL/jQ0tnzQqi+qgB6Up7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796968419;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=XJCNkPMiZRblgFvsjNn6Ed37RNVRTZhErF4Uq7F8ieQ=;
-	b=cRyvrvGpA5zKa6O5BKAjZoN2uFFzBskl56L17EfyuRXkfaEGtrLBGX7S53eUyOCFIAAd
-	 EQqmDQA3jiyE7xF3NltoNLK4ZBT10y3YlGKLnucy5A/Y9FP/QyRBe2agaZxTr6kSz3wqr
-	 H8vOSxzCenHvXHOCrAmJzb2OS68uPBzyJpkdTlQcntGhO5f24JHnqusKt4Xzb6nrWMytT
-	 yvUXEF9fKALfz4UtoVAftQOSaxIxr7F6bePe7vlYWSGToWbmZBlGIqEcCp3DmUmT5klZy
-	 W1bSEx0x2KShHXVOS+qLNEWYroEdnZz3it3KBosk+0Nivu7qpe8rD+/uWVRKu3Y6fFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796978052;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=dnspEFAKeAY2Cjls9chL0k1OPbqlNEZDvtdbMMzf1Vk=;
+	b=bFYfzlxxKG9Fylv8ve52Pmip7hUsZI9nReUbJVhhQsL3BDir7TxGNuMrk7hWLkcehBiN
+	 fvJvlhROTGp+oI9Thdw6aprZK9D6lUfGNpb4oCiq9w6AfeTuJ8D7gcRpNNxBM1iBAwXk4
+	 Wgv9oWqRtM2SvHyuFdKJmWtrqaIYGOnHmukkFp2RFCFpmPpJp7bbqItCtmwDS8Hd8nKw+
+	 iHfR/P4OOjPPFSvqcIJPhXkBdPqZHOgrs51qGjde/QlfEx+CxAHgPaTCCkr1Njy3fqVcw
+	 inDrUwMa2H8hYgefcN/2l+AVa8E7lQsliZGwad7+UNDwf5bF8z7g+kxhmeu44Y+H4nA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=osandov.com;
-	spf=none smtp.mailfrom=osandov.com;
-	dkim=pass header.d=osandov-com.20260707.gappssmtp.com header.i=@osandov-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="JoKaZ/91";
-	arc=none smtp.remote-ip=209.85.216.52
-Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=elNd849b;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 061F7606A331
-	for <linux-arch@vger.kernel.org>; Fri, 11 Dec 2026 05:53:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 061F7606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=osandov.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=osandov.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6CCB60A2610;
+	Fri, 11 Dec 2026 08:34:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osandov-com.20260707.gappssmtp.com header.i=@osandov-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=JoKaZ/91
-Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3b4ab53a966so47885a91.0
-        for <linux-arch@vger.kernel.org>; Thu, 10 Dec 2026 21:53:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=osandov-com.20260707.gappssmtp.com; s=20260707; t=1796968418; x=1797573218; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=XJCNkPMiZRblgFvsjNn6Ed37RNVRTZhErF4Uq7F8ieQ=;
-        b=JoKaZ/91hg3xwiCdzzktY3PvTh1HbULYYTuRsXwb813zgyzTyZZ7prbhF+cZIZvoIF
-         V9UdB1vmw8FBXAOv6iJrcZBM4MDrvTYejD0ASvtLwg8Q370J3rJKe7NSBcAUuCM1iGp/
-         fdpcusaaVyBFtQ8wBA2IY26bJamssvoz57neubVkPjAcFMUlOtF7xAYmBz5BiTgF2pcO
-         vnvDfh5lP4d/uyTRWZlf7n85lDvtquOdOyhQ5z2FusBq704oCDjJTsjnHkiZ+pJcLpz2
-         iUY/S3stQEJGVV5xRniddfmf0NgGV1gIxjV7V9n4b0LTs58ixSjMOfQgm1uhZXmVzlN8
-         /1mA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796968418; x=1797573218;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=XJCNkPMiZRblgFvsjNn6Ed37RNVRTZhErF4Uq7F8ieQ=;
-        b=JhB9n5ST5CPSjJRNW5VMTimalns0nFsCCAhof5+CDRxW3SSsI+SzhPvKNhaRBk2Yic
-         /7jWSuqxRmwxNq3JouTPKXHfT0Xxv2hdNiZnZrM+ZntSHWCHN0lO8D0tf0bWo8RhXroV
-         Sd4CgVa6pQIvDjHwUV4eKds5H/8XkH/Lqnmb5o3ikQ9U4sjE+qouYioGriJltZ/QvPoH
-         wK4vobKe2w7cJa7LkJXQ7nDRKehjPLfdquoZtazSZJIj2xnjPWZPONVLCF7UiFQChxz8
-         kqX92KB6lg7cHNSmxy9LXNMo91jDmwN6H/AH9VDDfrPwa0zr4El4THgDZxd3wFrfW9ij
-         9QQQ==
-X-Forwarded-Encrypted: i=1; AL+hErElWtzHHpNOB9CH8dj9IDITrkLFwQBB9DdCjH/0Kt9fjPSdapLT+9NprsKQOsdn3iEioYbC+y3k+4wC@vger.kernel.org
-X-Gm-Message-State: AB4q+uGr337Redwuk4UWP6LMrDoHl6rzhLVyeVq9Akl1FHtvjYLf3rF/
-	jjbeEh0ZXrwtA9FjMrnRv1hRLlYgLFPB5E/x10B/uqaQDAs9g61vq1pMFY0bEb8O2BA=
-X-Gm-Gg: AZFdTZfPrAaa96BZKx9feOHJjkudZ4UcKzH54ESW48L+fOKRwX6WyqOFg+ngsW2WfR6
-	2AN7BVcT7cmQmLsa5KuJDLliOrpgZlrgzqv+UK+9WG6VGzFfR0yEI6Gh+B9J7eQfBtIeSbrjWEy
-	RG9JuTOjPn3Z75ku5QlDm9q2NxIybOQ+n6Jorj7jshgFgMwrs0LI2lSQU2d5vJ2lwLivsRX8v3u
-	nNN9htvGSK9FciHuJHfnTZXFqDXTMKDWYsn6ZXqc2DD5QNV9unaPJ2bGy3uBcLBWtcupJR3tIOt
-	b3PqFAsHMA/RIRBE441ONfRbSN2DOFY5GKvv5gUjiWjbRxskKMrCEeSt+JEqZIOMlBnZX5gr2LR
-	gxC055awweRarDp/V1KFneV/Nm/zfSusrIEuVdwH/mPX9ItsxDvxXks8FPjly9VHc8Rv4YFvd5V
-	AZBEbFb0N+F6T/K583wp4eBaiUhqYfTYpwfeCB+aJQ+7Z58QRW6xFkXmudi/oRsZX2FY9KWZo7x
-	SgxOFAKsPea6ey5673qfOHR8i/MyMZK/Hn5uLI663UuWuUb/563tnKXBuez6ej9guWLGYV7SCOS
-	O74sFmhWMTAVGDInjmlTG3ck2sscUn1e1p1ZnPJWKHdvpD/G3UkmlkMgCCCYopv0ilQSWLzQxDU
-	RlSS6scq4o1BOfRO4ZXoXzA465S0LpPALOufWSMJmphdm0Ks2qhV3uIM/HjrvFBmb/vXnCLnmYs
-	18mw==
-X-Received: by 2002:a17:90b:5244:b0:3b5:29e:11bc with SMTP id 98e67ed59e1d1-3b8ba9d72afmr2174327a91.6.1796968418321;
-        Thu, 10 Dec 2026 21:53:38 -0800 (PST)
-Received: from os-N5J97HY9XQ.tail2dda0.ts.net (c-67-185-21-237.hsd1.wa.comcast.net. [67.185.21.237])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf00470fsm1628229a91.5.2026.12.10.21.53.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 21:53:37 -0800 (PST)
-Date: Thu, 10 Dec 2026 21:53:36 -0800
-From: Omar Sandoval <osandov@osandov.com>
-To: Stephen Brennan <stephen.s.brennan@oracle.com>
-Cc: Alexei Starovoitov <alexei.starovoitov@gmail.com>,
-	Andrii Nakryiko <andrii.nakryiko@gmail.com>, bpf@vger.kernel.org,
-	linux-arch@vger.kernel.org, linux-debuggers@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-kbuild@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-modules@vger.kernel.org, Aaron Tomlin <atomlin@atomlin.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Daniel Gomez <da.gomez@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Luis Chamberlain <mcgrof@kernel.org>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Nicolas Schier <nsc@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Sami Tolvanen <samitolvanen@google.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>
-Subject: Re: [PATCH bpf-next 0/6] Include all global vars in vmlinux & module
- BTF
-Message-ID: <axuP4PQ4-RUCh1NV@os-N5J97HY9XQ.tail2dda0.ts.net>
-References: <20261208010400.2462647-1-stephen.s.brennan@oracle.com>
- <DNF282SFLR8W.3LOU8D4BED8TG@gmail.com>
- <CAEf4BzbXoVVbZXvVNCyiHqqWnJw3xwjgebhJFqvPiraeULXfCw@mail.gmail.com>
- <DNGP1L603JBO.19Y8XCLIIOWHS@gmail.com>
- <87bj6t3tbt.fsf@oracle.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=elNd849b
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF6F21F00A07;
+	Fri, 11 Dec 2026 08:34:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796978052;
+	bh=dnspEFAKeAY2Cjls9chL0k1OPbqlNEZDvtdbMMzf1Vk=;
+	h=From:To:Cc:Subject:Date;
+	b=elNd849bWOGyD6oYcNOej9xIx3HJubYQYZL09ORr2IbgjnqV7oIxikEbxONi/Mx+G
+	 E8vrMEJ/z6x1MY1+cnxSVv5ypBytDQOmduTSp8ty0CGtapEIrn0KBy5D5jAWehgvBi
+	 fl3+K47GsOEwC1sBGrRl4RHlOJIxrTAwUr/IualGFQld25s8vusK4fFxDQZPXyMcpV
+	 VQAw6l/c2CcexuSA7PuFA6lRmrEfDA5jDgv1qwmq6SGkwE6nvxzAL8UEZVgWpTPA8r
+	 dL5p13G9XrjB4AQjQ5i2JiTrlbUJ8JEVSCY6XI7Pt3nTrcm9z7Yummh/kYgTUez4Xb
+	 gxf43xP55apzg==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: Naveen N Rao <naveen@kernel.org>, "David S. Miller" <davem@davemloft.net>, linux-trace-kernel@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, x86@kernel.org, "Steven Rostedt" <rostedt@goodmis.org>, linux-arch@vger.kernel.org, linuxppc-dev@lists.ozlabs.org
+Subject: [PATCH v4 0/5] kprobes: Fix optprobe cooling, reuse, and enable_kprobe() when disarmed
+Date: Fri, 11 Dec 2026 17:34:08 +0900
+Message-ID: <20261210225710.74479-1-mhiramat@kernel.org>
+X-Mailer: UndineD 0.1
 X-Mailing-List: linux-arch@vger.kernel.org
 List-Id: <linux-arch.vger.kernel.org>
 List-Post: <mailto:linux-arch@vger.kernel.org>
@@ -125,69 +55,87 @@ List-Unsubscribe: <mailto:linux-arch+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arch+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <87bj6t3tbt.fsf@oracle.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 10, 2026 at 10:04:54AM -0800, Stephen Brennan wrote:
-> "Alexei Starovoitov" <alexei.starovoitov@gmail.com> writes:
-> > This Message Is From an External Sender 
-> > This message came from outside your organization. 
-> > Report Suspicious 
-> >  
-> > On Wed, Dec 09, 2026 at 03:14 PM Andrii Nakryiko <andrii.nakryiko@gmail.com> wrote:
-> >>> Let's put the VARs into .BTF.inline instead.
-> >>
-> >> two different data sets for two different use cases, is it really a
-> >> good idea to lump them together? I'm trying to understand what's the
-> >> really disadvantage to separate vmlinux.global set of BTFs, and I
-> >> don't see much. why not?
-> >
-> > In my mind BTF for inline and for globals is for user space debuggers
-> > or in case of inline for libbpf re: Jiri's series.
-> >
-> > The kernel doesn't use them.
-> > So I don't buy size concern of combining two together.
-> > 2Mbyte or 13Mbyte mmaped is the same thing for user space.
-> 
-> This doesn't account for vmcore/core dump debugging.
-> 
-> If you handed me a vmcore from a kernel with this patch series, I would
-> be able to use drgn to debug it using just the vmcore file, without any
-> external resource like debuginfo. Nearly all of drgn's built-in helpers
-> and scripts would work unmodified. But they key requirement is that BTF
-> global variables MUST be in the crashed kernel's memory (and thus
-> included in the vmcore). This is where the size matters.
-> 
-> If you're a distro who wants to have automatic kernel crash
-> reporting, you want BTF global variables in-memory at runtime. That
-> simplifies everything: you run a drgn script on reboot after a crash,
-> collect what you need (without requiring debuginfo!), and send off a
-> crash report if the user is okay with it.
-> 
-> If you want to skip vmcore generation and just generate a small crash
-> report in the kexec kernel, this is important too. If global variable
-> BTF is already in the crashed kernel's memory, then you can run drgn
-> directly from a crash initrd. No need to mount filesystems to search for
-> vmlinux_btf_extra.ko.
-> 
-> The inline BTF, and the other extensions you describe, can be useful
-> additions to the debugging, but not truly required for the basic
-> functionality of a debugger.
-> 
-> So the 2 MiB is much more attractive for these distros, and it's the
-> minimum necessary to unlock such a feature. The 11 MiB is still useful
-> but could be left up to the user (e.g. GLOBAL=y, INLINE=m).
-> 
-> Thanks,
-> Stephen
+Hi,
 
-Alexei, FWIW, this is exactly how I'd like us to use it internally
-(build global variable BTF into the kernel so that it's always available
-in the vmcore). I don't have a burning need for inline data, so it'd be
-dead weight to force them to be together. Not a big deal for typical
-servers, but for distros, GLOBAL=y, INLINE=m would be a reasonable
-default.
+This series fixes three corner-case state-transition bugs in kprobes and
+optprobe (`kernel/kprobes.c`), followed by O(1) optprobe queue-state
+tracking and inlining of dummy `arch_trampoline_kprobe()` definitions.
+These issues were found while formally modeling and verifying the
+kprobes/optprobe state machine in Lean 4.
 
-Thanks,
-Omar
+Here is the previous version:
+ https://lore.kernel.org/all/20261210152924.65352-1-mhiramat@kernel.org/
+
+Changes in v4:
+ - Patch 3/5: flush cur->unoptimizing_list synchronously in
+   disarm_all_kprobes() via flush_unoptimizing_kprobes() before
+   releasing kprobe_mutex in wait_for_kprobe_optimizer_locked(),
+   closing both the enable_kprobe() and register_aggr_kprobe() races
+   without modifying opt_pre_handler() or arch/x86/kernel/kprobes/core.c.
+ - Patch 5/5: update commit message to drop the reference to
+   opt_pre_handler().
+
+Summary of changes:
+
+1. Cool optprobes when dequeuing from `optimizing_list` in
+   `unoptimize_kprobe()`, and promote already-unused `cooling_list`
+   entries to `freeing_list` on dispatch for single-grace-period
+   reclamation.
+
+2. Fix `reuse_unused_kprobe()`, `do_unoptimize_kprobes()`, and
+   `unoptimize_kprobe()` when kprobes are globally disarmed or when the
+   reused probe cannot stay optimized, preserving PowerPC's trampoline
+   kprobe and disabled-first perf/tracefs reuse without calling
+   `arch_disarm_kprobe()` twice.
+
+3. Clear `KPROBE_FLAG_DISABLED` on the target probe (or aggregator) in
+   `enable_kprobe()` even when `kprobes_all_disarmed` is true, and
+   synchronously flush `cur->unoptimizing_list` in `disarm_all_kprobes()`
+   before releasing `kprobe_mutex` in `wait_for_kprobe_optimizer_locked()`.
+
+4. Track optprobe queue membership in `struct optimized_kprobe` so
+   `optprobe_queued_*()` checks are O(1) instead of scanning all
+   generation lists.
+
+5. Introduce `CONFIG_HAVE_ARCH_TRAMPOLINE_KPROBE` so architectures
+   without a kprobe-based trampoline inline `arch_trampoline_kprobe()`
+   as `return 0`.
+
+The patch 1-3 are actual bugfixes, and patch 4 and 5 are follow-up
+patches for performance. So the last 2 will not go to fixes branch.
+
+Thank you,
+
+Masami Hiramatsu (Google) (5):
+  kprobes: Cool optprobe when dequeuing from optimizing_list
+  kprobes: Fix reuse_unused_kprobe() and unoptimization when disarmed
+  kprobes: Clear KPROBE_FLAG_DISABLED in enable_kprobe() when disarmed
+  kprobes: Track optprobe queue state in struct optimized_kprobe
+  kprobes: Inline dummy arch_trampoline_kprobe() implementations
+
+ arch/Kconfig                       |   6 +
+ arch/arc/Kconfig                   |   1 +
+ arch/arm/probes/kprobes/core.c     |   5 -
+ arch/arm64/kernel/probes/kprobes.c |   5 -
+ arch/csky/kernel/probes/kprobes.c  |   5 -
+ arch/loongarch/kernel/kprobes.c    |   6 -
+ arch/mips/Kconfig                  |   1 +
+ arch/parisc/Kconfig                |   1 +
+ arch/powerpc/Kconfig               |   1 +
+ arch/riscv/kernel/probes/kprobes.c |   5 -
+ arch/s390/kernel/kprobes.c         |   6 -
+ arch/sh/Kconfig                    |   1 +
+ arch/sparc/Kconfig                 |   1 +
+ arch/x86/kernel/kprobes/core.c     |   5 -
+ include/linux/kprobes.h            |  23 ++-
+ kernel/kprobes.c                   | 284 +++++++++++++++++++++--------
+ 16 files changed, 235 insertions(+), 121 deletions(-)
+
+
+base-commit: be4c8222d931dc63b69d242b843b44b46fa0b193
+-- 
+Masami Hiramatsu (Google) <mhiramat@kernel.org>
+
