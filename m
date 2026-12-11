@@ -1,73 +1,121 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796953601;
-	b=OPjc3n0wKY/3DvbF7O6gBFMmcs5GdmWneUJwTfVz+k1+UfrtK681n/tY2x1KL+WVrah/
-	 9ZC181Az7W7wAMMQ60gMutNJ67+kC+ltoznuX7azbdGCttLk16pSyJu8eLNfLpPIIXEFO
-	 xpNZ0l5i1IYqf1pFPXV920JcqneaYVZgZp8nPhaVjArc8xp66Cs6eDyjF9piJYZXjdNYE
-	 4roWZurVCqYHCtK3Tp4Dz/Pjv0Rm3bAMrnpZS7o1WOf7HbXsRmIMXPdEnPMBWHIr/boCS
-	 gYon7g2ehNxirqiwCUZf5v4tlCLzKpt6ctrXHm91OcIf3UYSaguMSRzClMjMJmNe5RA==
+	t=1796968419;
+	b=H2zJ0dpx/6Jkkogya4g9eM2kg1QaBDAHr0J5eM5tA+XubF/u+08sF8Xhl8tS63X6aihz
+	 WwS5HmJPaR9FVu5UgMnBV5f1jo3gQ27FPKQz6siJ6LtwI16z3jGtHlXYYk3cO+29Yek2E
+	 X6gPiNpjxaPB+uzTSs5FvHGgtzPTzJV36P3TCnibQop30ZUL3Fq5VCxUuJCz2pbCHFitS
+	 daJNhVfZRO/NWgkAQgo7glJSaCHfAmfrTMFu9052cl1gLrmydLqcXUP6Cp2w1NUtJxhlf
+	 T3194sVsvou3GheZKEm0w+LSb2iz4hcpJw1ukcIH3mUj/h0svjTIHpT4cvy1fnM56bg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796953601;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Spam-Status:X-Spam-Checker-Version;
-	bh=PQ8e4aEy692pc8xrbwaQbXcWYVbgrQDAYHBDLYNtlDQ=;
-	b=bSkWKZ3GVrcfKwpk47g8pMMZON8WhVd2jYXn8SQoiKBSALnOjtWrsFN5xDg4rulbbkY1
-	 7dSWnyXZKnrbqAEZem39DZqUI3SDB1v2d6Z72qVyH2cA5Wod8j2yFrlruavgsRLs+cgjw
-	 G7owSGaF8W2yPumXEI1fGPqAVpmqBk4SjpS3rebUXlzERL0jVym4tBNpeC2NlKp1J1E1r
-	 zgJZqxc08rQcuwJvC2RW+brl531kpUfptXKLQwlYz2DKT9/jJViU7cVQIUSQaeZtoWZLu
-	 hsZwFAlzEUnCi38CzzaHXf/KRnesQZiatdtlA18ZLFj7IXsDJwb7674w3T+M04AVKNQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796968419;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=XJCNkPMiZRblgFvsjNn6Ed37RNVRTZhErF4Uq7F8ieQ=;
+	b=cRyvrvGpA5zKa6O5BKAjZoN2uFFzBskl56L17EfyuRXkfaEGtrLBGX7S53eUyOCFIAAd
+	 EQqmDQA3jiyE7xF3NltoNLK4ZBT10y3YlGKLnucy5A/Y9FP/QyRBe2agaZxTr6kSz3wqr
+	 H8vOSxzCenHvXHOCrAmJzb2OS68uPBzyJpkdTlQcntGhO5f24JHnqusKt4Xzb6nrWMytT
+	 yvUXEF9fKALfz4UtoVAftQOSaxIxr7F6bePe7vlYWSGToWbmZBlGIqEcCp3DmUmT5klZy
+	 W1bSEx0x2KShHXVOS+qLNEWYroEdnZz3it3KBosk+0Nivu7qpe8rD+/uWVRKu3Y6fFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=Te3zs7RX;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 49BF7606A682;
-	Fri, 11 Dec 2026 01:46:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49BF7606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+	dmarc=none header.from=osandov.com;
+	spf=none smtp.mailfrom=osandov.com;
+	dkim=pass header.d=osandov-com.20260707.gappssmtp.com header.i=@osandov-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="JoKaZ/91";
+	arc=none smtp.remote-ip=209.85.216.52
+Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 061F7606A331
+	for <linux-arch@vger.kernel.org>; Fri, 11 Dec 2026 05:53:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 061F7606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=osandov.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=osandov.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=Te3zs7RX
-Received: from mrdev.corp.microsoft.com (192-184-212-33.fiber.dynamic.sonic.net [192.184.212.33])
-	by linux.microsoft.com (Postfix) with ESMTPSA id 543B520B716D;
-	Thu, 10 Dec 2026 17:46:35 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 543B520B716D
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1796953595;
-	bh=PQ8e4aEy692pc8xrbwaQbXcWYVbgrQDAYHBDLYNtlDQ=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=Te3zs7RXKitkOF7VFnI6KG1gMxjpeNU+vUJQ4v7R/tcr/rT5HECpISc2bqepnGgdh
-	 DxTcEVs39KumgLaUjl97wFRG37DF59UbfSrF+ic+1QZp68SIeNEGs0JWu2MsUR705Q
-	 GyyCsv0Vr2nmkxYywrbcKq6uRRMhimEENlXo+et8=
-From: Mukesh R <mrathor@linux.microsoft.com>
-To: linux-hyperv@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	iommu@lists.linux.dev,
-	linux-arch@vger.kernel.org
-Cc: jgg@nvidia.com,
-	jacob.pan@linux.microsoft.com,
-	haiyangz@microsoft.com,
-	wei.liu@kernel.org,
-	decui@microsoft.com,
-	tglx@kernel.org,
-	mingo@redhat.com,
-	bp@alien8.de,
-	dave.hansen@linux.intel.com,
-	x86@kernel.org,
-	hpa@zytor.com,
-	joro@8bytes.org,
-	will@kernel.org,
-	robin.murphy@arm.com,
-	arnd@arndb.de,
-	mrathor@linux.microsoft.com
-Subject: [PATCH V5 5/5] x86/hyperv: Implement root partition IOMMU kernel only driver
-Date: Thu, 10 Dec 2026 17:45:56 -0800
-Message-ID: <20261211014556.972667-6-mrathor@linux.microsoft.com>
-X-Mailer: git-send-email 2.51.2.vfs.0.1
-In-Reply-To: <20261211014556.972667-1-mrathor@linux.microsoft.com>
-References: <20261211014556.972667-1-mrathor@linux.microsoft.com>
+	dkim=pass (2048-bit key) header.d=osandov-com.20260707.gappssmtp.com header.i=@osandov-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=JoKaZ/91
+Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3b4ab53a966so47885a91.0
+        for <linux-arch@vger.kernel.org>; Thu, 10 Dec 2026 21:53:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=osandov-com.20260707.gappssmtp.com; s=20260707; t=1796968418; x=1797573218; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=XJCNkPMiZRblgFvsjNn6Ed37RNVRTZhErF4Uq7F8ieQ=;
+        b=JoKaZ/91hg3xwiCdzzktY3PvTh1HbULYYTuRsXwb813zgyzTyZZ7prbhF+cZIZvoIF
+         V9UdB1vmw8FBXAOv6iJrcZBM4MDrvTYejD0ASvtLwg8Q370J3rJKe7NSBcAUuCM1iGp/
+         fdpcusaaVyBFtQ8wBA2IY26bJamssvoz57neubVkPjAcFMUlOtF7xAYmBz5BiTgF2pcO
+         vnvDfh5lP4d/uyTRWZlf7n85lDvtquOdOyhQ5z2FusBq704oCDjJTsjnHkiZ+pJcLpz2
+         iUY/S3stQEJGVV5xRniddfmf0NgGV1gIxjV7V9n4b0LTs58ixSjMOfQgm1uhZXmVzlN8
+         /1mA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796968418; x=1797573218;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=XJCNkPMiZRblgFvsjNn6Ed37RNVRTZhErF4Uq7F8ieQ=;
+        b=JhB9n5ST5CPSjJRNW5VMTimalns0nFsCCAhof5+CDRxW3SSsI+SzhPvKNhaRBk2Yic
+         /7jWSuqxRmwxNq3JouTPKXHfT0Xxv2hdNiZnZrM+ZntSHWCHN0lO8D0tf0bWo8RhXroV
+         Sd4CgVa6pQIvDjHwUV4eKds5H/8XkH/Lqnmb5o3ikQ9U4sjE+qouYioGriJltZ/QvPoH
+         wK4vobKe2w7cJa7LkJXQ7nDRKehjPLfdquoZtazSZJIj2xnjPWZPONVLCF7UiFQChxz8
+         kqX92KB6lg7cHNSmxy9LXNMo91jDmwN6H/AH9VDDfrPwa0zr4El4THgDZxd3wFrfW9ij
+         9QQQ==
+X-Forwarded-Encrypted: i=1; AL+hErElWtzHHpNOB9CH8dj9IDITrkLFwQBB9DdCjH/0Kt9fjPSdapLT+9NprsKQOsdn3iEioYbC+y3k+4wC@vger.kernel.org
+X-Gm-Message-State: AB4q+uGr337Redwuk4UWP6LMrDoHl6rzhLVyeVq9Akl1FHtvjYLf3rF/
+	jjbeEh0ZXrwtA9FjMrnRv1hRLlYgLFPB5E/x10B/uqaQDAs9g61vq1pMFY0bEb8O2BA=
+X-Gm-Gg: AZFdTZfPrAaa96BZKx9feOHJjkudZ4UcKzH54ESW48L+fOKRwX6WyqOFg+ngsW2WfR6
+	2AN7BVcT7cmQmLsa5KuJDLliOrpgZlrgzqv+UK+9WG6VGzFfR0yEI6Gh+B9J7eQfBtIeSbrjWEy
+	RG9JuTOjPn3Z75ku5QlDm9q2NxIybOQ+n6Jorj7jshgFgMwrs0LI2lSQU2d5vJ2lwLivsRX8v3u
+	nNN9htvGSK9FciHuJHfnTZXFqDXTMKDWYsn6ZXqc2DD5QNV9unaPJ2bGy3uBcLBWtcupJR3tIOt
+	b3PqFAsHMA/RIRBE441ONfRbSN2DOFY5GKvv5gUjiWjbRxskKMrCEeSt+JEqZIOMlBnZX5gr2LR
+	gxC055awweRarDp/V1KFneV/Nm/zfSusrIEuVdwH/mPX9ItsxDvxXks8FPjly9VHc8Rv4YFvd5V
+	AZBEbFb0N+F6T/K583wp4eBaiUhqYfTYpwfeCB+aJQ+7Z58QRW6xFkXmudi/oRsZX2FY9KWZo7x
+	SgxOFAKsPea6ey5673qfOHR8i/MyMZK/Hn5uLI663UuWuUb/563tnKXBuez6ej9guWLGYV7SCOS
+	O74sFmhWMTAVGDInjmlTG3ck2sscUn1e1p1ZnPJWKHdvpD/G3UkmlkMgCCCYopv0ilQSWLzQxDU
+	RlSS6scq4o1BOfRO4ZXoXzA465S0LpPALOufWSMJmphdm0Ks2qhV3uIM/HjrvFBmb/vXnCLnmYs
+	18mw==
+X-Received: by 2002:a17:90b:5244:b0:3b5:29e:11bc with SMTP id 98e67ed59e1d1-3b8ba9d72afmr2174327a91.6.1796968418321;
+        Thu, 10 Dec 2026 21:53:38 -0800 (PST)
+Received: from os-N5J97HY9XQ.tail2dda0.ts.net (c-67-185-21-237.hsd1.wa.comcast.net. [67.185.21.237])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf00470fsm1628229a91.5.2026.12.10.21.53.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 21:53:37 -0800 (PST)
+Date: Thu, 10 Dec 2026 21:53:36 -0800
+From: Omar Sandoval <osandov@osandov.com>
+To: Stephen Brennan <stephen.s.brennan@oracle.com>
+Cc: Alexei Starovoitov <alexei.starovoitov@gmail.com>,
+	Andrii Nakryiko <andrii.nakryiko@gmail.com>, bpf@vger.kernel.org,
+	linux-arch@vger.kernel.org, linux-debuggers@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-kbuild@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-modules@vger.kernel.org, Aaron Tomlin <atomlin@atomlin.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andrii Nakryiko <andrii@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Daniel Gomez <da.gomez@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Luis Chamberlain <mcgrof@kernel.org>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nicolas Schier <nsc@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Sami Tolvanen <samitolvanen@google.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>
+Subject: Re: [PATCH bpf-next 0/6] Include all global vars in vmlinux & module
+ BTF
+Message-ID: <axuP4PQ4-RUCh1NV@os-N5J97HY9XQ.tail2dda0.ts.net>
+References: <20261208010400.2462647-1-stephen.s.brennan@oracle.com>
+ <DNF282SFLR8W.3LOU8D4BED8TG@gmail.com>
+ <CAEf4BzbXoVVbZXvVNCyiHqqWnJw3xwjgebhJFqvPiraeULXfCw@mail.gmail.com>
+ <DNGP1L603JBO.19Y8XCLIIOWHS@gmail.com>
+ <87bj6t3tbt.fsf@oracle.com>
 X-Mailing-List: linux-arch@vger.kernel.org
 List-Id: <linux-arch.vger.kernel.org>
 List-Post: <mailto:linux-arch@vger.kernel.org>
@@ -77,735 +125,69 @@ List-Unsubscribe: <mailto:linux-arch+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arch+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <87bj6t3tbt.fsf@oracle.com>
 
-Add a new file to implement a kernel only virtual IOMMU that works
-on Microsoft Hyper-V hypervisor (aka MSHV) in privileged VMs aka
-root VMs. The hypervisor claims the IOMMU upon boot, and this driver
-communicates with it for creating and deleting paging domains, attaching
-of devices, mapping and unmapping of pages, etc. During boot, hypervisor
-automatically creates identity and blocked domains, so there is no need
-to do hypercalls to create them. This is a kernel only driver and only
-supported on baremetal root (and not L1VH root) without any guest passthru
-support. Support for guest device passthru will be added incrementally.
+On Thu, Dec 10, 2026 at 10:04:54AM -0800, Stephen Brennan wrote:
+> "Alexei Starovoitov" <alexei.starovoitov@gmail.com> writes:
+> > This Message Is From an External Sender 
+> > This message came from outside your organization. 
+> > Report Suspicious 
+> >  
+> > On Wed, Dec 09, 2026 at 03:14 PM Andrii Nakryiko <andrii.nakryiko@gmail.com> wrote:
+> >>> Let's put the VARs into .BTF.inline instead.
+> >>
+> >> two different data sets for two different use cases, is it really a
+> >> good idea to lump them together? I'm trying to understand what's the
+> >> really disadvantage to separate vmlinux.global set of BTFs, and I
+> >> don't see much. why not?
+> >
+> > In my mind BTF for inline and for globals is for user space debuggers
+> > or in case of inline for libbpf re: Jiri's series.
+> >
+> > The kernel doesn't use them.
+> > So I don't buy size concern of combining two together.
+> > 2Mbyte or 13Mbyte mmaped is the same thing for user space.
+> 
+> This doesn't account for vmcore/core dump debugging.
+> 
+> If you handed me a vmcore from a kernel with this patch series, I would
+> be able to use drgn to debug it using just the vmcore file, without any
+> external resource like debuginfo. Nearly all of drgn's built-in helpers
+> and scripts would work unmodified. But they key requirement is that BTF
+> global variables MUST be in the crashed kernel's memory (and thus
+> included in the vmcore). This is where the size matters.
+> 
+> If you're a distro who wants to have automatic kernel crash
+> reporting, you want BTF global variables in-memory at runtime. That
+> simplifies everything: you run a drgn script on reboot after a crash,
+> collect what you need (without requiring debuginfo!), and send off a
+> crash report if the user is okay with it.
+> 
+> If you want to skip vmcore generation and just generate a small crash
+> report in the kexec kernel, this is important too. If global variable
+> BTF is already in the crashed kernel's memory, then you can run drgn
+> directly from a crash initrd. No need to mount filesystems to search for
+> vmlinux_btf_extra.ko.
+> 
+> The inline BTF, and the other extensions you describe, can be useful
+> additions to the debugging, but not truly required for the basic
+> functionality of a debugger.
+> 
+> So the 2 MiB is much more attractive for these distros, and it's the
+> minimum necessary to unlock such a feature. The 11 MiB is still useful
+> but could be left up to the user (e.g. GLOBAL=y, INLINE=m).
+> 
+> Thanks,
+> Stephen
 
-Signed-off-by: Mukesh R <mrathor@linux.microsoft.com>
-Reviewed-by: Jacob Pan <jacob.pan@linux.microsoft.com>
----
- arch/x86/kernel/pci-dma.c            |   2 +
- drivers/iommu/hyperv/Kconfig         |  13 +
- drivers/iommu/hyperv/Makefile        |   1 +
- drivers/iommu/hyperv/hv-iommu-root.c | 620 +++++++++++++++++++++++++++
- include/asm-generic/mshyperv.h       |   3 +
- include/linux/hyperv.h               |   6 +
- 6 files changed, 645 insertions(+)
- create mode 100644 drivers/iommu/hyperv/hv-iommu-root.c
+Alexei, FWIW, this is exactly how I'd like us to use it internally
+(build global variable BTF into the kernel so that it's always available
+in the vmcore). I don't have a burning need for inline data, so it'd be
+dead weight to force them to be together. Not a big deal for typical
+servers, but for distros, GLOBAL=y, INLINE=m would be a reasonable
+default.
 
-diff --git a/arch/x86/kernel/pci-dma.c b/arch/x86/kernel/pci-dma.c
-index 75cf8f6ae8cd..560d8a4f6e1d 100644
---- a/arch/x86/kernel/pci-dma.c
-+++ b/arch/x86/kernel/pci-dma.c
-@@ -8,6 +8,7 @@
- #include <linux/gfp.h>
- #include <linux/pci.h>
- #include <linux/amd-iommu.h>
-+#include <linux/hyperv.h>
- 
- #include <asm/proto.h>
- #include <asm/dma.h>
-@@ -103,6 +104,7 @@ void __init pci_iommu_alloc(void)
- 	gart_iommu_hole_init();
- 	amd_iommu_detect();
- 	detect_intel_iommu();
-+	hv_root_iommu_detect();
- 	swiotlb_init(x86_swiotlb_enable, x86_swiotlb_flags);
- }
- 
-diff --git a/drivers/iommu/hyperv/Kconfig b/drivers/iommu/hyperv/Kconfig
-index f2f993f647c3..6ba5125ed501 100644
---- a/drivers/iommu/hyperv/Kconfig
-+++ b/drivers/iommu/hyperv/Kconfig
-@@ -13,3 +13,16 @@ config HYPERV_PVIOMMU
- 	  Microsoft Hyper-V. Provides DMA remapping and IOTLB
- 	  flush support to enable DMA isolation for PCI devices
- 	  assigned to the guest.
-+
-+config HYPERV_ROOT_IOMMU
-+	bool "Hyper-V IOMMU Device in root partition"
-+	depends on HYPERV && X86 && PCI_MSI && MSHV_ROOT
-+	select IOMMU_API
-+	default HYPERV
-+	help
-+	  This enables Hyper-V pseudo IOMMU device. When running as privileged
-+	  VM aka root on Microsoft Hyper-V hypervisor, this must be enabled
-+	  for doing any PCI passthru of devices to guest VMs. This applies to
-+	  both PFs and VFs. When enabling this, it is best to disable amd/intel
-+	  iommus via: intel_iommu=off amd_iommu=off as the hypervisor really
-+	  owns the iommu.
-diff --git a/drivers/iommu/hyperv/Makefile b/drivers/iommu/hyperv/Makefile
-index d3b2a259439c..04c66b4409a3 100644
---- a/drivers/iommu/hyperv/Makefile
-+++ b/drivers/iommu/hyperv/Makefile
-@@ -1,3 +1,4 @@
- # SPDX-License-Identifier: GPL-2.0
- obj-$(CONFIG_IRQ_REMAP) += hv-irq-remap-x86.o
- obj-$(CONFIG_HYPERV_PVIOMMU) += hv-iommu-guest.o
-+obj-$(CONFIG_HYPERV_ROOT_IOMMU) += hv-iommu-root.o
-diff --git a/drivers/iommu/hyperv/hv-iommu-root.c b/drivers/iommu/hyperv/hv-iommu-root.c
-new file mode 100644
-index 000000000000..f720415fbe2b
---- /dev/null
-+++ b/drivers/iommu/hyperv/hv-iommu-root.c
-@@ -0,0 +1,620 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Hyper-V root vIOMMU driver.
-+ * Copyright (C) 2026, Microsoft, Inc.
-+ */
-+#include <linux/pci.h>
-+#include <linux/dma-map-ops.h>
-+#include <linux/interval_tree.h>
-+#include <linux/hyperv.h>
-+#include <asm/iommu.h>
-+#include <asm/mshyperv.h>
-+
-+static dma_addr_t hv_iommu_max_iova;
-+static struct iommu_domain_ops hv_paging_domain_ops;
-+
-+/* IOMMU device that we export to the world. MSHV supports max of one */
-+static struct iommu_device hv_virt_iommu;
-+
-+struct hv_iommu_domain {
-+	struct iommu_domain iommu_dom;
-+	u32 domid_num;			      /* as opposed to domain_id.type */
-+	spinlock_t mappings_lock;	      /* protects mappings_tree */
-+	struct rb_root_cached mappings_tree;  /* iova to pa lookup tree */
-+};
-+
-+#define to_hv_domain(d) container_of(d, struct hv_iommu_domain, iommu_dom)
-+
-+struct hv_iommu_mapping {
-+	phys_addr_t paddr;
-+	struct interval_tree_node iova;
-+	u32 flags;
-+};
-+
-+/*
-+ * By default, during boot the hypervisor creates one Stage 2 (S2) default
-+ * domain. It has two types:
-+ *   S2 default: access to entire root partition memory. This for the host
-+ *		 maps to IOMMU_DOMAIN_IDENTITY in the iommu subsystem, and
-+ *		 is called HV_DEVICE_DOMAIN_ID_S2_DEFAULT in the hypervisor.
-+ *		 (Linux renamed to : HV_DEVICE_DOMAIN_ID_DEFAULT)
-+ *   S2 NULL: Blocks everything, ie, IOMMU_DOMAIN_BLOCKED in linux.
-+ */
-+
-+/*
-+ * Create dummy domains to correspond to hypervisor prebuilt default identity
-+ * and null domains (dummy because we do not make hypercalls to create them).
-+ */
-+static struct hv_iommu_domain hv_def_identity_dom;
-+static struct hv_iommu_domain hv_def_blocked_dom;
-+
-+/*
-+ * The hypervisor owns the IOMMU. As such it will choose the best page size
-+ * and whenever possible use larger page sizes automatically. The map gpa
-+ * hypercall to map the iova however currently uses only 4K pfns as input.
-+ * So we specify 4K as the IOMMU PAGE_SIZE.
-+ */
-+#define HV_IOMMU_PGSIZES SZ_4K
-+
-+static DEFINE_IDA(hv_iommu_domids);   /* unique numeric ids for new domains */
-+
-+static bool hv_iommu_capable(struct device *dev, enum iommu_cap cap)
-+{
-+	return cap == IOMMU_CAP_CACHE_COHERENCY;
-+}
-+
-+static int hv_iommu_add_tree_mapping(struct hv_iommu_domain *hvdom, ulong iova,
-+				     phys_addr_t paddr, size_t size, u32 flags,
-+				     gfp_t gfp)
-+{
-+	ulong irqflags;
-+	struct hv_iommu_mapping *mapping;
-+
-+	mapping = kzalloc_obj(struct hv_iommu_mapping, gfp);
-+	if (!mapping)
-+		return -ENOMEM;
-+
-+	mapping->paddr = paddr;
-+	mapping->iova.start = iova;
-+	mapping->iova.last = iova + size - 1;
-+	mapping->flags = flags;
-+
-+	spin_lock_irqsave(&hvdom->mappings_lock, irqflags);
-+	interval_tree_insert(&mapping->iova, &hvdom->mappings_tree);
-+	spin_unlock_irqrestore(&hvdom->mappings_lock, irqflags);
-+
-+	return 0;
-+}
-+
-+/* If both size and iova are 0, then last = ULONG_MAX will remove everything */
-+static size_t hv_iommu_del_tree_mappings(struct hv_iommu_domain *hvdom,
-+					 ulong iova, size_t size)
-+{
-+	ulong flags;
-+	size_t unmapped = 0;
-+	ulong last = iova + size - 1;
-+	struct hv_iommu_mapping *mapping = NULL;
-+	struct interval_tree_node *node, *next;
-+
-+	spin_lock_irqsave(&hvdom->mappings_lock, flags);
-+	next = interval_tree_iter_first(&hvdom->mappings_tree, iova, last);
-+	while (next) {
-+		node = next;
-+		mapping = container_of(node, struct hv_iommu_mapping, iova);
-+		next = interval_tree_iter_next(node, iova, last);
-+
-+		/* Splitting of a mapping is not supported at present */
-+		if (mapping->iova.start < iova)
-+			break;
-+
-+		unmapped += mapping->iova.last - mapping->iova.start + 1;
-+
-+		interval_tree_remove(node, &hvdom->mappings_tree);
-+		kfree(mapping);
-+	}
-+	spin_unlock_irqrestore(&hvdom->mappings_lock, flags);
-+
-+	return unmapped;
-+}
-+
-+/* Create a new device domain in the hypervisor */
-+static int hv_iommu_create_hyp_devdom(struct hv_iommu_domain *hvdom)
-+{
-+	u64 status;
-+	struct hv_input_device_domain *ddp;
-+	struct hv_input_create_device_domain *input;
-+	ulong flags;
-+
-+	local_irq_save(flags);
-+	input = *this_cpu_ptr(hyperv_pcpu_input_arg);
-+	memset(input, 0, sizeof(*input));
-+
-+	ddp = &input->device_domain;
-+	ddp->partition_id = HV_PARTITION_ID_SELF;
-+	ddp->domain_id.type = HV_DEVICE_DOMAIN_TYPE_S2;
-+	ddp->domain_id.id = hvdom->domid_num;
-+
-+	input->create_device_domain_flags.forward_progress_required = 1;
-+	input->create_device_domain_flags.inherit_owning_vtl = 0;
-+
-+	status = hv_do_hypercall(HVCALL_CREATE_DEVICE_DOMAIN, input, NULL);
-+
-+	local_irq_restore(flags);
-+
-+	if (!hv_result_success(status))
-+		hv_status_err(status, "\n");
-+
-+	return hv_result_to_errno(status);
-+}
-+
-+static struct iommu_domain *hv_iommu_domain_alloc_paging(struct device *dev)
-+{
-+	struct hv_iommu_domain *hvdom;
-+	int rc;
-+
-+	if (!dev_is_pci(dev))
-+		return NULL;
-+
-+	hvdom = kzalloc_obj(struct hv_iommu_domain);
-+	if (hvdom == NULL)
-+		return ERR_PTR(-ENOMEM);
-+
-+	spin_lock_init(&hvdom->mappings_lock);
-+	hvdom->mappings_tree = RB_ROOT_CACHED;
-+
-+	rc = ida_alloc_range(&hv_iommu_domids,
-+			     HV_DEVICE_DOMAIN_ID_DEFAULT + 1,
-+			     HV_DEVICE_DOMAIN_ID_NULL - 1, GFP_KERNEL);
-+	if (rc < 0)
-+		goto out_err;
-+
-+	hvdom->domid_num = rc;
-+	hvdom->iommu_dom.pgsize_bitmap = HV_IOMMU_PGSIZES;
-+	hvdom->iommu_dom.geometry.aperture_start = 0;
-+	hvdom->iommu_dom.geometry.aperture_end = hv_iommu_max_iova;
-+	hvdom->iommu_dom.geometry.force_aperture = true;
-+	hvdom->iommu_dom.ops = &hv_paging_domain_ops;
-+
-+	rc = hv_iommu_create_hyp_devdom(hvdom);
-+	if (rc)
-+		goto out_err1;
-+
-+	return &hvdom->iommu_dom;
-+
-+out_err1:
-+	ida_free(&hv_iommu_domids, hvdom->domid_num);
-+out_err:
-+	kfree(hvdom);
-+	return ERR_PTR(rc);
-+}
-+
-+static void hv_iommu_domain_free(struct iommu_domain *immdom)
-+{
-+	ulong flags;
-+	u64 status;
-+	struct hv_input_delete_device_domain *input;
-+	struct hv_input_device_domain *ddp;
-+	struct hv_iommu_domain *hvdom = to_hv_domain(immdom);
-+
-+	/* Cleanup any remaining. 0 for size results in ULONG_MAX as the last */
-+	hv_iommu_del_tree_mappings(hvdom, 0, 0);
-+
-+	local_irq_save(flags);
-+	input = *this_cpu_ptr(hyperv_pcpu_input_arg);
-+	ddp = &input->device_domain;
-+	memset(input, 0, sizeof(*input));
-+
-+	ddp->partition_id = HV_PARTITION_ID_SELF;
-+	ddp->domain_id.type = HV_DEVICE_DOMAIN_TYPE_S2;
-+	ddp->domain_id.id = hvdom->domid_num;
-+
-+	status = hv_do_hypercall(HVCALL_DELETE_DEVICE_DOMAIN, input,
-+				 NULL);
-+	local_irq_restore(flags);
-+
-+	if (!hv_result_success(status)) {
-+		hv_status_err(status, "\n");
-+		return;
-+	}
-+
-+	ida_free(&hv_iommu_domids, hvdom->domid_num);
-+	kfree(hvdom);
-+}
-+
-+/*
-+ * Attach a device to the default domain, or the null domain, or to a domain
-+ * previously created in the hypervisor.
-+ */
-+static int hv_iommu_att_dev2dom(struct hv_iommu_domain *hvdom,
-+				struct pci_dev *pdev)
-+{
-+	ulong flags;
-+	u64 status;
-+	struct hv_input_attach_device_domain *input;
-+
-+	local_irq_save(flags);
-+	input = *this_cpu_ptr(hyperv_pcpu_input_arg);
-+	memset(input, 0, sizeof(*input));
-+
-+	/* For null domain, hvdom->domid_num == HV_DEVICE_DOMAIN_ID_NULL */
-+	input->device_domain.partition_id = HV_PARTITION_ID_SELF;
-+	input->device_domain.domain_id.type = HV_DEVICE_DOMAIN_TYPE_S2;
-+	input->device_domain.domain_id.id = hvdom->domid_num;
-+
-+	input->device_id.as_uint64 = hv_build_devid_type_pci(pdev);
-+
-+	status = hv_do_hypercall(HVCALL_ATTACH_DEVICE_DOMAIN, input, NULL);
-+	local_irq_restore(flags);
-+
-+	if (hv_result_success(status) ||
-+	    hv_result(status) == HV_STATUS_DEVICE_ALREADY_IN_DOMAIN)
-+		return 0;
-+
-+	hv_status_err(status, "\n");
-+	return hv_result_to_errno(status);
-+}
-+
-+static int hv_iommu_attach_dev(struct iommu_domain *immdom, struct device *dev,
-+			       struct iommu_domain *old)
-+{
-+	struct pci_dev *pdev;
-+	int rc;
-+	struct hv_iommu_domain *hvdom = to_hv_domain(immdom);
-+
-+	pdev = to_pci_dev(dev);
-+
-+	rc = hv_iommu_att_dev2dom(hvdom, pdev);
-+	if (rc)
-+		WARN(1, "Failed to attach pdev:%s\n", pci_name(pdev));
-+
-+	return rc;
-+}
-+
-+static u64 hv_iommu_unmap_batch(u32 domid_num, ulong iova, u16 count)
-+{
-+	ulong flags;
-+	struct hv_input_unmap_device_gpa_pages *input;
-+	u64 status;
-+
-+	local_irq_save(flags);
-+	input = *this_cpu_ptr(hyperv_pcpu_input_arg);
-+	memset(input, 0, sizeof(*input));
-+
-+	input->device_domain.partition_id = HV_PARTITION_ID_SELF;
-+	input->device_domain.domain_id.type = HV_DEVICE_DOMAIN_TYPE_S2;
-+	input->device_domain.domain_id.id = domid_num;
-+	input->target_device_va_base = iova;
-+
-+	status = hv_do_rep_hypercall(HVCALL_UNMAP_DEVICE_GPA_PAGES, count,
-+				     0, input, NULL);
-+	local_irq_restore(flags);
-+
-+	if (!hv_result_success(status))
-+		hv_status_err(status, "iova:0x%lx count:0x%x\n", iova, count);
-+
-+	return status;
-+}
-+
-+static size_t hv_iommu_hyp_unmap_pages(struct iommu_domain *immdom, ulong iova,
-+				       size_t size)
-+{
-+	u64 status;
-+	struct hv_iommu_domain *hvdom = to_hv_domain(immdom);
-+	size_t tot_done = 0;
-+	ulong npages = size >> HV_HYP_PAGE_SHIFT;
-+
-+	while (npages) {
-+		int done, count = min(npages, HV_REP_COUNT_MAX);
-+
-+		status = hv_iommu_unmap_batch(hvdom->domid_num, iova, count);
-+
-+		done = hv_repcomp(status);
-+		tot_done += done;
-+		npages -= done;
-+		iova += done << HV_HYP_PAGE_SHIFT;
-+
-+		if (!hv_result_success(status))
-+			break;
-+	}
-+
-+	return tot_done << HV_HYP_PAGE_SHIFT;
-+}
-+
-+static size_t hv_iommu_unmap_pages(struct iommu_domain *immdom, ulong iova,
-+				   size_t pgsize, size_t pgcount,
-+				   struct iommu_iotlb_gather *gather)
-+{
-+	struct hv_iommu_domain *hvdom = to_hv_domain(immdom);
-+	size_t unmap_sz, size = pgsize * pgcount;
-+
-+	/* For valid input, the hypervisor guarantees unmap will succeed */
-+	unmap_sz = hv_iommu_hyp_unmap_pages(immdom, iova, size);
-+	if (unmap_sz != size)
-+		WARN(1, "Failed to unmap device gpa(%lx/%lx)\n", unmap_sz,
-+		     size);
-+
-+	if (unmap_sz == 0)
-+		return 0;
-+
-+	size = hv_iommu_del_tree_mappings(hvdom, iova, unmap_sz);
-+	if (size != unmap_sz)
-+		pr_err("%s: could not delete tree mappings (%lx:%lx/%lx)\n",
-+		       __func__, iova, unmap_sz, size);
-+
-+	return size;
-+}
-+
-+/* Return: must return exact status from the hypercall without changes */
-+static u64 hv_iommu_map_pgs(struct hv_iommu_domain *hvdom, ulong iova,
-+			    phys_addr_t paddr, ulong npages, u32 map_flags)
-+{
-+	u64 status;
-+	int i;
-+	struct hv_input_map_device_gpa_pages *input;
-+	unsigned long flags, pfn;
-+
-+	local_irq_save(flags);
-+	input = *this_cpu_ptr(hyperv_pcpu_input_arg);
-+	memset(input, 0, sizeof(*input));
-+
-+	input->device_domain.partition_id = HV_PARTITION_ID_SELF;
-+	input->device_domain.domain_id.type = HV_DEVICE_DOMAIN_TYPE_S2;
-+	input->device_domain.domain_id.id = hvdom->domid_num;
-+	input->map_flags = map_flags;
-+	input->target_device_va_base = iova;
-+
-+	pfn = paddr >> HV_HYP_PAGE_SHIFT;
-+	for (i = 0; i < npages; i++, pfn++)
-+		input->gpa_page_list[i] = pfn;
-+
-+	status = hv_do_rep_hypercall(HVCALL_MAP_DEVICE_GPA_PAGES, npages, 0,
-+				     input, NULL);
-+	local_irq_restore(flags);
-+
-+	if (!hv_result_success(status) && !hv_result_needs_memory(status))
-+		hv_status_err(status, "npgs:%lx paddr:%llx iova:%lx mf:0x%x\n",
-+			      npages, paddr, iova, map_flags);
-+	return status;
-+}
-+
-+#define HV_MAP_DEVICE_GPA_BATCH_SIZE   \
-+	((HV_HYP_PAGE_SIZE - sizeof(struct hv_input_map_device_gpa_pages)) \
-+			/ sizeof(u64))
-+
-+static int hv_iommu_map_pages(struct iommu_domain *immdom, ulong iova,
-+			      phys_addr_t paddr, size_t pgsize, size_t pgcount,
-+			      int prot, gfp_t gfp, size_t *mapped)
-+{
-+	u32 map_flags;
-+	int ret;
-+	u64 status = 0;
-+	ulong npages, sav_iova = iova, done = 0;
-+	struct hv_iommu_domain *hvdom = to_hv_domain(immdom);
-+	size_t size = pgsize * pgcount;
-+
-+	/*
-+	 * Hypervisor requires READ if WRITE is being passed. Adding READ if
-+	 * WRITE is being passed does not further violate DMA API expectations
-+	 * in that S1 PTE (when used for paging domain) has only 1 bit for R/W,
-+	 * when write permission is given, read is already allowed by the HW.
-+	 * See vt-d spec 3.6.1 Access Rights, AMD v2 has similar rules.
-+	 */
-+	if (prot & IOMMU_WRITE)
-+		map_flags = HV_MAP_GPA_READABLE | HV_MAP_GPA_WRITABLE;
-+	else if (prot & IOMMU_READ)
-+		map_flags = HV_MAP_GPA_READABLE;
-+	else
-+		map_flags = HV_MAP_GPA_NO_ACCESS;
-+
-+	ret = hv_iommu_add_tree_mapping(hvdom, iova, paddr, size, map_flags,
-+					gfp);
-+	if (ret)
-+		return ret;
-+
-+	npages = size >> HV_HYP_PAGE_SHIFT;
-+	while (done < npages) {
-+		ulong completed, remain = npages - done;
-+
-+		remain = min(remain, HV_MAP_DEVICE_GPA_BATCH_SIZE);
-+
-+		status = hv_iommu_map_pgs(hvdom, iova, paddr, remain,
-+					  map_flags);
-+
-+		completed = hv_repcomp(status);
-+		done = done + completed;
-+		iova = iova + (completed << HV_HYP_PAGE_SHIFT);
-+		paddr = paddr + (completed << HV_HYP_PAGE_SHIFT);
-+
-+		if (hv_result_needs_memory(status)) {
-+			ret = hv_deposit_memory_gfp(hv_current_partition_id,
-+						    status, gfp);
-+			if (ret)
-+				break;
-+			continue;
-+		}
-+		if (!hv_result_success(status))
-+			break;
-+	}
-+
-+	if (ret == 0)
-+		ret = hv_result_to_errno(status);
-+
-+	if (hv_result_success(status)) {
-+		if (mapped)
-+			*mapped = size;
-+	} else {
-+		size_t done_size = done << HV_HYP_PAGE_SHIFT;
-+
-+		hv_status_err(status, "pgs:%lx/%lx iova:%lx\n", done, npages,
-+			      sav_iova);
-+
-+		hv_iommu_del_tree_mappings(hvdom, sav_iova, size);
-+
-+		/* Hypervisor guarantees unmap will succeed here */
-+		hv_iommu_hyp_unmap_pages(immdom, sav_iova, done_size);
-+
-+		if (mapped)
-+			*mapped = 0;
-+	}
-+
-+	return ret;
-+}
-+
-+static phys_addr_t hv_iommu_iova_to_phys(struct iommu_domain *immdom,
-+					 dma_addr_t iova)
-+{
-+	unsigned long flags;
-+	struct hv_iommu_mapping *mapping;
-+	struct interval_tree_node *node;
-+	u64 paddr = 0;
-+	struct hv_iommu_domain *hvdom = to_hv_domain(immdom);
-+
-+	spin_lock_irqsave(&hvdom->mappings_lock, flags);
-+	node = interval_tree_iter_first(&hvdom->mappings_tree, iova, iova);
-+	if (node) {
-+		mapping = container_of(node, struct hv_iommu_mapping, iova);
-+		paddr = mapping->paddr + (iova - mapping->iova.start);
-+	}
-+	spin_unlock_irqrestore(&hvdom->mappings_lock, flags);
-+
-+	return paddr;
-+}
-+
-+static struct iommu_device *hv_iommu_probe_device(struct device *dev)
-+{
-+	if (!dev_is_pci(dev))
-+		return ERR_PTR(-ENODEV);
-+
-+	return &hv_virt_iommu;
-+}
-+
-+static void hv_iommu_get_resv_regions(struct device *dev,
-+				      struct list_head *head)
-+{
-+	iommu_add_resv_x86_msi_region(head);
-+}
-+
-+static struct iommu_domain_ops hv_paging_domain_ops = {
-+	.attach_dev = hv_iommu_attach_dev,
-+	.map_pages = hv_iommu_map_pages,
-+	.unmap_pages = hv_iommu_unmap_pages,
-+	.iova_to_phys = hv_iommu_iova_to_phys,
-+	.free = hv_iommu_domain_free,
-+};
-+
-+static struct iommu_ops hv_iommu_ops = {
-+	.capable	    = hv_iommu_capable,
-+	.domain_alloc_paging	= hv_iommu_domain_alloc_paging,
-+	.probe_device	    = hv_iommu_probe_device,
-+	.device_group	    = pci_device_group,
-+	.get_resv_regions   = hv_iommu_get_resv_regions,
-+	.owner		    = THIS_MODULE,
-+	.identity_domain    = &hv_def_identity_dom.iommu_dom,
-+	.blocked_domain     = &hv_def_blocked_dom.iommu_dom,
-+	.release_domain     = &hv_def_blocked_dom.iommu_dom,
-+};
-+
-+static const struct iommu_domain_ops hv_special_domain_ops = {
-+	.attach_dev = hv_iommu_attach_dev,
-+};
-+
-+static void __init hv_initialize_special_domains(void)
-+{
-+	hv_def_identity_dom.iommu_dom.type = IOMMU_DOMAIN_IDENTITY;
-+	hv_def_identity_dom.iommu_dom.ops = &hv_special_domain_ops;
-+	hv_def_identity_dom.iommu_dom.owner = &hv_iommu_ops;
-+	hv_def_identity_dom.domid_num = HV_DEVICE_DOMAIN_ID_DEFAULT; /* 0 */
-+
-+	hv_def_blocked_dom.iommu_dom.type = IOMMU_DOMAIN_BLOCKED;
-+	hv_def_blocked_dom.iommu_dom.ops = &hv_special_domain_ops;
-+	hv_def_blocked_dom.iommu_dom.owner = &hv_iommu_ops;
-+	hv_def_blocked_dom.domid_num = HV_DEVICE_DOMAIN_ID_NULL;    /* INTMAX */
-+}
-+
-+/*
-+ * In general, the hypervisor does not support the capabilities hypercall for
-+ * root partitions, an exception was made for max_iova_width. For IOMMU cap,
-+ * hv_root_iommu_detect() below checks for HV_DEVICE_DOMAIN_AVAILABLE which
-+ * supersedes HV_IOMMU_CAP_PRESENT. As for the pgsize_bitmap cap, see comment
-+ * above HV_IOMMU_PGSIZES.
-+ */
-+static int __init hv_iommu_get_caps(
-+				struct hv_output_get_iommu_capabilities *caps)
-+{
-+	u64 status;
-+	unsigned long flags;
-+	struct hv_input_get_iommu_capabilities *input;
-+	struct hv_output_get_iommu_capabilities *output;
-+
-+	local_irq_save(flags);
-+
-+	input = *this_cpu_ptr(hyperv_pcpu_input_arg);
-+	output = *this_cpu_ptr(hyperv_pcpu_output_arg);
-+	memset(input, 0, sizeof(*input));
-+	input->partition_id = HV_PARTITION_ID_SELF;
-+	status = hv_do_hypercall(HVCALL_GET_IOMMU_CAPABILITIES, input, output);
-+	*caps = *output;
-+
-+	local_irq_restore(flags);
-+
-+	if (!hv_result_success(status))
-+		hv_status_err(status, "\n");
-+
-+	return hv_result_to_errno(status);
-+}
-+
-+static int __init hv_root_iommu_init(void)
-+{
-+	int rc;
-+	struct iommu_device *iommup = &hv_virt_iommu;
-+	struct hv_output_get_iommu_capabilities caps;
-+
-+	if (!hv_is_hyperv_initialized())
-+		return -ENODEV;
-+
-+	rc = hv_iommu_get_caps(&caps);
-+	if (rc)
-+		return rc;
-+
-+	hv_iommu_max_iova = DMA_BIT_MASK(caps.max_iova_width);
-+
-+	/* This must come before iommu_device_register() because the latter
-+	 * calls into the hooks.
-+	 */
-+	hv_initialize_special_domains();
-+
-+	rc = iommu_device_sysfs_add(iommup, NULL, NULL, "%s", "hyperv-iommu");
-+	if (rc) {
-+		pr_err("Hyper-V: iommu_device_sysfs_add failed: %d\n", rc);
-+		return rc;
-+	}
-+
-+	rc = iommu_device_register(iommup, &hv_iommu_ops, NULL);
-+	if (rc) {
-+		pr_err("Hyper-V: iommu_device_register failed: %d\n", rc);
-+		goto err_sysfs_remove;
-+	}
-+
-+	pr_info("Hyper-V IOMMU initialized\n");
-+
-+	return 0;
-+
-+err_sysfs_remove:
-+	iommu_device_sysfs_remove(iommup);
-+	return rc;
-+}
-+
-+void __init hv_root_iommu_detect(void)
-+{
-+	if (no_iommu || iommu_detected || hv_l1vh_partition())
-+		return;
-+
-+	/* This is set for root partitions only, it is never set for non-root */
-+	if (!(ms_hyperv.misc_features & HV_DEVICE_DOMAIN_AVAILABLE))
-+		return;
-+
-+	iommu_detected = 1;
-+	x86_init.iommu.iommu_init = hv_root_iommu_init;
-+
-+	pci_request_acs();
-+}
-diff --git a/include/asm-generic/mshyperv.h b/include/asm-generic/mshyperv.h
-index 2584e693d7b3..ad02d6956ae3 100644
---- a/include/asm-generic/mshyperv.h
-+++ b/include/asm-generic/mshyperv.h
-@@ -28,6 +28,9 @@
- 
- #define VTPM_BASE_ADDRESS 0xfed40000
- 
-+#define HV_REP_COUNT_MAX        \
-+	(HV_HYPERCALL_REP_COMP_MASK >> HV_HYPERCALL_REP_COMP_OFFSET)
-+
- enum hv_partition_type {
- 	HV_PARTITION_TYPE_GUEST,
- 	HV_PARTITION_TYPE_ROOT,
-diff --git a/include/linux/hyperv.h b/include/linux/hyperv.h
-index e85a1a043eac..d0ecbb7241e4 100644
---- a/include/linux/hyperv.h
-+++ b/include/linux/hyperv.h
-@@ -1823,4 +1823,10 @@ static inline unsigned long virt_to_hvpfn(void *addr)
- #define HVPFN_DOWN(x)	((x) >> HV_HYP_PAGE_SHIFT)
- #define page_to_hvpfn(page)	(page_to_pfn(page) * NR_HV_HYP_PAGES_IN_PAGE)
- 
-+#ifdef CONFIG_HYPERV_ROOT_IOMMU
-+void __init hv_root_iommu_detect(void);
-+#else
-+static inline void __init hv_root_iommu_detect(void) { }
-+#endif /* CONFIG_HYPERV_ROOT_IOMMU */
-+
- #endif /* _HYPERV_H */
--- 
-2.51.2.vfs.0.1
-
+Thanks,
+Omar
