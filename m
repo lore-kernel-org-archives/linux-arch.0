@@ -1,63 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797024015;
-	b=NbTnsSrVDX6nh5kzVVmlyBS95K8fRe65/qeJ8fgYqlI2QZc7cF5grJBppBS08Jewn1FJ
-	 Gq0brRYFK7hsaTujGP9g6MbxitPervtsp4BzG0Bd7LJCww4rZBC1xnTyrXBrJrdxC/Qxc
-	 RUanzB7kz9iD+SgPlKsrKeCDGXh9GlHzFaqaQShMMmsMSm63QZNkPh/2ymbJNfOBjXvkd
-	 g1Iiu05rQYHiPJQdDx92x315wTE0900TQ963czCek/ti8uyUSctP2/vZ9CoiLI7xZsrNO
-	 Zw4I83CsdqPq2qYN4BUX/nLQvuRP5RH40CJyPC50/Lo6wtR3/a8e5V/Jvgsf8MTQr3w==
+	t=1797032180;
+	b=yI64g8auIVoGijKtiyFDoZ/nF+XYmPsIQXQfIW7NT4w7MemMrrdRSDasR4ZeO/XpGUyW
+	 xWJpPDaBnaaNLAQkDoFbsKbELYW6OuJQIeMcI71ajUJWE6fSD2hNGgZQ1WBI9ux+j0H2s
+	 SGn0srRtX4/OHZZdlPQ8ovmnHUjeJx59bBs0se1FJIYe6xEl74HAPCA0NkQ8Dwn6HRMG3
+	 PKElc8eBhQigPDQnbbgcAxeLrq4PgP1zuqDaum9VBI0cCiwRHt2r6mtAVxsXQ5XwK75t/
+	 Ib6DkVq1wHQrZHm1910HtcaGrJEqA5zm44hteR+kEq5Vi0uGOPhdTxSbprcaIAefd7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797024015;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type;
-	bh=GF9apQ4vmTRaq7+w/pk+Y1tKMSD52hEXVrgzsCSe0kM=;
-	b=V1tvccNXkN8ljZFRP/+IN0i+vX5Iyg8/tdXhq+3DVF46edbW3LtOUQ8/fJsZE+tYkznh
-	 ZD/F0B2UlpNz/XdN9byEoMj9sS3q3hFA6wwm8cjxNr1EHYNcWh3BpXQwiD7QOtIOnZdwv
-	 wmw1JuHfmXgE/U7nkE+jzK+SeNkyB2uUodkrCmN5M2JvItgixJBkLdLV4DOdypnKEiORg
-	 I92fn1iPkWTlooIfxbSlT6UsBn0JQHZxw+Qzhkn4qKLrH4XdKGwWfw356wuN10mT6Vvow
-	 zapWwZDXJKcGA9jOvzqS5Ns5JQZRtzYKs+7HNwMWtJz9/U3G/fd8wdlQc/XP9EiXAlA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797032180;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=y4JYO9E1y5KSu1JEXbsGRsO6r99c5OfjDqoWXHUX5JA=;
+	b=Q/ugqsuTkScNdt46rgS3AjmXWfnEUs1UI4E7nMlk1QVBR2vpD7YK7oD9trm8QUy7w8c+
+	 l2n5QxHoY48qE5Ic4LlXRFWrt2+IZiqTzHdhVG1LLfM/kfshrYI550jOhfi85H9ubMrWX
+	 0+wmGy4EqjSOKuc3eIqgfTxevTNTomGAIlSIAA0xcbD5EkE7pMoUCkUAlqDYIdaVe/8ZY
+	 UWf2BRV4sb8Uh7RxIS5bNhkTKZxz9VM/fuUWvoK7Ugnp7MxUAh6lRi9AU5am/RZYi8Jmj
+	 jnwSnlJ5qLNlT8iWQgkhTHKweaewEbtl7+a+CBGawqFLnwM/EiYbsurQM7/RgrK+vOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HfQe5fdk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e2iRqXru;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6343B606A31A;
-	Fri, 11 Dec 2026 21:20:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F25F8606A31A;
+	Fri, 11 Dec 2026 23:36:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HfQe5fdk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A9571F01562;
-	Fri, 11 Dec 2026 21:20:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e2iRqXru
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88E861F01563;
+	Fri, 11 Dec 2026 23:36:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797024015;
-	bh=GF9apQ4vmTRaq7+w/pk+Y1tKMSD52hEXVrgzsCSe0kM=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=HfQe5fdkkAQuJvM1yBIdiuf6bgXyDFKTAwfTKt3VLf4DQ/XnzvYBZd3PHBpmCLj2n
-	 xuRKvdijlOc92WUNPSzHciKRSODEYKVJN3ww/CEC62VwIVPAdWhCSFZMJjfh2cmlQL
-	 ynJomJtgbHOmRvFRN7psFoF/cshGW3Jpjw9NOS2QquCnMS6jgSPWAqJk580Qni5oA3
-	 WT7/r8aaLkn/9KvvBcL5YAwXNALmKTc9uR3QmsKG3yqEu0WCYfyjQSOU9Fkd2BWDcO
-	 aHawBBFKj156Ov4vu44xswPZ5zvehZT0QIkNp3G2BCw72iz+y5qDLh83EGi4EF0k0Y
-	 D8sLlkZXwmy/A==
-From: Thomas Gleixner <tglx@kernel.org>
-To: Alex Elder <elder@riscstar.com>, LKML <linux-kernel@vger.kernel.org>
-Cc: Marc Zyngier <maz@kernel.org>, Gregory Clement
- <gregory.clement@bootlin.com>, Radu Rendec <radu@rendec.net>, Alexandre
- Mergnat <amergnat@baylibre.com>, Fil Dunsky <filipp.dunsky@gmail.com>,
- Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>, Mark Brown
- <broonie@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, Talel
- Shenhar <talel@amazon.com>, Bjorn Helgaas <bhelgaas@google.com>, Herve
- Codina <herve.codina@bootlin.com>, Johan Hovold <johan@kernel.org>, Jiri
- Slaby <jirislaby@kernel.org>, linux-arch@vger.kernel.org, Jonathan Corbet
- <corbet@lwn.net>, linux-doc@vger.kernel.org
-Subject: Re: [patch 5/5] Documentation: irq: Document demultiplex interrupt
- domains
-In-Reply-To: <ca526bf7-7866-4875-b471-5656da500caf@riscstar.com>
-References: <20261211162752.390735087@kernel.org>
- <20261211163655.960086988@kernel.org>
- <ca526bf7-7866-4875-b471-5656da500caf@riscstar.com>
-Date: Fri, 11 Dec 2026 22:20:12 +0100
-Message-ID: <87ld5vfrar.ffs@fw13>
+	s=k20260515; t=1797032179;
+	bh=y4JYO9E1y5KSu1JEXbsGRsO6r99c5OfjDqoWXHUX5JA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=e2iRqXruhbmFXjuudktsUUWITgc3W9LLr6b2UAq2ggLOyWASfvHPEYDgBMTsFLm4e
+	 1RkLUqJa6UNqFkvZ/5boeGiWFxLoJXQs6aZJj+AigkICojCZpY3TYxwJ11QsU0MJf9
+	 u3l6JkQT+56upbLDylqfueY0DdBCyTfB0PThhKvHZxw9TLV/wZ5wCuy/PMzd3eLgXL
+	 fy6vBJLYS6LmLj22B3xc+bFjn+m3x0Di9kurbiP8U8faX+DmUxikGFRhWlpAF/X2OU
+	 hKNvazqa3Pd0EhrrYdJlHwUr/jf78OsHWvmJUCy2rq2qzGIGUwVWTavR6EIkCWA7hy
+	 DL6Bp3gtXzM1g==
+Date: Fri, 11 Dec 2026 16:36:12 -0700
+From: Nathan Chancellor <nathan@kernel.org>
+To: Stephen Brennan <stephen.s.brennan@oracle.com>
+Cc: bpf@vger.kernel.org, linux-arch@vger.kernel.org,
+	linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, linux-modules@vger.kernel.org,
+	Aaron Tomlin <atomlin@atomlin.com>,
+	Alan Maguire <almagui@kernel.org>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andrii Nakryiko <andrii@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Daniel Gomez <da.gomez@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Luis Chamberlain <mcgrof@kernel.org>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Nicolas Schier <nsc@kernel.org>,
+	Omar Sandoval <osandov@osandov.com>,
+	Petr Pavlu <petr.pavlu@suse.com>,
+	Sami Tolvanen <samitolvanen@google.com>,
+	Shuah Khan <shuah@kernel.org>, Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>
+Subject: Re: [PATCH] bpf: rename BTF ".inline" to ".extra"
+Message-ID: <20261211233612.GB2970819@ax162>
+References: <20261211184657.924216-1-stephen.s.brennan@oracle.com>
 X-Mailing-List: linux-arch@vger.kernel.org
 List-Id: <linux-arch.vger.kernel.org>
 List-Post: <mailto:linux-arch@vger.kernel.org>
@@ -67,44 +77,45 @@ List-Unsubscribe: <mailto:linux-arch+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arch+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211184657.924216-1-stephen.s.brennan@oracle.com>
 
-On Fri, Dec 11 2026 at 12:41, Alex Elder wrote:
-> On 12/11/26 10:38 AM, Thomas Gleixner wrote:
->> +exit() ensures that the domain specific data pointer, which contains a
->> +pointer to the demultiplex domain is not longer in use and visible::
->> +
->> +  static int domain_init(struct irq_domain *domain)
+Hi Stephen,
 
-oops
+On Fri, Dec 11, 2026 at 10:46:55AM -0800, Stephen Brennan wrote:
+> Note that the config name is changed without a transitional step to
+> migrate old configurations. Users who built a config on the old
+> BTF_INLINE name will need to update it.
 
-> s/domain_init/domain_exit/
->
->> +  {
->> +  	struct domain_data *d = domain->host_data;
->> +
->> +	free_irq(d->irq, d);
->> +  }
->> +
->> +So after that point nothing can reach the demultiplex handler anymore and
->> +the domain and it's resources can be safely torn down.
->
-> Should you describe the (new in this series) ability to
-> provide the address of their &domain_data->domain in the
-> store_domain field of the irq_domain_chip_generic_info
-> structure?
->
-> (I'm leaving this comment, but I see that patch 4 adds
-> a description of this.  Maybe a reference to that here
-> would be helpful?)
+Just as an FYI (since I understand that it would not be as necessary if
+this lands in 7.4), this would be quite easy with the transitional
+keyword in Kconfig, in case you were not aware.
 
-There is a general reference further up, but I have another look to make
-that easier to grok.
-
->> +	for_each_set_bit(bit, active, ....) {
->
-> s/active/&active/
-
-Thanks for taking a look at this!
-
-       tglx
+diff --git a/lib/Kconfig.debug b/lib/Kconfig.debug
+index c17b521b7b62..47004133d8ae 100644
+--- a/lib/Kconfig.debug
++++ b/lib/Kconfig.debug
+@@ -322,6 +322,10 @@ config DEBUG_INFO_DWARF5
+ 
+ endchoice # "Debug information"
+ 
++config DEBUG_INFO_BTF_INLINE
++	tristate
++	transitional
++
+ if DEBUG_INFO
+ 
+ config DEBUG_INFO_REDUCED
+@@ -431,7 +435,7 @@ config DEBUG_INFO_BTF_MODULES
+ 
+ config DEBUG_INFO_BTF_EXTRA
+ 	tristate "Provide additional BTF data in .BTF.extra sections"
+-	default n
++	default DEBUG_INFO_BTF_INLINE
+ 	depends on DEBUG_INFO_BTF && PAHOLE_HAS_INLINE && SYSFS
+ 	select DEBUG_INFO_BTF_MODULES if MODULES
+ 	help
+-- 
+Cheers,
+Nathan
