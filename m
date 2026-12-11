@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797023629;
-	b=bKiZXLcmbY2/x4wNIBPl9b018DAFDjNFGeHuFu3zeothB+T14N0BGj4dnoKQ/cDWhHp9
-	 E2j8ZDqszvMh96shojHLK0ah9VMNY8zOk6r5q0UBYkrir6zm75Jyud3iD1BwKKpHdibMZ
-	 n9VidBhiOVT24kcg9jNALmR/WuD02omIeqLnIMPnSfAkVACc5hdMatA9iQQidNc9sNR8z
-	 1w9JxSp1hftPDZmQMkNAhlFFjKHZ9kH/evL4u8M7VmoiLiHGTsjhnHTPFWSq52ZPA24un
-	 15m8R5ziRAgR22XJo/a+gEDVMC+JY7X2h9FlfCkJswZOKwzDPDgZDzcgryh/A7LcFEA==
+	t=1797023826;
+	b=hajGy9I3vnxNB8R2RYVx6+QUa1QGM90BrXSeS1wK99ArS736yN0LmR66gLg24Dk8rj96
+	 K/rGRG/2uvG2Tsgl4myA7M6OfYx4HhzUbVNGGv2tY7INdLWaj/AnkdR/bCVoTN6XZIwgU
+	 HQkpxHAiDjPDT5GsPIu9lUCaEiUugQxxvZ6AkvtZxAFqv1GMcERzZ4QiND+HCdNlenWfU
+	 POZHvotJkSK7Zj22KsUsyIuSGKDZKziJ9ylXM0C9Oxt/otxXpCIjpL4lvnxjV3pWSATo6
+	 SSEddZ9JnK2X3sAKUcDbUZHjQ1jGoYtwfITa/2/edt+089d/LwVypEOx/dOHiI2YBzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797023629;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797023826;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
 	 Date:Message-ID:MIME-Version:Content-Type;
-	bh=gnn4UKxvJGszgoPZmCsomIyug8xKHVyekddcsaUhhXU=;
-	b=Y+NFslYsUiJHasp8CesePz0hVeFfe2akqMe5eIihhdnCbfNJFHMCGyCEe/19xq6pSkjy
-	 ffwYo6l/vwpuTiFscHJdz2EQtjOR+H/ymjGHB3w4I7DWPZpWXc5FZ1+e80GnVj9rHrC3+
-	 PyDHTWDFe185KqN2QLGLPC63Wj/dyur7gY+Ej9db6Ut9+zJIg8aYirfOlQA1LzVp3Iy0u
-	 SQWrhtmQcK2Lrtp3lEbYr3XeTMGWFEFaIZeIDQ0IFrspTSKlYRvq3yCDgt3glgZmvWpys
-	 oSF/AAEaTts8QMtqSW7SA3i/JGwI1uLJaTCGAM+msUR8SCW83cjVFqNBndgKNrpOWVA==
+	bh=XtqKdQ26z/lKWbFPQ8itgIJs70NKLZUf02UhHFtpyf4=;
+	b=c6bnj+g49qWRO4gE6SGXPE6/XKHEBqTLMMFv7Ya+/2K8kPfHr3j9hZ/lBKedb/HHgTiC
+	 QZ6IvtlGzmcOD7j/OqYpIjGRdihYnQ77T0wKr/ZBF5H+16yl/1bTcpwHxSoUsp0Ma8vLj
+	 vBJEEQZFaKutjAIoWspW+T5jjdVqLM20um8v/FENJYx1VtZJILoM6zjMv6AJKXUfPxzdW
+	 ObWOAFXfDXR+6ajQklckJK3VjE13YCJLaLVyG2IRFIVrxahcfgc5xSuDonVQ726SlIvaC
+	 AaSTIWvMwLH3oBw12g2w3BGDC4uTkXid/hVjX2LRKm7p3q5Ner/uT3u4Yw50Dni7klg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jsQXJiaX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AxQGyPDf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3C54606A31A;
-	Fri, 11 Dec 2026 21:13:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BE9B606A31A;
+	Fri, 11 Dec 2026 21:17:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jsQXJiaX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 57CB51F01562;
-	Fri, 11 Dec 2026 21:13:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AxQGyPDf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F4F51F01562;
+	Fri, 11 Dec 2026 21:17:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797023629;
-	bh=gnn4UKxvJGszgoPZmCsomIyug8xKHVyekddcsaUhhXU=;
+	s=k20260515; t=1797023826;
+	bh=XtqKdQ26z/lKWbFPQ8itgIJs70NKLZUf02UhHFtpyf4=;
 	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=jsQXJiaX5xQQXcy1ViAh+BL/LpEs1whvw9DqjCl6wfzXoKQXLfUD6PjzqWBeFnEPC
-	 xedvDsbch5oyRPINw7l/xt3Q72dok3aawa6eduVesHOTZ+PO7GlW8wI8a14+yo1PeN
-	 /rfLgjSyZrJFx3Kny3PnRVo4S1eqxXd+zQLJdD69a+ODwqtnIJQxctGfdTm5fPOSW/
-	 OrT5iRo2VU9EDACcaytIB18tbFhg4CbNu5VLSFYGMfh07O6Slqvld/3D1fWxfAtR7R
-	 6LM3v3SDHODJIlZlRqxzfflIwXWjhGOLqNnzO3ZIcHlPyncgvCcfVDJEFRl8S2KTW4
-	 wm2lI+idR444Q==
+	b=AxQGyPDfI0LWDrbZH6TNMuIKB8PjuI1CTKFblpRdRNc4SaR2/3uSS6c5Ij3Kkobji
+	 F2ApJJOE9lvnlZeVH5I5O2I7a4B9eQRonLfJh4ASJDb4Ix0XR0bTXL/GoEnEwSRiRn
+	 zczr3rLs3y5A2OuEqB4Cojf7SYA8MgjiqTnKLWA6OQ8h0YvYJXV23o6f+lcEbbMnXv
+	 TRpqAIWJeEjt8ShJgujS6tVG1RrPZ9FNz1mX9PWgTN/Y8xK+qG+xg2qhxAZRygxwFE
+	 G3VUiJKpNbFVDmLDOpnBC4bac3xdW5UTDVpjI8/dMUYjwFPL3geoDTRpr2V78yVtQJ
+	 PSEpTidgZB1Vw==
 From: Thomas Gleixner <tglx@kernel.org>
 To: Alex Elder <elder@riscstar.com>, LKML <linux-kernel@vger.kernel.org>
 Cc: Marc Zyngier <maz@kernel.org>, Gregory Clement
@@ -50,14 +50,14 @@ Cc: Marc Zyngier <maz@kernel.org>, Gregory Clement
  Codina <herve.codina@bootlin.com>, Johan Hovold <johan@kernel.org>, Jiri
  Slaby <jirislaby@kernel.org>, linux-arch@vger.kernel.org, Jonathan Corbet
  <corbet@lwn.net>, linux-doc@vger.kernel.org
-Subject: Re: [patch 2/5] genirq/irqdomain: Provide
- irq_domain_info::store_domain
-In-Reply-To: <7f623110-6f8b-4387-8edd-9a92f52f0892@riscstar.com>
+Subject: Re: [patch 3/5] genirq/irqdomain: Document serialization of
+ map(),unmap(),alloc() and free() callbacks
+In-Reply-To: <0bff7b97-27fb-468c-8940-1d5e47316394@riscstar.com>
 References: <20261211162752.390735087@kernel.org>
- <20261211163655.830278959@kernel.org>
- <7f623110-6f8b-4387-8edd-9a92f52f0892@riscstar.com>
-Date: Fri, 11 Dec 2026 22:13:45 +0100
-Message-ID: <87v74zfrli.ffs@fw13>
+ <20261211163655.872885687@kernel.org>
+ <0bff7b97-27fb-468c-8940-1d5e47316394@riscstar.com>
+Date: Fri, 11 Dec 2026 22:17:02 +0100
+Message-ID: <87qzfnfrg1.ffs@fw13>
 X-Mailing-List: linux-arch@vger.kernel.org
 List-Id: <linux-arch.vger.kernel.org>
 List-Post: <mailto:linux-arch@vger.kernel.org>
@@ -70,36 +70,21 @@ MIME-Version: 1.0
 Content-Type: text/plain
 
 On Fri, Dec 11 2026 at 12:41, Alex Elder wrote:
-> On 12/11/26 10:38 AM, Thomas Gleixner wrote:
->> Interrupt domains must be completely set up before publishing. This creates
->> a hen and egg problem if the domain requires that the domain pointer is
->> stored in a domain specific data structure before publishing, so that
->> e.g. interrupt chips can access the domain.
->> 
->> But that's impossible because the domain pointer is returned to the caller
->> after the domain has been published.
->> 
->> To avoid that drivers have to provide a irq_domain_info::init() callback,
+>> @@ -318,3 +324,9 @@ functions.
+>>   
+>>   .. kernel-doc:: kernel/irq/irqdomain.c
+>>      :internal:
 >
-> This is confusing.  I'd end the above line with a period, and then
-> start below text differently; something more like:
->
->    Instead, allow them to provide the address of a pointer within
->    their domain-specific data structure, which will be filled with
->    the domain pointer by irq_domain_instantiate() before publishing
->    the domain.
+> I see ":export:" for the line above, so it seems I don't know
+> what this based on.  (That's not a surprise, I don't typically
+> work on the latest IRQ code.)
 
-Makes sense.
+Bah, that part of the patch is bogus and it's removed in the next one. I
+should have folded that back.
 
->> +	/*
->> +	 * If the caller provided storage for the domain pointer to ensure that
->> +	 * domain->host_data contains the domain pointer before publishing,
->> +	 * then store it now as the last step.
->> +	 */
->> +	if (info->store_domain)
->> +		*(info->store_domain) = domain;
->
-> Parentheses not technically needed here.
+But that is kernel-doc magic to list exported functions (available to
+modules) and internal functions which are documented.
 
-Habit. Pointers hate me so I treat them with gloves :)
+See Documentation/doc-guide/kernel-doc.rst
+
 
