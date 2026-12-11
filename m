@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797007096;
-	b=1PnTCsKBW8EE9OWboiNCetnX6aOfQBDG7NpBCsLOShbj8RjS+iNEeLITJMyJ6o/xNuxN
-	 EDD5Gr+x6kPGUU0y0Rfhf0k5UIi3d4lKQkberWyHUjIVG/e/txKJFMfPoJjhR6LaiFYFG
-	 uP5ulFoaopzv2953LixeNhb6NenrSandg7Af15//5Ddzjd7jNCYvTY0NnmHpwi2LGdJyY
-	 +R4/wklO7X8Oevl0BJTESxlq81wCx+kE2GrLy0TBQXkzE8Kh7S6f7mPGbdm0tdZ25se0b
-	 Y/5mBEz1KZACmk+M/uw//Qgm+guLiwJuRl1IP+4YKefj9vh2UHf3pohI7RJzRKgNxPg==
+	t=1797007101;
+	b=0MNBmal2Iljmb2/NH1JS48D2NQA+EvgfVzVnSvMb2mIH4Uy4nYGzC4BedM3rVz/Wvkf+
+	 4/rF/cuWapPZXdNbQwez5P0rbtJQvr/2E7+lLl8QV3KhReEHI8sRzTsOrPqIfVi243GR7
+	 kFs+tqXQhZNyqXG1wK2h1aKYBeNnYFInokIsDw/6XUfgmpiY33XjWf0PMwbn1S80mhWYb
+	 NksXoX58qelUuc79hBXHEmdCjAEenP9k7YPaVK7F1jpFQHV6H7xm4XgarZfHm5d1WfZzY
+	 +fQn7JtE0ou34VOBp5HADfh8Pz+eButVhnfXJJDdSSS24r8PR+z0hOcsi+IftGBNJ1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797007096;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797007101;
 	h=Received:DKIM-Signature:Date:Message-ID:User-Agent:From:To:Cc:
-	 Subject;
-	bh=YNsh9yNlNDvpGCy+9AM7Y4V4wuQ1Ptmc5WweKEqdwa0=;
-	b=3oArancuZLIlIoBCSPTO1bn4tAxdjb6hTZROk18ghG1RwxTsEg8cHqoEzne+oepFkccP
-	 brVs2hUqMNuQH4rXnik8FlRc1puNesx+dNZ8i8V032Sxggpl4w2/gQHtY0iTm2KFUyE4o
-	 1MrFRW728/CJ/6zqAoftxpR5GQUoS6t9SNRNPfqKBlcAAV0FFd+bJjMcL24eECbHhVPWI
-	 S9eIcuU3kET/SO7U2huLGtIXGvHYGQluSHRnywjEML2buq/fA+BmhhhcSZl8AqnKgqcnT
-	 w9rD5bPtyGqY0tJg5+KnBpKs1IylmHJ85wBnCQmCbyYCRjUrmvORn7ANgrVqvnFS/fg==
+	 Subject:References:MIME-Version:Content-Type;
+	bh=2cbDtSzgU4YYwpgL0aExGoukrw45GK+HlEZNTm3+Kmg=;
+	b=Ky4NzcPjq0yWQxumVAFt/iA2a1LiZC4p3MeVXVavVxglh+xpFYIguO2ntdEYHlhMkcGJ
+	 v6WIj0L4pEL01FJc7DyVEFZSSGq4ltmsdWca9V082PDmIHvCKoLaJwdedUt8ke2rRBkbk
+	 vkz8wVjCDwcVdjQQ22HyDA/mC9d2nYnNM+18TD6L1M4pF86Ks+sY6YJEMMquH2QS3Epop
+	 6Mp4I8dSIpwJeVDfOg0M5KrL6TOWhEgaoIGeL1w2sNoa7Ct6rhWJk+52O+kMYDFi4ZYDR
+	 cY4JhfgYJ0rqc4XQHnvY4YrsmMe5A3cSaA8rpe/M8+ngOdUTMuDil/aSQNc+0Jna2OQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oOYavqhh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=juaVRWdV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF2E9606A31A;
-	Fri, 11 Dec 2026 16:38:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A45A3606A32D;
+	Fri, 11 Dec 2026 16:38:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oOYavqhh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 772861F01562;
-	Fri, 11 Dec 2026 16:38:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=juaVRWdV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 83ED71F01566;
+	Fri, 11 Dec 2026 16:38:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797007096;
-	bh=YNsh9yNlNDvpGCy+9AM7Y4V4wuQ1Ptmc5WweKEqdwa0=;
-	h=Date:From:To:Cc:Subject;
-	b=oOYavqhhIi1tm/bj84F+JaSf9TBFfdx7dCZw2jihdETm9KWQhlikaavi+hIhZdbf0
-	 lSk3UFABRnaAdKYBC59QDHYVtjGTbva8XZaB1jkBQDB1RYhbHlk+2gugBZKpvq9QM+
-	 YSG6qA2Y9B3NGTxtCUIoXGWxgWVesMyXL+9AFvaR/popJ2mziPxu4TJcyPwT21QI+5
-	 pEM+2w2UvQGAL6jOVKSbBjtC+prTVJj/r7u8dD0kp1+69fBtqMz0HgVU/LxMJygT1S
-	 ct0Ab0LrK5gjo3gr7vk20vMFLOIKPRQ3LBtYsPLREp1wHOjykKcL5VJ/qTd+HDjllW
-	 97qX5zeSDwSEA==
-Date: Fri, 11 Dec 2026 17:38:12 +0100
-Message-ID: <20261211162752.390735087@kernel.org>
+	s=k20260515; t=1797007101;
+	bh=2cbDtSzgU4YYwpgL0aExGoukrw45GK+HlEZNTm3+Kmg=;
+	h=Date:From:To:Cc:Subject:References;
+	b=juaVRWdVWrDNT6TCSlBKqOprI0W35edax/OJZdyCEXZFQHg6zMriBy5XFh+Ff0CPV
+	 gKVd1isHtEOgQbFn7gLA6M38ogXY8CaP5ldgeb9qMRApS1z32QduJI+fXzu/87cr08
+	 qhHQsnbEO8Jmp9z27gOupF32afznGuaUx5z1G2xsjjwospmAydGkGQQQuI+kTQWcwC
+	 b2n5XK+JiYxmf8aC3RYHpL3o9XYUo5GImbh6GlkQ4HRIJzYT4/+MTl/l1SfwHH+TCf
+	 QQGhWS3Ps4xOINsMUidlKMZ8qsqsya+RE9TgMCi9iEjFJh0Qb6JfH48SSYbCG+tXr8
+	 Jwkae09XWOpDg==
+Date: Fri, 11 Dec 2026 17:38:17 +0100
+Message-ID: <20261211163655.790324886@kernel.org>
 User-Agent: quilt/0.69
 From: Thomas Gleixner <tglx@kernel.org>
 To: LKML <linux-kernel@vger.kernel.org>
@@ -61,8 +61,9 @@ Cc: Marc Zyngier <maz@kernel.org>,
  linux-arch@vger.kernel.org,
  Jonathan Corbet <corbet@lwn.net>,
  linux-doc@vger.kernel.org
-Subject: [patch 0/5] genirq/irqdomain: Setup/teardown related updates and
- documentation
+Subject: [patch 1/5] genirq: Prevent chained handler installation on redirect
+ interrupts
+References: <20261211162752.390735087@kernel.org>
 X-Mailing-List: linux-arch@vger.kernel.org
 List-Id: <linux-arch.vger.kernel.org>
 List-Post: <mailto:linux-arch@vger.kernel.org>
@@ -71,39 +72,121 @@ List-Subscribe: <mailto:linux-arch+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-arch+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arch+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 
-The setup and teardown of interrupt domains in general and especially for
-demultiplex handlers has been a recurring issue in reviewing patches.
+Demultiplexed interrupts with affinity (redirect) support are executed
+asynchronously and therefore can run into a situation where the first event
+executes the handler on CPU A and in case of a new event (edge allows that)
+a second instance is redirected to CPU B due to an affinity change. That
+causes concurrent execution because chained handler lack re-entrancy
+protection.
 
-I got tired of repeating myself, so sat down and wrote up a summary of all
-the pitfalls and issues related to that topic in the core-api/irq/
-documentation.
+Regular interrupts do not have that issue because the flow handlers are
+re-entrancy protected.
 
-Resulting from the discussions and the write up I also came up with two
-related code changes:
-
-  - Extend the sanity checks of chained interrupt handler installation to
-    prevent installing one on a redirection enabled demultiplexed
-    interrupt.
-
-  - Provide a way to store the domain pointer in domain specific data
-    before publishing it.
-
->From a quick check throughout the tree there are at least 50 drivers which
-are affected by the ordering problems related to startup and teardown not
-counted the issues with demultiplex handlers.
-
-I've Cc'ed the folks who recently submitted related patches and a subset of
-maintainers which have potentially affected drivers in their subsystem.
-
-Thanks,
-
-	tglx
+Signed-off-by: Thomas Gleixner <tglx@kernel.org>
 ---
- Documentation/core-api/irq/index.rst            |    1 
- Documentation/core-api/irq/irq-domain.rst       |  213 +++++++++++++
- b/Documentation/core-api/irq/demultiplexing.rst |  367 ++++++++++++++++++++++++
- include/linux/irqdomain.h                       |   11 
- kernel/irq/chip.c                               |   74 ++--
- kernel/irq/irqdomain.c                          |    8 
- 6 files changed, 640 insertions(+), 34 deletions(-)
+ kernel/irq/chip.c |   74 +++++++++++++++++++++++++++++-------------------------
+ 1 file changed, 41 insertions(+), 33 deletions(-)
+
+--- a/kernel/irq/chip.c
++++ b/kernel/irq/chip.c
+@@ -943,39 +943,47 @@ void handle_percpu_devid_irq(struct irq_
+ 		chip->irq_eoi(&desc->irq_data);
+ }
+ 
+-static void
+-__irq_do_set_handler(struct irq_desc *desc, irq_flow_handler_t handle,
+-		     int is_chained, const char *name)
++/*
++ * Validate that there is a valid interrupt chip installed.
++ *
++ * Chained handlers require that the outermost chip is set up when the handler
++ * is installed because the interrupt is immediately started up.
++ *
++ * This is critical for hierarchical domains because the outermost chip is the
++ * last to be installed. This catches the case where a domain in the inner
++ * hierarchy tries to install a chained handler.
++ *
++ * It also ensures that the outermost chip is not supporting interrupt
++ * redirection for affinity management when a chained handler is installed,
++ * because chained handlers lack re-entrancy protection.
++ */
++static bool irq_setup_valid(struct irq_data *irqd, bool is_chained)
+ {
+-	if (!handle) {
+-		handle = handle_bad_irq;
+-	} else {
+-		struct irq_data *irq_data = &desc->irq_data;
+-#ifdef CONFIG_IRQ_DOMAIN_HIERARCHY
+-		/*
+-		 * With hierarchical domains we might run into a
+-		 * situation where the outermost chip is not yet set
+-		 * up, but the inner chips are there.  Instead of
+-		 * bailing we install the handler, but obviously we
+-		 * cannot enable/startup the interrupt at this point.
+-		 */
+-		while (irq_data) {
+-			if (irq_data->chip != &no_irq_chip)
+-				break;
+-			/*
+-			 * Bail out if the outer chip is not set up
+-			 * and the interrupt supposed to be started
+-			 * right away.
+-			 */
+-			if (WARN_ON(is_chained))
+-				return;
+-			/* Try the parent */
+-			irq_data = irq_data->parent_data;
+-		}
+-#endif
+-		if (WARN_ON(!irq_data || irq_data->chip == &no_irq_chip))
+-			return;
++	struct irq_chip *chip = irqd->chip;
++
++	/*
++	 * Chained handlers require the outermost chip to be there and not
++	 * redirect enabled
++	 */
++	if (is_chained)
++		return chip && chip != &no_irq_chip && !chip->irq_pre_redirect;
++
++	/* At least one valid chip must be available independent of @is_chained. */
++	for (; irqd; irqd = irqd_get_parent_data(irqd)) {
++		chip = irqd->chip;
++		if (chip && chip != &no_irq_chip)
++			return true;
+ 	}
++	return false;
++}
++
++static void __irq_do_set_handler(struct irq_desc *desc, irq_flow_handler_t handle,
++				bool is_chained, const char *name)
++{
++	if (!handle)
++		handle = handle_bad_irq;
++	else if (WARN_ON(!irq_setup_valid(&desc->irq_data, is_chained)))
++		return;
+ 
+ 	/* Uninstall? */
+ 	if (handle == handle_bad_irq) {
+@@ -1021,7 +1029,7 @@ void __irq_set_handler(unsigned int irq,
+ 		       const char *name)
+ {
+ 	scoped_irqdesc_get_and_buslock(irq, 0)
+-		__irq_do_set_handler(scoped_irqdesc, handle, is_chained, name);
++		__irq_do_set_handler(scoped_irqdesc, handle, !!is_chained, name);
+ }
+ EXPORT_SYMBOL_GPL(__irq_set_handler);
+ 
+@@ -1032,7 +1040,7 @@ void irq_set_chained_handler_and_data(un
+ 		struct irq_desc *desc = scoped_irqdesc;
+ 
+ 		desc->irq_common_data.handler_data = data;
+-		__irq_do_set_handler(desc, handle, 1, NULL);
++		__irq_do_set_handler(desc, handle, true, NULL);
+ 	}
+ }
+ EXPORT_SYMBOL_GPL(irq_set_chained_handler_and_data);
+
