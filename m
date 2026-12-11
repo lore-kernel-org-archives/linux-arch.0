@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796953594;
-	b=QCGePKDhp4TntQGEJ9EFtImxHQHxQSpUBvUp1ghLq+qHaAUgSMVmEZIpk96dCscwuCMW
-	 ARTNfYY4rkNOHj8Ed75JFQb7ainA9gpGpuC/PLh+sb5tsNnflu+j+NUp7Y8iADAJvWX0F
-	 H6pqzPxymJqHSFbOctPo5bSySJ7HVG+wFqtK+FBkiMqmFwE5fzHW30FY/jklvy+kBcehq
-	 odsJLT0O7aXjqzPEz01qcESy5Rx94J/YjMO6YqfomTSPc978vZQvM2DyAaKpauueX25N6
-	 X6/M5JgBPs7XSmCLMltqPKYTbGu6AyP+HbVeO0wMFE9TLPDsDHdxJswMvVbgrs7Ge7A==
+	t=1796953599;
+	b=hxhFJ/tNOg7vSa1ur64qZ8czMXwTfGMO7KxFhR74KlHZeq4RDnxLl5rx3+cEQelP6pNX
+	 YeHjCk3NpVpg50Sh218FW9m+m2C1HlBfxFjcwEi4CDZt74EZLMC58/2/SnMo3pO+V/JGr
+	 4pk1QFR9ApzUCaoR1AYERAoElv33qx+uzX/V3CZ+9zXjke4s3BujtyKgRPRmHTLaqh1zD
+	 TDG44ZaZcfKllVS3ML6OZtZAqVnkw860+Q17vMkLX4Pc0/cxTvjE5rDVb0drMVTN6x+Oh
+	 JyV89f7SIDT0bOv7jGbEvoxlF/O1aJwxxAPtOFiqj6FziNOSCcUU7yeHRq5UvWJkKBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796953594;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796953599;
 	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Spam-Status:X-Spam-Checker-Version;
-	bh=VCBsFynuOrE8eD7Pz2S8sWwbPOUUcj3FdysVp5dx9ts=;
-	b=D9N+sDqgWpNR6WzTctG8F6Mmdad8bYKaZWkDbntrY6s5bkzAfYcdSbGACly2uyF0beuA
-	 BQ5IfQA6QK3iM2yh6vl3MH3uSnWEud/Zng9FGmbpMMy3GZOnaU8sDwQd1i1cxge0nE4P7
-	 2Yh0tgXbDUtPYMc5Oz2zZuNqQ99KW7JoczyR1kghXojny526edFYCYTP7ViSAXa9Fir8B
-	 OoV4Y72JraT0f1k6TNzO8/wkgpsfppRwKxnIIhlAOO9VtTsAaBi+CDFeaJe8c8g0Go1BX
-	 4+QnrCH7iQYdlKzwD7vO6JC3r0dC5zi0eKx7XR6rvoOQN/ukAwAOrPHVLLNaUIiWA5w==
+	bh=5C8Y8GAZ0qdJcXc0RTZIfsQ+GoHKj+BZdu9iZIegmuU=;
+	b=SNKqWct5Fpq+GQ9rcPOJG9BcktQiBxWy02YpH7oBpNbnQh8PO8oyiH8lKL5Ija4+yiC9
+	 dZKxcDbDbStqAoLvgNC/PLVqPs7WTUpoglYoVolaGMG0wDdFidwbBs9fRk/t26mYeRfn7
+	 2qHJ1RzKM86jIKtgd+x1EVmQFfSRy8UZYlLYkszj4TNsX5pg8ViPGi4bwJZMaN5+xakut
+	 if0GWagg/v0x1k1tdSlECx8LBLXvWFqU0UhI7blCLV5ScXpUxlA6E0c3FGYHSPTpdSpI9
+	 qu0z3FIc8OVZnJq3UYDDaeUIKmsO8SwYBz2XA2VsltYb2h+GGlc4SPFhqGCziwB7Hog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.microsoft.com;
 	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=EDv+jduz;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=bfy3Ra7A;
 	arc=none smtp.remote-ip=13.77.154.182
 Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 57190606A696;
-	Fri, 11 Dec 2026 01:46:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57190606A696
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 25B84606A31D;
+	Fri, 11 Dec 2026 01:46:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25B84606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=EDv+jduz
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=bfy3Ra7A
 Received: from mrdev.corp.microsoft.com (192-184-212-33.fiber.dynamic.sonic.net [192.184.212.33])
-	by linux.microsoft.com (Postfix) with ESMTPSA id 2F2D920B716F;
-	Thu, 10 Dec 2026 17:46:29 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 2F2D920B716F
+	by linux.microsoft.com (Postfix) with ESMTPSA id 77EDF20B7189;
+	Thu, 10 Dec 2026 17:46:30 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 77EDF20B7189
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1796953589;
-	bh=VCBsFynuOrE8eD7Pz2S8sWwbPOUUcj3FdysVp5dx9ts=;
+	s=default; t=1796953591;
+	bh=5C8Y8GAZ0qdJcXc0RTZIfsQ+GoHKj+BZdu9iZIegmuU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=EDv+jduz9gktSo95UonKNKqjMCupeoNEzYKnFu4klscbm/VRpVAxMAtWeCm5uJjFX
-	 GqsR1mHcNZa2R0/KXwWSCqgthhpaTw4Bw73feXqY55XqOQNveTy7i7T5Y56cQjtaf7
-	 5QaweaiYPF0TjvZ+M+Xk5rbRkrTrZJg5ZOHjFXPU=
+	b=bfy3Ra7Aw6jYKvqqv+tHPCzkt1ejFY6hd5fg0T/35hB1li3cJG3FUKi33GSFT07Vj
+	 A0C63viMTKZYPpFJCfyOm4wuGF3WmaQVf/UJ6uHoUdR8gHSjqZJ8Fbg9j4yNgXa48g
+	 /r6NeKWAf/lo3wN5TydXrswSYg8twbNB6Gn2ZPwE=
 From: Mukesh R <mrathor@linux.microsoft.com>
 To: linux-hyperv@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
@@ -62,9 +62,9 @@ Cc: jgg@nvidia.com,
 	robin.murphy@arm.com,
 	arnd@arndb.de,
 	mrathor@linux.microsoft.com
-Subject: [PATCH V5 3/5] mshv: Import data structs around device domains from hyperv headers
-Date: Thu, 10 Dec 2026 17:45:54 -0800
-Message-ID: <20261211014556.972667-4-mrathor@linux.microsoft.com>
+Subject: [PATCH V5 4/5] iommu/hyperv: Only call pviommu init on non-root VMs
+Date: Thu, 10 Dec 2026 17:45:55 -0800
+Message-ID: <20261211014556.972667-5-mrathor@linux.microsoft.com>
 X-Mailer: git-send-email 2.51.2.vfs.0.1
 In-Reply-To: <20261211014556.972667-1-mrathor@linux.microsoft.com>
 References: <20261211014556.972667-1-mrathor@linux.microsoft.com>
@@ -79,72 +79,58 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Copy/import from Hyper-V public headers, definitions and hypercalls that
-are related to checking for device domain availibility, and mapping and
-unmapping of device pages.
+Next patch introduces root iommu init. Since both can co-exist, set
+x86 iommu_init to pviommu init only on non-root VMs. Also, rename
+hv_iommu_init() to hv_pviommu_init().
 
 Signed-off-by: Mukesh R <mrathor@linux.microsoft.com>
 Reviewed-by: Easwar Hariharan <easwar.hariharan@linux.microsoft.com>
 ---
- include/hyperv/hvgdk_mini.h |  4 ++++
- include/hyperv/hvhdk_mini.h | 15 +++++++++++++++
- 2 files changed, 19 insertions(+)
+ arch/x86/hyperv/hv_init.c             | 3 ++-
+ arch/x86/include/asm/mshyperv.h       | 2 +-
+ drivers/iommu/hyperv/hv-iommu-guest.c | 2 +-
+ 3 files changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/include/hyperv/hvgdk_mini.h b/include/hyperv/hvgdk_mini.h
-index 966945f0504f..606b16f43e16 100644
---- a/include/hyperv/hvgdk_mini.h
-+++ b/include/hyperv/hvgdk_mini.h
-@@ -327,6 +327,8 @@ union hv_hypervisor_version_info {
- /* stimer Direct Mode is available */
- #define HV_STIMER_DIRECT_MODE_AVAILABLE			BIT(19)
+diff --git a/arch/x86/hyperv/hv_init.c b/arch/x86/hyperv/hv_init.c
+index b90e6f487533..ea50708c3ae6 100644
+--- a/arch/x86/hyperv/hv_init.c
++++ b/arch/x86/hyperv/hv_init.c
+@@ -580,7 +580,8 @@ void __init hyperv_init(void)
+ 	x86_init.timers.setup_percpu_clockev = hv_stimer_setup_percpu_clockev;
  
-+#define HV_DEVICE_DOMAIN_AVAILABLE			BIT(24)
-+
- /*
-  * Implementation recommendations. Indicates which behaviors the hypervisor
-  * recommends the OS implement for optimal performance.
-@@ -489,6 +491,8 @@ union hv_vp_assist_msr_contents {	 /* HV_REGISTER_VP_ASSIST_PAGE */
- #define HVCALL_FLUSH_GUEST_PHYSICAL_ADDRESS_LIST	0x00b0
- #define HVCALL_CREATE_DEVICE_DOMAIN			0x00b1
- #define HVCALL_ATTACH_DEVICE_DOMAIN			0x00b2
-+#define HVCALL_MAP_DEVICE_GPA_PAGES			0x00b3
-+#define HVCALL_UNMAP_DEVICE_GPA_PAGES			0x00b4
- #define HVCALL_SIGNAL_EVENT_DIRECT			0x00c0
- #define HVCALL_POST_MESSAGE_DIRECT			0x00c1
- #define HVCALL_DISPATCH_VP				0x00c2
-diff --git a/include/hyperv/hvhdk_mini.h b/include/hyperv/hvhdk_mini.h
-index 57b70efe60d4..bb42b81df848 100644
---- a/include/hyperv/hvhdk_mini.h
-+++ b/include/hyperv/hvhdk_mini.h
-@@ -549,6 +549,7 @@ union hv_device_id {		/* HV_DEVICE_ID */
- } __packed;
+ #ifdef CONFIG_HYPERV_PVIOMMU
+-	x86_init.iommu.iommu_init = hv_iommu_init;
++	if (!hv_root_partition())
++		x86_init.iommu.iommu_init = hv_pviommu_init;
+ #endif
  
- /* Device domain types */
-+#define HV_DEVICE_DOMAIN_TYPE_S2	0 /* HV_DEVICE_DOMAIN_ID_TYPE_S2 */
- #define HV_DEVICE_DOMAIN_TYPE_S1	1 /* HV_DEVICE_DOMAIN_ID_TYPE_S1 */
+ 	hv_apic_init();
+diff --git a/arch/x86/include/asm/mshyperv.h b/arch/x86/include/asm/mshyperv.h
+index 24b19cd28a05..c95d75ae645e 100644
+--- a/arch/x86/include/asm/mshyperv.h
++++ b/arch/x86/include/asm/mshyperv.h
+@@ -320,7 +320,7 @@ static inline void __mshv_vtl_return_call(struct mshv_vtl_cpu_context *vtl0) {}
+ #endif
  
- /* ID for default domain and NULL domain */
-@@ -657,6 +658,20 @@ struct hv_output_get_iommu_capabilities {
- 	u64 pgsize_bitmap;
- } __packed;
+ #ifdef CONFIG_HYPERV_PVIOMMU
+-int __init hv_iommu_init(void);
++int __init hv_pviommu_init(void);
+ #endif
  
-+struct hv_input_map_device_gpa_pages { /* HV_INPUT_MAP_DEVICE_GPA_PAGES */
-+	struct hv_input_device_domain device_domain;
-+	union hv_input_vtl target_vtl;
-+	u8 padding[3];
-+	u32 map_flags;
-+	u64 target_device_va_base;
-+	u64 gpa_page_list[];
-+} __packed;
-+
-+struct hv_input_unmap_device_gpa_pages {  /* HV_INPUT_UNMAP_DEVICE_GPA_PAGES */
-+	struct hv_input_device_domain device_domain;
-+	u64 target_device_va_base;
-+} __packed;
-+
- /* HV_LOGICAL_DEVICE_PROPERTY_CODE */
- enum hv_logical_device_property_code {
- 	HV_LOGICAL_DEVICE_PROPERTY_PVIOMMU = 10,
+ #include <asm-generic/mshyperv.h>
+diff --git a/drivers/iommu/hyperv/hv-iommu-guest.c b/drivers/iommu/hyperv/hv-iommu-guest.c
+index 0110a1529a23..18816beabf15 100644
+--- a/drivers/iommu/hyperv/hv-iommu-guest.c
++++ b/drivers/iommu/hyperv/hv-iommu-guest.c
+@@ -623,7 +623,7 @@ hv_init_iommu_device(struct hv_iommu_dev *hv_iommu,
+ 	hv_iommu_device = hv_iommu;
+ }
+ 
+-int __init hv_iommu_init(void)
++int __init hv_pviommu_init(void)
+ {
+ 	u64 status;
+ 	int ret = 0;
 -- 
 2.51.2.vfs.0.1
 
