@@ -1,54 +1,115 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796978079;
-	b=v24GGB3uUrEdHDX+Um8FoFIEzPcpcpIm0EJpVo+FHnobckL2ZR5cRUQOzHNUwzihFgCQ
-	 KKQcKleiWySbHhvne/6IIviKJs0XwXDG3NepzG6wTmoTtwOW5VrMcMD34JlGl5HrDNSPU
-	 72D44/8ErtgTV/ABatjAFkesf+BAvYQINyBF/HlvmrtPFHP1qEKGhxPm2m148cwHzhlIH
-	 qJ4I62exuvuvAuavq2Y4hhRIfBW5Ew0llefq42ndkeBo1VHvlrrHgXagSRZJQ9sEoq8Nz
-	 X4P9TMhQupO8FNtwmFWJHl58vHpxb21zPIR+viuKQCK1TsKtbiAJ0oUSh0uNSRKE+3w==
+	t=1796991101;
+	b=4K/SFRJVl3YqdgsyyXYO37V3yqN0GYk9VcY5T9+AvYOaFNs0TClW4Nwnbb2FMJ7bcrs8
+	 qWegRM/zoOHTbZfEmKq5tu1TtLg+3GhdgOlBhPvsgOa9efL0HqzaRflNXS/PiK0omF3/2
+	 JPeVTVyOOWpxJgv6WVtSl0PXEreAhoEclB/CgL/WpYcSLoEfOy1viFLCGZNYe/oHbvU6l
+	 uT6lEsVmQCERovZMXlUzhwbkzlMOpWqbpxoOtkl7Aj9wrckjJ26vp2J+OYVhbx2nQNbNy
+	 p9N9zkuUFDvshkToiZHQAFATo1+04JvtmdGzF3gLeA2smAUcZIr3JU4wqbsQgVC5brg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796978079;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=EiAl4ejXd54RDNbLGsFeZ9LYAHUXjDsT9izDgp9wmFo=;
-	b=KpfaMMammEOKfjo5WrF8uRAHFM8c1jgeWkuS3iHgJ2nAmip6/etCDOuDIpkUur2S7OUu
-	 qKRx6lSyyUhF3YCimo4c2TNbsyR+Lq3cOlmjm6AhIPalFctKfw60yBH/hu5KXUpOI9cej
-	 xg6L8QmhW0wHvL8DDYkJeRnwgjuydUvD9cDhnxWQhHGx5UUrji8SeHFembbyN62mXJqDk
-	 S1lXU0pHmpohtJ93M8n+BIwUaEPkpg8CPj9UC4k5PK2IY+QPyhpPsr+cKHOY7b4U+bYFh
-	 uKb1zEhMAqwfx9rPexH/z6EVvItGZSBxKXwowm5ppZCPexqwZz2hCoZIFDp4Ofz/hYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796991101;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=fmgqzfDG56rcFi/zIhaQVJOH/buSFKjPXK4LK1o78U8=;
+	b=ZAWTVX6CvEO0p7E32hkvDCdYuWUVfLjTR2BsiWOnh3scmNU9JjHefsFEAZI6e52r3I9Q
+	 gLU3I+s9vgN5g6sxgrgCes91b0ZzgyojtqCQzkPURjwkt7thhGjQxtDH1ewlTgDU6Izl+
+	 UKjicNDLGEWFbe+NQnQlehJbjfrz+XJM9NaHPzScERQ5JHPoGysMoIhgNeF0jiX1DEKRN
+	 U9xyQkDJo6rjwF+sJKRi2hy/9CDs5Hv91If2WjRCjgRu0sEKXhBG1gMlLoYBRf4PRZass
+	 pcGVlH5WvizoZPC1PHkgPI25NeRipYkwWuOO38LY1yARL4TcAj5ilGUAlw34gxM2Ilg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gO//WJKh";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hzDmqSnY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FA7F60A2621;
-	Fri, 11 Dec 2026 08:34:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 47165606A32F;
+	Fri, 11 Dec 2026 12:11:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gO//WJKh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C4A71F00A1C;
-	Fri, 11 Dec 2026 08:34:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hzDmqSnY
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 442A81F0092B;
+	Fri, 11 Dec 2026 12:11:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796978079;
-	bh=EiAl4ejXd54RDNbLGsFeZ9LYAHUXjDsT9izDgp9wmFo=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gO//WJKhqEbKo7oukgBy3ga3mK+wC5BJmR6vFkr2x7b5AnWjhPhKDApIupU3sTveP
-	 k3pAiQuXRh3hZM1lKOhnBmbZAabqdObusPkelt5NDUuBBtzEDbiQHF7PWiwY4eBJOX
-	 1F3VixUHJU00G4zFx7JMQy7pi12eDgqUF5bxp3K25eRU6pYp+6rEuD810vRQkfXYbc
-	 9+qR3HD8dSGw9sc/U4mFEKg/8VCi0zkDrQ2oriVaFNhXfwwTTk0EsKmpDezXBL6Z24
-	 w+fXYBukt8JjSzIshnOSoc1IKeCOlwsmu/FhpZcX6x4LJKrnJdhGoiewStezk+pTH6
-	 WdkwuOSlSiWSw==
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: Naveen N Rao <naveen@kernel.org>, "David S. Miller" <davem@davemloft.net>, linux-trace-kernel@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org, x86@kernel.org, "Steven Rostedt" <rostedt@goodmis.org>, linux-arch@vger.kernel.org, linuxppc-dev@lists.ozlabs.org
-Subject: [PATCH v4 5/5] kprobes: Inline dummy arch_trampoline_kprobe() implementations
-Date: Fri, 11 Dec 2026 17:34:35 +0900
-Message-ID: <20261210225710.74479-6-mhiramat@kernel.org>
-X-Mailer: UndineD 0.1
-In-Reply-To: <20261210225710.74479-1-mhiramat@kernel.org>
-References: <20261210225710.74479-1-mhiramat@kernel.org>
+	s=k20260515; t=1796991100;
+	bh=fmgqzfDG56rcFi/zIhaQVJOH/buSFKjPXK4LK1o78U8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=hzDmqSnYmCSIhPafJXnRggmGVUWLoo3FySiGWqB51GZE7+eCbQkgCiVUGOAcn2FJY
+	 AktDZI8bdR5c5PPnA/EDz/qbyqRjlYeVXVWTif3U3V1v3mocpoDg3d3R64pojNaw0M
+	 +MYYa7S/BpqupMn51x8v9WTYRrSFxJcOY8s01/PqIYIl+oM1YbfiJbZbkb+fIK0NSP
+	 rInG3psdIBMYWqEfmVSbVt3+fAxcH1dx+Awi+4wL+7qjOyVGUANwGA59XLHh5bBATs
+	 JVHHtv35oNcZB8kG56+n8Hh/7pp0isELvPNgazPU8TVO5UGcy64LYNQytLJo+rKopq
+	 uopubRiwBBUcQ==
+Date: Fri, 11 Dec 2026 14:11:37 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Christian Brauner <brauner@kernel.org>
+Cc: fsdevel@vger.kernel.org, bpf@vger.kernel.org,
+	containers@lists.linux.dev, linux-api@vger.kernel.org,
+	linux-arch@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org, linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-mm@kvack.org, linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Ben Segall <bsegall@google.com>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	David Hildenbrand <david@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
+	Hugh Dickins <hughd@google.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
+	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	KP Singh <kpsingh@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Lennart Poettering <lennart@poettering.net>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
+	Michal Hocko <mhocko@suse.com>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
+	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Valentin Schneider <vschneid@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: Re: [RFC PATCH v12 00/30] runfd: Staged PID 1 execution
+Message-ID: <axvoeawj1Ct2MGaF@kernel.org>
+References: <20261208144501.1176622-1-jarkko@kernel.org>
+ <20261210-navigieren-gondel-sitzgelegenheit-0c14e6f83929@brauner>
+ <axr0NyxXtY4UpjH1@kernel.org>
+ <axr1IIQ1PW3blocC@kernel.org>
+ <axr7BcCcQtp38e02@kernel.org>
 X-Mailing-List: linux-arch@vger.kernel.org
 List-Id: <linux-arch.vger.kernel.org>
 List-Post: <mailto:linux-arch@vger.kernel.org>
@@ -58,274 +119,56 @@ List-Unsubscribe: <mailto:linux-arch+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arch+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axr7BcCcQtp38e02@kernel.org>
 
-Only six architectures (arc, mips, parisc, powerpc, sh, and sparc)
-implement a kretprobe/rethook trampoline using a kprobe; the remaining
-seven kprobes architectures (arm, arm64, csky, loongarch, riscv, s390,
-and x86) provide out-of-line arch_trampoline_kprobe() functions that
-unconditionally return 0.
+On Thu, Dec 10, 2026 at 09:18:29PM +0200, Jarkko Sakkinen wrote:
+> > Or browsing source code while going to through call graph of successful
+> > runs to be exact. Not a merit of the test since I just by chance found
+> > it but good reference point for improving the concurrent version, like
+> > are all the remarks you made.
+> 
+> It would require more time to fully agree or disagree on everything, and
+> when I do that I use testing route rather than this route. The only part
+> that I disagree without proper investigation at first is that no effort
+> was done but it is not relevant and I'm fine for you think to have an
+> opposite opinion on that. However, I don't think this is 100% true
+> fact, that's all.
 
-Introduce CONFIG_HAVE_ARCH_TRAMPOLINE_KPROBE, select it on the six
-architectures with a real implementation, provide a nokprobe_inline
-stub returning 0 in include/linux/kprobes.h when it is not selected,
-and remove the seven dummy definitions. This removes boilerplate across
-seven architectures and lets the compiler optimize out
-arch_trampoline_kprobe() checks in do_unoptimize_kprobes(),
-unoptimize_kprobe(), and disarm_all_kprobes() on architectures without
-a trampoline kprobe.
+I'll do something harmless to work as progress meter that can be checked
+or ignored that I'll retain in 'runfd' branch and update when there is
+need to add an entry, or fix an existing entry:
 
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
----
-Changes in v4:
- - Update commit message to drop the reference to opt_pre_handler().
+1. validate.c: this will have deterministic tests for review comments
+   starting from 2017 up to your response. It exposes couple of aspects:
 
- arch/Kconfig                       |  6 ++++++
- arch/arc/Kconfig                   |  1 +
- arch/arm/probes/kprobes/core.c     |  5 -----
- arch/arm64/kernel/probes/kprobes.c |  5 -----
- arch/csky/kernel/probes/kprobes.c  |  5 -----
- arch/loongarch/kernel/kprobes.c    |  6 ------
- arch/mips/Kconfig                  |  1 +
- arch/parisc/Kconfig                |  1 +
- arch/powerpc/Kconfig               |  1 +
- arch/riscv/kernel/probes/kprobes.c |  5 -----
- arch/s390/kernel/kprobes.c         |  6 ------
- arch/sh/Kconfig                    |  1 +
- arch/sparc/Kconfig                 |  1 +
- arch/x86/kernel/kprobes/core.c     |  5 -----
- include/linux/kprobes.h            | 14 +++++++++-----
- 15 files changed, 21 insertions(+), 42 deletions(-)
+   1. If the test captures the review issue, then it is evidence
+      (note: not using the word 'proof') that review comment having
+      been addressed.
+   2. If the test does not capture the review issue, then it is
+      evidence that I've failed to capture the gist of an issue.
 
-diff --git a/arch/Kconfig b/arch/Kconfig
-index 1163736de1f9..a1a52e2e00a8 100644
---- a/arch/Kconfig
-+++ b/arch/Kconfig
-@@ -291,6 +291,12 @@ config HAVE_OPTPROBES
- config HAVE_KPROBES_ON_FTRACE
- 	bool
- 
-+config HAVE_ARCH_TRAMPOLINE_KPROBE
-+	bool
-+	help
-+	  Select this if the architecture implements a kretprobe or rethook
-+	  trampoline using a kprobe and provides arch_trampoline_kprobe().
-+
- config ARCH_CORRECT_STACKTRACE_ON_KRETPROBE
- 	bool
- 	help
-diff --git a/arch/arc/Kconfig b/arch/arc/Kconfig
-index 80e61175bf52..0123274b6adf 100644
---- a/arch/arc/Kconfig
-+++ b/arch/arc/Kconfig
-@@ -41,6 +41,7 @@ config ARC
- 	select HAVE_KERNEL_LZMA
- 	select HAVE_KPROBES
- 	select HAVE_KRETPROBES
-+	select HAVE_ARCH_TRAMPOLINE_KPROBE
- 	select HAVE_REGS_AND_STACK_ACCESS_API
- 	select HAVE_MOD_ARCH_SPECIFIC
- 	select HAVE_PERF_EVENTS
-diff --git a/arch/arm/probes/kprobes/core.c b/arch/arm/probes/kprobes/core.c
-index 9fd877c87a38..49fe2a71e67a 100644
---- a/arch/arm/probes/kprobes/core.c
-+++ b/arch/arm/probes/kprobes/core.c
-@@ -427,11 +427,6 @@ void __kprobes arch_prepare_kretprobe(struct kretprobe_instance *ri,
- 	regs->ARM_lr = (unsigned long)&__kretprobe_trampoline;
- }
- 
--int __kprobes arch_trampoline_kprobe(struct kprobe *p)
--{
--	return 0;
--}
--
- #ifdef CONFIG_THUMB2_KERNEL
- 
- static struct undef_hook kprobes_thumb16_break_hook = {
-diff --git a/arch/arm64/kernel/probes/kprobes.c b/arch/arm64/kernel/probes/kprobes.c
-index 4e0efad5caf2..ff2212ac9e23 100644
---- a/arch/arm64/kernel/probes/kprobes.c
-+++ b/arch/arm64/kernel/probes/kprobes.c
-@@ -458,11 +458,6 @@ void __kprobes arch_prepare_kretprobe(struct kretprobe_instance *ri,
- 	regs->regs[30] = (long)&__kretprobe_trampoline;
- }
- 
--int __kprobes arch_trampoline_kprobe(struct kprobe *p)
--{
--	return 0;
--}
--
- int __init arch_init_kprobes(void)
- {
- 	return 0;
-diff --git a/arch/csky/kernel/probes/kprobes.c b/arch/csky/kernel/probes/kprobes.c
-index 3c6e5c725d81..938746f7053d 100644
---- a/arch/csky/kernel/probes/kprobes.c
-+++ b/arch/csky/kernel/probes/kprobes.c
-@@ -401,11 +401,6 @@ void __kprobes arch_prepare_kretprobe(struct kretprobe_instance *ri,
- 	regs->lr = (unsigned long) &__kretprobe_trampoline;
- }
- 
--int __kprobes arch_trampoline_kprobe(struct kprobe *p)
--{
--	return 0;
--}
--
- int __init arch_init_kprobes(void)
- {
- 	return 0;
-diff --git a/arch/loongarch/kernel/kprobes.c b/arch/loongarch/kernel/kprobes.c
-index ddfefea17472..5870ceb6b889 100644
---- a/arch/loongarch/kernel/kprobes.c
-+++ b/arch/loongarch/kernel/kprobes.c
-@@ -335,9 +335,3 @@ int __init arch_init_kprobes(void)
- {
- 	return 0;
- }
--
--int arch_trampoline_kprobe(struct kprobe *p)
--{
--	return 0;
--}
--NOKPROBE_SYMBOL(arch_trampoline_kprobe);
-diff --git a/arch/mips/Kconfig b/arch/mips/Kconfig
-index dac3ec5120a3..9c0b721df345 100644
---- a/arch/mips/Kconfig
-+++ b/arch/mips/Kconfig
-@@ -79,6 +79,7 @@ config MIPS
- 	select HAVE_IRQ_TIME_ACCOUNTING
- 	select HAVE_KPROBES
- 	select HAVE_KRETPROBES
-+	select HAVE_ARCH_TRAMPOLINE_KPROBE
- 	select HAVE_LD_DEAD_CODE_DATA_ELIMINATION if !FTRACE_MCOUNT_USE_RECORDMCOUNT
- 	select HAVE_MOD_ARCH_SPECIFIC
- 	select HAVE_NMI
-diff --git a/arch/parisc/Kconfig b/arch/parisc/Kconfig
-index 77f67028ad89..85840b4bbe7a 100644
---- a/arch/parisc/Kconfig
-+++ b/arch/parisc/Kconfig
-@@ -85,6 +85,7 @@ config PARISC
- 	select HAVE_ARCH_KGDB
- 	select HAVE_KPROBES
- 	select HAVE_KRETPROBES
-+	select HAVE_ARCH_TRAMPOLINE_KPROBE
- 	select HAVE_DYNAMIC_FTRACE if $(cc-option,-fpatchable-function-entry=1,1)
- 	select FTRACE_MCOUNT_USE_PATCHABLE_FUNCTION_ENTRY if DYNAMIC_FTRACE
- 	select HAVE_KPROBES_ON_FTRACE
-diff --git a/arch/powerpc/Kconfig b/arch/powerpc/Kconfig
-index c3b6cd655606..735a8d26b8c4 100644
---- a/arch/powerpc/Kconfig
-+++ b/arch/powerpc/Kconfig
-@@ -267,6 +267,7 @@ config PPC
- 	select HAVE_KPROBES
- 	select HAVE_KPROBES_ON_FTRACE
- 	select HAVE_KRETPROBES
-+	select HAVE_ARCH_TRAMPOLINE_KPROBE
- 	select HAVE_LD_DEAD_CODE_DATA_ELIMINATION if HAVE_OBJTOOL_MCOUNT && (!ARCH_USING_PATCHABLE_FUNCTION_ENTRY || (!CC_IS_GCC || GCC_VERSION >= 110100))
- 	select HAVE_LIVEPATCH			if HAVE_DYNAMIC_FTRACE_WITH_REGS
- 	select HAVE_MOD_ARCH_SPECIFIC
-diff --git a/arch/riscv/kernel/probes/kprobes.c b/arch/riscv/kernel/probes/kprobes.c
-index 9e2afabf94e8..5efa64e19c3d 100644
---- a/arch/riscv/kernel/probes/kprobes.c
-+++ b/arch/riscv/kernel/probes/kprobes.c
-@@ -363,11 +363,6 @@ int __init arch_populate_kprobe_blacklist(void)
- 	return ret;
- }
- 
--int __kprobes arch_trampoline_kprobe(struct kprobe *p)
--{
--	return 0;
--}
--
- int __init arch_init_kprobes(void)
- {
- 	return 0;
-diff --git a/arch/s390/kernel/kprobes.c b/arch/s390/kernel/kprobes.c
-index e806b124e4ba..337e4e053285 100644
---- a/arch/s390/kernel/kprobes.c
-+++ b/arch/s390/kernel/kprobes.c
-@@ -498,9 +498,3 @@ int __init arch_populate_kprobe_blacklist(void)
- 	return kprobe_add_area_blacklist((unsigned long)__irqentry_text_start,
- 					 (unsigned long)__irqentry_text_end);
- }
--
--int arch_trampoline_kprobe(struct kprobe *p)
--{
--	return 0;
--}
--NOKPROBE_SYMBOL(arch_trampoline_kprobe);
-diff --git a/arch/sh/Kconfig b/arch/sh/Kconfig
-index 5512f446eed1..9d64e16be68d 100644
---- a/arch/sh/Kconfig
-+++ b/arch/sh/Kconfig
-@@ -51,6 +51,7 @@ config SUPERH
- 	select HAVE_KERNEL_XZ
- 	select HAVE_KPROBES
- 	select HAVE_KRETPROBES
-+	select HAVE_ARCH_TRAMPOLINE_KPROBE
- 	select HAVE_MIXED_BREAKPOINTS_REGS
- 	select HAVE_MOD_ARCH_SPECIFIC if DWARF_UNWINDER
- 	select HAVE_NMI
-diff --git a/arch/sparc/Kconfig b/arch/sparc/Kconfig
-index 742ffff8c37f..993969321d9f 100644
---- a/arch/sparc/Kconfig
-+++ b/arch/sparc/Kconfig
-@@ -76,6 +76,7 @@ config SPARC64
- 	select HAVE_FUNCTION_GRAPH_TRACER
- 	select HAVE_KRETPROBES
- 	select HAVE_KPROBES
-+	select HAVE_ARCH_TRAMPOLINE_KPROBE
- 	select HAVE_ARCH_TLB_REMOVE_TABLE
- 	select MMU_GATHER_MERGE_VMAS
- 	select MMU_GATHER_NO_FLUSH_CACHE
-diff --git a/arch/x86/kernel/kprobes/core.c b/arch/x86/kernel/kprobes/core.c
-index 133ff20caccd..0abd8740b2c0 100644
---- a/arch/x86/kernel/kprobes/core.c
-+++ b/arch/x86/kernel/kprobes/core.c
-@@ -1070,8 +1070,3 @@ int __init arch_init_kprobes(void)
- {
- 	return 0;
- }
--
--int arch_trampoline_kprobe(struct kprobe *p)
--{
--	return 0;
--}
-diff --git a/include/linux/kprobes.h b/include/linux/kprobes.h
-index dcce04f9e748..fb9a173337ce 100644
---- a/include/linux/kprobes.h
-+++ b/include/linux/kprobes.h
-@@ -191,9 +191,17 @@ DECLARE_PER_CPU(struct kprobe_ctlblk, kprobe_ctlblk);
- extern void kprobe_busy_begin(void);
- extern void kprobe_busy_end(void);
- 
--#ifdef CONFIG_KRETPROBES
-+#if defined(CONFIG_KRETPROBES) && defined(CONFIG_HAVE_ARCH_TRAMPOLINE_KPROBE)
- /* Check whether @p is used for implementing a trampoline. */
- extern int arch_trampoline_kprobe(struct kprobe *p);
-+#else
-+static nokprobe_inline int arch_trampoline_kprobe(struct kprobe *p)
-+{
-+	return 0;
-+}
-+#endif
-+
-+#ifdef CONFIG_KRETPROBES
- 
- #ifdef CONFIG_KRETPROBE_ON_RETHOOK
- static nokprobe_inline struct kretprobe *get_kretprobe(struct kretprobe_instance *ri)
-@@ -258,10 +266,6 @@ static inline void arch_prepare_kretprobe(struct kretprobe *rp,
- 					struct pt_regs *regs)
- {
- }
--static inline int arch_trampoline_kprobe(struct kprobe *p)
--{
--	return 0;
--}
- #endif /* CONFIG_KRETPROBES */
- 
- /* Markers of '_kprobe_blacklist' section */
--- 
-2.43.0
+   This way the effort is exposed and open for critique. It can be
+   always checked from tools/testing/selftests/runfd/validate.c at
+   'runfd' branch.
+2. stress.c: the stress test which I'll. I'm working on improving the
+   state graph model, and making it progressively more concurrent,
+   and doing more dynamic stuff like live mounts etc.
 
+   The approach is to try to do recovery on expected failure like it
+   was real software instead of unit test alike assert style. This
+   provides more interesting data from expected failures.
+
+   I'm right now uppgrading the test to have runfdless containers,
+   so that I can run it with a mainline or distribution kernel.
+
+This way I can occasionally revisit this branch, and if someone wants
+re-use or upgrade  e.g., NS_SET_IDMAP, then validation.c can be
+referenced to check its status.
+
+I'd believe these are for common good and fairplay goals that cannot
+cause any harm whatsoever. This is what I'll do and submit bug fixes
+if found during the process.
+
+Br, Jarkko
