@@ -1,51 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797082461;
-	b=K45igsVEEn1H2hPstu/s0xVYZ1lk2QwZ4F5A40nMmy6fiXaOt7kM7yl1+W+6712vlvpB
-	 9VCmbMncGBDKnhPYjvjqB1WntalRvzXGx+zaI7/pX9+hWiU1piDAtZaaxZ7XYgZf6JiuX
-	 4gFKk0wBYGL2UyLYig/J56BmhWiOvADRmh2MFKq/AjRwJkcF6Og9xD0rTCBzCp+fW/4RZ
-	 IaLd8lSuHQIoe/3TUlGlrc7bTSMbx3s33vtgjB8Ck7xoc3qfEt9liMTPYbSFAEctyIWFh
-	 //v2wW9vp2r1cYmhjzIHYexOFXNhbifJNUVr6cvsQ/2qg8i/01vr7dRm85ppFET8uIQ==
+	t=1797082485;
+	b=ctOfF7kbGbV3RXmaOHOI6tWCmlB3cOLN6PqhPrChtBEZwWmbh/TukVoppdUkDk5A6oaP
+	 StBhDda5iO+9sDJVpdTUOrGRTZNwtszorJHYWi9+rQHA+VjTXxkYkIUgeEe5YmZ4TfpCo
+	 xjeZ0p/QdMFirPJH2Qb1MX36Q/3FltY4aEAFc5swTvMmWphoG0do0K2YtaHWmOcSRlz3p
+	 GJqbY1bgfQ7Nr60dlyzH0+w/lQqDF3YvJhz/mSGWSbOs51xI8PvEpW63/zsQ4vT0Ipb50
+	 aHmbdzk2fquiheUwkpu2CY5zBTnMytL0gdy+KnYZ2ntd83pfEVIjOeRQMURSgjXajRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797082461;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797082485;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=iRpCOrb9BLp+kt1F1Whp0pUmloDq5RV79FbyMSVH+hI=;
-	b=oyr1Che0Fj96TJrNkm5Yo4xb0nWklQu6fc6RMsKpBQFwHG69d51AMBAes8AVGYwV5kc7
-	 D9R1DVaNsWL7Z7kmzyXyvtoOXyF9r8dqbRNe4zN7JTYcIAY0xD3hR/gGa2Gd80wWpHftd
-	 i/yxk8d5mZVLYZSaZLevU3GqT9VsiOxvq4cRyQtccFZvxNUnuN0DmN7DxRUgDOyBEu+gq
-	 NNXC0LSHcscaS3oTVUZMWJkdfClMC3Ywnwsq1CSg+FQViQYOoGwhuqKimtAsVikKv1iid
-	 36/YDN06deCWJorF6fzNbaB8eV0cDlZQpFUjt0vPb0r4JMhM6t0lOQ6p8ZnrpHW9J9Q==
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=oxP1Yi21x9wPildGow3bn95zdVo3/Lz5Q6eLpLPNHpU=;
+	b=U6ZcaX/vlFdnngdN+PUGNUFVWLBItGGC0feqUiOXFfV0cKrna8icIijyhKlTBz81C3gv
+	 dEbpjOENQZvuIXWP6PfYbKFRr8MSVcujHznatABRj0mdec3Qzm3oVzw+8xMjK9uMDURDk
+	 y/bVrfoRu+Uf/274OAOFjL8WPUGgCRPBTG405HCb3cAHL8j+oYsW4Nbo7hQWT1wS2+irx
+	 rSXNPxOl4kMJviTH3lpmbFCfZ7wJaMSHg0TYuPyxeX/jc0+2Jam3dYdq6rnUsyJt0NJ6j
+	 alsk7UfUH8lfMwX3yDQDtI5BhRVin/mzVw4k/zt02H9yAzzXps5OLFwaIFwzPZOph5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KOn+4Yl0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jDKbDGEQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DCC7606A31A;
-	Sat, 12 Dec 2026 13:34:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97EEC606A31A;
+	Sat, 12 Dec 2026 13:34:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KOn+4Yl0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8FD751F01562;
-	Sat, 12 Dec 2026 13:34:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jDKbDGEQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF68E1F00936;
+	Sat, 12 Dec 2026 13:34:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797082460;
-	bh=iRpCOrb9BLp+kt1F1Whp0pUmloDq5RV79FbyMSVH+hI=;
-	h=From:To:Cc:Subject:Date;
-	b=KOn+4Yl06Al43/FNSlBysgDk3iqAccym8w7k9JNQvsYNQxna8h11yzoupfKgFVBWC
-	 Mvrpk9FSRJDSZdBTu1nvqAItuP6zv0XzqXwTxotf4Q64E7niRsv+5rmbRTcAjSZeOG
-	 69oWgG8rSmHdvL2aW4FanRks2HgcJwo8HIFxdYs5kx2iqGcvALCPO+E708aN6NpJbl
-	 NP+WZpSIAtMixE6GvfOzNB1Ou+sqi+0OCSnmii47kna/ACGzXiFVxBnpOijKbAwDZe
-	 M6tgBGymqa8s+xs9964ABDV/KExnWqeHyRl73eipCmfT+BrSg67ZaIw4GWpPyE0r/t
-	 nbqBSM7wd/UdA==
+	s=k20260515; t=1797082485;
+	bh=oxP1Yi21x9wPildGow3bn95zdVo3/Lz5Q6eLpLPNHpU=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=jDKbDGEQNJe0sdgHXEm4vqSPZF5lMnHvd65q+UQqxMOaeTnquDbWbninHQ7o3P+9J
+	 NGmJl0ldVJr3NUOxWdnfcf/htLkZ5fne8TTt8FyRrlgw3Ny+BC1vnI4KIe0Q6xvezZ
+	 +awOeG7kzdDkKGLf67hwaqpp/xp1P4NAcmqyYtYMymkcQXhsmYkA7Zpd28GD9ZY5pV
+	 oqzTCI2SH5+kFQeSethb9CEmL6a8Ri+ypqgfMVbolanqjn9cieVVlZ1xBQ5jOfuciP
+	 3kYH0w1Akl4qbm3VYIYE04A7H3aJoxq70GaQOYsDGia5/Yw8hUG79jbH3unHbYAzgW
+	 g0thvOf90BG1Q==
 From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
 To: Naveen N Rao <naveen@kernel.org>, "David S. Miller" <davem@davemloft.net>, linux-trace-kernel@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org, x86@kernel.org, "Steven Rostedt" <rostedt@goodmis.org>, linux-arch@vger.kernel.org, linuxppc-dev@lists.ozlabs.org
-Subject: [PATCH v6 0/5] kprobes: Fix optprobe cooling, reuse, and enable_kprobe() when disarmed
-Date: Sat, 12 Dec 2026 22:34:18 +0900
-Message-ID: <20261212110432.59937-1-mhiramat@kernel.org>
+Subject: [PATCH v6 5/5] kprobes: Inline dummy arch_trampoline_kprobe() implementations
+Date: Sat, 12 Dec 2026 22:34:42 +0900
+Message-ID: <20261212110432.59937-6-mhiramat@kernel.org>
 X-Mailer: UndineD 0.1
+In-Reply-To: <20261212110432.59937-1-mhiramat@kernel.org>
+References: <20261212110432.59937-1-mhiramat@kernel.org>
 X-Mailing-List: linux-arch@vger.kernel.org
 List-Id: <linux-arch.vger.kernel.org>
 List-Post: <mailto:linux-arch@vger.kernel.org>
@@ -58,60 +61,270 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
+Only six architectures (arc, mips, parisc, powerpc, sh, and sparc)
+implement a kprobe-based kretprobe/rethook trampoline; the remaining
+seven kprobes architectures define out-of-line arch_trampoline_kprobe()
+stubs that always return 0.
 
-This series fixes three corner-case state-transition bugs in kprobes and
-optprobe (kernel/kprobes.c), followed by O(1) optprobe queue-state
-tracking and inlining of dummy arch_trampoline_kprobe() definitions.
-These issues were found while formally modeling and verifying the
-kprobes/optprobe state machine in Lean 4.
+Introduce CONFIG_HAVE_ARCH_TRAMPOLINE_KPROBE for those six architectures,
+provide a nokprobe_inline stub returning 0 in include/linux/kprobes.h
+otherwise, and remove the seven dummy definitions.
 
-Here is the previous version:
- https://lore.kernel.org/all/20261211154039.55657-1-mhiramat@kernel.org/
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+---
+Changes in v5:
+ - Tighten the commit description.
+Changes in v4:
+ - Update commit message to drop the reference to opt_pre_handler().
+Changes in v3:
+ - New follow-up patch in v3 to inline dummy arch_trampoline_kprobe()
+   implementations via CONFIG_HAVE_ARCH_TRAMPOLINE_KPROBE.
 
-Changes in v6:
- - Patch 1/5: update Fixes tag to a30b85df7d59.
- - Patch 3/5: use synchronize_rcu() in disarm_all_kprobes() instead of
-   holding kprobe_mutex across synchronize_rcu_tasks(), wait in
-   wait_for_kprobe_optimizer_locked() in enable_kprobe() and
-   __register_kprobe() when kprobes_all_disarmed is set, and serialize
-   arm_all_kprobes()/disarm_all_kprobes() with kprobes_enabled_mutex.
- - Patch 4/5: reset op->queue_state to OPTPROBE_QUEUE_NONE before
-   arch_optimize_kprobes() in optprobe_finalize_generation().
+ arch/Kconfig                       |  6 ++++++
+ arch/arc/Kconfig                   |  1 +
+ arch/arm/probes/kprobes/core.c     |  5 -----
+ arch/arm64/kernel/probes/kprobes.c |  5 -----
+ arch/csky/kernel/probes/kprobes.c  |  5 -----
+ arch/loongarch/kernel/kprobes.c    |  6 ------
+ arch/mips/Kconfig                  |  1 +
+ arch/parisc/Kconfig                |  1 +
+ arch/powerpc/Kconfig               |  1 +
+ arch/riscv/kernel/probes/kprobes.c |  5 -----
+ arch/s390/kernel/kprobes.c         |  6 ------
+ arch/sh/Kconfig                    |  1 +
+ arch/sparc/Kconfig                 |  1 +
+ arch/x86/kernel/kprobes/core.c     |  5 -----
+ include/linux/kprobes.h            | 14 +++++++++-----
+ 15 files changed, 21 insertions(+), 42 deletions(-)
 
-Patches 1-3 are bugfixes (tagged for stable), and patches 4-5 are
-follow-up cleanups/optimizations.
-
-Thank you,
-
-Masami Hiramatsu (Google) (5):
-      kprobes: Cool optprobe when dequeuing from optimizing_list
-      kprobes: Fix reuse_unused_kprobe() and unoptimization when disarmed
-      kprobes: Clear KPROBE_FLAG_DISABLED in enable_kprobe() when disarmed
-      kprobes: Track optprobe queue state in struct optimized_kprobe
-      kprobes: Inline dummy arch_trampoline_kprobe() implementations
-
-
- arch/Kconfig                       |   6 +
- arch/arc/Kconfig                   |   1 +
- arch/arm/probes/kprobes/core.c     |   5 -
- arch/arm64/kernel/probes/kprobes.c |   5 -
- arch/csky/kernel/probes/kprobes.c  |   5 -
- arch/loongarch/kernel/kprobes.c    |   6 -
- arch/mips/Kconfig                  |   1 +
- arch/parisc/Kconfig                |   1 +
- arch/powerpc/Kconfig               |   1 +
- arch/riscv/kernel/probes/kprobes.c |   5 -
- arch/s390/kernel/kprobes.c         |   6 -
- arch/sh/Kconfig                    |   1 +
- arch/sparc/Kconfig                 |   1 +
- arch/x86/kernel/kprobes/core.c     |   5 -
- include/linux/kprobes.h            |  23 ++-
- kernel/kprobes.c                   | 309 +++++++++++++++++++++++++++----------
- 16 files changed, 259 insertions(+), 122 deletions(-)
-
-
-base-commit: be4c8222d931dc63b69d242b843b44b46fa0b193
+diff --git a/arch/Kconfig b/arch/Kconfig
+index 1163736de1f9..a1a52e2e00a8 100644
+--- a/arch/Kconfig
++++ b/arch/Kconfig
+@@ -291,6 +291,12 @@ config HAVE_OPTPROBES
+ config HAVE_KPROBES_ON_FTRACE
+ 	bool
+ 
++config HAVE_ARCH_TRAMPOLINE_KPROBE
++	bool
++	help
++	  Select this if the architecture implements a kretprobe or rethook
++	  trampoline using a kprobe and provides arch_trampoline_kprobe().
++
+ config ARCH_CORRECT_STACKTRACE_ON_KRETPROBE
+ 	bool
+ 	help
+diff --git a/arch/arc/Kconfig b/arch/arc/Kconfig
+index 80e61175bf52..0123274b6adf 100644
+--- a/arch/arc/Kconfig
++++ b/arch/arc/Kconfig
+@@ -41,6 +41,7 @@ config ARC
+ 	select HAVE_KERNEL_LZMA
+ 	select HAVE_KPROBES
+ 	select HAVE_KRETPROBES
++	select HAVE_ARCH_TRAMPOLINE_KPROBE
+ 	select HAVE_REGS_AND_STACK_ACCESS_API
+ 	select HAVE_MOD_ARCH_SPECIFIC
+ 	select HAVE_PERF_EVENTS
+diff --git a/arch/arm/probes/kprobes/core.c b/arch/arm/probes/kprobes/core.c
+index 9fd877c87a38..49fe2a71e67a 100644
+--- a/arch/arm/probes/kprobes/core.c
++++ b/arch/arm/probes/kprobes/core.c
+@@ -427,11 +427,6 @@ void __kprobes arch_prepare_kretprobe(struct kretprobe_instance *ri,
+ 	regs->ARM_lr = (unsigned long)&__kretprobe_trampoline;
+ }
+ 
+-int __kprobes arch_trampoline_kprobe(struct kprobe *p)
+-{
+-	return 0;
+-}
+-
+ #ifdef CONFIG_THUMB2_KERNEL
+ 
+ static struct undef_hook kprobes_thumb16_break_hook = {
+diff --git a/arch/arm64/kernel/probes/kprobes.c b/arch/arm64/kernel/probes/kprobes.c
+index 4e0efad5caf2..ff2212ac9e23 100644
+--- a/arch/arm64/kernel/probes/kprobes.c
++++ b/arch/arm64/kernel/probes/kprobes.c
+@@ -458,11 +458,6 @@ void __kprobes arch_prepare_kretprobe(struct kretprobe_instance *ri,
+ 	regs->regs[30] = (long)&__kretprobe_trampoline;
+ }
+ 
+-int __kprobes arch_trampoline_kprobe(struct kprobe *p)
+-{
+-	return 0;
+-}
+-
+ int __init arch_init_kprobes(void)
+ {
+ 	return 0;
+diff --git a/arch/csky/kernel/probes/kprobes.c b/arch/csky/kernel/probes/kprobes.c
+index 3c6e5c725d81..938746f7053d 100644
+--- a/arch/csky/kernel/probes/kprobes.c
++++ b/arch/csky/kernel/probes/kprobes.c
+@@ -401,11 +401,6 @@ void __kprobes arch_prepare_kretprobe(struct kretprobe_instance *ri,
+ 	regs->lr = (unsigned long) &__kretprobe_trampoline;
+ }
+ 
+-int __kprobes arch_trampoline_kprobe(struct kprobe *p)
+-{
+-	return 0;
+-}
+-
+ int __init arch_init_kprobes(void)
+ {
+ 	return 0;
+diff --git a/arch/loongarch/kernel/kprobes.c b/arch/loongarch/kernel/kprobes.c
+index ddfefea17472..5870ceb6b889 100644
+--- a/arch/loongarch/kernel/kprobes.c
++++ b/arch/loongarch/kernel/kprobes.c
+@@ -335,9 +335,3 @@ int __init arch_init_kprobes(void)
+ {
+ 	return 0;
+ }
+-
+-int arch_trampoline_kprobe(struct kprobe *p)
+-{
+-	return 0;
+-}
+-NOKPROBE_SYMBOL(arch_trampoline_kprobe);
+diff --git a/arch/mips/Kconfig b/arch/mips/Kconfig
+index dac3ec5120a3..9c0b721df345 100644
+--- a/arch/mips/Kconfig
++++ b/arch/mips/Kconfig
+@@ -79,6 +79,7 @@ config MIPS
+ 	select HAVE_IRQ_TIME_ACCOUNTING
+ 	select HAVE_KPROBES
+ 	select HAVE_KRETPROBES
++	select HAVE_ARCH_TRAMPOLINE_KPROBE
+ 	select HAVE_LD_DEAD_CODE_DATA_ELIMINATION if !FTRACE_MCOUNT_USE_RECORDMCOUNT
+ 	select HAVE_MOD_ARCH_SPECIFIC
+ 	select HAVE_NMI
+diff --git a/arch/parisc/Kconfig b/arch/parisc/Kconfig
+index 77f67028ad89..85840b4bbe7a 100644
+--- a/arch/parisc/Kconfig
++++ b/arch/parisc/Kconfig
+@@ -85,6 +85,7 @@ config PARISC
+ 	select HAVE_ARCH_KGDB
+ 	select HAVE_KPROBES
+ 	select HAVE_KRETPROBES
++	select HAVE_ARCH_TRAMPOLINE_KPROBE
+ 	select HAVE_DYNAMIC_FTRACE if $(cc-option,-fpatchable-function-entry=1,1)
+ 	select FTRACE_MCOUNT_USE_PATCHABLE_FUNCTION_ENTRY if DYNAMIC_FTRACE
+ 	select HAVE_KPROBES_ON_FTRACE
+diff --git a/arch/powerpc/Kconfig b/arch/powerpc/Kconfig
+index c3b6cd655606..735a8d26b8c4 100644
+--- a/arch/powerpc/Kconfig
++++ b/arch/powerpc/Kconfig
+@@ -267,6 +267,7 @@ config PPC
+ 	select HAVE_KPROBES
+ 	select HAVE_KPROBES_ON_FTRACE
+ 	select HAVE_KRETPROBES
++	select HAVE_ARCH_TRAMPOLINE_KPROBE
+ 	select HAVE_LD_DEAD_CODE_DATA_ELIMINATION if HAVE_OBJTOOL_MCOUNT && (!ARCH_USING_PATCHABLE_FUNCTION_ENTRY || (!CC_IS_GCC || GCC_VERSION >= 110100))
+ 	select HAVE_LIVEPATCH			if HAVE_DYNAMIC_FTRACE_WITH_REGS
+ 	select HAVE_MOD_ARCH_SPECIFIC
+diff --git a/arch/riscv/kernel/probes/kprobes.c b/arch/riscv/kernel/probes/kprobes.c
+index 9e2afabf94e8..5efa64e19c3d 100644
+--- a/arch/riscv/kernel/probes/kprobes.c
++++ b/arch/riscv/kernel/probes/kprobes.c
+@@ -363,11 +363,6 @@ int __init arch_populate_kprobe_blacklist(void)
+ 	return ret;
+ }
+ 
+-int __kprobes arch_trampoline_kprobe(struct kprobe *p)
+-{
+-	return 0;
+-}
+-
+ int __init arch_init_kprobes(void)
+ {
+ 	return 0;
+diff --git a/arch/s390/kernel/kprobes.c b/arch/s390/kernel/kprobes.c
+index e806b124e4ba..337e4e053285 100644
+--- a/arch/s390/kernel/kprobes.c
++++ b/arch/s390/kernel/kprobes.c
+@@ -498,9 +498,3 @@ int __init arch_populate_kprobe_blacklist(void)
+ 	return kprobe_add_area_blacklist((unsigned long)__irqentry_text_start,
+ 					 (unsigned long)__irqentry_text_end);
+ }
+-
+-int arch_trampoline_kprobe(struct kprobe *p)
+-{
+-	return 0;
+-}
+-NOKPROBE_SYMBOL(arch_trampoline_kprobe);
+diff --git a/arch/sh/Kconfig b/arch/sh/Kconfig
+index 5512f446eed1..9d64e16be68d 100644
+--- a/arch/sh/Kconfig
++++ b/arch/sh/Kconfig
+@@ -51,6 +51,7 @@ config SUPERH
+ 	select HAVE_KERNEL_XZ
+ 	select HAVE_KPROBES
+ 	select HAVE_KRETPROBES
++	select HAVE_ARCH_TRAMPOLINE_KPROBE
+ 	select HAVE_MIXED_BREAKPOINTS_REGS
+ 	select HAVE_MOD_ARCH_SPECIFIC if DWARF_UNWINDER
+ 	select HAVE_NMI
+diff --git a/arch/sparc/Kconfig b/arch/sparc/Kconfig
+index 742ffff8c37f..993969321d9f 100644
+--- a/arch/sparc/Kconfig
++++ b/arch/sparc/Kconfig
+@@ -76,6 +76,7 @@ config SPARC64
+ 	select HAVE_FUNCTION_GRAPH_TRACER
+ 	select HAVE_KRETPROBES
+ 	select HAVE_KPROBES
++	select HAVE_ARCH_TRAMPOLINE_KPROBE
+ 	select HAVE_ARCH_TLB_REMOVE_TABLE
+ 	select MMU_GATHER_MERGE_VMAS
+ 	select MMU_GATHER_NO_FLUSH_CACHE
+diff --git a/arch/x86/kernel/kprobes/core.c b/arch/x86/kernel/kprobes/core.c
+index 133ff20caccd..0abd8740b2c0 100644
+--- a/arch/x86/kernel/kprobes/core.c
++++ b/arch/x86/kernel/kprobes/core.c
+@@ -1070,8 +1070,3 @@ int __init arch_init_kprobes(void)
+ {
+ 	return 0;
+ }
+-
+-int arch_trampoline_kprobe(struct kprobe *p)
+-{
+-	return 0;
+-}
+diff --git a/include/linux/kprobes.h b/include/linux/kprobes.h
+index dcce04f9e748..fb9a173337ce 100644
+--- a/include/linux/kprobes.h
++++ b/include/linux/kprobes.h
+@@ -191,9 +191,17 @@ DECLARE_PER_CPU(struct kprobe_ctlblk, kprobe_ctlblk);
+ extern void kprobe_busy_begin(void);
+ extern void kprobe_busy_end(void);
+ 
+-#ifdef CONFIG_KRETPROBES
++#if defined(CONFIG_KRETPROBES) && defined(CONFIG_HAVE_ARCH_TRAMPOLINE_KPROBE)
+ /* Check whether @p is used for implementing a trampoline. */
+ extern int arch_trampoline_kprobe(struct kprobe *p);
++#else
++static nokprobe_inline int arch_trampoline_kprobe(struct kprobe *p)
++{
++	return 0;
++}
++#endif
++
++#ifdef CONFIG_KRETPROBES
+ 
+ #ifdef CONFIG_KRETPROBE_ON_RETHOOK
+ static nokprobe_inline struct kretprobe *get_kretprobe(struct kretprobe_instance *ri)
+@@ -258,10 +266,6 @@ static inline void arch_prepare_kretprobe(struct kretprobe *rp,
+ 					struct pt_regs *regs)
+ {
+ }
+-static inline int arch_trampoline_kprobe(struct kprobe *p)
+-{
+-	return 0;
+-}
+ #endif /* CONFIG_KRETPROBES */
+ 
+ /* Markers of '_kprobe_blacklist' section */
 -- 
-Masami Hiramatsu (Google) <mhiramat@kernel.org>
+2.43.0
 
