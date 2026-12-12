@@ -1,64 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797045378;
-	b=qktaDlJ7YKpWQi3qxZ18ktcKh5F8tp7zH9Yx5UxKffvJ7OPFc7bZBcKXg70a7LcUc0aU
-	 3h+P4ChZ/SbPsCz325ErX6g2aASWJAOQ5F1bEWMZ7fE0QLFQx1OoMlnk0EA8MPril7EHj
-	 bifFNqiWuwCbCgjTVg5fDUTdSOKwwGXYKvYDG71DYMT8IIN5mUsJN3Zt9EzOpLvXMYI+4
-	 sBt7Nl6QJfSub4u3YqVvdHVswY+Hpi0qAoTrgt3oghmc1qTO/S5wwh+G6+4J8dT4jaVU3
-	 xZO2pC9dAgdHn4JC9RRXzu5pDHizay4Q3ulNQGFpdPjPxuX8c/N+HUpYhrMmxx6ZlUA==
+	t=1797053264;
+	b=s6/fk22peV5N5nWSyTuq3GeSb8i7Rif1gRw5NmQBzWVHLDmP8ajBrYAPmn1DG32sDQzU
+	 um8AxSk/tPIkqA2gWO0JAEyxe2B4k8hzSlpTz2P3eUtp+AoXvKLz8XoQhPGXqif5podcw
+	 YHO9NNLFujBH5odK963aHOKETnA1kue80o3ReyINqh0/6KoSm8+I0svMTCci5m/hVpuEv
+	 thg64qeFC2byDAJE6lOp2LhoHuMK87yVDkOIMAz+xPKCac9mast/vIoIQwZlhQiUt6iCO
+	 k8/yiKt2LtA326+nnNaLIus1CaKO+UF8VLhyOU4c898EhwSCfyL00f9+ndrmSEvk5Ow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797045378;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=6NVYQtF2zG833fR5dEhJmtxf/QvxutUyUgTgGvyZ5u4=;
-	b=i/eeRO21bm3PSeB11srimYar7jN2pMcwwVhuneJbMHd9mwNcEvhrr9Maq9feLU3GmfJ+
-	 epJzIo15FYJQQK94ADeheTYHQuQ+hw+yCYBGkbViRKUqaHC3zUQ17Tfc+l3FKcP0qKO2g
-	 4YEqV1jAINLlLMcQOn86VUEWpbWOJPgRXEl6SifAXafm+uAG7TIbc4kOdWiNiTbV2zYg7
-	 l/0CIRjTRNtmkXTxGxHAHqEdng5CdIbCA0Jx438ywBn2peOtje5ziee52co19VlThupr7
-	 69l7Oq2JjA6dGEQP4uHWCOO79G8OuiAfwaNipfbakrINE6vqf6DKAvNQWBtd80LnP8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797053264;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
+	 References:Content-Transfer-Encoding:MIME-Version;
+	bh=lAsxX/oaRrVTQAPDuQVJ83SpdVl0/FnbWu1rvWG/O98=;
+	b=NUF/8lUaKyT0eYx/GbKKEhkyLnyZw9QjTQKf4QYSjVJom8cRImID8J3ZBM77ncVq1zR5
+	 ngiMAMKlyVZ8jorOGiPcQVqPdfnDmfTNhD7xT67v52xNekJTJv72Tz6kW6j3z1J6Ztjzh
+	 A6F6bH9Z7DvEMI3kR2FV06XrfvX0r6P/b+k6ax/aGn6W51E+1+PtAjNedtkuGtZrQkqnv
+	 rA5UruISF9+1XGM1RThoBlmZbS5Zw8xCzEOwmTPD5o6+iMXBmoOPvBux3u5XgDBJkGw28
+	 gKEAUQ/ZaqY29L5WssskVsamsu4BTM8sMCJQYpdDVqagj7+3y5IckMVK38Sd5d1m+JQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Jx7zVRIr;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 127C4606A336;
-	Sat, 12 Dec 2026 03:16:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 127C4606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Bb9oEZCz;
+	arc=none smtp.remote-ip=209.85.222.46
+Received: from mail-ua1-f46.google.com (mail-ua1-f46.google.com [209.85.222.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3421D606A327
+	for <linux-arch@vger.kernel.org>; Sat, 12 Dec 2026 05:27:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3421D606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Jx7zVRIr
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id D9C3B15A1;
-	Fri, 11 Dec 2026 19:16:14 -0800 (PST)
-Received: from a079125.blr.arm.com (a079125.arm.com [10.164.21.43])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id B50883F7B4;
-	Fri, 11 Dec 2026 19:16:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797045377; bh=6P2DeEEZ6hp9K8QWpaxPqftUsVuXi5Zv98CMyOfnQbE=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=Jx7zVRIrH+Uu2FpNY2kYCSEKPG4i0AxTWj0UIKDwoDZDLSu7XcAiAj+IiBf9rNOFc
-	 UqMdmggASXla6EQ86ra0n0tY2fVWmbUQLenh+YW6DoFcfzSqXrEfT+EbmYuA431FYB
-	 SnTLNHiVGKMYt+bhLMT6GWm8zGrx4PzW99Ew6kg8=
-From: Linu Cherian <linu.cherian@arm.com>
-To: Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Arnd Bergmann <arnd@arndb.de>
-Cc: Mark Rutland <mark.rutland@arm.com>,
-	Ryan Roberts <ryan.roberts@arm.com>,
-	Kevin Brodsky <kevin.brodsky@arm.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-arch@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Linu Cherian <linu.cherian@arm.com>
-Subject: [PATCH 2/2] arm64: mm: Batch TLB invalidations for PTE fixmap mappings
-Date: Sat, 12 Dec 2026 08:45:51 +0530
-Message-ID: <20261212031551.3120295-3-linu.cherian@arm.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261212031551.3120295-1-linu.cherian@arm.com>
-References: <20261212031551.3120295-1-linu.cherian@arm.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Bb9oEZCz
+Received: by mail-ua1-f46.google.com with SMTP id a1e0cc1a2514c-996eeadfbeaso1073848241.3
+        for <linux-arch@vger.kernel.org>; Fri, 11 Dec 2026 21:27:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797053263; x=1797658063; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=lAsxX/oaRrVTQAPDuQVJ83SpdVl0/FnbWu1rvWG/O98=;
+        b=Bb9oEZCzCeeGW4clIevc/mUBb+0HgnQDzj9t3EwtLqM73vpohP2LJcetCp91n+1BXi
+         7hMhXzCy4TKmhW38YzIHGUMmfXRO70HBbe/clHA8Dt7bKD3upay9oNO9NVvJbA2ikwX6
+         OLv1N3inJS8bE02c1GUihBfJhjnEuaNuJXR8nrZ2KPzRIbK/kUuEhpqxA+mOZNZrTYpJ
+         Kei2V0hGq5rujpsdSZOj82JrpBtOAfofy5zmFXLoVPTEpykDGCxUKjc1xmyBB8mmuPX/
+         UcfhG2mZZQcssiKCg0pW1foV9RkKxCsuhMcw0XoeFfLiMze1javIsl0pXI4ThLUlEnIc
+         w1tw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797053263; x=1797658063;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=lAsxX/oaRrVTQAPDuQVJ83SpdVl0/FnbWu1rvWG/O98=;
+        b=Ci6ESdU6UYW51MJyCvVvhJN5YMqAkUeTnOhfqPul7nZZzoIRgGiuXS3V00UBRhkFcV
+         ScbKTXSLbhBJZYeepBkmv6ksv32GnLgFE1xjXVrWLPAMPby+O05qWId+8gcmT0xUBxaz
+         JDaRyXp6SAO2w0YvL6dY305yLluWHo4kRRHkPPV5gbw5Ha+p5viLcBZWSnWQLW/7sbJ1
+         E5Hwqv2izEGsW+vmF0JKmMFPdiSu+weTZr+NntJQLwOqnl7fZyYyL84Hj+XHdv9IkMyF
+         N0dUhj0UB/qxawSKCOVwXsAK+swW7qZbjA48IT/z2kiiqpiQzMDKZ91kX3HGRHRKNY5t
+         EA7A==
+X-Forwarded-Encrypted: i=1; AL+hErE07AoPeJGHJ5Y83ONklwrTcF520A7gkRf1XP67KiyJkPWFtYi9aAlkWs2Jy/6WFkkGB5YATdqRroGw@vger.kernel.org
+X-Gm-Message-State: AB4q+uEIcj/riYZ7VkuH2qfn0lolqwFe1egSonx3bDuvCQQw9oJAJ8x4
+	wkWA/H/lG3i2Z4z6vTcRup38lSQdpkrSOHd9SdT8g9kBtdnVMGFuhox5
+X-Gm-Gg: AZFdTZfK/lyKB3E1kpcW5xca+pDR4yq7T/Etr1Y//TfxJZ4nqWhzmlntAC8gwpIZVrQ
+	XlcuMgfVknyaAOWTxv+i2TKvQ8LtktGkpBUKORjnUAtkDsx30XI1EUnd2zOgrYo6bI3xNBQhUbC
+	5t4A893JHpG6uofPJhmscgFwwGNe27qLHnHNcuEeeCNi90qEqhjDTO0rnr1MnE2PROW4+gqOFkI
+	W4MtrKUkALAQ2QKBBJ4IL2jjwk+DeUA8cheN7VdOhLX0X7ZOkavI3Qf/LPF7tfYMkKkoZpcn1js
+	Wbq18K52UjmclwPXgS0v2Xwf+K7CKhUGGwsJp6YdIRJMsNtbbnMqCffnjmFlZfVtN/VsuXwpp3x
+	OMzOO/rFP4WJeLmfXkzvkY4ZEW7w+isNHXdDWtaoHjed8Is1zLl9jMXJjLmPDVnQWLZ24V9vFI8
+	d4eDtGBXkIBDPHfIgoFlYyETVyecLFF5o1+AUELWRXNWJ1FqS8WhR9O9PaJ2yNa/Jc9agXtoXHD
+	xIsxwAvZrAh92kFJmTGFFgDwRVP/1Yv/bn7pFvmuQEX3Wn/y1kDZHB3rTVNoeqffrKjdqUnruK4
+	gFi5OYomqd3lCRXCBjR6RK2qmdVd9TD1VrK9fHOAiJKZVw3dG/C7p0IGqiJI9Rq7ZxEI5EaQQ/V
+	aBc0laKx1/7B//7QtBNgBRC1QI9K0Tj6IEw==
+X-Received: by 2002:a05:6102:c13:b0:7cc:2712:caf2 with SMTP id ada2fe7eead31-7db8e17bc10mr88975137.23.1797053262967;
+        Fri, 11 Dec 2026 21:27:42 -0800 (PST)
+Received: from [127.0.0.1] (14.43.72.136.bc.googleusercontent.com. [136.72.43.14])
+        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7db72d5b1adsm1837449137.4.2026.12.11.21.27.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 21:27:41 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Fri, 11 Dec 2026 21:27:39 -0800
+Message-Id: <DNII7QHCS1SP.3BDHHU8GJL9WX@gmail.com>
+Cc: <bpf@vger.kernel.org>, <linux-arch@vger.kernel.org>,
+ <linux-debuggers@vger.kernel.org>, <linux-doc@vger.kernel.org>,
+ <linux-kbuild@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+ <linux-kselftest@vger.kernel.org>, <linux-modules@vger.kernel.org>, "Aaron
+ Tomlin" <atomlin@atomlin.com>, "Andrew Morton" <akpm@linux-foundation.org>,
+ "Andrii Nakryiko" <andrii@kernel.org>, "Arnd Bergmann" <arnd@arndb.de>,
+ "Daniel Borkmann" <daniel@iogearbox.net>, "Daniel Gomez"
+ <da.gomez@kernel.org>, "Eduard Zingerman" <eddyz87@gmail.com>, "Emil
+ Tsalapatis" <emil@etsalapatis.com>, "Ihor Solodrai"
+ <ihor.solodrai@linux.dev>, "Jiri Olsa" <jolsa@kernel.org>, "Jonathan
+ Corbet" <corbet@lwn.net>, "Kumar Kartikeya Dwivedi" <memxor@gmail.com>,
+ "Luis Chamberlain" <mcgrof@kernel.org>, "Martin KaFai Lau"
+ <martin.lau@linux.dev>, "Nathan Chancellor" <nathan@kernel.org>, "Nicolas
+ Schier" <nsc@kernel.org>, "Petr Pavlu" <petr.pavlu@suse.com>, "Randy
+ Dunlap" <rdunlap@infradead.org>, "Sami Tolvanen" <samitolvanen@google.com>,
+ "Shuah Khan" <shuah@kernel.org>, "Shuah Khan" <skhan@linuxfoundation.org>,
+ "Song Liu" <song@kernel.org>, "Yonghong Song" <yonghong.song@linux.dev>,
+ "Tony Ambardar" <tony.ambardar@gmail.com>
+Subject: Re: [PATCH bpf-next 0/6] Include all global vars in vmlinux &
+ module BTF
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "Stephen Brennan" <stephen.s.brennan@oracle.com>, "Andrii Nakryiko"
+ <andrii.nakryiko@gmail.com>
+In-Reply-To: <875wwz4oxu.fsf@oracle.com>
+References: <20261208010400.2462647-1-stephen.s.brennan@oracle.com> <DNF282SFLR8W.3LOU8D4BED8TG@gmail.com> <CAEf4BzbXoVVbZXvVNCyiHqqWnJw3xwjgebhJFqvPiraeULXfCw@mail.gmail.com> <DNGP1L603JBO.19Y8XCLIIOWHS@gmail.com> <CAEf4BzYnXyerYtm0E-8wy4k8c2VN-uzd5ErTrbOOPEBfXrC2RQ@mail.gmail.com> <DNI4IKK5OZBN.3V1KTSZM5TESU@gmail.com> <875wwz4oxu.fsf@oracle.com>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-arch@vger.kernel.org
 List-Id: <linux-arch.vger.kernel.org>
 List-Post: <mailto:linux-arch@vger.kernel.org>
@@ -68,144 +118,17 @@ List-Unsubscribe: <mailto:linux-arch+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arch+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Reserve 64 fixmap slots for PTE-table mappings. Select successive
-slots when mapping table pages and clear them after use. TLB flush is
-deferred until all the slots are used.
+On Fri, Dec 11, 2026 at 11:06 AM Stephen Brennan <stephen.s.brennan@oracle.com> wrote:
+> This was my approach last year. At the time, the concensus[1]
+> seemed to be that adding global variables to the core BTF would
+> be too large for some consumers, and the extra ".ko" approach was
+> brought up to solve that.
 
-Also drain any pending flushes at the end of the mapping operation.
+> If the concensus has shifted, and we think it belongs in core (with the
+> option for embedded use cases, e.g. Openwrt, to disable), then I'm even
+> happier with that. (Ccing Tony from that discussion since he had chimed
+> in regarding Openwrt).
 
-This patch is based on Ryan Roberts' earlier fixmap batching patch and
-incorporates his feedback to integrate batching into the existing
-fixmap helpers.
-Link: https://lore.kernel.org/all/20240404143308.2224141-5-ryan.roberts@arm.com/
-Signed-off-by: Linu Cherian <linu.cherian@arm.com>
----
- arch/arm64/include/asm/fixmap.h  |  6 +++++-
- arch/arm64/include/asm/pgtable.h |  3 ---
- arch/arm64/mm/fixmap.c           | 11 ++++++++++
- arch/arm64/mm/mmu.c              | 37 ++++++++++++++++++++++++++++++--
- 4 files changed, 51 insertions(+), 6 deletions(-)
-
-diff --git a/arch/arm64/include/asm/fixmap.h b/arch/arm64/include/asm/fixmap.h
-index 170c3502d723..ad48ff44e161 100644
---- a/arch/arm64/include/asm/fixmap.h
-+++ b/arch/arm64/include/asm/fixmap.h
-@@ -94,7 +94,10 @@ enum fixed_addresses {
- 	 * Used for kernel page table creation, so unmapped memory may be used
- 	 * for tables.
- 	 */
--	FIX_PTE,
-+#define NR_PTE_SLOTS		64
-+	FIX_PTE_END,
-+	FIX_PTE = FIX_PTE_END,
-+	FIX_PTE_BEGIN = FIX_PTE_END + NR_PTE_SLOTS - 1,
- 	FIX_PMD,
- 	FIX_PUD,
- 	FIX_P4D,
-@@ -115,6 +118,7 @@ void __init early_fixmap_init(void);
- #define __early_set_fixmap __set_fixmap
- 
- extern void __set_fixmap(enum fixed_addresses idx, phys_addr_t phys, pgprot_t prot);
-+void clear_fixmap_nosync(enum fixed_addresses idx);
- 
- #include <asm-generic/fixmap.h>
- 
-diff --git a/arch/arm64/include/asm/pgtable.h b/arch/arm64/include/asm/pgtable.h
-index 6000905a2e86..2e0954abb277 100644
---- a/arch/arm64/include/asm/pgtable.h
-+++ b/arch/arm64/include/asm/pgtable.h
-@@ -855,9 +855,6 @@ static inline unsigned long pmd_page_vaddr(pmd_t pmd)
- /* Find an entry in the third-level page table. */
- #define pte_offset_phys(dir,addr)	(pmd_page_paddr(READ_ONCE(*(dir))) + pte_index(addr) * sizeof(pte_t))
- 
--#define pte_set_fixmap(addr)		((pte_t *)set_fixmap_offset(FIX_PTE, addr))
--#define pte_set_fixmap_offset(pmd, addr)	pte_set_fixmap(pte_offset_phys(pmd, addr))
--#define pte_clear_fixmap()		clear_fixmap(FIX_PTE)
- 
- #define pmd_page(pmd)			phys_to_page(__pmd_to_phys(pmd))
- 
-diff --git a/arch/arm64/mm/fixmap.c b/arch/arm64/mm/fixmap.c
-index f66a0016dd02..f89b609f1c58 100644
---- a/arch/arm64/mm/fixmap.c
-+++ b/arch/arm64/mm/fixmap.c
-@@ -134,6 +134,17 @@ void __set_fixmap(enum fixed_addresses idx,
- 	}
- }
- 
-+void clear_fixmap_nosync(enum fixed_addresses idx)
-+{
-+	unsigned long addr = __fix_to_virt(idx);
-+	pte_t *ptep;
-+
-+	BUG_ON(idx <= FIX_HOLE || idx >= __end_of_fixed_addresses);
-+
-+	ptep = fixmap_pte(addr);
-+	__pte_clear(&init_mm, addr, ptep);
-+}
-+
- void *__init fixmap_remap_fdt(phys_addr_t dt_phys, int *size, pgprot_t prot)
- {
- 	const u64 dt_virt_base = __fix_to_virt(FIX_FDT);
-diff --git a/arch/arm64/mm/mmu.c b/arch/arm64/mm/mmu.c
-index d4384131e10d..7b57822641ee 100644
---- a/arch/arm64/mm/mmu.c
-+++ b/arch/arm64/mm/mmu.c
-@@ -66,6 +66,36 @@ long __section(".mmuoff.data.write") __early_cpu_boot_status;
- static DEFINE_SPINLOCK(swapper_pgdir_lock);
- static DEFINE_MUTEX(fixmap_lock);
- 
-+static int pte_slot_next = FIX_PTE_BEGIN;
-+
-+static void flush_pte_fixmap_slots(void)
-+{
-+	unsigned long start = __fix_to_virt(FIX_PTE_BEGIN);
-+	unsigned long end = __fix_to_virt(pte_slot_next);
-+
-+	if (pte_slot_next == FIX_PTE_BEGIN)
-+		return;
-+
-+	flush_tlb_kernel_range(start, end);
-+	pte_slot_next = FIX_PTE_BEGIN;
-+}
-+
-+static inline pte_t *pte_set_fixmap(unsigned long addr)
-+{
-+	return (pte_t *)set_fixmap_offset(pte_slot_next, addr);
-+}
-+
-+#define pte_set_fixmap_offset(pmd, addr)	pte_set_fixmap(pte_offset_phys(pmd, addr))
-+
-+static inline void pte_clear_fixmap(void)
-+{
-+	clear_fixmap_nosync(pte_slot_next);
-+	if (--pte_slot_next < FIX_PTE_END)
-+		flush_pte_fixmap_slots();
-+	else
-+		dsb(ishst);
-+}
-+
- void noinstr set_swapper_pgd(pgd_t *pgdp, pgd_t pgd)
- {
- 	pgd_t *fixmap_pgdp;
-@@ -504,11 +534,14 @@ static int __create_pgd_mapping_locked(pgd_t *pgdir, phys_addr_t phys,
- 		ret = alloc_init_p4d(pgdp, addr, next, phys, prot, pgtable_alloc,
- 				     flags);
- 		if (ret)
--			return ret;
-+			goto out;
- 		phys += next - addr;
- 	} while (pgdp++, addr = next, addr != end);
- 
--	return 0;
-+out:
-+	/* Drain stale mappings before releasing fixmap_lock, also on error. */
-+	flush_pte_fixmap_slots();
-+	return ret;
- }
- 
- static int __create_pgd_mapping(pgd_t *pgdir, phys_addr_t phys,
--- 
-2.43.0
-
+I'd go with base btf.
+keep the kconfig default n. Then nothing changes for Openwrt.
