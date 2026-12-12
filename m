@@ -1,98 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797108119;
-	b=kFCtSwTEh0Nf2yUx4I2gYj/ie5zIgCN24colkqnue34sji3AZmG+ilMHQZHrmwzgFMSu
-	 T13iuKO9jfuh5z7YlKP+krbdg7dMcKXVjPlP4+JbBG9MZE1d4FKFroa25yuRsYAxEmF38
-	 f3qfJkMEagFV/8tQCtQtxJYyE71Zqbh3ACOerGXmHnCPnQYwdUEJJMrap/I0YVWPw08eV
-	 Anff5eW8Sq30Vm7wTCTfaBrVpTUtHRoDqJVxe43LGWrSm7q/Y7MUCqhRdRCmLEILI834m
-	 7aQpNkoMvCuJ+3eGhuSTysLxTg/mURYNDWyzmOtnkrffqO+VyPW9HPoP/tvUzIblmqQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797108119;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 Mail-Followup-To:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=qYQNKWVsxmE5gylBcCx51kfb3lMdg8Vpk4e4kMHyvfE=;
-	b=iirl/HkiJjx1xqDkcqkUbxYEYzpR8l8eUIAP47vMhGOFeh3I2R4t3SgIbO0QgBd8BUE6
-	 Y7DA5srA0UMo38nnn7fF+tkveAUEA3X9nSeAmBSruyyRh1OJKRdkwYxM6GwsFcJjbLLyU
-	 AKyg25+yYyTzHXnS+e96VPARu22I3CmQxEcHS85OzsWVqdGGAENdm/FwRKDrWBA7S+lrB
-	 sM6PGJZfhSlHAPsO2tM+tDmASULcg4zCqZe00qmynZWWfo9YG/K1rObUijGs7CoV1vcs3
-	 /bbcRoQOLTSwGhZ28slgysltzgJwxRNE/uzrJ9UboXegwHMD+HidT50MNyzlzfh2MqQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k1paWQwh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.181
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797118782;
+	b=TV+2GDxUxlf9fc5+ni+eaeChPhiusvxRV4iHsYn6C4cK58gKUqBS0XoFjFUydeWLHMZ1
+	 vLnmnD4WrUMCt+IcJWv2uNs8sdH76SJXA+rLlNgimpyTPOOFhX1Yts1Ps0EQ34IcxY9Oq
+	 2MqAIdSfFJASalNdFPwHNbRY6bQZfgCOPYqxi8TJOHUxNWf/ZucZt1H7ybXTTeICSZ4+2
+	 ZU7XLT5DglSVbTJqtSSps6p9UPhNePiUhob0dklGFNi62fOvMpJ63s88Ezox8hvnQPyOc
+	 ekiI1uZs9rHCyZRdvCY6XU5kJfTSO0ku8pfOOyHD8YcX7Q6/V0m+TkbW+9uW3nV6t+Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797118782;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=4PxbuIRq/FJfKtbe/HdP3UN7eH6kAAJ9XzanAMUpdNw=;
+	b=lP4ZkOYZ4lSNEkamwmqlb6rPvFPAZyhMVxesIe9rS2ooUy8tIvfkHPGqL/wjdyyrKQIM
+	 CtGUw7d+0WY0v/GDBZhUS95AUIEbMu6slfomGR2Vw2L9/pJktToPOksi1RyQpV9L/o8yN
+	 ErzAvj/n8an86ZO3pIAj1LD5B4GWD0nkvyO/Mrocz7G65LRbODLmM6vseoKIwRZkpJRqO
+	 3z9Q625d2qzFVWfKZIG8qUMsq2LiNq39Yg0Dwg3vvdORBv8n9YMueeY9GRoqcwuRAB8MF
+	 BZ/X6i/23pmOL+TQYnYxkLd0lGipw7iY+KWgUvu8BRX26mqFefDJDSgEX7tqz1LsuQQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0yTv3W7+;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.181
+Received: from mail-qk1-f181.google.com (mail-qk1-f181.google.com [209.85.222.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 14218606A31A;
-	Sat, 12 Dec 2026 20:41:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C4B5606A31A
+	for <linux-arch@vger.kernel.org>; Sat, 12 Dec 2026 23:39:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C4B5606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k1paWQwh
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 15E671F01562;
-	Sat, 12 Dec 2026 20:41:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797108118;
-	bh=qYQNKWVsxmE5gylBcCx51kfb3lMdg8Vpk4e4kMHyvfE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=k1paWQwhlUWNjhmcoxEgspGb7K6ydRyRCp/8+p5XmBgJUjiByIpW77WOZRBTXvAu9
-	 9DwQ9XwoXz1kDPgD+xq9+FYLabnHISV3pQYo0Ys/RgzXbRY22VMMGatIMJeJxc/9aS
-	 GPNZWMHJVv7+Qk3yiudhdczNH8n/4GdGTtDXCGkXgdfjP8MDTEmHzkev/oedwV0idp
-	 ZhGudbMj7SlmPhCYS3Lfh2EzL30s2YbPGTvzpHdSiu/ZqLq686gEzUVEP1QGY6OjPR
-	 +6omRtlrZUX/rEFwvjbe1eMwgj7cK+d5UsJbL8Q9ZQwGkXag4EaKDrIO0F5Ck7vPCC
-	 guWefd991fm7g==
-Date: Sat, 12 Dec 2026 21:41:21 +0100
-From: Nicolas Schier <nsc@kernel.org>
-To: Stephen Brennan <stephen.s.brennan@oracle.com>
-Cc: bpf@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-modules@vger.kernel.org,
-	Aaron Tomlin <atomlin@atomlin.com>,
-	Alan Maguire <almagui@kernel.org>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Daniel Gomez <da.gomez@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Luis Chamberlain <mcgrof@kernel.org>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Omar Sandoval <osandov@osandov.com>,
-	Petr Pavlu <petr.pavlu@suse.com>,
-	Sami Tolvanen <samitolvanen@google.com>,
-	Shuah Khan <shuah@kernel.org>, Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>
-Subject: Re: [PATCH] bpf: rename BTF ".inline" to ".extra"
-Message-ID: <ax2xcUEG8504_-T1@levanger>
-Mail-Followup-To: Nicolas Schier <nsc@kernel.org>,
-	Stephen Brennan <stephen.s.brennan@oracle.com>, bpf@vger.kernel.org,
-	linux-arch@vger.kernel.org, linux-kbuild@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-modules@vger.kernel.org, Aaron Tomlin <atomlin@atomlin.com>,
-	Alan Maguire <almagui@kernel.org>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Daniel Gomez <da.gomez@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Luis Chamberlain <mcgrof@kernel.org>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Omar Sandoval <osandov@osandov.com>,
-	Petr Pavlu <petr.pavlu@suse.com>,
-	Sami Tolvanen <samitolvanen@google.com>,
-	Shuah Khan <shuah@kernel.org>, Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>
-References: <20261211184657.924216-1-stephen.s.brennan@oracle.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0yTv3W7+
+Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-94b0361b7cfso42986485a.3
+        for <linux-arch@vger.kernel.org>; Sat, 12 Dec 2026 15:39:41 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797118781; cv=none;
+        d=google.com; s=arc-20260327;
+        b=SDk5BHR1VnpAUa+1ed51fzjCg/nilAdUSRNIReXKpVA7nDDcQrV5MCJXHy4N8Qeylw
+         HSn0+rwPsX6GJ5sILrOugOaoxJPMnGUdZTZEEzM6PpzlUjmM6vEVTv5lqksXZScdMkUY
+         Kp0JeOrt4L7O9PG6pRvujVrh8jvKw5BfwgSBrvo5JsCzIFipLT+apMfZ6XHtsXhwkmrd
+         rWmgONe0TtoV4kJE/vdu9KlBJ81qxQfauiJXktKkwNDsZVxtjXgNJFam90Hn9ua4PqXS
+         zsLtCI+M+rgVYop5v0aPonggOKQ22dD+OxN+JRQiitMzz+5M+aBvfIIoxAx1m+57gA33
+         0u1w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=4PxbuIRq/FJfKtbe/HdP3UN7eH6kAAJ9XzanAMUpdNw=;
+        fh=YAzpMdQ8rBUlM/hNCFTbhunO+741H2X4OCnTuFuYEsU=;
+        b=ir6GQ0aknSGkDpNooLOT4sPxJV3TAuhMEbdKtfe2CYbBinaXYuusPvD3WOB29sguND
+         3XlzYBr0e34eP9W8cJx6W7ro1t0a0kJCESR2kMADd+xj4WFg3q3LkMPErK+mQcSfQOd5
+         3sTnZOo24QuvaMiKJC5OZXBYhwZWmAy5ZSpp5HeFkRZ/aOYAF+wbW8UC1cw0mJVVR4+4
+         9IEXTSzTKMowfuekYaa9Vburw7V5V46i2IJIV0bmCv+eM9hePstzYzl98UNYSih79wOG
+         ozIlMDsBzqIpYOp1ouX4ACx/Uu+X62dZUGgdkIkWMQ7R4e7x8ExTYCn7/vs43kOG4OOw
+         Tuzw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797118781; x=1797723581; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=4PxbuIRq/FJfKtbe/HdP3UN7eH6kAAJ9XzanAMUpdNw=;
+        b=0yTv3W7+P/b8f1gxSO65PR4EUFY3gnwN3U1IR8J+1oCbCdhmlFNSBi/e/0UgwmNyc3
+         YKfLjk3u2l5a/PD/oJn2TNffYbujuR3jUeFcllJuzGkDxs3k08Ib0imGTqfJBnnseJsZ
+         hEHEWALcKwquCY7HpAb3HY7p0k9e9/X392/2M+1qeOu7nyWccxDT51PLSvtOQubnRzbp
+         s4S8A4E0cAb6Rn/2Zkdb67UeT3b/cHE0NJpDXXAI03a0gPnNWpj8PMNPrixrscvwor/f
+         G/sWnda/FxSjdgFcpbMREoMPY3Jb9KjqvXOmleAmqpmjCWj3n1jCTr+S8sLK4UPbVIJK
+         CLpA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797118781; x=1797723581;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=4PxbuIRq/FJfKtbe/HdP3UN7eH6kAAJ9XzanAMUpdNw=;
+        b=BZ1BARBzM3dV6L37AlkAslQj/BRF7M0dKWx4XuSqjQThQAZ0nURL71CQ9haBmQnjXR
+         K9cpuE9qULbBPA+qLGVCa7uxezTQ1OSSi5DfRjEOsRcPecN0LLlrFJOlMxZjZJiuW99f
+         eI+qUbLdgjjR8a0CIkQGH4A+UtddBOasE/hCU107fCvmc2bCMN7TM1M62RyTCA3geJV1
+         AcQqXBFpCylQo7bdCId4oZ6To4fPxpOVF6dUtHzijN8MfCbMSMss/In+svWDjvvlzI09
+         fE+Ifc+eVXWqKTFSPzIU9G59A9Up59p6q83gjO7a/hecMRKwbtVcgyUWLQh3mTMyQi/9
+         +QZA==
+X-Forwarded-Encrypted: i=1; AL+hErHFR7mNTLubwlScjbV/vI6hqa2BCJobi6LovWLV3NZTWhfP8AqKmnu31grLFImRX2J523NghqTPNbZ4@vger.kernel.org
+X-Gm-Message-State: APuU4Z+/4QdhpIhtG0QPdBikafwY+M4oIRvpv/XOVrqrSeuKzAxz7gYm
+	lQY5c7d0BcMhGIpOFCE9XpOnbnirQQWtcwqwA+5Ap339hrEagVCMDIZRkGj24yR36RVL0Bt2/fX
+	OtdTgWHNPULtAQApNnCrNr0fzHRQQTRU=
+X-Gm-Gg: AZFdTZdoF4uH8KQvM5+CNKIeKSIHYPCM8V15SwJMMDE3L+4uaPR3EESDUaP46+iiYw4
+	1jOZsAfcHb1cna1w46qKAuqyhZKDNmM685u6LnzgTfaEkBoiNbPwsXi6fbPAXk7v/7uqRoiVbQx
+	X9d5QODd89/m8TwCdbgDSRxSQYzEZldTsd5Syi4XX2OQEziXC8B3QesvDgKUSVqcEMOljDrG+Yu
+	CyjXQ+SaIO+dBr89imsmd4PoT7iQQYaczoyJMNmyc9cWma1PX4gF3KodoaCz0lFN2j8DIdSTybW
+	AufGzVtbuub/nPcJma8aneNKX0N5kAQ+EEKLhDAveHKOsE1dKcEEHxkIcluIMuKEhbKvQ67QY+s
+	XCc0cAGMXAVdupiO558w7y4Uqd2IoE5fmCyFGhLkuCQsDEitkbL+EhyWQAPfIVTR9hGOkVZ1PQq
+	OEGHw44ELyJQyON0gqNmlWYgvScHIyJYQBLIgRv7DHu0MNcn+K5TR089hxnX2V4GufioAnu/NcU
+	JMA
+X-Received: by 2002:a05:620a:298c:b0:93f:2eaf:64cd with SMTP id
+ af79cd13be357-94afdef8712mr468540685a.50.1797118780737; Sat, 12 Dec 2026
+ 15:39:40 -0800 (PST)
 X-Mailing-List: linux-arch@vger.kernel.org
 List-Id: <linux-arch.vger.kernel.org>
 List-Post: <mailto:linux-arch@vger.kernel.org>
@@ -102,98 +106,37 @@ List-Unsubscribe: <mailto:linux-arch+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arch+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="jhL2h6T8ts/zYF9n"
-Content-Disposition: inline
-In-Reply-To: <20261211184657.924216-1-stephen.s.brennan@oracle.com>
-
-
---jhL2h6T8ts/zYF9n
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+References: <20261201142253.1986402-1-shingekinocore@gmail.com>
+In-Reply-To: <20261201142253.1986402-1-shingekinocore@gmail.com>
+From: Max Filippov <jcmvbkbc@gmail.com>
+Date: Sat, 12 Dec 2026 15:39:28 -0800
+X-Gm-Features: Aa3M54pzKTbyRbKnruJKtFxxbodhVnOKMKvsODfjC4K4fHlE6EGRp98PXax7BE4
+Message-ID: <CAMo8Bf+EU9G6For20ekOX+qYMAU_3R_m06UAsm0BhaeOV1W+fg@mail.gmail.com>
+Subject: Re: [PATCH] xtensa: bitops: use the builtins for __ffs(), ffs(),
+ ffz() and __fls()
+To: Tzu-Ching Yang <shingekinocore@gmail.com>
+Cc: Chris Zankel <chris@zankel.net>, Yury Norov <yury.norov@gmail.com>, 
+	Rasmus Villemoes <linux@rasmusvillemoes.dk>, Arnd Bergmann <arnd@arndb.de>, linux-arch@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 11, 2026 at 10:46:55AM -0800, Stephen Brennan wrote:
-> The ".inline" BTF may soon contain more data than just inline function
-> call sites. To reflect this, adjust the component naming to use "extra"
-> rather than "inline". This means:
->=20
->  * The ELF section becomes .BTF.extra
->  * The kernel module name becomes btf_vmlinux_extra
->  * The sysfs file suffix becomes .extra
->  * The Kconfig becomes CONFIG_DEBUG_INFO_BTF_EXTRA
->=20
-> In addition to these global renames, adjust local variable names and
-> comments to refer to "extra" BTF rather than "inline" where appropriate.
-> There are no intended changes to the BTF itself. This is just a rename.
->=20
-> Note that the config name is changed without a transitional step to
-> migrate old configurations. Users who built a config on the old
-> BTF_INLINE name will need to update it.
->=20
-> Signed-off-by: Stephen Brennan <stephen.s.brennan@oracle.com>
-> ---
->=20
-> Hi Alexei, Andri, Alan,
->=20
-> Although the discussion on the BTF global variable approach [1] is
-> ongoing, it seems like there is concensus that .BTF.inline should have a
-> more broad name like ".BTF.extras", and that this should happen soon --
-> before tools begin consuming it. This patch does that rename.
->=20
+On Tue, Dec 1, 2026 at 6:23=E2=80=AFAM Tzu-Ching Yang <shingekinocore@gmail=
+.com> wrote:
+> The builtins need a GCC built for a core with NSA, as the rest of
+> such a kernel already does (entry.S uses nsau);
 
-[...]
-> diff --git a/.gitignore b/.gitignore
-> index f3efefe2db77a..0f76aae80596e 100644
-> --- a/.gitignore
-> +++ b/.gitignore
-> @@ -73,7 +73,7 @@ modules.order
->  /vmlinux.symvers
->  /vmlinux.thinlto-index
->  /vmlinux.unstripped
-> -/vmlinux.BTF.inline
-> +/vmlinux.BTF.extra
->  /vmlinux-gdb.py
->  /vmlinuz
->  /System.map
-> diff --git a/Makefile b/Makefile
-> index f60562fdd64b3..50653a3655bd9 100644
-> --- a/Makefile
-> +++ b/Makefile
-> @@ -1781,7 +1781,7 @@ endif # CONFIG_MODULES
->  CLEAN_FILES +=3D vmlinux.symvers modules-only.symvers \
->  	       modules.builtin modules.builtin.modinfo modules.nsdeps \
->  	       modules.builtin.ranges vmlinux.o.map vmlinux.unstripped \
-> -	       vmlinux.BTF.inline \
-> +	       vmlinux.BTF.extra \
+This statement is not correct, currently the kernel builds
+successfully for cores
+without nsa/nsau. All uses of nsa/nsau in assembly code are under the
+#if XCHAL_HAVE_NSA.
 
-iff this renaming will take place after v7.4, please keep the old entry
-in .gitignore and add a line for vmlinux.BTF.inline to
-scripts/remove-stale-files.
+> with a GCC built
+> without NSA, this patch fails to link (undefined __ffssi2).
 
-Thanks.
+This would be a regression. Implementation of __ffssi2 can be ported
+from libgcc.
 
 --=20
-Nicolas
-
---jhL2h6T8ts/zYF9n
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEEh0E3p4c3JKeBvsLGB1IKcBYmEmkFAmsdsWAACgkQB1IKcBYm
-EmkfPxAAgXNysjxipsi9/r3jbMkfREwbOm01rd+gmF2WW6oAlCOiWtd0Njo3VykA
-eWgkVLR1lgyHijleh1C7hdM2Bj/az0FAVrObU9GNBPZaPZKh1nV/4LPSOhLhYRvT
-TWDABw9DsMWI2VlMxDH9D9Ry+L/DKpvZMdjhF5XxWhFmAJu2LdOYIRkGdL7Ldsaw
-056oTHruY4Kqt3ZZnVYCA6+OQdSPSezWZ2/qljJ8S9//hdxHFodkTB7A42nCaiNw
-PlFR03R1HYrpDuY0MhEeyMF3aYg9iziSIgVs8dNAnUnBamo1CZGXyPascNFfoe+U
-LO8q+oUT0v+GEvVzzI8CG+OQDQMOpV/A0DWV7KlGef/yYV7smPrB8jL3lTo7CQVl
-7UrpHtJi4pJJzsdsmW688Zj/DHtRsHvMa3NXTfIi2bUfLvuyD8T3gmMkugjDi3nP
-wcnu+hGXpEpdcjDBuyY5ediZTNcZm4ZrLt7s67jqtUBHYKuXFNz7XwjP7DIUhwhD
-bEFgfN7ASOS0rxnGr+cuoiJ7ZKXuHHE7xCwPuDZjRXwZnqNo4cl8VRtNA+4jlNhx
-t9/+76mQzgwjYOhs+9eT0SySbMgEGy8wkrjO1Sdf8ei7P0QEid6qOJJKDMxRn4nb
-m7YXDKpwd+CAcYjZs+nBGzuihsh1E0HttSADzVnYxxF+Ou0Wlhw=
-=DP83
------END PGP SIGNATURE-----
-
---jhL2h6T8ts/zYF9n--
+Thanks.
+-- Max
