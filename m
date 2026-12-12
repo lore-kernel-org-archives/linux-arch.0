@@ -1,114 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797074048;
-	b=EH8ONQ0Vv1BUeWiuKHksAswDtYyMvV45VjtTz6Lu3B/mDiiDkzZGcVIl18qBHE0AIqBW
-	 J55D8cm/zPMjRh+vZfNiAYiKron0DiyjEVK5ZWmRZuqZ3UD7REcjCtTJyP95j5PqPMJ58
-	 oRQtlce/jBGCnYMX7mTen8n6R2q0rXjeITUltyc6Dhj1ecoh/AiDShdHLhH5xUO7YndHC
-	 IFe8dXrr2qpfwnIh3DIw7YCIsIIoRB5knJv8X1CkHtJf0vgk6/hEBCBhSbOi0hGuSL21a
-	 wY8TCezb5Tmsq92eHsY0Ue8AlBVwOPfp26pEJDgUIy2dwlYllwgKarXFuoyGeiuBOOQ==
+	t=1797075187;
+	b=FzOj1rOjK7R3um4cAyjRyTWTJSEs2My5zYCh4p5LJNms6RAhpBKCgK/kSD+y04G864bK
+	 XQlPgSYXmiKSrHfq6qxBLDpY6s9SU2MQN+/LGlNskkDf/I8hBHq7sUsPCyOvCclTePRbE
+	 nGXUCGF9LKg4KBEltUKTwDINIASnldG4cKtaIxOv5bmjp8ohv1X18MxmrjMdzIvpcUWJA
+	 dHjFg5lHAC3z5HZ/T05oMYEmjHW9Ix/zZ1HsXqNFD1q+AbwPTgAvUKFzEvqELlxFBu2c4
+	 phHRzNHdqCPdHyYAYvCQVRvP3AJ2gtLBU4I84C8WTeTdkEB2k2CzK4lWRlhUudyOYnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797074048;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=4jSGok2b99fg5nSMrs+f36lJycevT2zu+4uF1IX+Wy4=;
-	b=CErdZjYad9+dJk1l8fd6tE7Yh7/h/Ya0zybjK9Sk3lNlA5SNjIhhhrhxRw6uor7OYteg
-	 D78zblZkmlPvJq3/BiYapqZ/nPpXa4oAmPGgbDHEurgfbQ15ZUgDx65HzxLE2svEr0o/X
-	 kxUT/koi5fDiv6BHEE6i9w2U+0H6hOoCjDlahgkE8KH1BhmwZe9fpyAX4ysxHvEA6JIuM
-	 8yV0UHuNveMlkYyIwO8uJGG+5w2ecOf3nWwTX9clq/Jq0zY6RSazEaIMsuxI7ErJ6Lbyx
-	 fgBnyZZ1HIiAgbSfGfdvNke8JOtGecg/t21YePqfSvfJmPNiQreBvrjSXGSfyXbyIaA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797075187;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=CUYBeGRVaz3yJLrNDGak0x0kgARXlGu+Qrsntl4OtVc=;
+	b=pNb9Gpp1fxw7jZ9Qs5nyjr+vv0vF8oNHr2TmnU+JWOeuGGFpBReZg5tXQZ9JHrxijxFi
+	 Vfzm2Wunnn/tvs9kpy3u4zLFNWqnrvbbHvBEeP+OxjkhoLpmtyzDKEKNi1NN0QIc/epDR
+	 l5LKljkegNBoTnM5CF8SkClrHDSNk5ZUC7XgqRsFjcc2gi/pmZFhyaGwIPVWGQZNR8cWj
+	 cb0WJW67El+527kS/b5NHSPUnXuHVshcYJ6brV0BvWPz/iPpZVYPymVl/s9tc8HfPbG7Y
+	 DxN6z5bDvx8xO1PxCrsdv6apGjQ5mIG34dfNYA2IPH9CqgiOTHCp5aLnxM64GovstXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PHqrk78c;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TCfyRQwH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 974AE606A325;
-	Sat, 12 Dec 2026 11:14:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11062606A325;
+	Sat, 12 Dec 2026 11:33:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PHqrk78c
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 65D8F1F00936;
-	Sat, 12 Dec 2026 11:14:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TCfyRQwH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 571691F00936;
+	Sat, 12 Dec 2026 11:33:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797074048;
-	bh=4jSGok2b99fg5nSMrs+f36lJycevT2zu+4uF1IX+Wy4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=PHqrk78cigOhyNcw5muqqQph3HxnST75FM82foQQxW18DfyypsXHhBirD4OB9vJp9
-	 OcLxqvloHexuPMjg+nJjlsMOpr1ckgeEotRfnEuCtek4tXp8b9xMXsQgaz5Je/7vQg
-	 R26XfuUJcw0vwh9jAhYLTR9iXSFFre7Xu5i9kkT82z1+fl45QlFtoDEtQlERjXzj91
-	 TbK+3+T3T3tM4K4NBtwUZfLXv7f/kjZ7mWcGjS96Du6Is5+Izt6t91zk6XdqWx44ly
-	 AAON6QmLCFSxhylcLAmepjRgqs24TVXwGyHtvyZRxJ4tZlk6XUiDCtTtozIYVIbsnw
-	 R/Lr2EUU0zfAQ==
-Date: Sat, 12 Dec 2026 13:11:02 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
-	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
-	linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Ben Segall <bsegall@google.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	David Hildenbrand <david@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Hugh Dickins <hughd@google.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
-	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	KP Singh <kpsingh@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Lennart Poettering <lennart@poettering.net>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
-	Michal Hocko <mhocko@suse.com>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
-	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v12 28/30] selftests/runfd: A model-based kselftest
-Message-ID: <ax0rxlSXK588fGt_@kernel.org>
-References: <20261208144501.1176622-1-jarkko@kernel.org>
- <20261208144501.1176622-29-jarkko@kernel.org>
- <ax0lyGNDYdKzEm7R@kernel.org>
+	s=k20260515; t=1797075186;
+	bh=CUYBeGRVaz3yJLrNDGak0x0kgARXlGu+Qrsntl4OtVc=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=TCfyRQwHffjBBTUuRUHUVATdTQrslL3ZocN4qcsg1CxKlDzALUXyhVfybPRhGCCp/
+	 87HHpkhqdYOwMx5KxVipxQ15yV6CkWKFs3TfSTPFzbFeEOsORZ0rcrqEc4ADraG0fY
+	 TdXzOGIJ7B2KHfH0CkZkbKhS2A2QmkpeuiLPwQF0b98xx9s2hdPOinWZShTxQ+Ex5i
+	 U23pacve9AJUAawEHKJMlINH4QULjhIkdsciKfEmlBRmkrcWY5r8U0PKePAOT8/Mig
+	 PBTRRnAt7r7zx2RKYIqQjj5O+hzScSYfN6W7XNoyWv1OI6fwADjnVlQXtLY+QLIPf7
+	 XrHhKuK66BSuw==
+Message-ID: <982a1666-e295-44a0-8bf2-8ba1528e10d5@kernel.org>
+Date: Sat, 12 Dec 2026 11:32:57 +0000
 X-Mailing-List: linux-arch@vger.kernel.org
 List-Id: <linux-arch.vger.kernel.org>
 List-Post: <mailto:linux-arch@vger.kernel.org>
@@ -118,28 +51,183 @@ List-Unsubscribe: <mailto:linux-arch+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arch+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ax0lyGNDYdKzEm7R@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] bpf: rename BTF ".inline" to ".extra"
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>,
+ Stephen Brennan <stephen.s.brennan@oracle.com>, bpf@vger.kernel.org,
+ linux-arch@vger.kernel.org, linux-kbuild@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ linux-modules@vger.kernel.org
+Cc: Aaron Tomlin <atomlin@atomlin.com>, Alexei Starovoitov <ast@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Andrii Nakryiko <andrii@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+ Daniel Borkmann <daniel@iogearbox.net>, Daniel Gomez <da.gomez@kernel.org>,
+ Eduard Zingerman <eddyz87@gmail.com>, Emil Tsalapatis
+ <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>,
+ Jiri Olsa <jolsa@kernel.org>, Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+ Luis Chamberlain <mcgrof@kernel.org>, Martin KaFai Lau
+ <martin.lau@linux.dev>, Nathan Chancellor <nathan@kernel.org>,
+ Nicolas Schier <nsc@kernel.org>, Omar Sandoval <osandov@osandov.com>,
+ Petr Pavlu <petr.pavlu@suse.com>, Sami Tolvanen <samitolvanen@google.com>,
+ Shuah Khan <shuah@kernel.org>, Song Liu <song@kernel.org>,
+ Yonghong Song <yonghong.song@linux.dev>
+References: <20261211184657.924216-1-stephen.s.brennan@oracle.com>
+ <DNIAZTT95UD4.1J6ULN184XUFE@gmail.com>
+Content-Language: en-GB
+From: Alan Maguire <almagui@kernel.org>
+In-Reply-To: <DNIAZTT95UD4.1J6ULN184XUFE@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Sat, Dec 12, 2026 at 12:45:32PM +0200, Jarkko Sakkinen wrote:
-> Progress is made when the last index in the errata increases.
+On 12/11/26 11:48 PM, Alexei Starovoitov wrote:
+> On Fri Dec 11, 2026 at 10:46 AM PST, Stephen Brennan wrote:
+>> The ".inline" BTF may soon contain more data than just inline function
+>> call sites. To reflect this, adjust the component naming to use "extra"
+>> rather than "inline". This means:
+>>
+>>  * The ELF section becomes .BTF.extra
+>>  * The kernel module name becomes btf_vmlinux_extra
+>>  * The sysfs file suffix becomes .extra
+>>  * The Kconfig becomes CONFIG_DEBUG_INFO_BTF_EXTRA
+>>
 
-Silently for the time being but it can be revisited at 
+Thanks for doing this Stephen!
 
-	https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd.git/log/?h=runfd
+>> In addition to these global renames, adjust local variable names and
+>> comments to refer to "extra" BTF rather than "inline" where appropriate.
+>> There are no intended changes to the BTF itself. This is just a rename.
+>>
+>> Note that the config name is changed without a transitional step to
+>> migrate old configurations. Users who built a config on the old
+>> BTF_INLINE name will need to update it.
+>>
+>> Signed-off-by: Stephen Brennan <stephen.s.brennan@oracle.com>
+>> ---
+>>
+>> Hi Alexei, Andri, Alan,
+>>
+>> Although the discussion on the BTF global variable approach [1] is
+>> ongoing, it seems like there is concensus that .BTF.inline should have a
+>> more broad name like ".BTF.extras", and that this should happen soon --
+>> before tools begin consuming it. This patch does that rename.
+>>
+>> It is based on Linus's master (applies on bpf tree master as well), as
+>> my understanding is that we'd want the rename to occur before v7.4 is
+>> released. It does unfortunately conflict with commit 6a82d647cfdd9
+>> ("resolve_btfids: Exclude the code of kernel/bpf and of the JIT")
+>> currently in bpf-next. Thankfully the conflict is minor, just context
+>> lines changing.
+>>
+>> I've compile tested y/m/n on Fedora-based configs, booted all of them,
+>> and am working on running BPF selftests now.
+>>
+>> [1]: https://lore.kernel.org/bpf/20261208010400.2462647-1-stephen.s.brennan@oracle.com/
+>>
+>> Stephen
+>>
+>>  .gitignore                                    |   2 +-
+>>  Makefile                                      |   2 +-
+>>  include/asm-generic/vmlinux.lds.h             |  26 +--
+>>  include/linux/btf.h                           |   2 +-
+>>  include/linux/module.h                        |   6 +-
+>>  kernel/bpf/Makefile                           |   2 +-
+>>  kernel/bpf/btf.c                              | 174 +++++++++---------
+>>  kernel/bpf/btf_vmlinux_extra.c                |  29 +++
+>>  kernel/bpf/btf_vmlinux_inline.c               |  29 ---
+>>  kernel/module/main.c                          |  10 +-
+>>  lib/Kconfig.debug                             |  14 +-
+>>  scripts/Makefile.btf                          |  10 +-
+>>  scripts/gen-btf.sh                            |  36 ++--
+>>  scripts/link-vmlinux.sh                       |   4 +-
+>>  scripts/package/kernel.spec                   |   4 +-
+>>  tools/bpf/resolve_btfids/btf_colors.c         |  22 +--
+>>  tools/bpf/resolve_btfids/btf_colors.h         |   2 +-
+>>  tools/bpf/resolve_btfids/main.c               |  38 ++--
+>>  tools/testing/selftests/bpf/config            |   2 +-
+>>  .../selftests/bpf/prog_tests/btf_inline.c     |   2 +-
+>>  .../selftests/bpf/prog_tests/btf_sysfs.c      |   2 +-
+>>  21 files changed, 209 insertions(+), 209 deletions(-)
+> 
+> This is huge. All that is not necessary to do in bpf tree.
+> 
+>> diff --git a/.gitignore b/.gitignore
+>> index f3efefe2db77a..0f76aae80596e 100644
+>> --- a/.gitignore
+>> +++ b/.gitignore
+>> @@ -73,7 +73,7 @@ modules.order
+>>  /vmlinux.symvers
+>>  /vmlinux.thinlto-index
+>>  /vmlinux.unstripped
+>> -/vmlinux.BTF.inline
+>> +/vmlinux.BTF.extra
+>>  /vmlinux-gdb.py
+>>  /vmlinuz
+>>  /System.map
+>> diff --git a/Makefile b/Makefile
+>> index f60562fdd64b3..50653a3655bd9 100644
+>> --- a/Makefile
+>> +++ b/Makefile
+>> @@ -1781,7 +1781,7 @@ endif # CONFIG_MODULES
+>>  CLEAN_FILES += vmlinux.symvers modules-only.symvers \
+>>  	       modules.builtin modules.builtin.modinfo modules.nsdeps \
+>>  	       modules.builtin.ranges vmlinux.o.map vmlinux.unstripped \
+>> -	       vmlinux.BTF.inline \
+>> +	       vmlinux.BTF.extra \
+> 
+> this can stay.
+> 
+>> -#ifdef CONFIG_DEBUG_INFO_BTF_INLINE
+>> -#define BTF_INLINE							\
+>> +#ifdef CONFIG_DEBUG_INFO_BTF_EXTRA
+> 
+> rename can be done in bpf-next.
+> 
+>> -	vmlinux_inline_attr = sysfs_btf_add("vmlinux.inline", NULL,
+>> -					    vmlinux_inline_link->btf_size, true,
+>> -					    vmlinux_inline_link->module_name);
+>> -	if (IS_ERR(vmlinux_inline_attr)) {
+>> -		pr_warn("failed to register vmlinux inline BTF in sysfs: %ld\n",
+>> -			PTR_ERR(vmlinux_inline_attr));
+>> -		vmlinux_inline_attr = NULL;
+>> +	vmlinux_extra_attr = sysfs_btf_add("vmlinux.extra", NULL,
+> 
+> only this one is needed.
+> 
+>> diff --git a/tools/testing/selftests/bpf/prog_tests/btf_inline.c b/tools/testing/selftests/bpf/prog_tests/btf_inline.c
+>> index e630e5f0f5fa5..aa274fe3a7dcb 100644
+>> --- a/tools/testing/selftests/bpf/prog_tests/btf_inline.c
+>> +++ b/tools/testing/selftests/bpf/prog_tests/btf_inline.c
+>> @@ -6,7 +6,7 @@
+>>  #include <bpf/libbpf.h>
+>>  
+>>  #define BTF_SYSFS_DIR		"/sys/kernel/btf"
+>> -#define BTF_INLINE_SUFFIX	".inline"
+>> +#define BTF_INLINE_SUFFIX	".extra"
+>>  
+>>  /*
+>>   * For a specific inline site, verify we have the right function,
+>> diff --git a/tools/testing/selftests/bpf/prog_tests/btf_sysfs.c b/tools/testing/selftests/bpf/prog_tests/btf_sysfs.c
+>> index 3fde8598189f4..76834fa31e188 100644
+>> --- a/tools/testing/selftests/bpf/prog_tests/btf_sysfs.c
+>> +++ b/tools/testing/selftests/bpf/prog_tests/btf_sysfs.c
+>> @@ -11,7 +11,7 @@
+>>  #include <unistd.h>
+>>  
+>>  #define BTF_SYSFS_DIR		"/sys/kernel/btf"
+>> -#define BTF_INLINE_SUFFIX	".inline"
+>> +#define BTF_INLINE_SUFFIX	".extra"
+> 
+> and selftest changes.
+> 
+> pw-bot: cr
 
-I'll only make updates to this branch with a reasonable explanation to
-add to the errata and validation test. Further, when I update the code
-or errata, I'll likely sanity check and correct also runfd.rst, if
-there is any need for this.
+I think we should rename the ELF sections to .BTF.extra too as in Stephen's
+patch; it is likely tools will want to read a .BTF.extra section in modules/vmlinux
+files at some point so keeping name consistent there too has value IMO. So concretely
+that would require the vmlinux.lds.h change, the kernel/module/main.c change, the
+kernel.spec change preserving the section and the few related changes in gen-btf.sh.
 
-Rebasing the branch at least is definitely worth of the time investment.
-And neither making errata-documented considered updates occasionally
-sounds such a bad idea.
+I reviewed/tested the original patch, so feel free to add
 
-It's not perfect but at least it is small enough that the ways that
-runfd is bad can be pointed out with a stick, and the implementation
-can be radiated through.
-
-Br, Jarkko
+Reviewed-by: Alan Maguire <almagui@kernel.org>
+Tested-by: Alan Maguire <almagui@kernel.org>
