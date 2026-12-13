@@ -1,96 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797146914;
-	b=w7w31qAkx3hdUr5osbp/zPAuJct8KBHPje770FV4GlROEqEITFxWM26qBIEju8NhoMbO
-	 AOjFbae5g9CF4NDt76bSHQUeEPIYArUiWaxclpDbZxF4ZpE4VxPw+UCN9uqRpgMTh2YS4
-	 fQXMoTaLGlesvysVPu2kUOKwklBYnasRWFdjk6pRQZOKtMZ+6ci2Wl7tQdCv1GGfUy+8V
-	 sfj5RkmxVNjuzks0m8YEGloX3Js/TELd5/gmrH8ZXge/9cMwjx0ScJCKjR4diYM9uS4he
-	 U18dJvpGr+QVOUhaJsL+Xqkf4oSnvQJ6FszwLNp2fOKNW2q67G3VdDQtJH4mCfYswUw==
+	t=1797200902;
+	b=rsQvuQPoh1wo/AmKjVBwfFc2Uh/gdAb5cf4Ce+qGMvJxoc8BSpshHZ8e1DUTcvvpAdb+
+	 FuksULL/NtQLkFDH+N0h/z2c+2wp5RyjbeHejNQpCjvrsi3shra3F+X542gk0hGaiasl8
+	 Kr4Oo4SFTBVlCvCdeWmL099+WzY/NmDI1yC6o+HHH5NHitzAItwMau1oX3sC5cvqSO+ZQ
+	 WhcDTjXi085RMAbI4EGt0R+fkaXH8RlCZElVVEBWJq0JquhvFlhNtGAy8IOkWUVnbx2da
+	 UEWRrMhVCSR+0G30hUIpnD0RtpDTJRjhw/8T66R5Ufarck1oC8jQZEGZZ3o6rmoFvyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797146914;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=5/ut7xaOdDPpfL7l/gjdXrl5N3CAyUJeB+n6QU+Dcjw=;
-	b=GuBRxsSGMgDqDaSOl+Vydc+PooUbQvn78/1Rlfx7bBXy61DVogP8X6Tse0CbXyyruu8T
-	 KnT+S+xhE+56slrd1ZF+R3XCLz9k/mdNovf1yWQoz0nV4BrrhcjHckKc/twSyQTDrFdhr
-	 qiAdNe2bioPpRmL3837obRIBtld8K1rQTPe5S79pjJV1d4iN8a+SwZJuGmrHduT4rYGGP
-	 oCSr9GR+MaGotF4KPNHPA/Ozv2C7CrvYOZH5TGNadZKvxM/NImhlaNhHJ33L3pCaFMDX+
-	 yim0u0bTs9vEmAaX7hXZPEY0+sy084UpNDfxLdPNx6D8Q2yM49RM9UW3hgbg59g/ngw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797200902;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:Content-Language:To:Cc:
+	 References:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=K/TDxeBX1KRM32G/N8L80b7MAa+WLXtMFGcj6Xnw+0I=;
+	b=l+w9zDXAuMZBrahhy4jvY47myH2Cx10U5R4jPOHSxtitsmFkCUimUzYiM3wzXt3ZjpWJ
+	 8ydwRL3L9j0Mr1PNlsCTqq1gzQYfqqPv8foAhXqo7Nx445P57cS5583RJU0BpA4vZyI8v
+	 zHW3RVBopw6CJXVNio/uNe3UdtYLheNWyK+J35PDUp6/GlkroUgmgKVGNtoXVzJomXex9
+	 ZDl97t5txrbEHmhPknD1J1VS4+qB9pLFMr4AGSLYuferAFrJbs6/9/6V4T6FMvTDkXNBW
+	 0W/WXYgO/dwKRZ97DWBMr3cXHJSE5jJrPEYexDyWbLsE8L7q6GeUw4Efx2UysbVOmrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b54tesow;
-	arc=none smtp.remote-ip=209.85.214.170
-Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=AyailCx8;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=kX3AhNMW;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A75F606A33B
-	for <linux-arch@vger.kernel.org>; Sun, 13 Dec 2026 07:28:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A75F606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5367E606A329
+	for <linux-arch@vger.kernel.org>; Sun, 13 Dec 2026 22:28:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5367E606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b54tesow
-Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f49818eabfso13100485ad.0
-        for <linux-arch@vger.kernel.org>; Sat, 12 Dec 2026 23:28:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=AyailCx8;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=kX3AhNMW
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BDDD5Iv2225321
+	for <linux-arch@vger.kernel.org>; Sun, 13 Dec 2026 22:28:20 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	K/TDxeBX1KRM32G/N8L80b7MAa+WLXtMFGcj6Xnw+0I=; b=AyailCx8kpsvlMlb
+	TkAIFO50emn2JETPKzhvEqngFllWua8SvK82fkgVI8j+GrYNg0Toc5fHFuugEH6V
+	WbvFo44bcqA2/fNKC0SNBalWZxJL8LN4pj5Sr4Owf4oCoqNa8E5r5jh2mBzhIvKB
+	w7vhfZSFCLBb7j+DedeFT0yNn+4WmSDMTBix4XgLvLvo9KpR0xt3KY/kKNupF/C4
+	MMfXMR3ZpHbPCqevu5cgH0lI9XBBECcZBECEciyLO2URUZUabpqzwZOKykI71okm
+	dyK3OyDa5np95nDtjIRvZ2BACebukCg7KBgIr5h/MDv6C+1eM9PVtS1lHf7RIkRU
+	PuKyAA==
+Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com [209.85.160.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgyfrkn08-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arch@vger.kernel.org>; Sun, 13 Dec 2026 22:28:19 +0000 (GMT)
+Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-55f803d850aso11698761cf.2
+        for <linux-arch@vger.kernel.org>; Sun, 13 Dec 2026 14:28:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797146913; x=1797751713; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5/ut7xaOdDPpfL7l/gjdXrl5N3CAyUJeB+n6QU+Dcjw=;
-        b=b54tesowFJhnz04jLqbcKgdRmrcfS7YEpcguN6SUhp0AetlkzIB8sU26qpTS6gKw+n
-         kpReSySZ6Z8RnEPLFKFpiLFcPvggQGlUtqvWilhKlqNr8E+FIOv38qAwHfwuOs/JCeDQ
-         fcnFjshptG8cwRknClxBo+iRvOA7l3t21ogUPr3wvHHEoNXSZHef/DD//T/N9U0GMHWu
-         JX7zHeET2+ckhGB4v4+nZ+W8ZACtlzdbncg/TsXjC6/ezWK6MlNkYrr3bbuEuKKpARV1
-         rz8NTNVyS2E6SnPTgqrTWO+jHR+GaMXLoi+CVZqDSxDRDExMEx/Mrby2tEF6az4arHkE
-         SQlg==
+        d=oss.qualcomm.com; s=google; t=1797200898; x=1797805698; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:content-language:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=K/TDxeBX1KRM32G/N8L80b7MAa+WLXtMFGcj6Xnw+0I=;
+        b=kX3AhNMWUOQgFBkKQ5Sni+0AlkMxj0rM7uwQgTpgVflp/LHXLKtpRaZfqeOWe/sGgp
+         g/u6ScOgpBqfwB670Pp1ko964Vm54/1rfr5Bu6FOUYKDef+iqMUdfftzDDWK9+BAm0vM
+         IMF91ATtiXVTsYdDBzObeIbcc+mRkNOwT8a/PHAZq8XrOh3zOn2PV7q8w1i7ye+Ay9l/
+         oD03FPobUPbNptevr99M4Oo0XAJgEYTKIyVmQtfJoxpLWDpYxSSanxOhYJuwVpshVh07
+         3SW02OYBr2aDXp2QTDuHQ0LR+p/miiuYxFGeEOhPW/m6/ZA6dEMUdj7JZ4GPmkk4Dut0
+         Rf0g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797146913; x=1797751713;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797200898; x=1797805698;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:content-language:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=5/ut7xaOdDPpfL7l/gjdXrl5N3CAyUJeB+n6QU+Dcjw=;
-        b=wKhjcgYpiaICmC1v+vHwljTpcvB6S7Vn4AegJMjZcNh2GlE4/2Su7xKXh04y/gBmSX
-         7KlD/XQdyz8p5BGMNaNs57oseMSawZCtTnJbhP3Cr5AmlZs9CKNIE1R4f170vY9W3yx+
-         5MN9ISj2/oEDNEMZhRcBCSViSoG9FTaqXxYFpaABPbo1X0yZL7+kbH49sSCx3tiygxq3
-         CAr4S1KphF/SCWRK3wVN0nL4Mm/Q4j9A7/iLX0IJ5iIy5ZMlf0nSQCtPekRUqAYf5LEg
-         dhOIMoBVhkpTc1ZO6EMNWd0i9oYXyGFUAjR9HBgXinT0NoHkKWkK/dkov6/0J9FR0IaE
-         7RNg==
-X-Forwarded-Encrypted: i=1; AL+hErEItFsOBkomFhiS1+v7VDeZV5A+KJnylF68BjFkZmZgZJjUoxfF+LtiEiajAMFPgpQhm4Go/kcTORoq@vger.kernel.org
-X-Gm-Message-State: AB4q+uFolSkMw/TKDhcJ52ren3vMk34USVEhL4C8QX34kt41ITuQ5hn2
-	BH14Jk5Ty6s20Z9RbY293HOGzfYDtZ0qgoJeYoTqjK86YMqvIfbDN9p4
-X-Gm-Gg: AZFdTZc5zQlToAfyuvNYII0j5w0lnaUv6Au9P/v3P4H5K83sGRUkefoIKFJDZUKBnsD
-	dsD0sankbnhAuutmgETK6O/4FGbz7nfEvO/ymPgRtVrxc6p0wVTA4wqNIOA/rBJhBRimshOrMhA
-	yw9Ze2MlrDQyC6AGjMVk86WLKIWLGKB7HjpgTYnIyZP2LLS3T5c1aJkZ3jnKECo3gjsfuokuC5V
-	5KhLCbX7cVl50d7tAf/gwXP1AL/+qotIIsr98uXQdJUxjTsULxF3siJaMfSVJ63UwD4fzlrsZN+
-	cjrqCogW+N8mAH9l375jPaKwVgREgIfQd0f9ZSHCHD4BpY0Qk6teXft30pcJnac+wENUnX+NmWj
-	N9rZdWZIHvgmTgNkBphhYqF5lzXj7VNbHvRZP4CVCmYh94WVqtdclTTFRbg5Q2zo1ngGX0oFKsA
-	n9ru57AFdBUo4phMdeEt81dB1Il7sthMUygxYqIAptEP3hFF95AOw7uaby6fNArc9uPFO0Ei8kZ
-	pj1KdRNwZ8gOj0xSZ18dXDGqRCNFZF4TIs/VsbAljk8yFdN8b3FQuyhrhr0YTNMq+vUFJbIBl4Q
-	JsAQcRlhOh/y1JVqc1ljQcazSX4OoElsg5Y3na20JDyvF3Y2htSqfH0=
-X-Received: by 2002:a17:903:2b0f:b0:2ed:3ca1:848d with SMTP id d9443c01a7336-2f4a9516860mr20546245ad.25.1797146913278;
-        Sat, 12 Dec 2026 23:28:33 -0800 (PST)
-Received: from arm-a100.. ([140.112.28.118])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b3b70e23sm13864485ad.42.2026.12.12.23.28.28
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 23:28:31 -0800 (PST)
-From: Tzu-Ching Yang <shingekinocore@gmail.com>
-To: Geert Uytterhoeven <geert@linux-m68k.org>
-Cc: linux-m68k@lists.linux-m68k.org,
-	Finn Thain <fthain@linux-m68k.org>,
-	Yury Norov <yury.norov@gmail.com>,
-	Rasmus Villemoes <linux@rasmusvillemoes.dk>,
-	Arnd Bergmann <arnd@arndb.de>,
-	linux-arch@vger.kernel.org,
-	Greg Ungerer <gerg@linux-m68k.org>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] m68k: bitops: Use the builtin __fls() on 68020+
-Date: Sun, 13 Dec 2026 15:28:19 +0800
-Message-Id: <20261213072819.2694518-1-shingekinocore@gmail.com>
-X-Mailer: git-send-email 2.34.1
+        bh=K/TDxeBX1KRM32G/N8L80b7MAa+WLXtMFGcj6Xnw+0I=;
+        b=iRPbOfyZH3+c9JM4NCe07CFFKAr+kvRxDDISR2XzYJPk7a41ka+/gi6Z+Q+U0zeXRX
+         gazuKmp2R1YJzAeK0xM43TCTISaeyJXfSbpiKg1lpQibgB0TinXfxC7tULRvaQSW/1jN
+         pXUHrttQsZD1Ngpo7lbKianEZP39durFzoR36CP4Rz63qD3UFcNF0rUrYdlJ1mv9htwu
+         5rcmJg0gCLYO5QkC4Vrh+c6bV22yZbcBuRuFUeXCsKrJmQS0JxrdF5R621x8DC+fDxFh
+         q6fKUdC9pcpIOZ4I16K+qiEnkdAOCKM+CWrEw82cIKSg1QD2Z/Gd2BERsOQhKq8hRzLZ
+         S5Qw==
+X-Forwarded-Encrypted: i=1; AL+hErH3MOoZZ3eqmyREHKg0rKBw6jW8JpzE9kfZJLTTH9ZapXUCov0+CjwWQbzki7Mb9Q2ZlEesBihMv2D6@vger.kernel.org
+X-Gm-Message-State: APuU4Z+PcXBCRReaGMSpJrN887LVb7b2GqBI0QXggrONc8Nn5wGorxOh
+	8vg4T5kh/6ixIqgjZ0fjhT6FQReCM1E/8TkvQekfcTIagdlp6/RBg1vPN4N2Kb1m/+UDK8ofKg5
+	sNeuzxcGIr8B013gFoP1ao4EoTEBnjh+T5WaXr5jDV7PO2KM47Oui+/dWdysPjtYk
+X-Gm-Gg: AZFdTZdPuAjREPaHePjoMaquDYNRqj81YSczoL+AQEunNYnFUwNXRc0Aw2wCPxkFAlm
+	etJrFJ8SjPCyTPdzr2Px2ClwXXAVzePn0enPudctjXQK5PspeekyMyKU42eR8TzzdGXAjVfjPVd
+	nvrdJ71/L5JISYCTT9e34LUN+y9aFkGGQ8xYxma9a8DD0Z9c4d7qSpQD5f5O4iT2Y5OgPEVkKBs
+	jVAyc8wevLgTRDI502rQ1M+zFFCx/kioZt40nh/biJIua2hMszgtYtBlFTF2HETp3tBrcusslHS
+	bEObwrqJCGhT1JoSj72AQPn1XqE9RXXcbvPMbQG25Mtnacnn40H5AiMuAh/y3KKnNzahOV4TUI/
+	PFeN2HheTQCjvjD/20JIh/qKRYvQh+2aau/GBQOgVwT3AkAnM66A6PFQ9MMFPzjAz09ETKvPcR6
+	ZF2IM8R0GWqK/AvpTdEw==
+X-Received: by 2002:a05:622a:1646:b0:560:247e:af62 with SMTP id d75a77b69052e-560247eb3fbmr7250761cf.74.1797200898442;
+        Sun, 13 Dec 2026 14:28:18 -0800 (PST)
+X-Received: by 2002:a05:622a:1646:b0:560:247e:af62 with SMTP id d75a77b69052e-560247eb3fbmr7250241cf.74.1797200897977;
+        Sun, 13 Dec 2026 14:28:17 -0800 (PST)
+Received: from [192.168.69.207] (pmd666.hd.free.fr. [82.67.153.177])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64d261266sm6341703f8f.46.2026.12.13.14.28.14
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 13 Dec 2026 14:28:16 -0800 (PST)
+Message-ID: <94e10187-70b9-4aad-8732-80e3e6458a61@oss.qualcomm.com>
+Date: Sun, 13 Dec 2026 23:28:13 +0100
 X-Mailing-List: linux-arch@vger.kernel.org
 List-Id: <linux-arch.vger.kernel.org>
 List-Post: <mailto:linux-arch@vger.kernel.org>
@@ -100,54 +114,118 @@ List-Unsubscribe: <mailto:linux-arch+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arch+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 2/8] serial: core: add atomic framed transmit execution
+Content-Language: en-US
+To: James Hilliard <james.hilliard1@gmail.com>, Arnd Bergmann
+ <arnd@arndb.de>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        Jiri Slaby <jirislaby@kernel.org>,
+        =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+        Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+        Richard Henderson <richard.henderson@linaro.org>,
+        Matt Turner <mattst88@gmail.com>, Magnus Lindholm <linmag7@gmail.com>,
+        Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+        "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+        Helge Deller <deller@gmx.de>,
+        Madhavan Srinivasan <maddy@linux.ibm.com>,
+        Michael Ellerman <mpe@ellerman.id.au>,
+        Nicholas Piggin <npiggin@gmail.com>,
+        "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+        "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+        Shrikanth Hegde <sshegde@linux.ibm.com>,
+        Yoshinori Sato <ysato@users.sourceforge.jp>,
+        Rich Felker <dalias@libc.org>,
+        John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
+        "David S. Miller" <davem@davemloft.net>,
+        Andreas Larsson <andreas@gaisler.com>, Chris Zankel <chris@zankel.net>,
+        Max Filippov <jcmvbkbc@gmail.com>,
+        Alexander Viro <viro@zeniv.linux.org.uk>,
+        Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>
+Cc: Jens Axboe <axboe@kernel.dk>, linux-kernel@vger.kernel.org,
+        linux-arch@vger.kernel.org, linux-serial@vger.kernel.org,
+        linux-api@vger.kernel.org, io-uring@vger.kernel.org,
+        linux-alpha@vger.kernel.org, linux-mips@vger.kernel.org,
+        linux-parisc@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+        linux-sh@vger.kernel.org, sparclinux@vger.kernel.org,
+        linux-fsdevel@vger.kernel.org
+References: <20261210-submit-serial-framed-tx-v1-v2-0-60c1edb6974d@gmail.com>
+ <20261210-submit-serial-framed-tx-v1-v2-2-60c1edb6974d@gmail.com>
+From: =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
+In-Reply-To: <20261210-submit-serial-framed-tx-v1-v2-2-60c1edb6974d@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEzMDA4OCBTYWx0ZWRfX8Rc8SRcuy9/s
+ RawQA7vrOPdLNqPXk439524oiEduqjx/kqXt7LWKBBfOzYVZ56RIhja1cU4ziWGzYd3P6Fq4kDd
+ 4n94c7I3bqvNiiyOQoJjQAJuUW5tThpOyiu/HmICK7ogFe66rLGZavHuj/EPFTmMYW21s1FQvG4
+ eRzpFjrrU+rJvQrDh80TmZV0WjuCuVTK5JEvrIPS3W1oxaRy4ldYAzcm50LINsPPhomnSKv/66f
+ vHmsAICj0ybsCdAUH7IJ5vqJ6LN7l0NkOHJGL9Fn1OqtYLxahutX6NUd3PtsincTb4yfJJdLgBI
+ P4Z5W4nDAqAXZKfBisI95ufU4Ridib3FepqGQHpUNcp2l0kGfYUZDZBi3jytq04/Bi6uLCy8oyI
+ pKLaLr8gW6A8icr1mjn5TxerBuDYJejmmLPUuQu9d1w+zqIcbOeskmsOg25g+aUuCjHG5DB+5Xy
+ oJl1E7burle8v0Ed3GA==
+X-Authority-Analysis: v=2.4 cv=AMzCycPh c=1 sm=1 tr=0 ts=6b1f1c04 cx=c_pps
+ a=JbAStetqSzwMeJznSMzCyw==:117 a=nz36NW0qrpeEijYxj/H2Ew==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
+ a=pGLkceISAAAA:8 a=j-Tuh90M1zDYSXcz0NgA:9 a=QEXdDO2ut3YA:10
+ a=uxP6HrT_eTzRwkO_Te1X:22
+X-Proofpoint-GUID: 12BV8DxUWU4iN3_jJ1In_sRrTLkMGZWM
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEzMDA4OCBTYWx0ZWRfX8cN0xRRfIDQ/
+ sXCIiaS/W92PJHoRHdRShXkOSr3mZE6x4aOZjqbvTaQHoAKaACxnxLdMxodvA3tfM1pipRPDe4L
+ cWvW4H65acCNin9YuHrp0rAYB4GlCQI=
+X-Proofpoint-ORIG-GUID: 12BV8DxUWU4iN3_jJ1In_sRrTLkMGZWM
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_06,2026-12-12_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ adultscore=0 suspectscore=0 priorityscore=1501 impostorscore=0 bulkscore=0
+ lowpriorityscore=0 spamscore=0 clxscore=1011 phishscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612130088
 
-On 68020 and later CPUs, __fls() wraps the bfffo asm of fls(), which
-GCC cannot evaluate at compile time.
+Hi James,
 
-Use the asm-generic builtin __fls() instead. For a run-time argument
-GCC emits the same bfffo sequence as before, and a constant argument
-is now computed at compile time. The kernel gets up to 3.9K smaller.
-ffs(), fls() and __ffs() stay as they are: for them the builtins
-generate longer or slower code.
+On 10/12/26 20:28, James Hilliard wrote:
+> Ordinary TTY writes do not reserve a UART through physical transmitter
+> completion. They cannot express a group of indivisible frames separated
+> by wire-idle intervals.
+> 
+> Require a writable file for transmission. Copy and validate the bounded
+> descriptor array and payload before taking the TTY writer lock so a
+> user fault cannot hold off ordinary writers. Serialize the hardware
+> operation with ordinary writes, termios changes and port removal.
+> 
+> Drain earlier output, reserve TX and let the driver release the line
+> before the first guard. Reserve time using the driver's start reference:
+> when the first byte cannot be timestamped, the minimum interval begins
+> at transmitter-empty. Count a frame only after the transmitter is empty
+> and the requested guard has elapsed. Defer priority characters until
+> the message ends. If the hardware cannot reach a safe boundary, report
+> I/O failure and retain TX ownership until shutdown rather than appending
+> ordinary output to an incomplete frame.
+> 
+> Provide driver hooks to commit a complete frame and to bracket RS-485
+> direction changes. Export the TTY write serialization helpers for
+> modular serial core.
+> 
+> Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+> ---
+>   drivers/tty/serial/serial_core.c | 629 ++++++++++++++++++++++++++++++++++++++-
 
-Suggested-by: Arnd Bergmann <arnd@arndb.de>
-Link: https://lore.kernel.org/all/affe7da1-41aa-4710-bee0-5e3c2b8a8dfc@app.fastmail.com/
-Signed-off-by: Tzu-Ching Yang <shingekinocore@gmail.com>
----
-One small cost, from a missed optimization in GCC [1]: _find_last_bit()
-in lib/find_bit.c executes at most one instruction more per call.
+Too big to be reviewed (at least by a regular human).
 
-I have no 68020+ hardware. The ffs and bitops KUnit tests pass under
-QEMU with GCC 8 to 16. Finn, could you run them and find_bit_benchmark
-before and after on one of your Macs?
+Splitting suggestion (also helping bisectablity):
 
-Against v7.4-rc1. This patch also applies on top of the ColdFire
-counterpart in Greg's for-next branch.
+- export the tty writer lock helpers
+- serial tX reservation (most important change)
+- framed TX caps reported
+- framed msg validation
+- transmit framed msg
+- RS-485 support for framed TX
 
-[1] https://gcc.gnu.org/PR129143
-
- arch/m68k/include/asm/bitops.h | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
-
-diff --git a/arch/m68k/include/asm/bitops.h b/arch/m68k/include/asm/bitops.h
-index e9639e48c6c3c..861d6878eb929 100644
---- a/arch/m68k/include/asm/bitops.h
-+++ b/arch/m68k/include/asm/bitops.h
-@@ -549,10 +549,7 @@ static inline __attribute_const__ int fls(unsigned int x)
- 	return 32 - cnt;
- }
- 
--static inline __attribute_const__ unsigned long __fls(unsigned long x)
--{
--	return fls(x) - 1;
--}
-+#include <asm-generic/bitops/builtin-__fls.h>
- 
- #endif
- 
-
-base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
--- 
-2.34.1
+>   drivers/tty/tty.h                |   3 -
+>   drivers/tty/tty_io.c             |   8 +
+>   include/linux/serial_core.h      |  68 +++++
+>   include/linux/tty.h              |   3 +
+>   5 files changed, 694 insertions(+), 17 deletions(-)
 
