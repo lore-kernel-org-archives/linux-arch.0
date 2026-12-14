@@ -1,74 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797291410;
-	b=TvULMjFtX5DDcPkrWW1DYPLb4TzemrdGXsItxTl18RD4bm033djGvUbgEfw6XbC0W0Wt
-	 pJ8iwPrx3mUzqNzfw7rKU9Xjwso/5Jpfmt02flwXMmgCV6Esd/d64hfobw39Onfm14fcR
-	 1RBM4mY+UM9b5WMosMMK4dwBHYxcsstar4K8IEaI7vat1aVOSJa4VDGfwVeR5T7IxFT+L
-	 XuHv8X8nI4BlSpkXjudVnzzfA7Pc6cUptwynI+iOGj2SX58v/1hBc4Z8ifDdYkyE3gANX
-	 1p1Ppdyj+iQLmvOd/2lNOSFh38dImqErxRfgPSxzY3AS7YzdwQIIPW5LDuh0PNe1wug==
+	t=1797291417;
+	b=iuS9eS9vXqBgaqJQ6ZMH+lBsBsD44RHwJNM91qdamG505EFiJlbI6xbC1jTcgsCfFYvt
+	 NeV+Z2BF8EbyrxsECGqLSgV1RsdRlCbnSRP2HsZc7HDhnd1T/2813vi66yf1uPXaHQ+ir
+	 zN4546L05G3mOLId1Tk7jnaGV2/Vs3JbnHfVFAj401J8hF8HslCqADb+yvNKzatsJTV6N
+	 2FKC4Jd/QzjJwuqWaoIzuz3wodkZQuHX73DT3//qMCR3bCiAoZbuQSOr+b/ZE93DFaXlc
+	 Gsiy29BLhc5gefLHQKwfbmY9hFIShvpmiJpuo5XWw9bMwPhVWwsN9UODaWzH2svKOvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797291410;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797291417;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=4xg58l1tGR3z04tYrZBdShd9iHk2Eym2P20HNitf6Uw=;
-	b=Pn9uKjDhKEJwKYM/P5nCNQbJNrMKqz/NpnP9Pa4npU5eEEc/euoJ45FT69wSe02FNuEg
-	 U4PeeULT0l60YfURu60Su5UZbv3q22T8Hkp6UyjvsF5tRoY9TCvQFprTJs2mCyZ1xFLk6
-	 7FUasDjNk/yQ3jyL8CmWbBc7lh+A7DdRabYWomFbamADj26/D+zTI5CN3vmZ3wc6fybUn
-	 Wuiuk9s6sVcHsXz4/gA9+j3+vCDZfyeG/ZiHYvqL99+1nMzHAdr28cFMGONfGYiQpKBH1
-	 gPgJUKYRmha0bp63ex1+c/C8G5youOSmev9dPDIPR3xs9uuWQV/Sq8L0QN6HWgKzFaw==
+	bh=Ecj/2YidUGG/ZHfS+kJmQijT4B3MJwjEOxS41CEGN5Y=;
+	b=nlwDFs4CJ2z4nFedi9ls+EFULuZAcypRKkArn7VQpmcaBsDXenyIaz+tnxrPZpk0pX7G
+	 7kuPKDFT9WPGIGOqMpLBXR3MSUzyS1903khkzfCgUZpIAevWPsiivLrzEVdMMVmBFEU3/
+	 +l1kCiwSxag79maqIIUaQMOSjq4Uu+FSGM6hI43purIs1mgO6R/B1ATMWug8RXcGDuwUS
+	 2UAhMULkXa/QkQNMI63aLDA47S27mHgky4LkDSE7joDAa96BtrMN1qH14Gie/8UyQ+ARW
+	 0wOa3d9KvSHJfuKu9Ahrcz6v7TmxGdxDPODRvh9glV5q8zwd//UX/S2zavjndLKOkog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eQMAr22O;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=f9+OspXD;
 	arc=none smtp.remote-ip=74.125.82.199
 Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83DF1606A337
-	for <linux-arch@vger.kernel.org>; Mon, 14 Dec 2026 23:36:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83DF1606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2747A606A33A
+	for <linux-arch@vger.kernel.org>; Mon, 14 Dec 2026 23:36:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2747A606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eQMAr22O
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-375bac6bd21so116846eec.0
-        for <linux-arch@vger.kernel.org>; Mon, 14 Dec 2026 15:36:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=f9+OspXD
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-386c3309469so159783eec.0
+        for <linux-arch@vger.kernel.org>; Mon, 14 Dec 2026 15:36:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797291409; x=1797896209; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797291416; x=1797896216; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=4xg58l1tGR3z04tYrZBdShd9iHk2Eym2P20HNitf6Uw=;
-        b=eQMAr22OPdZQGRaySW7G7Z6QuZUQHGxFfLi8qLtSLloY7Yhs8+lz1H6INUmKEnwGdI
-         Im1kfNm7VnzjqoFvim4CVPHsCtwmUQZWQ+tHA9cf/wpbwOXEU0u9LC7RSA1EJDUSXbgZ
-         Fs3/JNCoDknjGqkZCpkpO3USUlJbJ8Yv6UXFS5u2on04V5nCtkKbHTOykxzPVDxEAG46
-         bsmvA//yplzorn3q5RFj5qP7wvQwDYqUB+pHJjlvN34Kd0ZQUhwchbB4QwqksUNES5nx
-         6RO0X1rU1UiOxBgfDycZwOZZTmtKmyrUlHKa5461G6c0vpXXznxm7z4twtRYHiCr9NXN
-         JTZA==
+        bh=Ecj/2YidUGG/ZHfS+kJmQijT4B3MJwjEOxS41CEGN5Y=;
+        b=f9+OspXD/NdA0WrBydOkh9nRqyUP7YHD+UvJSIheFOubt1ohK7ybQFoIV6foQxasWg
+         41wuElKvaQHWtXvoqsr6wvUIFT64O8tIfKwstoJm4xuEcrckft65I5UlA1vB4bzSB2d2
+         OflmkEX9oSnVzHu2lSnNFGjhLhARjYS7Un0k0OVHUdJDKt5D1gBatlQ1k8qZncAY+1ch
+         SrrZuBqtSs2//ePzZ2ergD0ysAlFL5/lAa1TYizNWbM0aMyCaJIlFHbUk+qJTRMt/RNI
+         BPyrRkCSwiZfcv0/VYv6Xitl1JPnOgE3djkLbIjQIiVWywhVFTUSWbwTfspVw4sgNfcG
+         IEPw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797291409; x=1797896209;
+        d=1e100.net; s=20260707; t=1797291416; x=1797896216;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=4xg58l1tGR3z04tYrZBdShd9iHk2Eym2P20HNitf6Uw=;
-        b=1EIuSNToDMDrNDk+jomxkloDt971dE+MWvV/yWPa61sk+aNqAHxHu1Q7CImSZkcFt2
-         zeeEcc4KAHHLhSE/0iPZWrId3hvvnA88/HhFVNZ4MSzv4KMjYiEswOwnuprwTaZo+QzY
-         xQhHHv/A96HfGLlJfffzcM2BcK2cAL3wiOJXj5bcwcDswNmvLfnKEFCmZAIJrbDyNP7Q
-         E+IjdVJIfZaRMMLZIuF8cpKA6bNbRCnNAsM+78kkfhMQn2DFYTt1MYuTyXKOgpM8ARmv
-         BvC8z34sBVNMZS/RQAZNv6tFlpHMgIeLIS5BJWyZJYG3eGJzEVncBSVrOYtdYqOOo4Tn
-         uGNg==
-X-Forwarded-Encrypted: i=1; AL+hErGiuWlAl6oOYMQsghFdQFOXWEJ1FpfAu+sIiLNdHEujnZiEQ2K3mHCAeOBt/aT4quaNZMaeAQEIMYsM@vger.kernel.org
-X-Gm-Message-State: AB4q+uGRTUdxfisUTb0koZACtlpM9c0UlGyiYwKYUfhWrDXZ3n+wzexx
-	TKBSNoJZJEivl0AvnLjOtTjG2jSKIG7ElX3V0oI+vNWh9rxGSTuJBJhn6ISv2nHtCUZnXLizQ5a
-	AfaWwtJIiNQ==
-X-Received: from dybmi36.prod.google.com ([2002:a05:7301:fa4:b0:38a:4162:1231])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:3f16:b0:386:9e9c:867
- with SMTP id 5a478bee46e88-38a3eb0eb6cmr782198eec.10.1797291408131; Mon, 14
- Dec 2026 15:36:48 -0800 (PST)
-Date: Mon, 14 Dec 2026 15:36:17 -0800
+        bh=Ecj/2YidUGG/ZHfS+kJmQijT4B3MJwjEOxS41CEGN5Y=;
+        b=QZlR6Go/w2FdTgqN4GjW/L+Ff69wC8i0WN693WssMJywYIUIDovir/is6UqrHHEwxO
+         aiWk1gF5aLKRzFJjsnp4y9XbiN/iDcAb9knihU6FwKzc78XAC8nCBn9km0hkt890+eZY
+         CP+RfPzTbDmekbPMQ7LtoseWFXHFFmNgERnTt8MPR5wPMHOYZGkwCklS4n1Jba2yNbWR
+         yRzfQbzGL4u+VWnnkjmibrCMBmGcwPboJo+I2J/QmUV/sAdRhApG788b2Zyc/RCHmANK
+         nAwzbi80CY9Pqaa3/IcQbe3/ovIYOuoEOfSdUkq6sffehbIPC6yjlqXakl3pATYY5tVb
+         XXaw==
+X-Forwarded-Encrypted: i=1; AL+hErGzGFIWX80FA2aS+d3UozAKPmk8mz1j0agJVWhmhFzcKkmxwsZU2fulrk3gwGiak7LoTqYvHUpEt0lm@vger.kernel.org
+X-Gm-Message-State: APuU4Z9tACUvZA8yaXwhgmdpRb3Zz2rcYxtmlS6hV5BVfTWPtDqEI7p5
+	COAMnR5SpBVfl1QeFWmGlf13ZtiK1meJfKDk7lJH6QnuezoAEz9aO5l7lGCE4z9YgAksLtPj3na
+	pAkokauKo+w==
+X-Received: from dlgw15-n1.prod.google.com ([2002:a05:701a:cc8f:10b0:1b6:27c4:9f76])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7023:d20e:20b0:1b5:39fb:c6ba
+ with SMTP id a92af1059eb24-1b783c1abc8mr142774c88.35.1797291415829; Mon, 14
+ Dec 2026 15:36:55 -0800 (PST)
+Date: Mon, 14 Dec 2026 15:36:18 -0800
 In-Reply-To: <20261214233628.2800829-1-irogers@google.com>
 X-Mailing-List: linux-arch@vger.kernel.org
 List-Id: <linux-arch.vger.kernel.org>
@@ -81,9 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261214233628.2800829-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261214233628.2800829-5-irogers@google.com>
-Subject: [RFC PATCH v4 04/15] unwind_user: Support register rule for SP, FP
- and RA
+Message-ID: <20261214233628.2800829-6-irogers@google.com>
+Subject: [RFC PATCH v4 05/15] unwind_user: Support CFA based on any register
 From: Ian Rogers <irogers@google.com>
 To: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
 	jremus@linux.ibm.com, acme@kernel.org, namhyung@kernel.org, 
@@ -103,386 +102,126 @@ Content-Type: text/plain; charset="UTF-8"
 
 From: Jens Remus <jremus@linux.ibm.com>
 
-The minimal DWARF CFI interpreter parses DW_CFA_register and records
-DWARF_CFI_RULE_REGISTER with the source register number in sp_reg,
-fp_reg, and ra_reg.  On s390, GCC may emit such rules in leaf functions,
-where it saves call-saved GPRs in FPRs (SP, FP, and RA can all be
-affected).  Without unwinder support, the walk stops at these frames,
-which are often the topmost frame of a sample.
+The minimal DWARF CFI interpreter maps a CFA based on any register
+other than SP and FP to DWARF_CFI_CFA_REGISTER with the DWARF register
+number in cfa_reg.  On s390, GCC may emit such a CFA in the stack clash
+protector, using a scratch register as temporary frame pointer: for
+frames larger than a few probe intervals it probes the stack in a loop
+in which SP changes by the probe interval on every iteration.
 
-A register rule refers to the value of a register in the interrupted
-context.  That value is only known in the topmost frame and in a frame
-interrupted by a signal, and only if the architecture provides it.
-
-Let an architecture extend the register state in struct unwind_user_state
-by defining ARCH_UNWIND_USER_REGS in the new <asm/unwind_user_types.h>.
-By default it comprises SP, FP, and RA, which are tracked across frames.
-Any other register is only valid while the new regs_valid flag is set,
-which is cleared after each unwind step.  The register state is also
-available as struct unwind_user_regs, so that architectures can validate
-its layout.
-
-Add the unwind_user_init_regs() architecture hook to populate the
-register state from pt_regs when unwinding starts.  The default
-populates SP, FP, and RA using the existing hooks and does not set
-regs_valid.  Add the unwind_user_get_reg() architecture hook to read
-a DWARF register from the register state.  The default stub returns
--EINVAL, so register rules are rejected if the hook is not implemented,
-and there is no functional change for existing architectures.
-
-In unwind_user_next_common(), handle UNWIND_USER_REG_REGISTER for SP,
-FP, and RA by resolving the value via unwind_user_get_reg() when
-state->regs_valid is set.
+In unwind_user_next_common(), handle UNWIND_USER_CFA_REGISTER by
+resolving the base register via unwind_user_get_reg() when
+state->regs_valid is set, and adding frame->cfa_off.
 
 Signed-off-by: Jens Remus <jremus@linux.ibm.com>
-[irogers: rebased onto v4: add UNWIND_USER_REG_REGISTER and
- {sp,fp,ra}_reg to struct unwind_user_frame, translate them in
- kernel/unwind/user_cfi.c, degrade unresolvable FP register rules to
- fp = 0 so walks on architectures without unwind_user_get_reg() are not
- truncated, and guard unwind_user_init_regs() with CONFIG_UNWIND_USER so
- architectures without user_stack_pointer() such as m68k continue to build]
-
+[irogers: rebased onto v4: add UNWIND_USER_CFA_REGISTER and cfa_reg to
+ struct unwind_user_frame, translate them in kernel/unwind/user_cfi.c,
+ and use add_user_off() for overflow/compat-width checking]
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- MAINTAINERS                             |  1 +
- include/asm-generic/Kbuild              |  1 +
- include/asm-generic/unwind_user_types.h |  5 +++
- include/linux/unwind_user.h             | 50 +++++++++++++++++++++++++
- include/linux/unwind_user_types.h       | 46 +++++++++++++++++++++--
- kernel/unwind/user.c                    | 21 +++++++++--
- kernel/unwind/user_cfi.c                | 16 +++++---
- 7 files changed, 126 insertions(+), 14 deletions(-)
- create mode 100644 include/asm-generic/unwind_user_types.h
+ include/linux/unwind_user_types.h | 6 +++++-
+ kernel/unwind/user.c              | 9 +++++++++
+ kernel/unwind/user_cfi.c          | 6 ++++--
+ 3 files changed, 18 insertions(+), 3 deletions(-)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 38fdab4554c6..aa5ea0090cb6 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -29280,6 +29280,7 @@ USERSPACE STACK UNWINDING
- M:	Josh Poimboeuf <jpoimboe@kernel.org>
- M:	Steven Rostedt <rostedt@goodmis.org>
- S:	Maintained
-+F:	include/asm-generic/unwind_user*.h
- F:	include/linux/unwind*.h
- F:	kernel/unwind/
- 
-diff --git a/include/asm-generic/Kbuild b/include/asm-generic/Kbuild
-index b7a388bef6ea..25088bf67ad4 100644
---- a/include/asm-generic/Kbuild
-+++ b/include/asm-generic/Kbuild
-@@ -62,6 +62,7 @@ mandatory-y += topology.h
- mandatory-y += trace_clock.h
- mandatory-y += uaccess.h
- mandatory-y += unwind_user.h
-+mandatory-y += unwind_user_types.h
- mandatory-y += vdso/clocksource.h
- mandatory-y += vdso/vsyscall.h
- mandatory-y += vermagic.h
-diff --git a/include/asm-generic/unwind_user_types.h b/include/asm-generic/unwind_user_types.h
-new file mode 100644
-index 000000000000..f568b82e52cd
---- /dev/null
-+++ b/include/asm-generic/unwind_user_types.h
-@@ -0,0 +1,5 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+#ifndef _ASM_GENERIC_UNWIND_USER_TYPES_H
-+#define _ASM_GENERIC_UNWIND_USER_TYPES_H
-+
-+#endif /* _ASM_GENERIC_UNWIND_USER_TYPES_H */
-diff --git a/include/linux/unwind_user.h b/include/linux/unwind_user.h
-index 677c6048f891..1aef51052976 100644
---- a/include/linux/unwind_user.h
-+++ b/include/linux/unwind_user.h
-@@ -84,6 +84,56 @@ static inline bool unwind_user_link_register(struct pt_regs *regs,
- #define unwind_user_link_register unwind_user_link_register
- #endif
- 
-+#ifndef unwind_user_init_regs
-+/**
-+ * unwind_user_init_regs() - Default initialization of the register state
-+ * @state: Unwind state to populate.
-+ * @regs: User-mode register state.
-+ *
-+ * Populate @state->sp, @state->fp, and, if the architecture has a link
-+ * register, @state->ra from @regs, and set @state->sp_valid and
-+ * @state->ra_valid accordingly.
-+ *
-+ * An architecture that defines ARCH_UNWIND_USER_REGS to provide more than the
-+ * default registers must override this to populate all of them and to set
-+ * @state->regs_valid.
-+ */
-+static inline void unwind_user_init_regs(struct unwind_user_state *state,
-+					 struct pt_regs *regs)
-+{
-+#ifdef CONFIG_UNWIND_USER
-+	state->sp = user_stack_pointer(regs);
-+	state->sp_valid = true;
-+	state->fp = unwind_user_frame_pointer(regs);
-+	state->ra_valid = unwind_user_link_register(regs, &state->ra);
-+#endif
-+}
-+
-+#define unwind_user_init_regs unwind_user_init_regs
-+#endif
-+
-+#ifndef unwind_user_get_reg
-+/**
-+ * unwind_user_get_reg() - Default stub for architectures without register rules
-+ * @state: Current user unwind state.
-+ * @val: Output register value.
-+ * @regnum: DWARF register number.
-+ *
-+ * Used to resolve register rules in a frame whose register state is valid
-+ * (@state->regs_valid), e.g. on s390 where GPRs may be saved in FPRs in leaf
-+ * functions.
-+ *
-+ * Return: -EINVAL on architectures that do not support register rules.
-+ */
-+static inline int unwind_user_get_reg(struct unwind_user_state *state,
-+				      unsigned long *val, unsigned int regnum)
-+{
-+	return -EINVAL;
-+}
-+
-+#define unwind_user_get_reg unwind_user_get_reg
-+#endif
-+
- #ifndef unwind_user_strip_pac
- /**
-  * unwind_user_strip_pac() - Default no-op PAC stripping helper
 diff --git a/include/linux/unwind_user_types.h b/include/linux/unwind_user_types.h
-index efd431b12901..2c0435c90c82 100644
+index 2c0435c90c82..c68e4878f413 100644
 --- a/include/linux/unwind_user_types.h
 +++ b/include/linux/unwind_user_types.h
-@@ -3,8 +3,10 @@
- #define _LINUX_UNWIND_USER_TYPES_H
- 
- #include <linux/bits.h>
-+#include <linux/stddef.h>
- #include <linux/types.h>
- #include <linux/unwind_dwarf_cfi.h>
-+#include <asm/unwind_user_types.h>
- 
- struct mm_struct;
- 
-@@ -70,6 +72,7 @@ enum unwind_user_cfa_rule {
-  * @UNWIND_USER_REG_FP_OFFSET: Saved relative to FP at *(FP + off).
-  * @UNWIND_USER_REG_SP_OFFSET: Saved relative to SP at *(SP + off).
-  * @UNWIND_USER_REG_VAL_OFFSET: Value is CFA + off; only used for SP.
-+ * @UNWIND_USER_REG_REGISTER: Saved in another register (DW_CFA_register).
-  * @UNWIND_USER_REG_UNDEFINED: Explicitly undefined (marks bottom of stack for
-  *                             RA, or untracked/zeroed for FP).
+@@ -55,6 +55,7 @@ struct unwind_stacktrace {
+  * @UNWIND_USER_CFA_FP: CFA = FP + @cfa_off.
+  * @UNWIND_USER_CFA_FP_INDIRECT: CFA = *(FP + @cfa_off) (DRAP frame).
+  * @UNWIND_USER_CFA_SP_INDIRECT: CFA = *(SP + @cfa_off) (sigframe).
++ * @UNWIND_USER_CFA_REGISTER: CFA = reg(@cfa_reg) + @cfa_off.
   */
-@@ -79,6 +82,7 @@ enum unwind_user_reg_rule {
- 	UNWIND_USER_REG_FP_OFFSET,
- 	UNWIND_USER_REG_SP_OFFSET,
- 	UNWIND_USER_REG_VAL_OFFSET,
-+	UNWIND_USER_REG_REGISTER,
- 	UNWIND_USER_REG_UNDEFINED,
+ enum unwind_user_cfa_rule {
+ 	UNWIND_USER_CFA_UNDEFINED = 0,
+@@ -62,6 +63,7 @@ enum unwind_user_cfa_rule {
+ 	UNWIND_USER_CFA_FP,
+ 	UNWIND_USER_CFA_FP_INDIRECT,
+ 	UNWIND_USER_CFA_SP_INDIRECT,
++	UNWIND_USER_CFA_REGISTER,
  };
  
-@@ -90,8 +94,14 @@ enum unwind_user_reg_rule {
+ /**
+@@ -88,11 +90,12 @@ enum unwind_user_reg_rule {
+ 
+ /**
+  * struct unwind_user_frame - Evaluated unwind rule for stepping one user frame
+- * @cfa_off: Byte offset added to the CFA base register (SP or FP) to form CFA.
++ * @cfa_off: Byte offset added to the CFA base register to form CFA.
+  * @sp_off: Byte offset used to recover SP when @sp_rule is an offset rule.
+  * @fp_off: Byte offset used to load saved FP when @fp_rule is an offset rule.
   * @ra_off: Byte offset used to load saved RA when @ra_rule is an offset rule.
   * @cfa_rule: CFA computation mode (&enum unwind_user_cfa_rule).
++ * @cfa_reg: DWARF register number when @cfa_rule is %UNWIND_USER_CFA_REGISTER.
   * @sp_rule: Recovery rule for SP (&enum unwind_user_reg_rule).
-+ * @sp_reg: DWARF register number holding saved SP when @sp_rule is
-+ *          %UNWIND_USER_REG_REGISTER.
-  * @fp_rule: Recovery rule for FP (&enum unwind_user_reg_rule).
-+ * @fp_reg: DWARF register number holding saved FP when @fp_rule is
-+ *          %UNWIND_USER_REG_REGISTER.
-  * @ra_rule: Recovery rule for RA (&enum unwind_user_reg_rule).
-+ * @ra_reg: DWARF register number holding saved RA when @ra_rule is
-+ *          %UNWIND_USER_REG_REGISTER.
-  * @ra_signed: True if the recovered RA carries an AArch64 PAC signature.
-  */
- struct unwind_user_frame {
-@@ -101,8 +111,11 @@ struct unwind_user_frame {
+  * @sp_reg: DWARF register number holding saved SP when @sp_rule is
+  *          %UNWIND_USER_REG_REGISTER.
+@@ -110,6 +113,7 @@ struct unwind_user_frame {
+ 	s32 fp_off;
  	s32 ra_off;
  	u8 cfa_rule;
++	u8 cfa_reg;
  	u8 sp_rule;
-+	u8 sp_reg;
+ 	u8 sp_reg;
  	u8 fp_rule;
-+	u8 fp_reg;
- 	u8 ra_rule;
-+	u8 ra_reg;
- 	bool ra_signed;
- };
- 
-@@ -142,10 +155,23 @@ struct unwind_user_cfi_table {
- 
- #define UNWIND_USER_MAX_SIGNALS	4U
- 
-+/*
-+ * ARCH_UNWIND_USER_REGS - Member declarations of struct unwind_user_regs
-+ *
-+ * An architecture may define this in <asm/unwind_user_types.h> to extend the
-+ * register state, e.g. to provide all registers an unwind rule can refer to.
-+ * Must include sp, fp, and ra, which the generic code accesses, and which
-+ * may alias other members.
-+ *
-+ * The register state is populated by unwind_user_init_regs() and, in a frame
-+ * interrupted by a signal, by unwind_user_sigreturn().
-+ */
-+
- /**
-  * struct unwind_user_state - Iteration state for a user-space stack walk
-  * @ip: Current frame's user instruction pointer.
-- * @sp: Current frame's user stack pointer.
-+ * @sp: Current frame's user stack pointer (part of &struct unwind_user_regs
-+ *      @regs, which architectures may extend via ARCH_UNWIND_USER_REGS).
-  * @fp: Current frame's user frame pointer.
-  * @ra: Link register value for leaf/topmost frames when @ra_valid is true.
-  * @ws: User word size in bytes (4 for compat 32-bit tasks, 8 for 64-bit tasks).
-@@ -156,6 +182,9 @@ struct unwind_user_cfi_table {
-  * @sp_valid: True if @sp holds the exact stack pointer of the current frame;
-  *            false after an architectural FP step that only establishes a lower
-  *            bound on the caller's SP.
-+ * @regs_valid: True if all registers of @regs hold their values at the time
-+ *              the current frame was interrupted, i.e. for the topmost frame
-+ *              and for a frame interrupted by a signal.
-  * @signal: True if the current frame was entered from a signal trampoline, so
-  *          @ip points directly at the interrupted instruction rather than
-  *          immediately after a call instruction.
-@@ -164,15 +193,24 @@ struct unwind_user_cfi_table {
-  */
- struct unwind_user_state {
- 	unsigned long				ip;
--	unsigned long				sp;
--	unsigned long				fp;
--	unsigned long				ra;
-+#ifdef ARCH_UNWIND_USER_REGS
-+	/* private: */
-+	struct_group_tagged(unwind_user_regs, regs, ARCH_UNWIND_USER_REGS);
-+	/* public: */
-+#else
-+	struct_group_tagged(unwind_user_regs, regs,
-+		unsigned long			sp;
-+		unsigned long			fp;
-+		unsigned long			ra;
-+	);
-+#endif
- 	unsigned int				ws;
- 	enum unwind_user_type			current_type;
- 	unsigned int				available_types;
- 	unsigned int				nr_signals;
- 	bool					ra_valid;
- 	bool					sp_valid;
-+	bool					regs_valid;
- 	bool					signal;
- 	bool					topmost;
- 	bool					done;
 diff --git a/kernel/unwind/user.c b/kernel/unwind/user.c
-index 8e2d4193cabf..23555d599f51 100644
+index 23555d599f51..634de5c2a092 100644
 --- a/kernel/unwind/user.c
 +++ b/kernel/unwind/user.c
-@@ -175,6 +175,11 @@ static int unwind_user_next_common(struct unwind_user_state *state,
- 		if (!add_user_off(cfa, frame->sp_off, state->ws, &sp))
+@@ -158,6 +158,15 @@ static int unwind_user_next_common(struct unwind_user_state *state,
+ 		    get_user_word(&cfa, state->fp, frame->cfa_off, state->ws))
  			return -EINVAL;
  		break;
-+	case UNWIND_USER_REG_REGISTER:
++	case UNWIND_USER_CFA_REGISTER: {
++		unsigned long reg;
++
 +		if (!state->regs_valid ||
-+		    unwind_user_get_reg(state, &sp, frame->sp_reg))
++		    unwind_user_get_reg(state, &reg, frame->cfa_reg) ||
++		    !add_user_off(reg, frame->cfa_off, state->ws, &cfa))
 +			return -EINVAL;
 +		break;
++	}
  	default:
- 		if (unwind_user_read_reg(state, frame->sp_rule, cfa,
- 					 frame->sp_off, &sp))
-@@ -203,6 +208,11 @@ static int unwind_user_next_common(struct unwind_user_state *state,
- 			return -EINVAL;
- 		ra = state->ra;
- 		break;
-+	case UNWIND_USER_REG_REGISTER:
-+		if (!state->regs_valid ||
-+		    unwind_user_get_reg(state, &ra, frame->ra_reg))
-+			return -EINVAL;
-+		break;
- 	case UNWIND_USER_REG_UNDEFINED:
- 		state->done = true;
- 		return -ENOENT;
-@@ -224,6 +234,11 @@ static int unwind_user_next_common(struct unwind_user_state *state,
- 	case UNWIND_USER_REG_SAME:
- 		fp = state->fp;
- 		break;
-+	case UNWIND_USER_REG_REGISTER:
-+		if (!state->regs_valid ||
-+		    unwind_user_get_reg(state, &fp, frame->fp_reg))
-+			fp = 0;
-+		break;
- 	case UNWIND_USER_REG_UNDEFINED:
- 		fp = 0;
- 		break;
-@@ -241,6 +256,7 @@ static int unwind_user_next_common(struct unwind_user_state *state,
- 		state->nr_signals++;
- 	state->signal = signal;
- 	state->ra_valid = false;
-+	state->regs_valid = false;
- 	state->topmost = false;
- 	return 0;
- }
-@@ -343,15 +359,12 @@ static int unwind_user_start(struct unwind_user_state *state)
- 		state->available_types |= UNWIND_USER_TYPE_FP;
- 
- 	state->ip = instruction_pointer(regs);
--	state->sp = user_stack_pointer(regs);
--	state->fp = unwind_user_frame_pointer(regs);
--	state->ra_valid = unwind_user_link_register(regs, &state->ra);
- 	state->ws = unwind_user_word_size(regs);
- 	if (!state->ws) {
- 		state->done = true;
  		return -EINVAL;
  	}
--	state->sp_valid = true;
-+	unwind_user_init_regs(state, regs);
- 	state->topmost = true;
- 
- 	return 0;
 diff --git a/kernel/unwind/user_cfi.c b/kernel/unwind/user_cfi.c
-index 1716ed80b020..31c74f408193 100644
+index 31c74f408193..7de39771772e 100644
 --- a/kernel/unwind/user_cfi.c
 +++ b/kernel/unwind/user_cfi.c
-@@ -476,6 +476,8 @@ static enum unwind_user_reg_rule cfi_to_user_reg_rule(u8 reg_rule)
- 		return UNWIND_USER_REG_SP_OFFSET;
- 	case DWARF_CFI_RULE_VAL_OFFSET:
- 		return UNWIND_USER_REG_VAL_OFFSET;
-+	case DWARF_CFI_RULE_REGISTER:
-+		return UNWIND_USER_REG_REGISTER;
+@@ -451,6 +451,8 @@ static enum unwind_user_cfa_rule cfi_to_user_cfa_rule(u8 cfa_rule)
+ 		return UNWIND_USER_CFA_FP_INDIRECT;
+ 	case DWARF_CFI_CFA_SP_INDIRECT:
+ 		return UNWIND_USER_CFA_SP_INDIRECT;
++	case DWARF_CFI_CFA_REGISTER:
++		return UNWIND_USER_CFA_REGISTER;
  	default:
- 		return UNWIND_USER_REG_UNDEFINED;
+ 		return UNWIND_USER_CFA_UNDEFINED;
  	}
-@@ -557,16 +559,15 @@ int unwind_user_next_cfi(struct unwind_user_state *state,
- 	}
+@@ -560,13 +562,12 @@ int unwind_user_next_cfi(struct unwind_user_state *state,
  
  	/*
--	 * Generic user unwinding tracks SP, FP, and default RA rather than
--	 * arbitrary GPRs. Reject unsupported CFA/SP/RA rules so callers may
--	 * fall back to FP, while degrading FP REGISTER rules to UNDEFINED
--	 * (fp = 0) to avoid truncating an otherwise valid walk.
-+	 * Reject unsupported CFA, SP, and RA rules so callers may fall back to
-+	 * FP. Register rules for SP, FP, and RA are forwarded to
-+	 * unwind_user_next_common(), which resolves them via
-+	 * unwind_user_get_reg() when state->regs_valid is set (and degrades
-+	 * unresolvable FP register rules to fp = 0).
+ 	 * Reject unsupported CFA, SP, and RA rules so callers may fall back to
+-	 * FP. Register rules for SP, FP, and RA are forwarded to
++	 * FP. Register-based CFA and SP/FP/RA register rules are forwarded to
+ 	 * unwind_user_next_common(), which resolves them via
+ 	 * unwind_user_get_reg() when state->regs_valid is set (and degrades
+ 	 * unresolvable FP register rules to fp = 0).
  	 */
  	if (row.cfa_rule == DWARF_CFI_CFA_UNDEFINED ||
- 	    row.cfa_rule == DWARF_CFI_CFA_REGISTER ||
--	    row.sp_rule == DWARF_CFI_RULE_REGISTER ||
+-	    row.cfa_rule == DWARF_CFI_CFA_REGISTER ||
  	    row.sp_rule == DWARF_CFI_RULE_UNDEFINED ||
--	    row.ra_rule == DWARF_CFI_RULE_REGISTER ||
  	    row.ra_rule == DWARF_CFI_RULE_VAL_OFFSET)
  		return -EINVAL;
- 
-@@ -577,8 +578,11 @@ int unwind_user_next_cfi(struct unwind_user_state *state,
+@@ -577,6 +578,7 @@ int unwind_user_next_cfi(struct unwind_user_state *state,
+ 		.fp_off		= row.fp_off,
  		.ra_off		= row.ra_off,
  		.cfa_rule	= cfi_to_user_cfa_rule(row.cfa_rule),
++		.cfa_reg	= row.cfa_reg,
  		.sp_rule	= cfi_to_user_reg_rule(row.sp_rule),
-+		.sp_reg		= row.sp_reg,
+ 		.sp_reg		= row.sp_reg,
  		.fp_rule	= cfi_to_user_reg_rule(row.fp_rule),
-+		.fp_reg		= row.fp_reg,
- 		.ra_rule	= cfi_to_user_reg_rule(row.ra_rule),
-+		.ra_reg		= row.ra_reg,
- 		.ra_signed	= row.ra_signed,
- 	};
- 	*out_signal = row.signal;
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
