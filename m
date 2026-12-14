@@ -1,62 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797210506;
-	b=v6FhF+0X6gcLyAdt+kxuJf9UaqLW2FrNgptjxg4mF1siH9qWg9AcK4sFworBp25TyFTo
-	 Ef6GdBmxX/+OZouJvTLrfqjoVllwMXmGO1kIYIeRzIYZskszhLBdhApvL5XwIDVDFE7wn
-	 xVNZKR92eXmh9e0fGN2dDRYzJ1f6GpOMUigjjsYSwB8ytn+OS7BHAClcfwVWsdJQUsrMP
-	 1Egs6N/MpfzYIgz/kn1Qrml24zkPxlwPsWzkviW4AmwykTFJfdnNHvq7ytxvp1oypYDSj
-	 2kB/MGsYGbTXmoZ5x8aYvPk4btcpHbVIxLbSGGwTmWkXfTG2jgzbrApxVSXe7G5LyxQ==
+	t=1797232352;
+	b=mOip0DBkXjQRjlaCgCK+WY2sd0Cyb0Qm+1DNB+YESemTnNZe62rJ1a9uYRY8VyFptYJx
+	 1y7H9AS65kRd0f4lL/dqY3jk3j2PWbRc3QTunC4/95UA3WJIr67+5vGIt4GYgdK3Rldse
+	 HtO8Hdf8/35EXkkxl/nFXaTZBzAZ6WzJqr1Mo87vekBJQQ7Gvne989hkSZu0uZz05JGog
+	 bu4soRCZcvVSg2s3kflyQ8ImZM2C+ieWdWi/EfuJipnJ/VoNeGwqGkF6UHywRs75ddsOX
+	 92CIVXBTe37RsleduyuK3tcuksYJBazVmtCk/9iaiiJNlxJktoHWIxd6bzy1LF+d1Ow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797210506;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=MxTTgD740Ll3jtkmha1q/sJNfxRGHE6jUAfyfRQ5Q0k=;
-	b=Oq++FttXIJbunbBwPDyMmpRtP/3NsvSSybTBEbYeMcuA0GNylhfHk4Ver51kN/BDzgM0
-	 qQtKWfmdwA8FHZasa+Anpyr1OKsTI/W3CleUYmPL6rFX63EIm5WYZuethAf5tFWvwVTn7
-	 F9U+CCmswdp0Nosl2ZkORMJpcMOt9ZbsOk2lpkHNOtHNTYqzRYufFTPQgToklShi/XpS9
-	 do/LaNS/cELHVvStXp3k40hAhOCyhG0NC1MtA4Ph6G48FRNMlMofeu2rZ1iivVqth13sF
-	 hVlay7oSckAI24vFY67hRdCJ9V+2OcPi58ohWj9Yg9ihUC1iQpJ57wQhzJiMjyj8eXQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797232352;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=QhY7E8+gQm2aD6vnhAdsC/xFU+dJeLiKWSs6pFYuct4=;
+	b=hg5jWgKnYfKaAfnKLRXNnZ6s51Oj4l5KxQ1HV66B4852lOhZPecApZu2Uo9it/vyNQGm
+	 GGSzd3f2+aPlGXzAFn2Z78ei48ouLXGl4k/nO7ZeEXtLs0VHszWWHEt8IoZ1EeFs1Qirm
+	 ZiIKuhHr5h0BLVWUIvR9Nd+e/5J3AI8yzq4D5MV0qV1HCrVxl/GBlVUo7Acbx0dZza3ns
+	 5kXbMbQx2ePM8xqN27pWbDIunJLJagd+M490+TADoJsOsfPbv3lgNIQtdsGl6GD8LIW9F
+	 70aqtnxJrNkE7RStDAGqsT8p2vjL2sElIdwWnoFlZKj7Ze/01ATKpjjdo1hJmWfeAwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XMkP9+yK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--wayneyan.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nCgizojv;
+	arc=none smtp.remote-ip=209.85.215.198
+Received: from mail-pg1-f198.google.com (mail-pg1-f198.google.com [209.85.215.198])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF69B606A31D;
-	Mon, 14 Dec 2026 01:08:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B8F4606A327
+	for <linux-arch@vger.kernel.org>; Mon, 14 Dec 2026 07:12:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B8F4606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--wayneyan.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XMkP9+yK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 346181F00936;
-	Mon, 14 Dec 2026 01:08:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797210506;
-	bh=MxTTgD740Ll3jtkmha1q/sJNfxRGHE6jUAfyfRQ5Q0k=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=XMkP9+yKkF2AEXTKbsVEG7vRdy4hJcFvshb41MMfDhScX0CyCKYRHyMl2S0esSXBq
-	 CWcBQeY2es3AnNdxxs67/dNx26eL6+nCNJ0GoaOgRTsEH3Q+C5rEnei1ubFhcUhWCB
-	 rOiatT2QUXKI3uemR5AdTbpaPF8RyjN196cqQ09fzHqNWIWgbkZYOVyZQ6jkDKJG2y
-	 CoNvpiK5fAEL1IkIjCp5J3glo4WemvskamVGbSGDPt1DVRYxOQV3nXy/XYazew+/Wv
-	 jsdaQ1ievG6cyHbc2UtgMC4j7GSbUYfYRxWKTa0TgeqipP5EWzoIp5ExRJrnerSR8A
-	 Z19yToTlV0XXg==
-Date: Sun, 13 Dec 2026 17:08:25 -0800
-From: Wei Liu <wei.liu@kernel.org>
-To: Magnus Kulke <magnuskulke@linux.microsoft.com>
-Cc: linux-hyperv@vger.kernel.org, Wei Liu <liuwe@microsoft.com>,
-	"K. Y. Srinivasan" <kys@microsoft.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Mukesh R <mrathor@linux.microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>,
-	Magnus Kulke <magnuskulke@microsoft.com>,
-	Anirudh Rayabharam <Anirudh.Rayabharam@microsoft.com>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	linux-kernel@vger.kernel.org,
-	Souradeep Chakrabarti <schakrabarti@microsoft.com>,
-	Long Li <longli@microsoft.com>, Dexuan Cui <decui@microsoft.com>,
-	Arnd Bergmann <arnd@arndb.de>, linux-arch@vger.kernel.org
-Subject: Re: [PATCH v5] mshv: remove deposited pages from direct map
-Message-ID: <20261214010825.GA2764453@liuwe-devbox-debian-v2.local>
-References: <20261103152416.404545-1-magnuskulke@linux.microsoft.com>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nCgizojv
+Received: by mail-pg1-f198.google.com with SMTP id 41be03b00d2f7-ce1abe80f8bso1296336a12.3
+        for <linux-arch@vger.kernel.org>; Sun, 13 Dec 2026 23:12:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797232351; x=1797837151; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=QhY7E8+gQm2aD6vnhAdsC/xFU+dJeLiKWSs6pFYuct4=;
+        b=nCgizojvo3NQ0fi5Ji4J998Od8/UQdCRHASq8V4RBYDjCuEa7mJQUWg83IFDSZndst
+         f9ozANiAoABC3F0biL2jy+dD5ehLlae/CzyRJRIVnDJ/IEYtWsHvu1Z/k6ksuitJtGBh
+         LlU97PFmbUrD4+D7GKCzzRctcVRsat/3KCk45FJj6MpVbpN87Jz9mjI1vChPfTqO1CSB
+         nokbZKS84ExKxLO4gluO4JEeX96b8tHOiNRzdTyWmYRHKEdt5OwQgG5bF7F4s6lwtybc
+         WbT6nmcineVmsaZ+kKTODiA8v1bZHBpHjHUGVisYCZgvHw1sLocaZ3AGDNfAQ2DtZ8Mi
+         M+Ww==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797232351; x=1797837151;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=QhY7E8+gQm2aD6vnhAdsC/xFU+dJeLiKWSs6pFYuct4=;
+        b=JshV/T6MDC7ar+RUjYMB27nTFzRJ8qbIwebI4yP57jK/v9uCi4M9V/4pIsMEaPQ/OT
+         62EDap4e6fHn3KGZnk9aiWYg0aQKiNkx0tkiH23SMWFKWqCafy0O4EyI50Fizz8Y4m6S
+         k8lPI61Bb++qtNqweRrd2W8ijuXwnA3PI6FibsbOr16jkLhrqAANF+SuCnwHl3ItH8wf
+         GCBP+D4y/JPS7aTs+7j+XHv/cdiEINz7cpPsS92IKo+vOk7uWQjVGcqYNNaFoGN9QbY2
+         JdlC4iQnKaEN4KLyx+Jvnd+yU7ulCDtXA6SMdxTigTxX2LAmzUsYcj897A+bV8rtNg4q
+         XnAw==
+X-Forwarded-Encrypted: i=1; AL+hErGCUZPVDaSV0G4KowoaUTn9AvwbXhpu+FGCILanMLmA2kpd64SSaq4cTyNlVDKGE+Bb0wXz8MpBEfNv@vger.kernel.org
+X-Gm-Message-State: APuU4Z963Qi3afoTIE8GbyUYcMtBUP/qzY6+8WnrTmfoy7Vp1ZXt3dZV
+	uYl+is8fhyYH3l3Nfb22zipoBw5exa5K2R1CRWh/6Ju03BCtBY5Sf5Ca3ODHU/BzwD0ZK2jOOzi
+	hVeEVHbU/DBImEg==
+X-Received: from pgby5-n2.prod.google.com ([2002:a05:6a02:6505:20b0:ce1:6563:5881])
+ (user=wayneyan job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6a20:4305:b0:414:2f28:b381 with SMTP id adf61e73a8af0-422f3531eb9mr5317290637.12.1797232350816;
+ Sun, 13 Dec 2026 23:12:30 -0800 (PST)
+Date: Mon, 14 Dec 2026 15:12:28 +0800
 X-Mailing-List: linux-arch@vger.kernel.org
 List-Id: <linux-arch.vger.kernel.org>
 List-Post: <mailto:linux-arch@vger.kernel.org>
@@ -65,81 +75,45 @@ List-Subscribe: <mailto:linux-arch+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-arch+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arch+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261103152416.404545-1-magnuskulke@linux.microsoft.com>
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261214071228.2916330-1-wayneyan@google.com>
+Subject: [RFC] Interest in an MMIO extension for LKMM?
+From: Wayne Yan <wayneyan@google.com>
+To: Alan Stern <stern@rowland.harvard.edu>, Andrea Parri <parri.andrea@gmail.com>, 
+	Will Deacon <will@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
+	Boqun Feng <boqun.feng@gmail.com>, Nicholas Piggin <npiggin@gmail.com>, 
+	David Howells <dhowells@redhat.com>, Jade Alglave <j.alglave@ucl.ac.uk>, 
+	Luc Maranget <luc.maranget@inria.fr>, "Paul E . McKenney" <paulmck@kernel.org>
+Cc: Akira Yokosawa <akiyks@gmail.com>, Daniel Lustig <dlustig@nvidia.com>, 
+	Joel Fernandes <joelagnelf@nvidia.com>, lkmm@lists.linux.dev, linux-arch@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Mars Cheng <marscheng@google.com>, 
+	Kuan-Wei Chiu <visitorckw@google.com>, Wayne Yan <wayneyan@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-On Tue, Nov 03, 2026 at 04:24:16PM +0100, Magnus Kulke wrote:
-> hv_call_deposit_pages() donates pages (deposit) to hypervisor for L2
-> guest on L1VH systems via HVCALL_DEPOSIT_MEMORY. The hypervisor takes
-> ownership of those pages and per contract revokes root partition
-> access to them, raising a #GP on access from the L1VH root partition.
-> 
-> However, the pages remain mapped in the kernel direct map, so kernel
-> code may still access them even though the hypervisor has revoked
-> access.
-> 
-> Helpers such as "load_unaligned_zeropad()" deliberately read past the
-> end of a buffer and across page boundaries. A read into an unmapped
-> page is tolerated and triggers a #PF, for which the kernel executes
-> a fixup in the exception table.
-> 
-> If such a call steps into a page that has been deposited, the access
-> raises a #GP by the hypervisor from which the above handler cannot
-> recover and the kernel panics:
-> 
->   Oops: general protection fault, maybe for address 0xff1100941a3dfffc
->   RIP: 0010:csum_partial+0xe5/0x110
-> 
-> This condition will appear on L1VH system that have created L2
-> partitions (and hence deposited pages) and exercise networking code
-> paths such as csum_partial() can trigger this condition when a buffer
-> ends close to a page boundary (e.g fffc in the above example).
-> 
-> The fix is to remove the deposited pages from the direct map before
-> they are passed to the hypervisor, and restore them when the hypervisor
-> returns them again.
-> 
-> We want to avoid flushing the TLB in the loop, so we use
-> set_direct_map_invalid_noflush() when marking a deposited page invalid
-> and flush the affected page ranges in one go ourselves. In the opposite
-> direction this is not required:
-> 
->   > If a paging-structure entry is modified to change the P flag from
->   > 0 to 1, no invalidation is necessary. This is because no TLB entry
->   > or paging-structure cache entry is created with information from a
->   > paging-structure entry in which the P flag is 0.
-> 
-> (Intel SDM Vol. 3, 4.10.4.3)
-> 
-> Signed-off-by: Magnus Kulke <magnuskulke@linux.microsoft.com>
-> 
-> Changes since v4:
-> 
-> - Adjusted for set_direct_map_{default,invalid}_noflush() signature
->   changes
-> - Stop direct-map removal at first failure, restore/free supplied
->   pages within the helper
-> - Leak only pages that cannot be restored
-> - Extract contiguous pfn-run detection into helper
-> 
-> Changes since v3:
-> 
-> - Batch contiguous pages in the restore path
-> - Adjusted comment about failure modes
-> 
-> Changes since v2:
-> - Checkpatch format fix
-> 
-> Changes since RFC:
-> - Handle direct-map restoration failures without returning unmapped
->   pages to the allocator.
-> - Move freeing of withdrawn pages into the restoration helper.
-> ---
->  drivers/hv/hv_proc.c           | 112 +++++++++++++++++++++++++++++++--
->  drivers/hv/mshv_root_hv_call.c |   4 +-
->  include/asm-generic/mshyperv.h |   4 ++
->  3 files changed, 112 insertions(+), 8 deletions(-)
+Hi all,
 
-Queued to hyperv-next.
+We have been prototyping an MMIO extension for LKMM covering the
+portable CPU-side ordering guarantees for readX()/writeX(), relaxed
+variants, and IO barriers documented in
+Documentation/memory-barriers.txt and
+Documentation/driver-api/device-io.rst.
+
+Following Alan's suggestion from an earlier thread, the MMIO rules
+live in a separate mmio.cat / mmio.bell included at the start of
+linux-kernel.cat. However, we still have to modify the original model
+to scope SMP barriers and RCU to RAM operations, as well as to
+incorporate the additional ordering guarantees into hb and
+propagation.
+
+The main simplification currently is that all MMIO locations in a
+litmus test are treated as belonging to a single peripheral.
+
+Before preparing an RFC patch series, we wanted to check:
+
+1. Would LKMM be interested in incorporating an extension like this?
+2. If so, are there specific criteria or prerequisites you would want
+   to see met?
+
+Thanks,
+Wayne
