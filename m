@@ -1,72 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.198
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797232352;
-	b=mOip0DBkXjQRjlaCgCK+WY2sd0Cyb0Qm+1DNB+YESemTnNZe62rJ1a9uYRY8VyFptYJx
-	 1y7H9AS65kRd0f4lL/dqY3jk3j2PWbRc3QTunC4/95UA3WJIr67+5vGIt4GYgdK3Rldse
-	 HtO8Hdf8/35EXkkxl/nFXaTZBzAZ6WzJqr1Mo87vekBJQQ7Gvne989hkSZu0uZz05JGog
-	 bu4soRCZcvVSg2s3kflyQ8ImZM2C+ieWdWi/EfuJipnJ/VoNeGwqGkF6UHywRs75ddsOX
-	 92CIVXBTe37RsleduyuK3tcuksYJBazVmtCk/9iaiiJNlxJktoHWIxd6bzy1LF+d1Ow==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797232352;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.173
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797244834;
+	b=CY54zVAR/MQCv38LQUGqfYpNfN5f8qfIj+9+2qKOBGu2M18ZSRkYYhy49yyxSv10gkLu
+	 eqqNBaxxvmgyNZ1920ED2VKNw6NbHGDd7HCjILPKcy4Xg1po3wT1iL5AAT5Jvsis9qX6y
+	 FshQAjBpVhTszp4hX8jsGQ5MFyLTJGixPNakS2f6Dmt/fH/XzzI+tdRhFUgUxDYUq4Wnd
+	 R2PNFvesZrG2Eni+baUY5IgSAW5QSmRlxQcD133qc4Z8KIpm99c00VuUdamjqgX+/R/qS
+	 eID5qKM0sNMv8aEdMWtYS5OsqhBfrct1QM7yXtJSEv6af/LSmY4mo7VsQtb9ZPUmbKg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797244834;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=QhY7E8+gQm2aD6vnhAdsC/xFU+dJeLiKWSs6pFYuct4=;
-	b=hg5jWgKnYfKaAfnKLRXNnZ6s51Oj4l5KxQ1HV66B4852lOhZPecApZu2Uo9it/vyNQGm
-	 GGSzd3f2+aPlGXzAFn2Z78ei48ouLXGl4k/nO7ZeEXtLs0VHszWWHEt8IoZ1EeFs1Qirm
-	 ZiIKuhHr5h0BLVWUIvR9Nd+e/5J3AI8yzq4D5MV0qV1HCrVxl/GBlVUo7Acbx0dZza3ns
-	 5kXbMbQx2ePM8xqN27pWbDIunJLJagd+M490+TADoJsOsfPbv3lgNIQtdsGl6GD8LIW9F
-	 70aqtnxJrNkE7RStDAGqsT8p2vjL2sElIdwWnoFlZKj7Ze/01ATKpjjdo1hJmWfeAwA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--wayneyan.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nCgizojv;
-	arc=none smtp.remote-ip=209.85.215.198
-Received: from mail-pg1-f198.google.com (mail-pg1-f198.google.com [209.85.215.198])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=ur5coUvphmu30smayD7wCz15ZNg2bT7PcH9OWVK9ma8=;
+	b=HWe4gz2dXPblNg6Mu0Y2S0TUIkl8VEUQQk/9okEQPgdfXjAvRyrRFleiLWF4Ph0iiIg/
+	 p+wbBuI3HksvY+d29iif2vBqNYnB/nFbn6uWkt0AK1yOIzFCeiYXj22LoYt0FDUIgABc2
+	 OCTMHsl6RE4Y4bzx8N0OWO/f7HrQwVVJtnGX/twuhMurgdwJjoUvAJzu6NJylSoUZgbDJ
+	 GmX+OYGQhVahYdNQdM0GYJgCDSY6LZ5sMQ2MLS4I99/fo4SrUghpcy9c84d71GAUJs8+F
+	 Ng0NcQQW0D7IOU2REKCuxUIuH6MRgZyUmE7R2wQtQfwKoGyQBwrZlxlqyD9uYu3vnlw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=0x0f.com;
+	spf=pass smtp.mailfrom=0x0f.com;
+	dkim=pass header.d=0x0f.com header.i=@0x0f.com header.a=rsa-sha256 header.s=google header.b=TuyhzK97;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B8F4606A327
-	for <linux-arch@vger.kernel.org>; Mon, 14 Dec 2026 07:12:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B8F4606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--wayneyan.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A656F606A329
+	for <linux-arch@vger.kernel.org>; Mon, 14 Dec 2026 10:40:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A656F606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=0x0f.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=0x0f.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nCgizojv
-Received: by mail-pg1-f198.google.com with SMTP id 41be03b00d2f7-ce1abe80f8bso1296336a12.3
-        for <linux-arch@vger.kernel.org>; Sun, 13 Dec 2026 23:12:31 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=0x0f.com header.i=@0x0f.com header.a=rsa-sha256 header.s=google header.b=TuyhzK97
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-386c336eab8so3144055eec.0
+        for <linux-arch@vger.kernel.org>; Mon, 14 Dec 2026 02:40:33 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797244833; cv=none;
+        d=google.com; s=arc-20260327;
+        b=sZ80ffI+s9U6BE2CoREmaeleEx3iKIJLJ6m9/sREHZ4Hnhl30D1eF06lH179TBOz3N
+         lp+7ukzs6ypjeeIGF+nAS9MN3micAqfNQsIhv+SC0DaB91tzrd2y40Zk0mt8wgula5w/
+         OlKg3PxVWam/OSRW6iPaSqKhYGAiYEOwO+Uifw5Z9RvYvLR0Nd9rMqcOreEj6SM21Ujj
+         YeYof59ODKSjkuxWCd4rKTJMG0liEN8PAXMxxOvqOQhpFetECWDff/b50ZfeEbx/rem0
+         hnP2XKnK0YRMJhUtxFylID+4lDR+Oj82saE8auMMc5rWRrOPS2AwO0UftuB/8RjD5nXo
+         JtVA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=ur5coUvphmu30smayD7wCz15ZNg2bT7PcH9OWVK9ma8=;
+        fh=YWwv3cR8dI24dRu5CAgeR6PTsbR7YbpE5mivlGMk8wc=;
+        b=IbIXPY1QdLRQMxCgE1jqZz1ssTyV+X7ET64yFg+pQ/LvwEGxzT0I1QK72wskqlpPto
+         TOjMqnPofXBR37Hq+RVcdszD3HMl36IFhs0HhIs36O6U27VK9dQ35xU54LE9+8mgDO73
+         B1fuh0yw0E8p+nhhGhYr3wZ3z9OiIqetH5PU2DFsGKO/qHzh9yVs+HQWfq7pCh9Zg6Qf
+         yiPxzBaO7dbyXN3+P2W5rbzFLlhOhBeidJnOHtoSHQqJGT3HTXxga4jYzbdFjK62oVbp
+         Hgae9O98tCPbnZa6PePMu1BFeXmW5AuSK1W2SOm+q6B8+1HJgqGQz0NQi6viqI5qHNoG
+         N/7w==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797232351; x=1797837151; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=QhY7E8+gQm2aD6vnhAdsC/xFU+dJeLiKWSs6pFYuct4=;
-        b=nCgizojvo3NQ0fi5Ji4J998Od8/UQdCRHASq8V4RBYDjCuEa7mJQUWg83IFDSZndst
-         f9ozANiAoABC3F0biL2jy+dD5ehLlae/CzyRJRIVnDJ/IEYtWsHvu1Z/k6ksuitJtGBh
-         LlU97PFmbUrD4+D7GKCzzRctcVRsat/3KCk45FJj6MpVbpN87Jz9mjI1vChPfTqO1CSB
-         nokbZKS84ExKxLO4gluO4JEeX96b8tHOiNRzdTyWmYRHKEdt5OwQgG5bF7F4s6lwtybc
-         WbT6nmcineVmsaZ+kKTODiA8v1bZHBpHjHUGVisYCZgvHw1sLocaZ3AGDNfAQ2DtZ8Mi
-         M+Ww==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797232351; x=1797837151;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=0x0f.com; s=google; t=1797244833; x=1797849633; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=QhY7E8+gQm2aD6vnhAdsC/xFU+dJeLiKWSs6pFYuct4=;
-        b=JshV/T6MDC7ar+RUjYMB27nTFzRJ8qbIwebI4yP57jK/v9uCi4M9V/4pIsMEaPQ/OT
-         62EDap4e6fHn3KGZnk9aiWYg0aQKiNkx0tkiH23SMWFKWqCafy0O4EyI50Fizz8Y4m6S
-         k8lPI61Bb++qtNqweRrd2W8ijuXwnA3PI6FibsbOr16jkLhrqAANF+SuCnwHl3ItH8wf
-         GCBP+D4y/JPS7aTs+7j+XHv/cdiEINz7cpPsS92IKo+vOk7uWQjVGcqYNNaFoGN9QbY2
-         JdlC4iQnKaEN4KLyx+Jvnd+yU7ulCDtXA6SMdxTigTxX2LAmzUsYcj897A+bV8rtNg4q
-         XnAw==
-X-Forwarded-Encrypted: i=1; AL+hErGCUZPVDaSV0G4KowoaUTn9AvwbXhpu+FGCILanMLmA2kpd64SSaq4cTyNlVDKGE+Bb0wXz8MpBEfNv@vger.kernel.org
-X-Gm-Message-State: APuU4Z963Qi3afoTIE8GbyUYcMtBUP/qzY6+8WnrTmfoy7Vp1ZXt3dZV
-	uYl+is8fhyYH3l3Nfb22zipoBw5exa5K2R1CRWh/6Ju03BCtBY5Sf5Ca3ODHU/BzwD0ZK2jOOzi
-	hVeEVHbU/DBImEg==
-X-Received: from pgby5-n2.prod.google.com ([2002:a05:6a02:6505:20b0:ce1:6563:5881])
- (user=wayneyan job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6a20:4305:b0:414:2f28:b381 with SMTP id adf61e73a8af0-422f3531eb9mr5317290637.12.1797232350816;
- Sun, 13 Dec 2026 23:12:30 -0800 (PST)
-Date: Mon, 14 Dec 2026 15:12:28 +0800
+        bh=ur5coUvphmu30smayD7wCz15ZNg2bT7PcH9OWVK9ma8=;
+        b=TuyhzK97FFsJCPkT+8SCh9CofZdGw44WrxMKNK/7jOQmDsoT5asA4zKrpZNuGGWxxB
+         iFny+7vDcKz82BFXb5tomYXSmg6CRTOG5senb36tRnaqo0gg3NMpQK9xeO4amuBh2u66
+         biYPxioNjf6h2bvdmRwpReDXq39D0pCH3Ilew=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797244833; x=1797849633;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=ur5coUvphmu30smayD7wCz15ZNg2bT7PcH9OWVK9ma8=;
+        b=NlIYikn84MQGv/ufDdDYVGgJGpV/3Jc/K14MoZhY6YyC+k7aG0Nf0/HrPa1cZjoXgp
+         62W/s7AmLUEy5MdS6w8b4e6/JgLGHGl32a6jEecHf/lzcGVIZmkRJrnogAr2k1HaXaP0
+         gONSy9xGLhuoeJZpVfjtteWJ+4uRwk7DcP7+8HGaB0zlXFSaqdgYraYzBJm1Q8BZh7St
+         MsDtYHV3MNBEnNupa4XKlfTm1nbRfrBIUO8LulucUNdnY7t1yu+LB9BxE3QaIL7bujlb
+         Qo+bxSa/BqhYgyueam8zeKwH2iV9B31Wa4YWadjGZOuKwgDv9ubS1nuim5aFRY+8HYNB
+         3vVQ==
+X-Forwarded-Encrypted: i=1; AL+hErE1la3jnq/mO/VEq/wbJrM4t+y9wvlftAbUtWi81jzdsNI2mNPjfLIWQwlwt3LTPatYvlkldgRlQRXn@vger.kernel.org
+X-Gm-Message-State: APuU4Z/f6qfqsqKqDDbRw2AKJAtOK0/ccCoMMi3eHbvcEVm9NbgeyFWi
+	1uMoR/p7xISUgIRm63NLX7w/yzxLpHY/5oe2TIXb0HqXLELww6yA+FOT71R13Xqo0egPveVZT3H
+	4vrnrS4ZRvP3B7xbNKVSJkXlZyegEiRsAEaiI15Dwjg==
+X-Gm-Gg: AZFdTZfjthdiZmi0JEvw8UTzR0V3WMbE5qi7RhGRFT6d2t/2khgNIYKwHPKX+1s0aGo
+	qFY7YWQG51eXGi0pqKSRMH3vNUDbpZGKS36kyNULsltq9ykFO2q4aFEaj5fSc4V0BCOOM5CDMpP
+	3/VTcyvjg0fl3rCTn1HuDuEAM82BzhLcV4T6O4aHwHDibTg1A5WthpXymtfhkMKCX1CZwnr0RCo
+	jz3dtbh+g/nUcbL6ekzN1KrrPo2zVMh2i8blxovH9kvPCIJZwA5tMGHlhBeUekMeJyV9UB05Mo2
+	VPx6cLftmcMJabNsNI61+WiCJqBKE8gGF0Epg4+QKmj4pa6GS/EGhVOwhCNgrFF6pa+XVMhnFee
+	9TpJCyn528jlj2rw0i1jcFE+nchsRDCKwHLU1tXB/EaVd5omqvREWJAlTr5Aq
+X-Received: by 2002:a05:7022:6a3:b0:1b6:1dbb:59cc with SMTP id
+ a92af1059eb24-1b621461e09mr9187265c88.20.1797244832647; Mon, 14 Dec 2026
+ 02:40:32 -0800 (PST)
 X-Mailing-List: linux-arch@vger.kernel.org
 List-Id: <linux-arch.vger.kernel.org>
 List-Post: <mailto:linux-arch@vger.kernel.org>
@@ -75,45 +99,46 @@ List-Subscribe: <mailto:linux-arch+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-arch+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arch+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261214071228.2916330-1-wayneyan@google.com>
-Subject: [RFC] Interest in an MMIO extension for LKMM?
-From: Wayne Yan <wayneyan@google.com>
-To: Alan Stern <stern@rowland.harvard.edu>, Andrea Parri <parri.andrea@gmail.com>, 
-	Will Deacon <will@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
-	Boqun Feng <boqun.feng@gmail.com>, Nicholas Piggin <npiggin@gmail.com>, 
-	David Howells <dhowells@redhat.com>, Jade Alglave <j.alglave@ucl.ac.uk>, 
-	Luc Maranget <luc.maranget@inria.fr>, "Paul E . McKenney" <paulmck@kernel.org>
-Cc: Akira Yokosawa <akiyks@gmail.com>, Daniel Lustig <dlustig@nvidia.com>, 
-	Joel Fernandes <joelagnelf@nvidia.com>, lkmm@lists.linux.dev, linux-arch@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Mars Cheng <marscheng@google.com>, 
-	Kuan-Wei Chiu <visitorckw@google.com>, Wayne Yan <wayneyan@google.com>
+MIME-Version: 1.0
+References: <20261213072819.2694518-1-shingekinocore@gmail.com>
+In-Reply-To: <20261213072819.2694518-1-shingekinocore@gmail.com>
+From: Daniel Palmer <daniel@0x0f.com>
+Date: Mon, 14 Dec 2026 19:40:20 +0900
+X-Gm-Features: Aa3M54qhNKDWux4Ohp6Xvhf-WQtj23XeaZXJkfmZhSE0FuRc_ag_WNXR71JHiFc
+Message-ID: <CAFr9PXnWc6HvDyfL8MVpYNWAidGSqe_BcjNzs_FXdkXAw6aO7g@mail.gmail.com>
+Subject: Re: [PATCH] m68k: bitops: Use the builtin __fls() on 68020+
+To: Tzu-Ching Yang <shingekinocore@gmail.com>
+Cc: Geert Uytterhoeven <geert@linux-m68k.org>, linux-m68k@lists.linux-m68k.org, 
+	Finn Thain <fthain@linux-m68k.org>, Yury Norov <yury.norov@gmail.com>, 
+	Rasmus Villemoes <linux@rasmusvillemoes.dk>, Arnd Bergmann <arnd@arndb.de>, linux-arch@vger.kernel.org, 
+	Greg Ungerer <gerg@linux-m68k.org>, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-Hi all,
+Hi Tzu-Ching,
 
-We have been prototyping an MMIO extension for LKMM covering the
-portable CPU-side ordering guarantees for readX()/writeX(), relaxed
-variants, and IO barriers documented in
-Documentation/memory-barriers.txt and
-Documentation/driver-api/device-io.rst.
+On Sun, 13 Dec 2026 at 16:28, Tzu-Ching Yang <shingekinocore@gmail.com> wrote:
 
-Following Alan's suggestion from an earlier thread, the MMIO rules
-live in a separate mmio.cat / mmio.bell included at the start of
-linux-kernel.cat. However, we still have to modify the original model
-to scope SMP barriers and RCU to RAM operations, as well as to
-incorporate the additional ordering guarantees into hb and
-propagation.
+> I have no 68020+ hardware. The ffs and bitops KUnit tests pass under
+> QEMU with GCC 8 to 16. Finn, could you run them and find_bit_benchmark
+> before and after on one of your Macs?
 
-The main simplification currently is that all MMIO locations in a
-litmus test are treated as belonging to a single peripheral.
+I boot tested this on 68030/68040/68060 and it seems to work.
+It is a tiny bit slower (measured on 68060):
 
-Before preparing an RFC patch series, we wanted to check:
+Before:
+  [   66.040000] find_last_bit:               129455001 ns, 163993 iterations
 
-1. Would LKMM be interested in incorporating an extension like this?
-2. If so, are there specific criteria or prerequisites you would want
-   to see met?
+After:
+  [   65.960000] find_last_bit:               131886874 ns, 163324 iterations
 
-Thanks,
-Wayne
+(I did this a few times, all of the runs were close to these numbers)
+
+For "does it still boot":
+
+Tested-by: Daniel Palmer <daniel@thingy.jp> # MVME147 (030), LC475
+(040), Amiga 4000 (060)
+
+
+Cheers,
+
+Daniel
