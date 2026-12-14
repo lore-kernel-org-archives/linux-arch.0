@@ -1,110 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797200902;
-	b=rsQvuQPoh1wo/AmKjVBwfFc2Uh/gdAb5cf4Ce+qGMvJxoc8BSpshHZ8e1DUTcvvpAdb+
-	 FuksULL/NtQLkFDH+N0h/z2c+2wp5RyjbeHejNQpCjvrsi3shra3F+X542gk0hGaiasl8
-	 Kr4Oo4SFTBVlCvCdeWmL099+WzY/NmDI1yC6o+HHH5NHitzAItwMau1oX3sC5cvqSO+ZQ
-	 WhcDTjXi085RMAbI4EGt0R+fkaXH8RlCZElVVEBWJq0JquhvFlhNtGAy8IOkWUVnbx2da
-	 UEWRrMhVCSR+0G30hUIpnD0RtpDTJRjhw/8T66R5Ufarck1oC8jQZEGZZ3o6rmoFvyQ==
+	t=1797210506;
+	b=v6FhF+0X6gcLyAdt+kxuJf9UaqLW2FrNgptjxg4mF1siH9qWg9AcK4sFworBp25TyFTo
+	 Ef6GdBmxX/+OZouJvTLrfqjoVllwMXmGO1kIYIeRzIYZskszhLBdhApvL5XwIDVDFE7wn
+	 xVNZKR92eXmh9e0fGN2dDRYzJ1f6GpOMUigjjsYSwB8ytn+OS7BHAClcfwVWsdJQUsrMP
+	 1Egs6N/MpfzYIgz/kn1Qrml24zkPxlwPsWzkviW4AmwykTFJfdnNHvq7ytxvp1oypYDSj
+	 2kB/MGsYGbTXmoZ5x8aYvPk4btcpHbVIxLbSGGwTmWkXfTG2jgzbrApxVSXe7G5LyxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797200902;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:Content-Language:To:Cc:
-	 References:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=K/TDxeBX1KRM32G/N8L80b7MAa+WLXtMFGcj6Xnw+0I=;
-	b=l+w9zDXAuMZBrahhy4jvY47myH2Cx10U5R4jPOHSxtitsmFkCUimUzYiM3wzXt3ZjpWJ
-	 8ydwRL3L9j0Mr1PNlsCTqq1gzQYfqqPv8foAhXqo7Nx445P57cS5583RJU0BpA4vZyI8v
-	 zHW3RVBopw6CJXVNio/uNe3UdtYLheNWyK+J35PDUp6/GlkroUgmgKVGNtoXVzJomXex9
-	 ZDl97t5txrbEHmhPknD1J1VS4+qB9pLFMr4AGSLYuferAFrJbs6/9/6V4T6FMvTDkXNBW
-	 0W/WXYgO/dwKRZ97DWBMr3cXHJSE5jJrPEYexDyWbLsE8L7q6GeUw4Efx2UysbVOmrw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797210506;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=MxTTgD740Ll3jtkmha1q/sJNfxRGHE6jUAfyfRQ5Q0k=;
+	b=Oq++FttXIJbunbBwPDyMmpRtP/3NsvSSybTBEbYeMcuA0GNylhfHk4Ver51kN/BDzgM0
+	 qQtKWfmdwA8FHZasa+Anpyr1OKsTI/W3CleUYmPL6rFX63EIm5WYZuethAf5tFWvwVTn7
+	 F9U+CCmswdp0Nosl2ZkORMJpcMOt9ZbsOk2lpkHNOtHNTYqzRYufFTPQgToklShi/XpS9
+	 do/LaNS/cELHVvStXp3k40hAhOCyhG0NC1MtA4Ph6G48FRNMlMofeu2rZ1iivVqth13sF
+	 hVlay7oSckAI24vFY67hRdCJ9V+2OcPi58ohWj9Yg9ihUC1iQpJ57wQhzJiMjyj8eXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=AyailCx8;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=kX3AhNMW;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XMkP9+yK;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5367E606A329
-	for <linux-arch@vger.kernel.org>; Sun, 13 Dec 2026 22:28:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5367E606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF69B606A31D;
+	Mon, 14 Dec 2026 01:08:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=AyailCx8;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=kX3AhNMW
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BDDD5Iv2225321
-	for <linux-arch@vger.kernel.org>; Sun, 13 Dec 2026 22:28:20 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	K/TDxeBX1KRM32G/N8L80b7MAa+WLXtMFGcj6Xnw+0I=; b=AyailCx8kpsvlMlb
-	TkAIFO50emn2JETPKzhvEqngFllWua8SvK82fkgVI8j+GrYNg0Toc5fHFuugEH6V
-	WbvFo44bcqA2/fNKC0SNBalWZxJL8LN4pj5Sr4Owf4oCoqNa8E5r5jh2mBzhIvKB
-	w7vhfZSFCLBb7j+DedeFT0yNn+4WmSDMTBix4XgLvLvo9KpR0xt3KY/kKNupF/C4
-	MMfXMR3ZpHbPCqevu5cgH0lI9XBBECcZBECEciyLO2URUZUabpqzwZOKykI71okm
-	dyK3OyDa5np95nDtjIRvZ2BACebukCg7KBgIr5h/MDv6C+1eM9PVtS1lHf7RIkRU
-	PuKyAA==
-Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com [209.85.160.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgyfrkn08-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arch@vger.kernel.org>; Sun, 13 Dec 2026 22:28:19 +0000 (GMT)
-Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-55f803d850aso11698761cf.2
-        for <linux-arch@vger.kernel.org>; Sun, 13 Dec 2026 14:28:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797200898; x=1797805698; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=K/TDxeBX1KRM32G/N8L80b7MAa+WLXtMFGcj6Xnw+0I=;
-        b=kX3AhNMWUOQgFBkKQ5Sni+0AlkMxj0rM7uwQgTpgVflp/LHXLKtpRaZfqeOWe/sGgp
-         g/u6ScOgpBqfwB670Pp1ko964Vm54/1rfr5Bu6FOUYKDef+iqMUdfftzDDWK9+BAm0vM
-         IMF91ATtiXVTsYdDBzObeIbcc+mRkNOwT8a/PHAZq8XrOh3zOn2PV7q8w1i7ye+Ay9l/
-         oD03FPobUPbNptevr99M4Oo0XAJgEYTKIyVmQtfJoxpLWDpYxSSanxOhYJuwVpshVh07
-         3SW02OYBr2aDXp2QTDuHQ0LR+p/miiuYxFGeEOhPW/m6/ZA6dEMUdj7JZ4GPmkk4Dut0
-         Rf0g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797200898; x=1797805698;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=K/TDxeBX1KRM32G/N8L80b7MAa+WLXtMFGcj6Xnw+0I=;
-        b=iRPbOfyZH3+c9JM4NCe07CFFKAr+kvRxDDISR2XzYJPk7a41ka+/gi6Z+Q+U0zeXRX
-         gazuKmp2R1YJzAeK0xM43TCTISaeyJXfSbpiKg1lpQibgB0TinXfxC7tULRvaQSW/1jN
-         pXUHrttQsZD1Ngpo7lbKianEZP39durFzoR36CP4Rz63qD3UFcNF0rUrYdlJ1mv9htwu
-         5rcmJg0gCLYO5QkC4Vrh+c6bV22yZbcBuRuFUeXCsKrJmQS0JxrdF5R621x8DC+fDxFh
-         q6fKUdC9pcpIOZ4I16K+qiEnkdAOCKM+CWrEw82cIKSg1QD2Z/Gd2BERsOQhKq8hRzLZ
-         S5Qw==
-X-Forwarded-Encrypted: i=1; AL+hErH3MOoZZ3eqmyREHKg0rKBw6jW8JpzE9kfZJLTTH9ZapXUCov0+CjwWQbzki7Mb9Q2ZlEesBihMv2D6@vger.kernel.org
-X-Gm-Message-State: APuU4Z+PcXBCRReaGMSpJrN887LVb7b2GqBI0QXggrONc8Nn5wGorxOh
-	8vg4T5kh/6ixIqgjZ0fjhT6FQReCM1E/8TkvQekfcTIagdlp6/RBg1vPN4N2Kb1m/+UDK8ofKg5
-	sNeuzxcGIr8B013gFoP1ao4EoTEBnjh+T5WaXr5jDV7PO2KM47Oui+/dWdysPjtYk
-X-Gm-Gg: AZFdTZdPuAjREPaHePjoMaquDYNRqj81YSczoL+AQEunNYnFUwNXRc0Aw2wCPxkFAlm
-	etJrFJ8SjPCyTPdzr2Px2ClwXXAVzePn0enPudctjXQK5PspeekyMyKU42eR8TzzdGXAjVfjPVd
-	nvrdJ71/L5JISYCTT9e34LUN+y9aFkGGQ8xYxma9a8DD0Z9c4d7qSpQD5f5O4iT2Y5OgPEVkKBs
-	jVAyc8wevLgTRDI502rQ1M+zFFCx/kioZt40nh/biJIua2hMszgtYtBlFTF2HETp3tBrcusslHS
-	bEObwrqJCGhT1JoSj72AQPn1XqE9RXXcbvPMbQG25Mtnacnn40H5AiMuAh/y3KKnNzahOV4TUI/
-	PFeN2HheTQCjvjD/20JIh/qKRYvQh+2aau/GBQOgVwT3AkAnM66A6PFQ9MMFPzjAz09ETKvPcR6
-	ZF2IM8R0GWqK/AvpTdEw==
-X-Received: by 2002:a05:622a:1646:b0:560:247e:af62 with SMTP id d75a77b69052e-560247eb3fbmr7250761cf.74.1797200898442;
-        Sun, 13 Dec 2026 14:28:18 -0800 (PST)
-X-Received: by 2002:a05:622a:1646:b0:560:247e:af62 with SMTP id d75a77b69052e-560247eb3fbmr7250241cf.74.1797200897977;
-        Sun, 13 Dec 2026 14:28:17 -0800 (PST)
-Received: from [192.168.69.207] (pmd666.hd.free.fr. [82.67.153.177])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64d261266sm6341703f8f.46.2026.12.13.14.28.14
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 13 Dec 2026 14:28:16 -0800 (PST)
-Message-ID: <94e10187-70b9-4aad-8732-80e3e6458a61@oss.qualcomm.com>
-Date: Sun, 13 Dec 2026 23:28:13 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XMkP9+yK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 346181F00936;
+	Mon, 14 Dec 2026 01:08:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797210506;
+	bh=MxTTgD740Ll3jtkmha1q/sJNfxRGHE6jUAfyfRQ5Q0k=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=XMkP9+yKkF2AEXTKbsVEG7vRdy4hJcFvshb41MMfDhScX0CyCKYRHyMl2S0esSXBq
+	 CWcBQeY2es3AnNdxxs67/dNx26eL6+nCNJ0GoaOgRTsEH3Q+C5rEnei1ubFhcUhWCB
+	 rOiatT2QUXKI3uemR5AdTbpaPF8RyjN196cqQ09fzHqNWIWgbkZYOVyZQ6jkDKJG2y
+	 CoNvpiK5fAEL1IkIjCp5J3glo4WemvskamVGbSGDPt1DVRYxOQV3nXy/XYazew+/Wv
+	 jsdaQ1ievG6cyHbc2UtgMC4j7GSbUYfYRxWKTa0TgeqipP5EWzoIp5ExRJrnerSR8A
+	 Z19yToTlV0XXg==
+Date: Sun, 13 Dec 2026 17:08:25 -0800
+From: Wei Liu <wei.liu@kernel.org>
+To: Magnus Kulke <magnuskulke@linux.microsoft.com>
+Cc: linux-hyperv@vger.kernel.org, Wei Liu <liuwe@microsoft.com>,
+	"K. Y. Srinivasan" <kys@microsoft.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Mukesh R <mrathor@linux.microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Magnus Kulke <magnuskulke@microsoft.com>,
+	Anirudh Rayabharam <Anirudh.Rayabharam@microsoft.com>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	linux-kernel@vger.kernel.org,
+	Souradeep Chakrabarti <schakrabarti@microsoft.com>,
+	Long Li <longli@microsoft.com>, Dexuan Cui <decui@microsoft.com>,
+	Arnd Bergmann <arnd@arndb.de>, linux-arch@vger.kernel.org
+Subject: Re: [PATCH v5] mshv: remove deposited pages from direct map
+Message-ID: <20261214010825.GA2764453@liuwe-devbox-debian-v2.local>
+References: <20261103152416.404545-1-magnuskulke@linux.microsoft.com>
 X-Mailing-List: linux-arch@vger.kernel.org
 List-Id: <linux-arch.vger.kernel.org>
 List-Post: <mailto:linux-arch@vger.kernel.org>
@@ -114,118 +66,80 @@ List-Unsubscribe: <mailto:linux-arch+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arch+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 2/8] serial: core: add atomic framed transmit execution
-Content-Language: en-US
-To: James Hilliard <james.hilliard1@gmail.com>, Arnd Bergmann
- <arnd@arndb.de>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        Jiri Slaby <jirislaby@kernel.org>,
-        =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-        Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-        Richard Henderson <richard.henderson@linaro.org>,
-        Matt Turner <mattst88@gmail.com>, Magnus Lindholm <linmag7@gmail.com>,
-        Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-        "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
-        Helge Deller <deller@gmx.de>,
-        Madhavan Srinivasan <maddy@linux.ibm.com>,
-        Michael Ellerman <mpe@ellerman.id.au>,
-        Nicholas Piggin <npiggin@gmail.com>,
-        "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-        "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-        Shrikanth Hegde <sshegde@linux.ibm.com>,
-        Yoshinori Sato <ysato@users.sourceforge.jp>,
-        Rich Felker <dalias@libc.org>,
-        John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
-        "David S. Miller" <davem@davemloft.net>,
-        Andreas Larsson <andreas@gaisler.com>, Chris Zankel <chris@zankel.net>,
-        Max Filippov <jcmvbkbc@gmail.com>,
-        Alexander Viro <viro@zeniv.linux.org.uk>,
-        Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>
-Cc: Jens Axboe <axboe@kernel.dk>, linux-kernel@vger.kernel.org,
-        linux-arch@vger.kernel.org, linux-serial@vger.kernel.org,
-        linux-api@vger.kernel.org, io-uring@vger.kernel.org,
-        linux-alpha@vger.kernel.org, linux-mips@vger.kernel.org,
-        linux-parisc@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
-        linux-sh@vger.kernel.org, sparclinux@vger.kernel.org,
-        linux-fsdevel@vger.kernel.org
-References: <20261210-submit-serial-framed-tx-v1-v2-0-60c1edb6974d@gmail.com>
- <20261210-submit-serial-framed-tx-v1-v2-2-60c1edb6974d@gmail.com>
-From: =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
-In-Reply-To: <20261210-submit-serial-framed-tx-v1-v2-2-60c1edb6974d@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEzMDA4OCBTYWx0ZWRfX8Rc8SRcuy9/s
- RawQA7vrOPdLNqPXk439524oiEduqjx/kqXt7LWKBBfOzYVZ56RIhja1cU4ziWGzYd3P6Fq4kDd
- 4n94c7I3bqvNiiyOQoJjQAJuUW5tThpOyiu/HmICK7ogFe66rLGZavHuj/EPFTmMYW21s1FQvG4
- eRzpFjrrU+rJvQrDh80TmZV0WjuCuVTK5JEvrIPS3W1oxaRy4ldYAzcm50LINsPPhomnSKv/66f
- vHmsAICj0ybsCdAUH7IJ5vqJ6LN7l0NkOHJGL9Fn1OqtYLxahutX6NUd3PtsincTb4yfJJdLgBI
- P4Z5W4nDAqAXZKfBisI95ufU4Ridib3FepqGQHpUNcp2l0kGfYUZDZBi3jytq04/Bi6uLCy8oyI
- pKLaLr8gW6A8icr1mjn5TxerBuDYJejmmLPUuQu9d1w+zqIcbOeskmsOg25g+aUuCjHG5DB+5Xy
- oJl1E7burle8v0Ed3GA==
-X-Authority-Analysis: v=2.4 cv=AMzCycPh c=1 sm=1 tr=0 ts=6b1f1c04 cx=c_pps
- a=JbAStetqSzwMeJznSMzCyw==:117 a=nz36NW0qrpeEijYxj/H2Ew==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
- a=pGLkceISAAAA:8 a=j-Tuh90M1zDYSXcz0NgA:9 a=QEXdDO2ut3YA:10
- a=uxP6HrT_eTzRwkO_Te1X:22
-X-Proofpoint-GUID: 12BV8DxUWU4iN3_jJ1In_sRrTLkMGZWM
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEzMDA4OCBTYWx0ZWRfX8cN0xRRfIDQ/
- sXCIiaS/W92PJHoRHdRShXkOSr3mZE6x4aOZjqbvTaQHoAKaACxnxLdMxodvA3tfM1pipRPDe4L
- cWvW4H65acCNin9YuHrp0rAYB4GlCQI=
-X-Proofpoint-ORIG-GUID: 12BV8DxUWU4iN3_jJ1In_sRrTLkMGZWM
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_06,2026-12-12_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 suspectscore=0 priorityscore=1501 impostorscore=0 bulkscore=0
- lowpriorityscore=0 spamscore=0 clxscore=1011 phishscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612130088
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261103152416.404545-1-magnuskulke@linux.microsoft.com>
 
-Hi James,
-
-On 10/12/26 20:28, James Hilliard wrote:
-> Ordinary TTY writes do not reserve a UART through physical transmitter
-> completion. They cannot express a group of indivisible frames separated
-> by wire-idle intervals.
+On Tue, Nov 03, 2026 at 04:24:16PM +0100, Magnus Kulke wrote:
+> hv_call_deposit_pages() donates pages (deposit) to hypervisor for L2
+> guest on L1VH systems via HVCALL_DEPOSIT_MEMORY. The hypervisor takes
+> ownership of those pages and per contract revokes root partition
+> access to them, raising a #GP on access from the L1VH root partition.
 > 
-> Require a writable file for transmission. Copy and validate the bounded
-> descriptor array and payload before taking the TTY writer lock so a
-> user fault cannot hold off ordinary writers. Serialize the hardware
-> operation with ordinary writes, termios changes and port removal.
+> However, the pages remain mapped in the kernel direct map, so kernel
+> code may still access them even though the hypervisor has revoked
+> access.
 > 
-> Drain earlier output, reserve TX and let the driver release the line
-> before the first guard. Reserve time using the driver's start reference:
-> when the first byte cannot be timestamped, the minimum interval begins
-> at transmitter-empty. Count a frame only after the transmitter is empty
-> and the requested guard has elapsed. Defer priority characters until
-> the message ends. If the hardware cannot reach a safe boundary, report
-> I/O failure and retain TX ownership until shutdown rather than appending
-> ordinary output to an incomplete frame.
+> Helpers such as "load_unaligned_zeropad()" deliberately read past the
+> end of a buffer and across page boundaries. A read into an unmapped
+> page is tolerated and triggers a #PF, for which the kernel executes
+> a fixup in the exception table.
 > 
-> Provide driver hooks to commit a complete frame and to bracket RS-485
-> direction changes. Export the TTY write serialization helpers for
-> modular serial core.
+> If such a call steps into a page that has been deposited, the access
+> raises a #GP by the hypervisor from which the above handler cannot
+> recover and the kernel panics:
 > 
-> Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+>   Oops: general protection fault, maybe for address 0xff1100941a3dfffc
+>   RIP: 0010:csum_partial+0xe5/0x110
+> 
+> This condition will appear on L1VH system that have created L2
+> partitions (and hence deposited pages) and exercise networking code
+> paths such as csum_partial() can trigger this condition when a buffer
+> ends close to a page boundary (e.g fffc in the above example).
+> 
+> The fix is to remove the deposited pages from the direct map before
+> they are passed to the hypervisor, and restore them when the hypervisor
+> returns them again.
+> 
+> We want to avoid flushing the TLB in the loop, so we use
+> set_direct_map_invalid_noflush() when marking a deposited page invalid
+> and flush the affected page ranges in one go ourselves. In the opposite
+> direction this is not required:
+> 
+>   > If a paging-structure entry is modified to change the P flag from
+>   > 0 to 1, no invalidation is necessary. This is because no TLB entry
+>   > or paging-structure cache entry is created with information from a
+>   > paging-structure entry in which the P flag is 0.
+> 
+> (Intel SDM Vol. 3, 4.10.4.3)
+> 
+> Signed-off-by: Magnus Kulke <magnuskulke@linux.microsoft.com>
+> 
+> Changes since v4:
+> 
+> - Adjusted for set_direct_map_{default,invalid}_noflush() signature
+>   changes
+> - Stop direct-map removal at first failure, restore/free supplied
+>   pages within the helper
+> - Leak only pages that cannot be restored
+> - Extract contiguous pfn-run detection into helper
+> 
+> Changes since v3:
+> 
+> - Batch contiguous pages in the restore path
+> - Adjusted comment about failure modes
+> 
+> Changes since v2:
+> - Checkpatch format fix
+> 
+> Changes since RFC:
+> - Handle direct-map restoration failures without returning unmapped
+>   pages to the allocator.
+> - Move freeing of withdrawn pages into the restoration helper.
 > ---
->   drivers/tty/serial/serial_core.c | 629 ++++++++++++++++++++++++++++++++++++++-
+>  drivers/hv/hv_proc.c           | 112 +++++++++++++++++++++++++++++++--
+>  drivers/hv/mshv_root_hv_call.c |   4 +-
+>  include/asm-generic/mshyperv.h |   4 ++
+>  3 files changed, 112 insertions(+), 8 deletions(-)
 
-Too big to be reviewed (at least by a regular human).
-
-Splitting suggestion (also helping bisectablity):
-
-- export the tty writer lock helpers
-- serial tX reservation (most important change)
-- framed TX caps reported
-- framed msg validation
-- transmit framed msg
-- RS-485 support for framed TX
-
->   drivers/tty/tty.h                |   3 -
->   drivers/tty/tty_io.c             |   8 +
->   include/linux/serial_core.h      |  68 +++++
->   include/linux/tty.h              |   3 +
->   5 files changed, 694 insertions(+), 17 deletions(-)
-
+Queued to hyperv-next.
