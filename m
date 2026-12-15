@@ -1,88 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797342429;
-	b=Q9gxE7E1Rj6V/73VOFo5ZmRkg1qHAwl2IFFLBrkayER6H/7Scm5XVv6YMeoNKXmmEoSi
-	 nOebmsO0iO5g0Wep9A9ZMsPI6dMe8aCYXZ3TEpURF8z8oplTNxU3AVj5XXsuIur8eu8RZ
-	 gARyWdptNvmpojLwuD5rFJOeIWFgM9bvVyFtuSulQM8gS05qzNJPLcPKVNjxYe8KvYiuF
-	 svU7o7WjO977bBLMtqJazA1dYCo3G0ydvCwIFzmZMEcTYZ4jCzPCh5CaQ51ifzCR6h3k/
-	 Rj/7cJLFkUDjs+mvOlSTfW1n4Qq8gHHXJTVm4C71+GUgG8PHGwmqzr9PQfu3B2JuB4A==
+	t=1797355214;
+	b=gDMQixVqASy+QpEpGp0xX9uiqNHJnl5zkZ3uf17qTvdngXLI/352WxnD6LfNZwSVw1rc
+	 RZdl9nCsOiVQ7xYlOHeawpdEvOK6YGTEZCf7vVzK8sliwIDAw/PHn3nCA1vEs2rTaDHmd
+	 0a61vhL9jzflKWH6vcop0vOm3gF2WupNLBEPALs+6300BWp1iLTy0zJqevYq1wAmkkQdb
+	 G9PDAe2TZaoNOO/N2YyTgf93l1u2o/lnyd2rhoR0QqMgMH+GPCPARxaqs+9NGok+GzYDQ
+	 869IdsiA6+CnZeuPZHBZ/cpkAVx/pemiWfYgcdK3bFi2zwOeQs280GIjZ+wiZ9jtKBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797342429;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
-	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=BomARGDrlmQT2zoFkSmFvDXJEU8WCm8C9eiDNXKz/pE=;
-	b=vYxqT4UXq+fZqHMDPmyMvCwDHhtDMsyMqBR7RU4L/TnE4D4Pzjgntjsi/3jCThCD/MBj
-	 VOA3e5P4mH9Uk+kYbFci4XV9c4/5015+sJy3US4YmOQKO8qGYioy/Q1z1MQp6PlDD5KEN
-	 z5LBDIvLHZe4hYKdswKC2ei75an6K+Z1Y4IFCIhr/6+aoaX5gtfLApeibetvxVYNmc3+c
-	 yyRxLYgkElfyOCAwZPJK7IT5hsxxbjbDQ+jm54AdQhrtBruWQLQKghubxYxNmGPpzfa+K
-	 qgwi3OK0J+iBUcZbREefr/nvONZRTR9Wikt0NVVN6VjLuQm+6fRbywzZWJm1pgp5kpg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797355214;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=EcC08TyvqnuHng//pGCLh/b6WVNfQatnddg0kCeGf14=;
+	b=VXAouxsM0qSZv1kV02OsB627UW/eAVcdLKnvM5mzudWbETXpaZzIeEC5NC1GD0OQeD3F
+	 YjoObbiEi56Td9FfwjzYTnX7+ggXopw23J3/3fxVa213kj3pBBt9YPHs7L7wB1HIHZkaa
+	 KFJbUGVrLK4sB+aXL7/IRCQFx2MbJQtls7Js+k0fNB1p8zLBFaxgQXeF4bXsfya0o4pgB
+	 RGgEf70l8ErgEqrZJAO6jr8+DPga8S77ftgaw0Y/M9a9y/FMAQyaGkq4Q/sptXQI8Pnuw
+	 WNzLFF+e/8v41zjmGBFScdGX1ODFUzz2/YXE3Lyaghm7j/LBy/JmckbJHKnnnfhpyuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=hn32VENW;
-	arc=none smtp.remote-ip=216.40.44.13
-Received: from relay.hostedemail.com (smtprelay0013.hostedemail.com [216.40.44.13])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b="lWJ1XU/8";
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D97C606A31D;
-	Tue, 15 Dec 2026 13:47:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D97C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 301CA606A321;
+	Tue, 15 Dec 2026 17:20:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 301CA606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=hn32VENW
-Received: from omf07.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 1D0BC406E2;
-	Tue, 15 Dec 2026 13:47:06 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf07.hostedemail.com (Postfix) with ESMTPA id 182612002C;
-	Tue, 15 Dec 2026 13:46:44 +0000 (UTC)
-Date: Tue, 15 Dec 2026 08:46:34 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: Song Liu <song@kernel.org>
-Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
- linux-arch@vger.kernel.org, live-patching@vger.kernel.org,
- mhiramat@kernel.org, mark.rutland@arm.com, peterz@infradead.org,
- ojeda@kernel.org, david.laight.linux@gmail.com, kernel-team@meta.com,
- Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav
- Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter
- Anvin" <hpa@zytor.com>, x86@kernel.org, Juergen Gross <jgross@suse.com>,
- Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann
- <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>,
- bpf@vger.kernel.org, "Paul E. McKenney" <paulmck@kernel.org>, Frederic
- Weisbecker <frederic@kernel.org>, rcu@vger.kernel.org, Tejun Heo
- <tj@kernel.org>, Dennis Zhou <dennis@kernel.org>, Will Deacon
- <will@kernel.org>, Boqun Feng <boqun@kernel.org>, Catalin Marinas
- <catalin.marinas@arm.com>, linux-arm-kernel@lists.infradead.org, Madhavan
- Srinivasan <maddy@linux.ibm.com>, Michael Ellerman <mpe@ellerman.id.au>,
- Nicholas Piggin <npiggin@gmail.com>, Christophe Leroy <chleroy@kernel.org>,
- linuxppc-dev@lists.ozlabs.org, Huacai Chen <chenhuacai@kernel.org>, WANG
- Xuerui <kernel@xen0n.name>, loongarch@lists.linux.dev, Russell King
- <linux@armlinux.org.uk>, Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
- linux-mips@vger.kernel.org, Yoshinori Sato <ysato@users.sourceforge.jp>,
- Rich Felker <dalias@libc.org>, John Paul Adrian Glaubitz
- <glaubitz@physik.fu-berlin.de>, linux-sh@vger.kernel.org, Arnd Bergmann
- <arnd@arndb.de>, Guo Ren <guoren@kernel.org>, linux-csky@vger.kernel.org,
- Michal Simek <monstr@monstr.eu>, "James E.J. Bottomley"
- <James.Bottomley@hansenpartnership.com>, Helge Deller <deller@gmx.de>,
- linux-parisc@vger.kernel.org, Paul Walmsley <pjw@kernel.org>, Palmer
- Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, Alexandre
- Ghiti <alex@ghiti.fr>, linux-riscv@lists.infradead.org, Chris Zankel
- <chris@zankel.net>, Max Filippov <jcmvbkbc@gmail.com>, David Hildenbrand
- <david@kernel.org>, linux-mm@kvack.org, Marc Zyngier <maz@kernel.org>, Anup
- Patel <anup@brainfault.org>, linux-pm@vger.kernel.org
-Subject: Re: [PATCH v4 00/31] Move notrace from inline to __always_inline
-Message-ID: <20261215084634.72e03a5d@gandalf.local.home>
-In-Reply-To: <CAPhsuW67tGOAQQn1M4_rrOFW-g96Qo+Skigo_PMg5sLmaRDp4Q@mail.gmail.com>
-References: <20261208212023.2149318-1-song@kernel.org>
-	<CAPhsuW6FLmAtYBzUWWJ71UeqPR1wn4jHF88cUOvPisU++74GzA@mail.gmail.com>
-	<CAPhsuW6G_AH7ShP5Q+M9p=-9vHAU0pTSkVOM4rv02sXVbDo8uQ@mail.gmail.com>
-	<20261214152708.56270e66@gandalf.local.home>
-	<CAPhsuW67tGOAQQn1M4_rrOFW-g96Qo+Skigo_PMg5sLmaRDp4Q@mail.gmail.com>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lWJ1XU/8
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
+	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=EcC08TyvqnuHng//pGCLh/b6WVNfQatnddg0kCeGf14=; b=lWJ1XU/8DIgJhSXi+wHG/OmNRc
+	vQBiyfoYoDUc4pZVvYZ5rGWLolAIuYCFXwumDMoWT8l8vEyU2Av8ZN0epPJnC59N6xi5MzU6atuM8
+	ngiThl2bWqSOfCAGzbudvinpE36aXWXPLxGaNyLKGd3MWBBEImuwKELBZIlnvYKreH9zSKifhpl8k
+	YJfp/ls/0Zdu3aU3m44eSsvExWc9DZqHXcpYJqOqOBj7s/RJRYrbDNb6yg5LMk3VH79GxRwNjC5KP
+	LayuVWLHs3b1iVa532NCSnwlsvac8Ctp9xGmpCEGiC51yiIml9zIF7kkHAr+9x9MgVhE7SdyITyoK
+	07yyuz8Q==;
+Received: from [38.23.173.19] (helo=localhost)
+	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xdWC7-0000000BG0I-0RUT;
+	Tue, 15 Dec 2026 17:20:07 +0000
+Date: Tue, 15 Dec 2026 12:20:02 -0500
+From: "Liam R. Howlett (Google)" <liam@infradead.org>
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: "David Hildenbrand (Arm)" <david@kernel.org>, 
+	Hirotaka Yamagata <hiro@pisnp.net>, akpm@linux-foundation.org, linux-api@vger.kernel.org, 
+	chrisl@kernel.org, kasong@tencent.com, rostedt@goodmis.org, mhiramat@kernel.org, 
+	arnd@arndb.de, hannes@cmpxchg.org, mhocko@kernel.org, roman.gushchin@linux.dev, 
+	shakeel.butt@linux.dev, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+	linux-fsdevel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, linux-arch@vger.kernel.org, 
+	cgroups@vger.kernel.org, jstultz@google.com, minchan@kernel.org, raging@google.com, 
+	ishitatsuyuki@google.com
+Subject: Re: [RFC PATCH 1/5] mm/madvise: add MADV_UNFREE to keep what is left
+ after MADV_FREE
+Message-ID: <vjmebl6dtxlgwhv3thvuxy2pdbkn5gj2464u2yjhnasznvozul@z4wbsgvmmhcn>
+References: <m2rlaymsgsd4klnonfg323szdnpfmfrj5ljpdre2pab4lhfhaa@xgxxltxmpy4w>
+ <20261209183228.1312235-1-liam@infradead.org>
+ <20261209183228.1312235-2-liam@infradead.org>
+ <11f63899-4729-43ee-b0c6-d6eeb605a1fa@kernel.org>
+ <m3dcg36gq3dlnehkypdng66znrxkvqmtgy54ofwdjiemn4wvzc@uxqsptkwnb6l>
+ <839efdca-ba0f-42de-8256-231e682c4a23@kernel.org>
+ <xqkqu3f5bmi3y22qmeoa3skp276qume5xv2tyjgtf6idoii5fe@ygzofdf7f4uz>
+ <fdfc40cc-236b-480c-83bd-6696e7447e58@kernel.org>
+ <ayAK8nY1eVuuVirb@gremlin>
 X-Mailing-List: linux-arch@vger.kernel.org
 List-Id: <linux-arch.vger.kernel.org>
 List-Post: <mailto:linux-arch@vger.kernel.org>
@@ -92,25 +79,87 @@ List-Unsubscribe: <mailto:linux-arch+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arch+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspamout04
-X-Rspamd-Queue-Id: 182612002C
-X-Stat-Signature: hr4z4ggww7iwm1gk7abgkbs9f53djetg
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX1+dD8LtTf6w544TSj60CmBDMBOPis8nvI0=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=BomARGDrlmQT2zoFkSmFvDXJEU8WCm8C9eiDNXKz/pE=; b=hn32VENWBm/pzGoCbuY6PL9OOcH4fgMwqWkEd619wNSUEVg3020PCykOekICiaRRGxjhCKr6a9JhmzzcEVA7RxJNzTPoj/RjSivA5ZrxLwFvGBKfahpsSRYVWXtLuVKXS7jE652qsrNLSMGzaxGDzAkLv65tkYXkb4jzU1BmywY=
-X-HE-Tag: 1797342403-460724
-X-HE-Meta: U2FsdGVkX19lPUTV0hT2Hap/LXNavZ+oFeCjHrNW9XratZTy9luN24Cziywxt+CgE3gRijOmwhy6WwO9pDbhTm+k6FrBEiF7d22E+ihqUbuNKZ7+rogjUoJI+Du21hXUbsWHJkK8vu6uVNKIUxqxH60kW5va7sGVZzI4fHKQD+LTPV8qgS/PF4oKuj3qGG4pw2SRw1UxaAG2nKiUXHoQjgbNHKD1CpOaDETjkydbwo4i7an+uIw2Y1BY1wMvPUzhl1cJUfiRBvsHRIVkkRA82NQGz/jW0Z0IaZpArPhy/wRrle4ZMcqv9bKfDohcc0mzx2RuHRLRrH4JtZJho9uzEPOPuYOIOOssrr2tBrMX8IcwngCw13WPDQ==
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayAK8nY1eVuuVirb@gremlin>
 
-On Mon, 14 Dec 2026 16:51:24 -0800
-Song Liu <song@kernel.org> wrote:
+On 26/12/14 03:42PM, Lorenzo Stoakes (ARM) wrote:
+> On Sat, Dec 12, 2026 at 04:55:20PM +0100, David Hildenbrand (Arm) wrote:
+> > On 12/11/26 21:10, Liam R. Howlett (Google) wrote:
+> > > On 26/12/10 05:58PM, David Hildenbrand (Arm) wrote:
+> > >> On 12/10/26 15:38, Liam R. Howlett (Google) wrote:
+> > >>>
+> > >>> It is, sometimes, but not with threads.  As ASCII tables are awesome, I
+> > >>> will now use one.
+> > >>>
+> > >>>                                pte dirty   folio dirty   folio dirty
+> > >>>                                                           + patch 5
+> > >>>     64K                              922           683           490
+> > >>>     1M                              2902          6493          4089
+> > >>>     16M                            38996        102127         62346
+> > >>>     64K, 3 other threads           10303          1377          1003
+> > >>>     1M,  3 other threads           12191         11341          7440
+> > >>>     16M, 3 other threads           65322        139170         87777
+> > >>>
+> > >>>
+> > >>>
+> > >>> The pte is cheaper for a large buffer in a single threaded task, but it
+> > >>> costs a TLB flush on the next MADV_FREE.
+> > >>
+> > >> You'd assume that if you unfree that you actually want to use it and write to it? :)
+> > >
+> > > I guess if you want to use it instead of make better numbers for ASCII
+> > > tables.. ;)
+> >
+> > ;)
+> 
+> Yeah I think this is best overall, both ways get the lazyfree'd range to be
+> not-freed, but khugepaged will collapse a pte_dirty()'d range (not dirty folio
+> range if pte clean), and NUMA balancing will also not skip if pte_dirty().
+> 
+> So get some 'bonus' properties too that way.
 
-> Some patches (17, 19, etc.) in this set apply s/inline/__always_inline/ for the
-> tracing subsystem. Shall we apply them to 7.5?
+That'll be addressed in v2, it marks the ptes as dirty.
 
-I'll take pick them up.
+> 
+> And yeah, the flush might be pricey but obviously as David says you would expect
+> somebody to be wanting to write to that range afterwards.
+> 
+> I guess there's also a bit of a philosophical problem here  - if I may (sorry
+> :P) - presumably MADV_UNFREE has no way or rather doesn't at least see value in
+> failing if it encounters already-freed parts of the range.
+> 
+> So what does it mean if a tree fal... err, a range is 'un' freed having been
+> freed?
 
-Thanks,
+In v2 it will return 1 to let you know, or you use the uffd to keep
+track yourself.  The return of 1 seems to be a good 'simple' use.
 
--- Steve
+> 
+> I guess as long as you manage expectations - if there's stuff still there it
+> saves it from lazyfree, if it was already freed tough luck right?
+> 
+> But the invariant being that after you've done it, nothing more in that range
+> will be lazyfreed.
+> 
+> Actually, how does it work in terms of ranges that are currently non-present,
+> e.g. undergoing migration?
+
+v2 will wait for migrations to finish, it was a bug here.
+
+> 
+> Because if it skips those, then that invariant doesn't hold, so I think the
+> series really should be clear about establishing that invariant.
+> 
+> For me I'd find it very confusing if I marked a range as 'unfreed' only to find
+> that some of it got migrated, retaining lazyfree, then got freed later.
+> 
+> I think that would have to definitely be locked down right?
+
+Yes, that has to hold.  When you say you need the data it cannot
+disappear because you said you can live without it sometime in the past.
+
+Thanks for looking at this,
+Liam
+
+
