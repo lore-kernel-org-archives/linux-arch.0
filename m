@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797295258;
-	b=rjpQrPBdBXHn2eq1WvYIhVu4PnSdkao75hRUBE7+ICOLaneiJ78cl/z1XFKPUlkYRN5z
-	 mjO1icV/LcHnFgV7S7nm5Y+LvmNKZXj0XnMI2HhntkN/wyG1Nyyu+rjkNKFShJ8EaGCYJ
-	 OdCNYPtb2RPehG8mtwjoGHGSNI4syJzMHy1yT0Uoc6HftgtYMsKk0GkzYGRqFlGRTehYQ
-	 dBP0O57hosgpA2ReFQnkqaIjnB4NCuCxl2Eq4XPJ+RneXy769237SZbL5j8psV5DhAf4c
-	 UzXeVCikH+6nYdMVmB9OsoHubmwMxtGVGoSm/aqsEwEr+B5kEUeBkGJ42tFzgqLe2pg==
+	t=1797295424;
+	b=0kRVXNClQfPM8KUhtwYNxQWrgOsL5o59deMmee7TGMmI8KL2HaYAr375nxg9sgkDMPAG
+	 SHpJJn+TOyeF5uHAfL7O42m6+hzei6FDIpQn/ItEd8fP6CBxtpS5bhPHKwDpY9zWvTpVy
+	 E0JqDvekhOCU5Ox2JDkHv9DRbiCxxVCRrqQd7cLcmm4nBoX/S6N+gcm6g4/04QhE9zLre
+	 lYWmCuttvT7ZWsL310VU+QgGOBhzKQ++6Z5OwajHDQ8CMtP85HQgxOyQwg6mg6Vbsf+1z
+	 Q9xU0A8NX78HxdvYapLBEIsDqox4uVu9MtNjRAU5fqK1dIRZz8T+lwgB3yyUr8wfnoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797295258;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797295424;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=WqOdyocQjKh9fDMO9nA781EbXTEH/YfBlU2+vCMuZqs=;
-	b=qUDwGGCKSTjCoRdTHidnobf9VC7KlFd7RNmyAz/5xV5H/HeSeemawiEYjhDrMEM6rQ/S
-	 5DDYBf6DZtDpDeah8Z0tTGHB7SDJCwsmVcoqf8c7jh6Xuc8uguNSA/WKn0JprZvzGosB1
-	 QX58CMWRRoNEGkc0sAg5PDghpsFJWBpfH9hK9lBheHM8SCj8x1p0T/Xh7VSZYroyA/p20
-	 YDGXim44AxDYbbYyrD8oNEQkXm0E7oP6jhOC71CEkfN/fF5rSMY84XNw534CsqtaAHgZO
-	 OoG7ivaKazC0VT4iQkFZV13H+Hc4sVRc17zMxbfEiEZemjiT4yqM6Te57sARRkVbSbw==
+	bh=g3rQmHhoaRuCNKbhM/pJNb3KDx/GEjeiF643F+XtGvM=;
+	b=tx/n8xr06QFenTrGaOR2QTVmehIQNm7RA3/nHQvBNwFPeFKb4BO2wTx8XL6s+Wp6S570
+	 cPLhnTECRnU6xUvI9wHFdY9oXjv9Gdjh9AAE/jnVAOjzLiFI8uRsAlUpayeDkrbAarYXa
+	 8oobVu588UctKd7hXcNgRxvTvohd9oeqDn2EowoDKGxuSTjSB9Fvwwj8FVd1hsRTZz28t
+	 v9ubrO5r9ggbf8JZVVNK7u5zoZLFuBpkXqyuoSYKHAtG2jwNmTvF6uRaUVe8igz7SlWY8
+	 WlRB7v9lHQVhMjoaSTO/S7HfzHJ+HRlyGOxnp1yHbr5vPURcmfCerPHWW56MoOs6XgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mMcGMzR2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e14BC3G0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51409606A334
-	for <linux-arch@vger.kernel.org>; Tue, 15 Dec 2026 00:40:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAD8C606A31F
+	for <linux-arch@vger.kernel.org>; Tue, 15 Dec 2026 00:43:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mMcGMzR2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0DF531F01568
-	for <linux-arch@vger.kernel.org>; Tue, 15 Dec 2026 00:40:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e14BC3G0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B67F21F01569
+	for <linux-arch@vger.kernel.org>; Tue, 15 Dec 2026 00:43:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797295258;
-	bh=WqOdyocQjKh9fDMO9nA781EbXTEH/YfBlU2+vCMuZqs=;
+	s=k20260515; t=1797295424;
+	bh=g3rQmHhoaRuCNKbhM/pJNb3KDx/GEjeiF643F+XtGvM=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=mMcGMzR2JI9051xJoaW5MnXBVidqN3EiuNmWkKok7aIxJYDMNg9ygGqLInH+09zH8
-	 Jw8JkrCuoB8s7edX4z3RlZBKWRkJ65z0UrMQVlKSVbmfy/F5kd8F9CODCsd0v3xeF8
-	 Fv3Cc3x0l3sH3lskrS49VnxYfsDUi08UeYB91b0557OECzFCxk5O1irD7WZSM3dU8E
-	 vL7vfWbuBBbh1zcZ+Xw/Je4YwUnMPl7iXil6mgZGeowCbzXzwwHdBKoBmeSkaohuIR
-	 y64sTsTx4s5GDbkuSH2k5L6gT+GoOhdeXVVOAIU1kWKCRMkPcVqnEEArvqS8h1K7J6
-	 2XD8pH77Zkf1Q==
-Received: by mail-qk1-f182.google.com with SMTP id af79cd13be357-94965745d92so19824685a.2
-        for <linux-arch@vger.kernel.org>; Mon, 14 Dec 2026 16:40:58 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFfBXTwopGXy6LvCR0S7bvcWQv4BS0NfnVAjuzX6RKkeK/KgQMw2lUPHOXUFZTTdoIojXgQy8lSERjk@vger.kernel.org
-X-Gm-Message-State: APuU4Z/PW62lq23/UjRUVadk5efPieF1zz8MDhj5fXqxwtqkXYrEsWeO
-	UQkavnuRwgczz3/gAvzzXmdZg7XyNrQd4jFtFNBuaTLmkKw3/pOmZ1hfFmfKRXCbFlyapb1PZZl
-	hAEzKcBPeiGF6EYGg0bmBCfgJcEaX0T8=
-X-Received: by 2002:a05:620a:44d4:b0:949:bcc0:d05c with SMTP id
- af79cd13be357-94caea9f512mr105055085a.51.1797295257144; Mon, 14 Dec 2026
- 16:40:57 -0800 (PST)
+	b=e14BC3G0qvBw+AFpIODvxkPCXm6iz/lobRzR4iAx+ebBha/PXwcIae/bUNmTQO7tH
+	 LwHyYh1ujLYbCQCVxqjPTvp0KNwp2Ys0fghkminK655Y9BXPIILXZMecTn+J39ou2A
+	 D+IdifZqkbM4OMXHkdYSFLaCz5a7ugh1t+YBLOQ9acURz2NQMr9p9Vlw7uv6cnjQkW
+	 U4xFeAgnCrjNmiGLctX7cxvZIPhVQCwWp5wgmCID5laqgPCiTbGfzGvL9keCvqWOMG
+	 t873DtSumPr94Nv/2LLe4yAzT40ewLiSA3SLuHmj8Jm9XxzgDu5bHFNdm2HcbM9/ZA
+	 tK7pF3ZTxDJtA==
+Received: by mail-qk1-f180.google.com with SMTP id af79cd13be357-94c3441515fso24070985a.0
+        for <linux-arch@vger.kernel.org>; Mon, 14 Dec 2026 16:43:44 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHxwn2KRbA1ev5F9zR9zmt0VgZg+8/JwQA8FwZPdR/gHjGppftipU4exNfAzIT0V12QE9vJbcO7H5Qp@vger.kernel.org
+X-Gm-Message-State: APuU4Z8AQtrZSweGjM4JnMX+V+acy4cDpLZjj+euqJbs+yJ275iv5Zu+
+	6r0GP8Uh9po9qcqFcT6++tVa5dIVrvbFJb3wklAsR+U7hsAgRnTG21y4LPmseL1FmV69uj+uqf+
+	WkdYVLNRYZxeZ2frRC7l5T9Ytj9bOWYo=
+X-Received: by 2002:a05:620a:7081:b0:94b:4fb:d1b0 with SMTP id
+ af79cd13be357-94ca9355a6cmr333439685a.29.1797295424038; Mon, 14 Dec 2026
+ 16:43:44 -0800 (PST)
 X-Mailing-List: linux-arch@vger.kernel.org
 List-Id: <linux-arch.vger.kernel.org>
 List-Post: <mailto:linux-arch@vger.kernel.org>
@@ -59,81 +59,52 @@ List-Unsubscribe: <mailto:linux-arch+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arch+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261208212023.2149318-1-song@kernel.org> <CAPhsuW6FLmAtYBzUWWJ71UeqPR1wn4jHF88cUOvPisU++74GzA@mail.gmail.com>
- <CAPhsuW6G_AH7ShP5Q+M9p=-9vHAU0pTSkVOM4rv02sXVbDo8uQ@mail.gmail.com> <20261214152708.56270e66@gandalf.local.home>
-In-Reply-To: <20261214152708.56270e66@gandalf.local.home>
+References: <20261208212023.2149318-1-song@kernel.org> <20261208212023.2149318-17-song@kernel.org>
+ <af934a96-156f-4d6e-9a4e-44e79d4af21c@paulmck-laptop>
+In-Reply-To: <af934a96-156f-4d6e-9a4e-44e79d4af21c@paulmck-laptop>
 From: Song Liu <song@kernel.org>
-Date: Mon, 14 Dec 2026 16:40:45 -0800
-X-Gmail-Original-Message-ID: <CAPhsuW7txohrcxJchv4SR6Kioy=s13=4XBi37+9e3Jnsnif2Ag@mail.gmail.com>
-X-Gm-Features: Aa3M54rbNiZCEQQQaUMllq_CYC6ksXeJZkoH3G58Izpif5TFpS3kc3YktOCgX3I
-Message-ID: <CAPhsuW7txohrcxJchv4SR6Kioy=s13=4XBi37+9e3Jnsnif2Ag@mail.gmail.com>
-Subject: Re: [PATCH v4 00/31] Move notrace from inline to __always_inline
-To: Steven Rostedt <rostedt@goodmis.org>
+Date: Mon, 14 Dec 2026 16:43:32 -0800
+X-Gmail-Original-Message-ID: <CAPhsuW62u8YpFYpmd0oKoua911i2853YS0G=ocdFkp=BXDrYig@mail.gmail.com>
+X-Gm-Features: Aa3M54oQvguFs5hFLGD08tCXvAGNCFKzUz-6xXwm1Mqwqm4-2JtIbJF5z133W_M
+Message-ID: <CAPhsuW62u8YpFYpmd0oKoua911i2853YS0G=ocdFkp=BXDrYig@mail.gmail.com>
+Subject: Re: [PATCH v4 16/31] rcu: Make the Tiny RCU rcu_is_watching() __always_inline
+To: paulmck@kernel.org
 Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
 	linux-arch@vger.kernel.org, live-patching@vger.kernel.org, 
-	mhiramat@kernel.org, mark.rutland@arm.com, peterz@infradead.org, 
-	ojeda@kernel.org, david.laight.linux@gmail.com, kernel-team@meta.com, 
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
-	Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>, x86@kernel.org, 
-	Juergen Gross <jgross@suse.com>, Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
-	Andrii Nakryiko <andrii@kernel.org>, bpf@vger.kernel.org, 
-	"Paul E. McKenney" <paulmck@kernel.org>, Frederic Weisbecker <frederic@kernel.org>, rcu@vger.kernel.org, 
-	Tejun Heo <tj@kernel.org>, Dennis Zhou <dennis@kernel.org>, Will Deacon <will@kernel.org>, 
-	Boqun Feng <boqun@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
-	linux-arm-kernel@lists.infradead.org, 
-	Madhavan Srinivasan <maddy@linux.ibm.com>, Michael Ellerman <mpe@ellerman.id.au>, 
-	Nicholas Piggin <npiggin@gmail.com>, Christophe Leroy <chleroy@kernel.org>, linuxppc-dev@lists.ozlabs.org, 
-	Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>, loongarch@lists.linux.dev, 
-	Russell King <linux@armlinux.org.uk>, Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
-	linux-mips@vger.kernel.org, Yoshinori Sato <ysato@users.sourceforge.jp>, 
-	Rich Felker <dalias@libc.org>, John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>, linux-sh@vger.kernel.org, 
-	Arnd Bergmann <arnd@arndb.de>, Guo Ren <guoren@kernel.org>, linux-csky@vger.kernel.org, 
-	Michal Simek <monstr@monstr.eu>, 
-	"James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>, Helge Deller <deller@gmx.de>, 
-	linux-parisc@vger.kernel.org, Paul Walmsley <pjw@kernel.org>, 
-	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Alexandre Ghiti <alex@ghiti.fr>, linux-riscv@lists.infradead.org, 
-	Chris Zankel <chris@zankel.net>, Max Filippov <jcmvbkbc@gmail.com>, 
-	David Hildenbrand <david@kernel.org>, linux-mm@kvack.org, Marc Zyngier <maz@kernel.org>, 
-	Anup Patel <anup@brainfault.org>, linux-pm@vger.kernel.org
+	rostedt@goodmis.org, mhiramat@kernel.org, mark.rutland@arm.com, 
+	peterz@infradead.org, ojeda@kernel.org, david.laight.linux@gmail.com, 
+	kernel-team@meta.com, Frederic Weisbecker <frederic@kernel.org>, rcu@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Mon, Dec 14, 2026 at 12:27=E2=80=AFPM Steven Rostedt <rostedt@goodmis.or=
-g> wrote:
->
-> On Mon, 14 Dec 2026 10:48:15 -0800
-> Song Liu <song@kernel.org> wrote:
->
-> > On Wed, Dec 9, 2026 at 11:24=E2=80=AFAM Song Liu <song@kernel.org> wrot=
-e:
-> > >
-> > > Hi Masami,
-> > >
-> > > Could you please review this version?
-> > >
-> > > Hi Steven,
-> > >
-> > > How should we proceed from here? We are already at 7.4-rc6. Shall
-> > > we add this to linux-next soon?
-> >
-> > Hi Steven and Masami,
-> >
-> > Could you please share your thoughts on the plan for this work? If we
-> > decide to delay the set, maybe we should land some of these
-> > s/inline/__always_inline/ changes soon?
->
-> I would rather have each of the subsystem maintainers pull in their own
-> changes. I could take the ftrace ones now too.
->
-> If they do not and they have no objection, I could get this ready for aft=
-er
-> the merge window and make a release shortly after -rc1 or -rc2 comes out.
-> Then we can give the maintainers the rest of the release cycle to complai=
-n
-> about it.
+Hi Paul,
 
-Sounds good. Let's try to land some changes via subsystem trees.
+On Tue, Dec 8, 2026 at 3:57=E2=80=AFPM Paul E. McKenney <paulmck@kernel.org=
+> wrote:
+>
+> On Tue, Dec 08, 2026 at 01:20:08PM -0800, Song Liu wrote:
+> > ftrace_test_recursion_trylock() calls rcu_is_watching() before it has
+> > taken the recursion lock. The Tree RCU version is a notrace function,
+> > but the Tiny RCU version is a plain inline function. An out-of-line cop=
+y
+> > of it is untraced only because inline implies notrace.
+> >
+> > Make it __always_inline, which implies notrace. No functional change.
+> >
+> > Reviewed-by: Paul E. McKenney <paulmck@kernel.org>
+> > Cc: Frederic Weisbecker <frederic@kernel.org>
+> > Cc: rcu@vger.kernel.org
+> > Assisted-by: Claude:claude-opus-5
+> > Signed-off-by: Song Liu <song@kernel.org>
+>
+> Reviewed-by: Paul E. McKenney <paulmck@kernel.org>
+>
+> For both of these, I am guessing that you want to keep them with the
+> other patches in the series.  However, if you would instead prefer that
+> they go via RCU, just let us know.
+
+As discussed in [1], we prefer to land these changes via subsystem trees.
+Could you please apply these two patches to RCU tree?
 
 Thanks,
 Song
