@@ -1,75 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797291441;
-	b=gSLEeczpqH7e/HLPwJx+eVcnqbXMyXwd9hgFb6rAMGmPl/snmF9SnR+j0U+iocGyBFaW
-	 D/pPJlil82WBJeozyAv93Ku3DQ3i2l8EmpwjFuUFafX8TwC6rAQErWO8CCBP6TkF6Q3w2
-	 zB2ckHB84M5MLBbCVDH6bL2J2dJJ+kEJYSaKmNhTeO2mH3nxdTZdW6zpTbnBkyiEyZOmD
-	 WYgkf4x70EOOu+QnVH/vt8M3F+WbKuFfPVqBEnhTjPchRlFGApTwUyMB3R+2RvGBlwVea
-	 LC+YNDuycTx2drl0FnO50UbS28IBOBPVgFuG/FA11B6GUTW7lrp9fNNkIrrfTtyQ5Yw==
+	t=1797295258;
+	b=rjpQrPBdBXHn2eq1WvYIhVu4PnSdkao75hRUBE7+ICOLaneiJ78cl/z1XFKPUlkYRN5z
+	 mjO1icV/LcHnFgV7S7nm5Y+LvmNKZXj0XnMI2HhntkN/wyG1Nyyu+rjkNKFShJ8EaGCYJ
+	 OdCNYPtb2RPehG8mtwjoGHGSNI4syJzMHy1yT0Uoc6HftgtYMsKk0GkzYGRqFlGRTehYQ
+	 dBP0O57hosgpA2ReFQnkqaIjnB4NCuCxl2Eq4XPJ+RneXy769237SZbL5j8psV5DhAf4c
+	 UzXeVCikH+6nYdMVmB9OsoHubmwMxtGVGoSm/aqsEwEr+B5kEUeBkGJ42tFzgqLe2pg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797291441;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=132JN1FYOoJoxK0jQ0M2xLJBO66OLX50aDEw9OReIh4=;
-	b=PiO5Y+024aYGIuf7eU1pAWwKcEQt5XvrlVEiuB+DikEahABdhKsl/TUbOnE1StMunjpF
-	 o61ymqxpOiBKGmBu4CIy0er7cNXchtMM8DNaWaDdnzIGpnlyZGgkSgQZ3MC9IUB3XGkib
-	 jYpDZXC0VbmCrkGr3Cnb2HR8cQwwjL17ZoCmXGEfdUrchoVpjs/o2QvblYEfgEdcbYBXq
-	 vrjYAhNGjopmugAp21JE/4sc8PMSMiTa1wBhd+EAS/xULBmVbBPcI5hz5+LWHneyvqbYx
-	 DPg2UjhwSJyv3fzwHWoIomHdw39aP0AMhlFILcs2RWhHYXGwEid6/TSRye6yYOHX4Fw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797295258;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=WqOdyocQjKh9fDMO9nA781EbXTEH/YfBlU2+vCMuZqs=;
+	b=qUDwGGCKSTjCoRdTHidnobf9VC7KlFd7RNmyAz/5xV5H/HeSeemawiEYjhDrMEM6rQ/S
+	 5DDYBf6DZtDpDeah8Z0tTGHB7SDJCwsmVcoqf8c7jh6Xuc8uguNSA/WKn0JprZvzGosB1
+	 QX58CMWRRoNEGkc0sAg5PDghpsFJWBpfH9hK9lBheHM8SCj8x1p0T/Xh7VSZYroyA/p20
+	 YDGXim44AxDYbbYyrD8oNEQkXm0E7oP6jhOC71CEkfN/fF5rSMY84XNw534CsqtaAHgZO
+	 OoG7ivaKazC0VT4iQkFZV13H+Hc4sVRc17zMxbfEiEZemjiT4yqM6Te57sARRkVbSbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=DV7OjZ2X;
-	arc=none smtp.remote-ip=74.125.82.70
-Received: from mail-dl1-f70.google.com (mail-dl1-f70.google.com [74.125.82.70])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mMcGMzR2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B155160A2633
-	for <linux-arch@vger.kernel.org>; Mon, 14 Dec 2026 23:37:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B155160A2633
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51409606A334
+	for <linux-arch@vger.kernel.org>; Tue, 15 Dec 2026 00:40:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=DV7OjZ2X
-Received: by mail-dl1-f70.google.com with SMTP id a92af1059eb24-1b56c696405so415102c88.1
-        for <linux-arch@vger.kernel.org>; Mon, 14 Dec 2026 15:37:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797291440; x=1797896240; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=132JN1FYOoJoxK0jQ0M2xLJBO66OLX50aDEw9OReIh4=;
-        b=DV7OjZ2X13t92K1yqEdTNEvt589lk6oEZNdbu1cjPOIX0yjEwH9q494VQGgkgWCcjh
-         zEiMBqaOwu3ipircdttQRyXVTz4LEOVJNhZxKskLjjem0Em4U/TP4PKS/hvJiObINiZ2
-         Fh3dkHygp5JlVKCSqGDl4P0c5H57/EJSqup+ky5VY79q76CEqpntJFdffm0vO+mHQ8om
-         5pPxUyIOHlbOrmQkJb7xyg1sMZ1VvTc3JCTmVhDm0rAF3fWAM66WmJv7KolvzePepa1q
-         vzy+2FT84kcuwNMtNLuwd2XLU1JtFr4qo68NRqUGIlZI5rCHFNCcTuqD7PnfloP/AWKd
-         Vsig==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797291440; x=1797896240;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=132JN1FYOoJoxK0jQ0M2xLJBO66OLX50aDEw9OReIh4=;
-        b=by8V5kOShQZX0g377+HM7wiWV/Dk8wn1q9zEAv9QnuY1wnGJDaaWyGtPLrdEwYya/x
-         hgIDS2TyZEgO3XNvlt+qEsXfW4OCG2/X1XJDjpFCceol026koIPoXjypRZTVyKdFmacS
-         Ea+vXqkcuGWOyTNi+ABO1ibHO5nC0apDfLs4FI8skDbMzFkBvddAPICEPihS/IqITXCu
-         Yf3yy2Lg6eQDb/3Ur9NhLVy/xSlAxDx6azV/zAd5k4fCROR3ZCPRPvqN+xsBR8FXLX4n
-         g6T72OUfQ//IhGXZ7+5THCExTopvsqi0GSufVSXTvYVy4io5eZDio0TebQUBqneppfcU
-         F4Pw==
-X-Forwarded-Encrypted: i=1; AL+hErFXLJXH0JLyQOhAb5XNSOpBPNheT68FKI5UdjNlKa2EdMRUb9zGwjvnvtrL6j3t+S62T6G+T8zpQxrK@vger.kernel.org
-X-Gm-Message-State: APuU4Z/Kd/EkB92mS7jR5maCuiPrYa5IdyYrYmy+zM7SLRGmoBeP211D
-	iiFIDsxtsl8oZcp8p4Ir/me9hwfE0BYLS0S1qytkgHfAe9RZ2lLc/JdYco5kgh8aaBqINcJYnzX
-	fcqG9/ubdrQ==
-X-Received: from dlbbo35.prod.google.com ([2002:a05:7022:43a3:b0:1b5:b49b:ce13])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701a:8148:20b0:1b2:559b:67ed
- with SMTP id a92af1059eb24-1b783c1f6a3mr151441c88.26.1797291439444; Mon, 14
- Dec 2026 15:37:19 -0800 (PST)
-Date: Mon, 14 Dec 2026 15:36:28 -0800
-In-Reply-To: <20261214233628.2800829-1-irogers@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mMcGMzR2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0DF531F01568
+	for <linux-arch@vger.kernel.org>; Tue, 15 Dec 2026 00:40:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797295258;
+	bh=WqOdyocQjKh9fDMO9nA781EbXTEH/YfBlU2+vCMuZqs=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=mMcGMzR2JI9051xJoaW5MnXBVidqN3EiuNmWkKok7aIxJYDMNg9ygGqLInH+09zH8
+	 Jw8JkrCuoB8s7edX4z3RlZBKWRkJ65z0UrMQVlKSVbmfy/F5kd8F9CODCsd0v3xeF8
+	 Fv3Cc3x0l3sH3lskrS49VnxYfsDUi08UeYB91b0557OECzFCxk5O1irD7WZSM3dU8E
+	 vL7vfWbuBBbh1zcZ+Xw/Je4YwUnMPl7iXil6mgZGeowCbzXzwwHdBKoBmeSkaohuIR
+	 y64sTsTx4s5GDbkuSH2k5L6gT+GoOhdeXVVOAIU1kWKCRMkPcVqnEEArvqS8h1K7J6
+	 2XD8pH77Zkf1Q==
+Received: by mail-qk1-f182.google.com with SMTP id af79cd13be357-94965745d92so19824685a.2
+        for <linux-arch@vger.kernel.org>; Mon, 14 Dec 2026 16:40:58 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFfBXTwopGXy6LvCR0S7bvcWQv4BS0NfnVAjuzX6RKkeK/KgQMw2lUPHOXUFZTTdoIojXgQy8lSERjk@vger.kernel.org
+X-Gm-Message-State: APuU4Z/PW62lq23/UjRUVadk5efPieF1zz8MDhj5fXqxwtqkXYrEsWeO
+	UQkavnuRwgczz3/gAvzzXmdZg7XyNrQd4jFtFNBuaTLmkKw3/pOmZ1hfFmfKRXCbFlyapb1PZZl
+	hAEzKcBPeiGF6EYGg0bmBCfgJcEaX0T8=
+X-Received: by 2002:a05:620a:44d4:b0:949:bcc0:d05c with SMTP id
+ af79cd13be357-94caea9f512mr105055085a.51.1797295257144; Mon, 14 Dec 2026
+ 16:40:57 -0800 (PST)
 X-Mailing-List: linux-arch@vger.kernel.org
 List-Id: <linux-arch.vger.kernel.org>
 List-Post: <mailto:linux-arch@vger.kernel.org>
@@ -78,72 +58,82 @@ List-Subscribe: <mailto:linux-arch+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-arch+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arch+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261214233628.2800829-1-irogers@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261214233628.2800829-16-irogers@google.com>
-Subject: [RFC PATCH v4 15/15] MAINTAINERS: Add Minimal DWARF CFI stack
- unwinding entry
-From: Ian Rogers <irogers@google.com>
-To: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
-	jremus@linux.ibm.com, acme@kernel.org, namhyung@kernel.org, 
-	dylanbhatch@google.com
-Cc: jpoimboe@kernel.org, rostedt@goodmis.org, peterz@infradead.org, 
-	mingo@redhat.com, tglx@kernel.org, bp@alien8.de, dave.hansen@linux.intel.com, 
-	x86@kernel.org, hpa@zytor.com, catalin.marinas@arm.com, will@kernel.org, 
-	mark.rutland@arm.com, linux-arm-kernel@lists.infradead.org, pjw@kernel.org, 
-	palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, 
-	linux-riscv@lists.infradead.org, hca@linux.ibm.com, gor@linux.ibm.com, 
-	agordeev@linux.ibm.com, borntraeger@linux.ibm.com, svens@linux.ibm.com, 
-	linux-s390@vger.kernel.org, arnd@arndb.de, linux-arch@vger.kernel.org, 
-	shuah@kernel.org, linux-kselftest@vger.kernel.org, 
-	linux-perf-users@vger.kernel.org, wnliu@google.com, 
-	Ian Rogers <irogers@google.com>
+MIME-Version: 1.0
+References: <20261208212023.2149318-1-song@kernel.org> <CAPhsuW6FLmAtYBzUWWJ71UeqPR1wn4jHF88cUOvPisU++74GzA@mail.gmail.com>
+ <CAPhsuW6G_AH7ShP5Q+M9p=-9vHAU0pTSkVOM4rv02sXVbDo8uQ@mail.gmail.com> <20261214152708.56270e66@gandalf.local.home>
+In-Reply-To: <20261214152708.56270e66@gandalf.local.home>
+From: Song Liu <song@kernel.org>
+Date: Mon, 14 Dec 2026 16:40:45 -0800
+X-Gmail-Original-Message-ID: <CAPhsuW7txohrcxJchv4SR6Kioy=s13=4XBi37+9e3Jnsnif2Ag@mail.gmail.com>
+X-Gm-Features: Aa3M54rbNiZCEQQQaUMllq_CYC6ksXeJZkoH3G58Izpif5TFpS3kc3YktOCgX3I
+Message-ID: <CAPhsuW7txohrcxJchv4SR6Kioy=s13=4XBi37+9e3Jnsnif2Ag@mail.gmail.com>
+Subject: Re: [PATCH v4 00/31] Move notrace from inline to __always_inline
+To: Steven Rostedt <rostedt@goodmis.org>
+Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+	linux-arch@vger.kernel.org, live-patching@vger.kernel.org, 
+	mhiramat@kernel.org, mark.rutland@arm.com, peterz@infradead.org, 
+	ojeda@kernel.org, david.laight.linux@gmail.com, kernel-team@meta.com, 
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
+	Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>, x86@kernel.org, 
+	Juergen Gross <jgross@suse.com>, Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	Andrii Nakryiko <andrii@kernel.org>, bpf@vger.kernel.org, 
+	"Paul E. McKenney" <paulmck@kernel.org>, Frederic Weisbecker <frederic@kernel.org>, rcu@vger.kernel.org, 
+	Tejun Heo <tj@kernel.org>, Dennis Zhou <dennis@kernel.org>, Will Deacon <will@kernel.org>, 
+	Boqun Feng <boqun@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
+	linux-arm-kernel@lists.infradead.org, 
+	Madhavan Srinivasan <maddy@linux.ibm.com>, Michael Ellerman <mpe@ellerman.id.au>, 
+	Nicholas Piggin <npiggin@gmail.com>, Christophe Leroy <chleroy@kernel.org>, linuxppc-dev@lists.ozlabs.org, 
+	Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>, loongarch@lists.linux.dev, 
+	Russell King <linux@armlinux.org.uk>, Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
+	linux-mips@vger.kernel.org, Yoshinori Sato <ysato@users.sourceforge.jp>, 
+	Rich Felker <dalias@libc.org>, John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>, linux-sh@vger.kernel.org, 
+	Arnd Bergmann <arnd@arndb.de>, Guo Ren <guoren@kernel.org>, linux-csky@vger.kernel.org, 
+	Michal Simek <monstr@monstr.eu>, 
+	"James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>, Helge Deller <deller@gmx.de>, 
+	linux-parisc@vger.kernel.org, Paul Walmsley <pjw@kernel.org>, 
+	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+	Alexandre Ghiti <alex@ghiti.fr>, linux-riscv@lists.infradead.org, 
+	Chris Zankel <chris@zankel.net>, Max Filippov <jcmvbkbc@gmail.com>, 
+	David Hildenbrand <david@kernel.org>, linux-mm@kvack.org, Marc Zyngier <maz@kernel.org>, 
+	Anup Patel <anup@brainfault.org>, linux-pm@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Add a MAINTAINERS entry for Minimal DWARF CFI stack unwinding covering
-the core .eh_frame / .eh_frame_hdr bytecode interpreter and KUnit tests,
-the user-space PT_GNU_EH_FRAME VMA unwinder, and the deferred user-space
-CFI kselftest.
+On Mon, Dec 14, 2026 at 12:27=E2=80=AFPM Steven Rostedt <rostedt@goodmis.or=
+g> wrote:
+>
+> On Mon, 14 Dec 2026 10:48:15 -0800
+> Song Liu <song@kernel.org> wrote:
+>
+> > On Wed, Dec 9, 2026 at 11:24=E2=80=AFAM Song Liu <song@kernel.org> wrot=
+e:
+> > >
+> > > Hi Masami,
+> > >
+> > > Could you please review this version?
+> > >
+> > > Hi Steven,
+> > >
+> > > How should we proceed from here? We are already at 7.4-rc6. Shall
+> > > we add this to linux-next soon?
+> >
+> > Hi Steven and Masami,
+> >
+> > Could you please share your thoughts on the plan for this work? If we
+> > decide to delay the set, maybe we should land some of these
+> > s/inline/__always_inline/ changes soon?
+>
+> I would rather have each of the subsystem maintainers pull in their own
+> changes. I could take the ftrace ones now too.
+>
+> If they do not and they have no objection, I could get this ready for aft=
+er
+> the merge window and make a release shortly after -rc1 or -rc2 comes out.
+> Then we can give the maintainers the rest of the release cycle to complai=
+n
+> about it.
 
-Also add arch/*/include/asm/unwind_user*.h to USERSPACE STACK UNWINDING
-so architectural unwind_user headers on x86, arm64, riscv, s390, and
-future ports are routed to the user-space unwinding maintainers.
+Sounds good. Let's try to land some changes via subsystem trees.
 
-Signed-off-by: Ian Rogers <irogers@google.com>
----
- MAINTAINERS | 11 +++++++++++
- 1 file changed, 11 insertions(+)
-
-diff --git a/MAINTAINERS b/MAINTAINERS
-index aa5ea0090cb6..efab106fe510 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -9487,6 +9487,16 @@ Q:	http://patchwork.linuxtv.org/project/linux-media/list/
- F:	drivers/media/usb/dvb-usb-v2/dvb_usb*
- F:	drivers/media/usb/dvb-usb-v2/usb_urb.c
- 
-+DWARF CFI STACK UNWINDING
-+M:	Ian Rogers <irogers@google.com>
-+L:	linux-trace-kernel@vger.kernel.org
-+L:	linux-kernel@vger.kernel.org
-+S:	Maintained
-+F:	include/linux/unwind_dwarf_cfi.h
-+F:	kernel/unwind/dwarf_cfi*.c
-+F:	kernel/unwind/user_cfi.c
-+F:	tools/testing/selftests/perf_events/unwind_user_cfi.c
-+
- DYNAMIC DEBUG
- M:	Jason Baron <jbaron@akamai.com>
- M:	Jim Cromie <jim.cromie@gmail.com>
-@@ -29280,6 +29290,7 @@ USERSPACE STACK UNWINDING
- M:	Josh Poimboeuf <jpoimboe@kernel.org>
- M:	Steven Rostedt <rostedt@goodmis.org>
- S:	Maintained
-+F:	arch/*/include/asm/unwind_user*.h
- F:	include/asm-generic/unwind_user*.h
- F:	include/linux/unwind*.h
- F:	kernel/unwind/
--- 
-2.56.1.987.g2ec0ab4260-goog
-
+Thanks,
+Song
