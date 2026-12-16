@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797416429;
-	b=zZgiJYtXR2oEG7JqYzLAl1aM0IxTUxZpigiiH7xFsmxOlVcW53XVgFx7J+wggRkGMnHA
-	 XegJM9znk/+JHpQxqG7pLqDnqhtp+96no9CBzbzPttp58PmO//gEo00n1vL4DgjhnEu3I
-	 jis85/BkvKuFzlc0URzsE4QsK1gEkdbb8xOqE1JTy43X/75NwgdqsSeenC1aYcy+LbiIc
-	 Xi6ZuPnHgqZDNL5F3VAtBIq5PkW4/MKtWMLjCboDnIzDShr5RK1fkpGewL1IsB3MsvSBw
-	 Y2+/jfrFlyoBtziFeByOAluWEa/yzVkS7fY6x1eJqIazUMzQGggITHY+J1j2CLhv1Xg==
+	t=1797416444;
+	b=3XV3hvaXli/3TCjOClaA+mX/Gt3ehjIsPXZFAhJCHEk8yxfyMJHXHTOYLjDeJ0skIRsW
+	 LYVGhsxvULb0vjFp7pwfsGFIxgY0/adGAn2xj3u0r76zQ0OEWvpM2zqrzIQb5fdZUvHMO
+	 5KP3iVPa04ozmPJ1Emz2R5LmzU8LABCwBXbPps3F5nTvUI+KaOHV9N3K/36cwtfonIz+I
+	 sQ83ge3jy6DO+AppLlY1tlSYrtw+7894Pr+qwRtOUN4Hy4SgoeKiKlhzOuuUgZl7Jdb4w
+	 zdPTGRjytzKs00/pm5el/ERFzzyA4Q6cxvt4JMiZVpJePjm6//KRM4viCsOae0H/AAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797416429;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797416444;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
 	 Cc:Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Last-TLS-Session-Version;
-	bh=zfwjvv2lCERfwsL0cDu+2teBxC/4T842G/Peh/Or1PY=;
-	b=fmnHlklMWlYjnFcTwzX9RczLByCXrmODcbh/3Vt0ComtcXHnCd1DGNZDafI23hfNEPEg
-	 onPPQH16ZjU5VtbiCdOk/BPXy/z0owdZQvXoKiE/FYVG+jAMz7bfC5onsq5JVotRU4Sdb
-	 wvhVUiF3UnqS/WKjalZyVnzaqIUi52yZoEGfdvQuYQ71mUx4Cw6NRIIlbDex6/Z/ty9OE
-	 Y42eTZ3GQzTVTP8QxWqvAUGohwyE5NZfhXkDGnHp/yWXH5kNs5eZE73BFvtg/m0rD38oD
-	 4BAzHruQMIR52iT0SctC9zv78Pm1CPESmZTAEHmGvUl5xUnZmjC6uVfuL8CtcW5JMug==
+	bh=KgOlNBwVdWKalBsoJFvNuTMd3d+aprJI1ruRFPADayA=;
+	b=c+jDp0ezRhImRbTBCvdidh5dtx0dv0OXzYJc/8HGOifyGT8cpXKsBXVjuEZH2cy1kxKK
+	 XQkQA21/iJjo8+Vnco+9+9F3u08ALxRmDAjzOlVMmjHe/MMZIIa5ejT/bqpvMRzOq8rPW
+	 Mbn5JhEucbTLf1Kj3u7peWB1bkOUjL7/R7tqoVfrS5OLhA6DQerW75IW93QkQ8LerosEg
+	 S0Y2jFaWQ5/BDyC+xdzsCSPc6UhxjvhsY+sWyAVlaEvfY0tS7dx3Q3eycK9etiX0/gaBY
+	 ae0LGP3DH0Nx3W//C2W5VIXLJp6hJHakhPsNxq0Qc4HcrDlXRVxU2Usxgeh2Udalrsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=CzaoCHrK;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=igGmmfOM;
 	arc=none smtp.remote-ip=185.246.85.4
 Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E24B606A320
-	for <linux-arch@vger.kernel.org>; Wed, 16 Dec 2026 10:20:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E24B606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E77FD606A320;
+	Wed, 16 Dec 2026 10:20:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E77FD606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=CzaoCHrK
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=igGmmfOM
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 11D554E419E0;
-	Wed, 16 Dec 2026 10:20:28 +0000 (UTC)
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 9EB4C4E419E0;
+	Wed, 16 Dec 2026 10:20:42 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id D91BD60887;
-	Wed, 16 Dec 2026 10:20:27 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 1E075103C1DD5;
-	Wed, 16 Dec 2026 11:20:23 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 6CCE060887;
+	Wed, 16 Dec 2026 10:20:42 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 13810103C1DEB;
+	Wed, 16 Dec 2026 11:20:35 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797416426; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1797416441; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=zfwjvv2lCERfwsL0cDu+2teBxC/4T842G/Peh/Or1PY=;
-	b=CzaoCHrK5lV4J+7PGggCFTdLKxJJ42pwvXMJ/BTqctZx/I3GdecfzA83i3bMOINarlrTEh
-	3L/iCwoOBLgB8KA9jE+F6HviWkv0AaBiD6ScXrfINPQfvmmPLI2yLJIM8Io0T+htq4EqdH
-	OkSk2O9HdjuEs5YuEAsT5PoIl03f5QthyzulGCZAFWFzsRNOgh6Buiu0YSUhpWE0bzlRN2
-	VGz9M+X7cyFcHsEn+LP83epPPS76/CDQucOBubdG45E0nqMxMJqvRf0/5nqWmBDq+Toes5
-	2yT4I5oSRA/uA1i9yveyJ7xqLbarnVZp/GDY2xllvfCgZKXm1/khtyLWZCk0WQ==
-Date: Wed, 16 Dec 2026 11:20:23 +0100
+	bh=KgOlNBwVdWKalBsoJFvNuTMd3d+aprJI1ruRFPADayA=;
+	b=igGmmfOMJkhSRQngqVsH2p7SldqRhbjHbfYd0cZozNaCy/Tr0U5gN7rhkCAU/g7n1x2NYN
+	CNZLFBiYm4dOEQXiCTV0QJIaxX4toPmGUyUPH7JZmetTYUCB/nqjCT80kiyR+D7AE7++M3
+	IAnx2ajetO1S1ET0+h7+ZWhd6l3ATKlo3C/a14XRYQB7s/UhedT0imC76fcK5pGkhLIIkv
+	IgT5ZYQEW+dEh+3nKauUiq4ZpiKl+1/WG5aOcuctV/AUXryHRWa0jkOVMm+D2r2P1rMqLe
+	Z9C+nw6kA3lpCwQvXk6CimC0SHeEz5zM/uTGT4LCfafI6pYOx9jkdUf2UGwlwQ==
+Date: Wed, 16 Dec 2026 11:20:35 +0100
 From: Herve Codina <herve.codina@bootlin.com>
 To: Thomas Gleixner <tglx@kernel.org>
 Cc: LKML <linux-kernel@vger.kernel.org>, Marc Zyngier <maz@kernel.org>,
@@ -64,12 +64,12 @@ Cc: LKML <linux-kernel@vger.kernel.org>, Marc Zyngier <maz@kernel.org>,
  Hovold <johan@kernel.org>, Jiri Slaby <jirislaby@kernel.org>,
  linux-arch@vger.kernel.org, Jonathan Corbet <corbet@lwn.net>,
  linux-doc@vger.kernel.org
-Subject: Re: [patch 4/5] Documentation: irq/irq-domains: Document
- setup/teardown ordering
-Message-ID: <20261216103140.7bfacf1c@bootlin.com>
-In-Reply-To: <20261211163655.911058663@kernel.org>
+Subject: Re: [patch 5/5] Documentation: irq: Document demultiplex interrupt
+ domains
+Message-ID: <20261216112035.7c586323@bootlin.com>
+In-Reply-To: <20261211163655.960086988@kernel.org>
 References: <20261211162752.390735087@kernel.org>
- <20261211163655.911058663@kernel.org>
+ <20261211163655.960086988@kernel.org>
 Organization: Bootlin
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
 X-Mailing-List: linux-arch@vger.kernel.org
@@ -87,127 +87,182 @@ X-Last-TLS-Session-Version: TLSv1.3
 
 Hi Thomas,
 
-On Fri, 11 Dec 2026 17:38:32 +0100
+On Fri, 11 Dec 2026 17:38:36 +0100
 Thomas Gleixner <tglx@kernel.org> wrote:
 
-> Signed-off-by: Thomas Gleixner <tglx@kernel.org>
-> ---
->  Documentation/core-api/irq/irq-domain.rst |  211 +++++++++++++++++++++++++++++-
->  1 file changed, 205 insertions(+), 6 deletions(-)
+> Demultiplexing interrupt domains are common and come with a boatload of
+> pitfalls. Debating those during review over and over is cumbersome and
+> tiring.
 > 
-> --- a/Documentation/core-api/irq/irq-domain.rst
-> +++ b/Documentation/core-api/irq/irq-domain.rst
+> Add documentation, which describes the driver requirements and related
+> issues.
+> 
+> Signed-off-by: Thomas Gleixner <tglx@kernel.org>
+> Cc: Jonathan Corbet <corbet@lwn.net>
+> Cc: linux-doc@vger.kernel.org
+> ---
+>  Documentation/core-api/irq/demultiplexing.rst |  367 ++++++++++++++++++++++++++
+>  Documentation/core-api/irq/index.rst          |    1 
+>  Documentation/core-api/irq/irq-domain.rst     |    2 
+>  3 files changed, 370 insertions(+)
 
 ...
 
-> +That can be avoided by providing init() and exit() callbacks in
-> +struct irq_domain_chip_generic_info::
+> +General initialization ordering
+> +-------------------------------
 > +
-> +	struct irq_domain_chip_generic_info dgc_info = {
-> +		.name		= "chip",
-> +		...
-> +		.init		= chip_init,
-> +		.exit		= chip_exit,
-> +	};
-> +	struct irq_domain_info d_info = {
-> +		...
-> +		.ops		= &irq_generic_chip_ops,
-> +		.dgc_info	= &dgc_info,
-> +	};
+> +As with any other interrupt domain all resources, which are required to
+> +publish the interrupt domain must be allocated and initialized before the
+> +domain is created because the domain is published immediately when the
+> +irqdomain core code successfully allocated and initialized it.
 > +
-> +	d_info.init_data = ...; // Optional
-> +	d_info.host_data = ...;
-> +	domain = devm_irq_domain_instantiate(dev, &d_info);
-> +
-> +The init() callback takes care of initializing the chip. The domain
-> +specific data which is required to do so, is available through the domain
-> +pointer in the generic chip. The init() callback is allowed to fail.
-> +
-> +The exit() callback can be used to reset the chip into a default state. It
-> +is copied into the generic chip from gc_info. The only information
-> +available in the exit() callback is domain->host_data.
+> +See :ref:`Documentation/core-api/irq-domain.rst <domain_creation_and_removal_ordering>`
 
-I am not sure that the only infomation in the exit() is domain->host_data.
+Documentation/core-api/irq/irq-domain.rst (missing /irq/) ?
 
-void (*exit)(struct irq_chip_generic *gc);
-
-All the irq_chip_generic is available. The chip will be removed after the
-exit() call.
-
-Driver specific data has to be retrieved from the gc
-  gc->domain->host_data
-  gc->private
 
 ...
-> +Domain level init() and exit() callbacks
-> +----------------------------------------
+> +This can be manually solved to some extent by requesting the interrupt with
+> +the IRQF_NOAUTOEN flag, but that does not work for chained handlers and it
+> +also requires to have a proper shutdown mechanism before the domain is
+> +removed. See also :ref:`demultiplex_handler_selection`.
 > +
-> +If the domain requires to initialize data or resources before publishing
-> +and teardown before removal then init() and or exit() callbacks can be
-> +provided in struct irq_domain_info.
-> +
-> +The init() callback is invoked after all previous initializations including
-> +the generic chip have been successful and it is guaranteed to be the last
-> +step before the domain is published and available for allocations. The
-> +init() callback is allowed to fail.
-> +
-> +On teardown the exit() callback is invoked first. It's not allowed to
-> +fail. The exit() callback pointer is copied from struct irq_domain_info
-> +into the domain.
+> +The ordering issues can be solved with init() and exit)() callbacks in
 
-Yes, exit() is called first and the sequence here after is not fully
-correct.
+s/exit)()/exit()/
+
 
 ...
+> +2) If request_irq() fails, the interrupt handler has not been installed
+> +   so the domain specific data is nowhere used and visible.
 > +
-> +The ordering on domain removal is
+> +   As a consequence the domain will not be published so no drivers can
+> +   allocate interrupts from it.
 > +
-> +1) Unpublish domain
-> +2) Invoke irqdomain->exit() if not NULL
+> +exit() ensures that the domain specific data pointer, which contains a
+> +pointer to the demultiplex domain is not longer in use and visible::
 
-s/irqdomain/irq_domain/
+s/not longer/no longer/
 
-> +3) Invoke irq_domain->gc->exit() if not NULL
-> +4) Remove generic chip if not NULL
-> +5) Free domain
+> +
+> +  static int domain_init(struct irq_domain *domain)
+> +  {
+> +  	struct domain_data *d = domain->host_data;
+> +
+> +	free_irq(d->irq, d);
+> +  }
 
-"Invoke irqdomain->exit()" is performed before "Unpublish domain".
+domain_exit(), already caught by Alex.
 
-At least on v7.4-rc7:
-void irq_domain_remove(struct irq_domain *domain)
-{
-	if (domain->exit)			
-		domain->exit(domain);	<--- irqdomain->exit()
-	...
-	
-	list_del(&domain->link);	<--- Unpublish
-	...
-}
+> +
+> +So after that point nothing can reach the demultiplex handler anymore and
+> +the domain and it's resources can be safely torn down.
+
+s/it's/its/
+
+> +
+> +
+> +Interrupt demultiplex handler variants
+> +======================================
+> +
+> +There are two mechanism available to set up a demultiplex handler with the
+
+s/mecanism/mecanisms/
+
+> +above described ordering requirements:
+> +
+...
+> +4) There is no interrupt storm protection. This has led to hard to diagnose
+> +   failures in the past.
+> +
+> +5) No visibility in the proc filesytem
+
+s/filesytem/filesystem/
 
 ...
-> +2) Use the domain init() callback
-> +
-> +   When the domain has the requirement to have the domain pointer already
-> +   stored for domain specific initialization then the init() callback then
-> +   it can do that carefully::
-> +
-> +     static int domain_init(struct irq_domain *d)
-> +     {
-> +     	struct domdata *data = d->host_data;
-> +
-> +	int ret = __domain_init_start(data);
-> +	if (ret)
-> +		return ret;
-> +
-> +	data->domain = d;
-> +	return __domain_init_final(data);
-> +     }
-> +
-> +    The driver has to ensure that the data and the contained domain pointer
-> +    are not propagated or leaked when __domain_init_careful() fails.
+...
+> +Spurious interrupts are a reality. Firmware and especially virtualization
+> +are very helpful to introduce large enough delays at the right place to
+> +make it happen. It's just a matter of propability, which means at scale
 
-__domain_init_careful() is not present in the provided example. This lack is
-confusing. Is it an other function? Is it __domain_init_start()?
+s/propability/probability/
+
+> +it's guaranteed to cause failures which are impossible to debug.
+> +
+> +.. _demultiplex_handler_selection:
+> +
+> +Demultiplex handler selection
+> +-----------------------------
+> +
+> +Chained handlers had been introduced to handle non-removable demultiplex
+> +chips with a mimimal overhead by avoiding locking, state tracking and
+
+s/mimimal/minimal/
+
+...
+...
+> +Since Linux 7.0 the kernel provides a mechanism to redirect demultiplex
+> +handlers through irq_work if their affinity mask does not contain the CPU
+> +on which the demultiplex handler runs.
+> +
+> +That has a few implications how interrupts which feed into into the
+
+s/into into/into/
+
+...
+> +demux_redirect_remote(desc) has the following flow::
+> +
+> +  	lock(desc);
+> +	if (chip->irq_pre_redirect)
+> +		chip->irq_pre_redirect(...)
+> +	if (this_cpu_in_affinity(desc))
+> +		return false;
+> +	irq_queue_work_on(..., target_cpu(desc));
+
+irq_work_queue_on() instead of irq_queue_work_on() ?
+
+> +
+> +The important part here is the irq_chip::irq_pre_redirect() callback:
+> +
+> +1) For level type interrupts it has to ensure that the source interrupt is
+> +   not retriggering the demultiplexing interrupt before the handler
+> +   completed. That is achieved by masking the source interrupt immediately
+> +   so that it not longer triggers the demultiplex interrupt.
+
+s/not longer/no longer/
+
+> +
+> +   That's not different from running the handler locally. It masks the
+> +   interrupt before processing and unmasks it after completion. Just that
+> +   with redirected ones the masking happens on the CPU which runs the
+> +   demultiplex handler and the unmasking on the CPU which runs the actual
+> +   handler after it completed.
+> +
+> +   The mask() operation in the irq_pre_redirect() callback must either use
+> +   irq_mask() or irq_mask_ack() depending on the requirements of the
+> +   underlying multiplexer chip.
+
+There is no irq_mask() nor irq_mask_ack() global function. Those functions
+are irq_chip callbacks().
+
+To avoid any confusion, chip->irq_mask(), chip->irq_mask_ack().
+
+> +
+> +2) For edge type interrupts it has to ensure that the interrupt does not
+> +   become stale in the multiplexer chip so it has to be acknowledged right
+> +   there.
+> +
+> +   That's not different from running the handler locally. It acks the
+> +   interrupt before processing to ensure that another edge which arrives
+> +   while processing is not lost.
+> +
+> +   As a consequence the irq_chip::irq_ack() callback() can be made a NOOP
+
+s/callback()/callback/
+
+> +   because the interrupt is already acknowledged, but there is no harm
+> +   resulting from a redundant ACK in this case.
+
 
 Best regards,
 Hervé
