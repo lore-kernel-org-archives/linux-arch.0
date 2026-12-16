@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797416413;
-	b=MukZC3hvWSzfAtwXjYC9eeNhM2mMnV4PjI5ImVwNINYbn2pFFuwaOzivuKfYAAtCRyrX
-	 twwg8E1Ye4EBSjrorbAUSGI1a1mKzRWNtdxXLrGsozQZ/JoGQ4MaKYfiazWRtoKABkFfq
-	 Lcsig6WmWEhy2bEXYS+JbPfXIUVgVgeJMbZYEfrCK8vRpiDH/pT4SkR/fR6yEV15Af2Nt
-	 cqlmQ4HEIAW8Wpe+56NUPqoHwbHVMq3jw7yCALWq5+1pZxF7Cue5Ngpr6ukN7lc+sNlHh
-	 Ncrr0b2Za8CZ/Sznpn7wy/8N0MRDNxUGTCtp9g63kDAsFx+nhi2wcn8Ags1F1a2cgpg==
+	t=1797416429;
+	b=zZgiJYtXR2oEG7JqYzLAl1aM0IxTUxZpigiiH7xFsmxOlVcW53XVgFx7J+wggRkGMnHA
+	 XegJM9znk/+JHpQxqG7pLqDnqhtp+96no9CBzbzPttp58PmO//gEo00n1vL4DgjhnEu3I
+	 jis85/BkvKuFzlc0URzsE4QsK1gEkdbb8xOqE1JTy43X/75NwgdqsSeenC1aYcy+LbiIc
+	 Xi6ZuPnHgqZDNL5F3VAtBIq5PkW4/MKtWMLjCboDnIzDShr5RK1fkpGewL1IsB3MsvSBw
+	 Y2+/jfrFlyoBtziFeByOAluWEa/yzVkS7fY6x1eJqIazUMzQGggITHY+J1j2CLhv1Xg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797416413;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797416429;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
 	 Cc:Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Last-TLS-Session-Version;
-	bh=WzbWM8cT4C47X56K0ScgwsXQlHwJKbHhJ4TNHX/vZGI=;
-	b=OJiO/S4gk1OSbsYCi8iBrSRfuT6WLmYFEhzfmDZgjbuz5VSdRmoPk4vrTisiK4S8ANPa
-	 y0QzvqH4JBmtw2PfZri29fYbkQJGf72ruGKa+G8P1cBqr+cc+yUVfK7zaQFdvHa05rhQA
-	 zgfpKH417PZqyeBEMFOhYzE+AsHNqeQdS7wtjKeC9lIum0pczoYjO9WGBO/vJe5z6ZUMa
-	 MylkOaZYpH8JCG4IN9M212A3V+6Hs0ijebE0wSm9qqpchNI1RNwWEbwOkbI4+XyprhF8k
-	 +lcWYof2Qgyh5lXwuxx+mepEzZoulYBnOJIWbwL6984lp/e0FjyW+5S9M25cu8aaTCw==
+	bh=zfwjvv2lCERfwsL0cDu+2teBxC/4T842G/Peh/Or1PY=;
+	b=fmnHlklMWlYjnFcTwzX9RczLByCXrmODcbh/3Vt0ComtcXHnCd1DGNZDafI23hfNEPEg
+	 onPPQH16ZjU5VtbiCdOk/BPXy/z0owdZQvXoKiE/FYVG+jAMz7bfC5onsq5JVotRU4Sdb
+	 wvhVUiF3UnqS/WKjalZyVnzaqIUi52yZoEGfdvQuYQ71mUx4Cw6NRIIlbDex6/Z/ty9OE
+	 Y42eTZ3GQzTVTP8QxWqvAUGohwyE5NZfhXkDGnHp/yWXH5kNs5eZE73BFvtg/m0rD38oD
+	 4BAzHruQMIR52iT0SctC9zv78Pm1CPESmZTAEHmGvUl5xUnZmjC6uVfuL8CtcW5JMug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=zvx4xDAw;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=CzaoCHrK;
 	arc=none smtp.remote-ip=185.246.85.4
 Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FB41606A320
-	for <linux-arch@vger.kernel.org>; Wed, 16 Dec 2026 10:20:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FB41606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E24B606A320
+	for <linux-arch@vger.kernel.org>; Wed, 16 Dec 2026 10:20:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E24B606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=zvx4xDAw
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=CzaoCHrK
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 1D0B14E419E0;
-	Wed, 16 Dec 2026 10:20:11 +0000 (UTC)
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 11D554E419E0;
+	Wed, 16 Dec 2026 10:20:28 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id DFFA060887;
-	Wed, 16 Dec 2026 10:20:10 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id B287A103C1E64;
-	Wed, 16 Dec 2026 11:20:03 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id D91BD60887;
+	Wed, 16 Dec 2026 10:20:27 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 1E075103C1DD5;
+	Wed, 16 Dec 2026 11:20:23 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797416409; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1797416426; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=WzbWM8cT4C47X56K0ScgwsXQlHwJKbHhJ4TNHX/vZGI=;
-	b=zvx4xDAwAw/OhX6i9tdgpHtVcIiaz2nvIT1jJWJprbevQcnFbQhombWGcor6ChFu0XsRjq
-	rNCvcb8+aWLSGh+yvUkWMh7J+aaW0HGeBI1AU8M9gXy4EWhwqpqzkUyFbK7Ke/S0dM1dc2
-	saX5Zjqj1fNmDQdueQq5UOCSw7p7x/f1WP3hAS5g+zbaki5enBZ7djGuGVJCJJfttP6qXK
-	k4m/K4y8kqwLIEb/fbURKWqXmfFxMc8VKRDmyLFcOMDDJKdaH1TRKX13mM1YO7fsool9oL
-	1Dkj0Y++xAv+DuHYa7SolvNcieLjZPQuyhKhui+nRorcsUXRlkB/qzJllDPUSA==
-Date: Wed, 16 Dec 2026 11:20:02 +0100
+	bh=zfwjvv2lCERfwsL0cDu+2teBxC/4T842G/Peh/Or1PY=;
+	b=CzaoCHrK5lV4J+7PGggCFTdLKxJJ42pwvXMJ/BTqctZx/I3GdecfzA83i3bMOINarlrTEh
+	3L/iCwoOBLgB8KA9jE+F6HviWkv0AaBiD6ScXrfINPQfvmmPLI2yLJIM8Io0T+htq4EqdH
+	OkSk2O9HdjuEs5YuEAsT5PoIl03f5QthyzulGCZAFWFzsRNOgh6Buiu0YSUhpWE0bzlRN2
+	VGz9M+X7cyFcHsEn+LP83epPPS76/CDQucOBubdG45E0nqMxMJqvRf0/5nqWmBDq+Toes5
+	2yT4I5oSRA/uA1i9yveyJ7xqLbarnVZp/GDY2xllvfCgZKXm1/khtyLWZCk0WQ==
+Date: Wed, 16 Dec 2026 11:20:23 +0100
 From: Herve Codina <herve.codina@bootlin.com>
 To: Thomas Gleixner <tglx@kernel.org>
 Cc: LKML <linux-kernel@vger.kernel.org>, Marc Zyngier <maz@kernel.org>,
@@ -64,12 +64,12 @@ Cc: LKML <linux-kernel@vger.kernel.org>, Marc Zyngier <maz@kernel.org>,
  Hovold <johan@kernel.org>, Jiri Slaby <jirislaby@kernel.org>,
  linux-arch@vger.kernel.org, Jonathan Corbet <corbet@lwn.net>,
  linux-doc@vger.kernel.org
-Subject: Re: [patch 3/5] genirq/irqdomain: Document serialization of
- map(),unmap(),alloc() and free() callbacks
-Message-ID: <20261216112002.0a513261@bootlin.com>
-In-Reply-To: <20261211163655.872885687@kernel.org>
+Subject: Re: [patch 4/5] Documentation: irq/irq-domains: Document
+ setup/teardown ordering
+Message-ID: <20261216103140.7bfacf1c@bootlin.com>
+In-Reply-To: <20261211163655.911058663@kernel.org>
 References: <20261211162752.390735087@kernel.org>
- <20261211163655.872885687@kernel.org>
+ <20261211163655.911058663@kernel.org>
 Organization: Bootlin
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
 X-Mailing-List: linux-arch@vger.kernel.org
@@ -87,53 +87,127 @@ X-Last-TLS-Session-Version: TLSv1.3
 
 Hi Thomas,
 
-On Fri, 11 Dec 2026 17:38:27 +0100
+On Fri, 11 Dec 2026 17:38:32 +0100
 Thomas Gleixner <tglx@kernel.org> wrote:
 
-> Quite some drivers have internal locks to protect domain local data,
-> e.g. allocation bitmaps. That's not required because the core code provides
-> the required serialization as it holds domain::root::mutex across those
-> calls. domain::root::mutex locks the full hierarchy to which a domain is
-> connected. So all these operations are safe throughout the hierarchy walk.
-> 
-> Document this in the kernel doc of struct irq_domain_ops and the irqdomain
-> documentation.
-> 
 > Signed-off-by: Thomas Gleixner <tglx@kernel.org>
 > ---
->  Documentation/core-api/irq/irq-domain.rst |   12 ++++++++++++
->  include/linux/irqdomain.h                 |    8 +++++++-
->  2 files changed, 19 insertions(+), 1 deletion(-)
+>  Documentation/core-api/irq/irq-domain.rst |  211 +++++++++++++++++++++++++++++-
+>  1 file changed, 205 insertions(+), 6 deletions(-)
 > 
 > --- a/Documentation/core-api/irq/irq-domain.rst
 > +++ b/Documentation/core-api/irq/irq-domain.rst
-> @@ -277,6 +277,12 @@ For an interrupt controller driver to su
->  4) There is no need to implement irq_domain_ops.map() and
->     irq_domain_ops.unmap(). They are unused with hierarchy irq_domain.
-> 
+
 ...
 
-> --- a/include/linux/irqdomain.h
-> +++ b/include/linux/irqdomain.h
-> @@ -94,7 +94,13 @@ void of_phandle_args_to_fwspec(struct de
->   * Functions below are provided by the driver and called whenever a new mapping
->   * is created or an old mapping is disposed. The driver can then proceed to
->   * whatever internal data structures management is required. It also needs
-> - * to setup the irq_desc when returning from map().
-> + * to setup the interrupt_descriptor before returning from map().
+> +That can be avoided by providing init() and exit() callbacks in
+> +struct irq_domain_chip_generic_info::
+> +
+> +	struct irq_domain_chip_generic_info dgc_info = {
+> +		.name		= "chip",
+> +		...
+> +		.init		= chip_init,
+> +		.exit		= chip_exit,
+> +	};
+> +	struct irq_domain_info d_info = {
+> +		...
+> +		.ops		= &irq_generic_chip_ops,
+> +		.dgc_info	= &dgc_info,
+> +	};
+> +
+> +	d_info.init_data = ...; // Optional
+> +	d_info.host_data = ...;
+> +	domain = devm_irq_domain_instantiate(dev, &d_info);
+> +
+> +The init() callback takes care of initializing the chip. The domain
+> +specific data which is required to do so, is available through the domain
+> +pointer in the generic chip. The init() callback is allowed to fail.
+> +
+> +The exit() callback can be used to reset the chip into a default state. It
+> +is copied into the generic chip from gc_info. The only information
+> +available in the exit() callback is domain->host_data.
 
-interrupt_descriptor (with '_') is a bit odd. IHMO, either keep irq_desc (kernel
-type/variable name) or "interrupt descriptor" (without the '_').
+I am not sure that the only infomation in the exit() is domain->host_data.
 
-> + *
-> + * The callbacks @map(), @unmap(), @alloc() and @free() callbacks are fully
-          ^^^^^^^^^                                        ^^^^^^^^^
+void (*exit)(struct irq_chip_generic *gc);
 
-Duplicated "callbacks" word.
+All the irq_chip_generic is available. The chip will be removed after the
+exit() call.
 
-With that fixed:
-Reviewed-by: Herve Codina <herve.codina@bootlin.com>
+Driver specific data has to be retrieved from the gc
+  gc->domain->host_data
+  gc->private
+
+...
+> +Domain level init() and exit() callbacks
+> +----------------------------------------
+> +
+> +If the domain requires to initialize data or resources before publishing
+> +and teardown before removal then init() and or exit() callbacks can be
+> +provided in struct irq_domain_info.
+> +
+> +The init() callback is invoked after all previous initializations including
+> +the generic chip have been successful and it is guaranteed to be the last
+> +step before the domain is published and available for allocations. The
+> +init() callback is allowed to fail.
+> +
+> +On teardown the exit() callback is invoked first. It's not allowed to
+> +fail. The exit() callback pointer is copied from struct irq_domain_info
+> +into the domain.
+
+Yes, exit() is called first and the sequence here after is not fully
+correct.
+
+...
+> +
+> +The ordering on domain removal is
+> +
+> +1) Unpublish domain
+> +2) Invoke irqdomain->exit() if not NULL
+
+s/irqdomain/irq_domain/
+
+> +3) Invoke irq_domain->gc->exit() if not NULL
+> +4) Remove generic chip if not NULL
+> +5) Free domain
+
+"Invoke irqdomain->exit()" is performed before "Unpublish domain".
+
+At least on v7.4-rc7:
+void irq_domain_remove(struct irq_domain *domain)
+{
+	if (domain->exit)			
+		domain->exit(domain);	<--- irqdomain->exit()
+	...
+	
+	list_del(&domain->link);	<--- Unpublish
+	...
+}
+
+...
+> +2) Use the domain init() callback
+> +
+> +   When the domain has the requirement to have the domain pointer already
+> +   stored for domain specific initialization then the init() callback then
+> +   it can do that carefully::
+> +
+> +     static int domain_init(struct irq_domain *d)
+> +     {
+> +     	struct domdata *data = d->host_data;
+> +
+> +	int ret = __domain_init_start(data);
+> +	if (ret)
+> +		return ret;
+> +
+> +	data->domain = d;
+> +	return __domain_init_final(data);
+> +     }
+> +
+> +    The driver has to ensure that the data and the contained domain pointer
+> +    are not propagated or leaked when __domain_init_careful() fails.
+
+__domain_init_careful() is not present in the provided example. This lack is
+confusing. Is it an other function? Is it __domain_init_start()?
 
 Best regards,
 Hervé
-
