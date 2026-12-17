@@ -1,108 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797503550;
-	b=pGTzevqa86sSDIqjJmW9Ia/pCxTMl0ET5zqxOz9hZZLj2kyZSvTbZcaxu8uaZ3fa7Dwm
-	 qiHcUmS/itjg+JAsmvpwp7wJA2xCCcuTmo/o4kxrajuAjs2ZKae9hRA0iKvV1nMxG5tp6
-	 RJwBzdDO1vykScjMyystSwNdVJJjV36j9y2Vjpj66sXAhmT85+yIcAkH+S9efv+qSQChM
-	 s6UNDlUlpYZp2/H/eL35ym26ZOoIBzxbjVehjsbh2lt6bpbjyQGiKKe+qgo9OyRYEKRM2
-	 wgJsU4N1oW2n1y+jvLH3ME1zSHM+gluQtkZ7wFPnGr/r8G6bO/gDV3whAA8y9mtl5BQ==
+	t=1797507700;
+	b=UhGH/A2BO4uv1p8oJ61IRHJxCJsttW2/tcjmsidO/Sk2ib+meAO9M6rffo3MFwQ59i6c
+	 5ziwdK2r97WwJAfKdy4uDfcq0MNOLZIDatIqro+VAczMjVQWGydURxiStRN8wkdi7xWn0
+	 wPFIF4DCkz6qJxHI6fAos+OclydScoB87PDHO5LrQ068/i2AO3MWjrKLUIx4QsqegNOI3
+	 n88KLvF1D1eGSfjUHgyHOrHFJp3BrNOz/Q9L3RFRwck3qJ2zaS1+aO6BfM4+aNpPet+XP
+	 TE9lNEHok7GxnvbIUGQoKoZKsnFbCOFLj6Bzdv2pBb7PUCY2VfZ3NY1jgt20co1qW0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797503550;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=h9dww8iGUqprqh5x7c+p7rYws4pP2QmLmkDRsVoRScc=;
-	b=1f9pKUR16ZnAbjTxgrxBg+xjDH+Y408NvqYwi7GAF+gj0P2/2snhtgMqZk7GstnLO47T
-	 vJqVFelpGSPL/LLZRORUe8DZg+8V5hhMahn3boTdp2mLfRObU1lnblDoB5F/ID/B+SkmW
-	 gEw1D4x1wKRJmwDC/LtOTxrzEGWUgqG/681LZoW50ud+100T0iRO8ceKSlHFNkZlh2JdA
-	 eK30c9F79fx0v0jG8y/F5ul6qxlynzHzfhPHBqJpOvjJgat/HZF4Gx/k47+6KWRzQEtIr
-	 Y3U0eWuBFCt/3nauAMY9k6iRfiR+dfgB4sUc/65ZP0GZHKeQgnye0r3aRlz0SDq5vwQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797507700;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
+	 Cc:Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=6Ihno+mN0hB76eNLgQSTYiaqOXFtj6tEEiUjVmFj3dI=;
+	b=fAELwe5vHJdLfVm88yfXvtJWZfYzftQcHEDPq1pfPkwNyc0R7jr7XYOCiHjivNEz8e0p
+	 qzLEDsgNu2kLZVh8kXoiP2Dwxn0BK/8JeS0ZhxZp7caB+VtzD2B66ltkQNFBSboNMENLG
+	 5YSJZKoQOwSpbWF7WnSljIA4wOQm3g25q08meNPQ+4NWlAn9inHAcgsRK7A683EPvFZbU
+	 SzuYi8k3GHO5oVgmuxGoLUNBI2RPI4JjByMseoAKo96amtRVZgo3r8ZimTJqBGZ0/v/ky
+	 T3xepQ3nas69qKGjQ0NyRujM4xcPrzvOueCxZTb6AnnNuBAoTLEbyk/C2kFc/ivXnWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iibdMsJS;
-	arc=none smtp.remote-ip=209.85.210.173
-Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=dvH9QSJQ;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E46D606A32F
-	for <linux-arch@vger.kernel.org>; Thu, 17 Dec 2026 10:32:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E46D606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF8B3606A31D
+	for <linux-arch@vger.kernel.org>; Thu, 17 Dec 2026 11:41:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF8B3606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iibdMsJS
-Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8c70c2ab5a2so280667b3a.3
-        for <linux-arch@vger.kernel.org>; Thu, 17 Dec 2026 02:32:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797503549; x=1798108349; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=h9dww8iGUqprqh5x7c+p7rYws4pP2QmLmkDRsVoRScc=;
-        b=iibdMsJS9qeVY7FC/WbQ2phj2d58tahsYgMg3PuzH+Qbx4MYn+xMUHadX125W/puVI
-         L/N6GbLc7Omq+JccWADuOJWEDJsjYB2f814lwXOBa7238qHlKzXNRONscM9sQRejqBVp
-         V8c/z3epSJCd6YGwmVTFtDiFNEbbuvN2IvLsKRMS1BqXUZ1GLhKg53zWguZaTkBoB8g7
-         epP44VNy94rok0HzYiGR9TnDx0FWDVCQaPclHU4BqDDU6pO45Z8CSIf5A6DbsSAQoSb5
-         uWLddy1WhqKNzdjK7bnnbbIPFNbcPYOfLUnRPdMf9qa43QtH3v8GpC+erhuqzoRoIeCr
-         SEtg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797503549; x=1798108349;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=h9dww8iGUqprqh5x7c+p7rYws4pP2QmLmkDRsVoRScc=;
-        b=YeeR/eYWHw/4Zh+fBYwD1lOFPFHL96jvYWhlkNbckc6kDJJkBf9tUfNYM6OXOqU+QB
-         J8kMLz72YaV+o02mXBtr9YFnYwdVXr7gCTDTXm01GKPVT0+ElkLW6E7rYBYSTOWRKiSm
-         m654QxvOo6vZPSnc6kUkQYP+/0N86x295z0eYnJZcIPxDEXV+eO03DL8b9pZrsIlb8pk
-         U2rIQYRD5Elkfqbau/nDSvQMADYFVLEspTxVhVjbk9H8wF/WHPEMCbuWqpiRInDSi/P0
-         YDfShw0tKvX1R7VtHacoWLv3qnBVVT8WzACkw8gdrseggcDqk/X5iL76sk+jNekcxb5X
-         n3jA==
-X-Forwarded-Encrypted: i=1; AL+hErGXbjhqSi0eamLJD1ASE5R2xHKYjhExSNQAGHjPPkI+vzdDy4rHWlg2+MNWAIzcwHU20ZybuPcvhiNy@vger.kernel.org
-X-Gm-Message-State: AB4q+uEQDQCwCz+rNTtwXxyjtBjWn8dmINiZiottE8V6YBaV86UTm24v
-	HeRCwSVKwQdi5Marcw4o6omTqsY9U1c+d7iOVTW2jGPkIPb/ULbshImZNZZWF4F8WQI=
-X-Gm-Gg: AZFdTZfzJPGvTmJt69/UoS0uvn6E5vmMt0lnFq9LS0diFNi1Gx6G/vXXE1JOVssjOqN
-	QZHyjZ+IkqFQMPOaBkph5x5llQVyUdiaLs47+TEnFhW7SYLlhVXx5lGRmbw/Zl+bp+HQLk8oF+s
-	xauYRaYgwLWQBp25y+zKhLe/U9A6S7jwGjUUFVRTc+ryd9Ku/e2Ipy8yWwBtJ/XDk75RB36yywO
-	zpMKTpUlOIyZc5my5ibOvKBEEJKKL/eC9hs/Y48ArPlFthDRlcP1TDXUCNh3V81Xmcqj+OZ0lBf
-	zksSEUQcLYFp3W/rSWz5CAPzlq9z0T5z0ktdEyw5Q/PsQO8VvJSLZZzM7hFZBacCgsZYsLkq4DP
-	37xWz6itkBDhcqbbuC/hP0xTnlFx0cgAHpEvj+5T8/FKpaxJBqQbppOEMoOmnU3c7O+fG4Y6Sk9
-	rUd/qntgN/OeaJjP1zk8TkUEAZVIdyZResdCLLwL8sjHUFQ1unwPGWErRrGYpKLMy1hxAiNOA7g
-	TReNdSEHuPfwx1Qn5ZndKr6vVRPsz4WIcjkV5lEy7LMAQYXZIA351nOawMqKKbpH0HKT0Zzm5Ld
-	yZepSmwS+1YxpwGHrB2zEQGD6sS63mmLxHSXsexpmEL/Z9QZRjTfAng=
-X-Received: by 2002:a05:6a00:bc0b:b0:8a7:3c62:30f2 with SMTP id d2e1a72fcca58-8f210f10b97mr1104014b3a.36.1797503549313;
-        Thu, 17 Dec 2026 02:32:29 -0800 (PST)
-Received: from arm-a100.. ([140.112.28.118])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7a597247sm7752061b3a.45.2026.12.17.02.32.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 02:32:28 -0800 (PST)
-From: Tzu-Ching Yang <shingekinocore@gmail.com>
-To: Yury Norov <ynorov@nvidia.com>
-Cc: Daniel Palmer <daniel@0x0f.com>,
-	Geert Uytterhoeven <geert@linux-m68k.org>,
-	linux-m68k@lists.linux-m68k.org,
-	Finn Thain <fthain@linux-m68k.org>,
-	Yury Norov <yury.norov@gmail.com>,
-	Rasmus Villemoes <linux@rasmusvillemoes.dk>,
-	Arnd Bergmann <arnd@arndb.de>,
-	linux-arch@vger.kernel.org,
-	Greg Ungerer <gerg@linux-m68k.org>,
-	linux-kernel@vger.kernel.org,
-	Andreas Schwab <schwab@linux-m68k.org>,
-	Richard Biener <rguenther@suse.de>,
-	Andrea Pinski <andrew.pinski@oss.qualcomm.com>,
-	Jeff Law <jeffreyalaw@gmail.com>,
-	Kyrylo Tkachov <ktkachov@nvidia.com>,
-	Maxim Kuvyrkov <maxim.kuvyrkov@grdncc.com>,
-	gcc@gcc.gnu.org
-Subject: Re: [PATCH] m68k: bitops: Use the builtin __fls() on 68020+
-Date: Thu, 17 Dec 2026 18:32:18 +0800
-Message-Id: <20261217103218.2626381-1-shingekinocore@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <ayLAE2gDYMPNG-i3@yury>
-References: <20261213072819.2694518-1-shingekinocore@gmail.com> <CAFr9PXnWc6HvDyfL8MVpYNWAidGSqe_BcjNzs_FXdkXAw6aO7g@mail.gmail.com> <ayAqXTAhftCy0MPm@yury> <CAFr9PXky6SLjhqLztj3LrQKvP6Zbz2fR3QO2S9tHAfJ3WjQLEw@mail.gmail.com> <ayLAE2gDYMPNG-i3@yury>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=dvH9QSJQ
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 03B874E419F6;
+	Thu, 17 Dec 2026 11:41:38 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id BB1BD604ED;
+	Thu, 17 Dec 2026 11:41:37 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id B7B74103C1A0C;
+	Thu, 17 Dec 2026 12:41:26 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797507692; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=6Ihno+mN0hB76eNLgQSTYiaqOXFtj6tEEiUjVmFj3dI=;
+	b=dvH9QSJQW/GnKjfDIb0LewclWot5JI/a+TxZeOf3hrE3uW+K0zFh++OqjW3iuu10RnXHcA
+	XHvsiu0+xDzerCTbPfBDcpsF1pd2KnbLBlKsiekIbIVTZIeBQsfKKmBEY4pCI0k4XaXuOn
+	qleNxns/QqRJrT1GK/ByLARKyql9qeNlCcS68qHTCKuY18Ikk/tqI/JQX50WNEnzb8Sev3
+	mMUoCcZIbPk7MeUXRxOlvoNS4p7Z10ZhNA2W+/9USsxTvcBJbm3lF19aTLYxboiMz4Ga+K
+	NqRdKsShqG6/wYhSSGRer8NeTWsqhu9hI+wQCVEEPv+D2baJaqYT+bq0lqeZzA==
+Date: Thu, 17 Dec 2026 12:41:25 +0100
+From: Herve Codina <herve.codina@bootlin.com>
+To: Thomas Gleixner <tglx@kernel.org>
+Cc: LKML <linux-kernel@vger.kernel.org>, Marc Zyngier <maz@kernel.org>,
+ Gregory Clement <gregory.clement@bootlin.com>, Radu  Rendec
+ <radu@rendec.net>, Alexandre Mergnat <amergnat@baylibre.com>, Fil Dunsky
+ <filipp.dunsky@gmail.com>, Ghennadi Procopciuc
+ <ghennadi.procopciuc@oss.nxp.com>, Alex Elder <elder@riscstar.com>, Mark
+ Brown <broonie@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, Talel
+ Shenhar <talel@amazon.com>, Bjorn Helgaas <bhelgaas@google.com>, Johan
+ Hovold <johan@kernel.org>, Jiri Slaby <jirislaby@kernel.org>,
+ linux-arch@vger.kernel.org, Jonathan Corbet <corbet@lwn.net>,
+ linux-doc@vger.kernel.org
+Subject: Re: [patch 4/5] Documentation: irq/irq-domains: Document
+ setup/teardown ordering
+Message-ID: <20261217124125.345a8438@bootlin.com>
+In-Reply-To: <87mrq5dms5.ffs@fw13>
+References: <20261211162752.390735087@kernel.org>
+	<20261211163655.911058663@kernel.org>
+	<20261216103140.7bfacf1c@bootlin.com>
+	<87mrq5dms5.ffs@fw13>
+Organization: Bootlin
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
 X-Mailing-List: linux-arch@vger.kernel.org
 List-Id: <linux-arch.vger.kernel.org>
 List-Post: <mailto:linux-arch@vger.kernel.org>
@@ -112,24 +83,60 @@ List-Unsubscribe: <mailto:linux-arch+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arch+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Wed, 16 Dec 2026, Yury Norov wrote:
-> Tzu-Ching, meanwhile, we can switch compile-time users to the builtin
-> version, and switch runtime to the more efficient
->
-> 	__asm__("bfffo %1{#0,#0},%0"
-> 		: "=d" (cnt)
-> 		: "dm" (x));
-> 	return cnt ^ 31;
+Hi Thomas,
 
-The builtin works with the xor too, and covers both cases in one line:
+On Wed, 16 Dec 2026 20:54:18 +0100
+Thomas Gleixner <tglx@kernel.org> wrote:
 
-	return __builtin_clzl(x) ^ 31;
+> On Wed, Dec 16 2026 at 11:20, Herve Codina wrote:
+> > On Fri, 11 Dec 2026 17:38:32 +0100
+> > Thomas Gleixner <tglx@kernel.org> wrote:  
+> >> +The exit() callback can be used to reset the chip into a default state. It
+> >> +is copied into the generic chip from gc_info. The only information
+> >> +available in the exit() callback is domain->host_data.  
+> >
+> > I am not sure that the only infomation in the exit() is domain->host_data.
+> >
+> > void (*exit)(struct irq_chip_generic *gc);
+> >
+> > All the irq_chip_generic is available. The chip will be removed after the
+> > exit() call.
+> >
+> > Driver specific data has to be retrieved from the gc
+> >   gc->domain->host_data
+> >   gc->private  
+> 
+> Right.
+> 
+> >> +On teardown the exit() callback is invoked first. It's not allowed to
+> >> +fail. The exit() callback pointer is copied from struct irq_domain_info
+> >> +into the domain.  
+> >
+> > Yes, exit() is called first and the sequence here after is not fully
+> > correct.  
+> 
+> You are right...
+> 
+> > ...  
+> >> +
+> >> +The ordering on domain removal is
+> >> +
+> >> +1) Unpublish domain
+> >> +2) Invoke irqdomain->exit() if not NULL  
+> 
+> .. but this would be the correct ordering. Let me have a look.
 
-GCC 8 to 16 give the same find_bit.o as with your asm.
+Yes, I agree, unpublish should be done before exit() call.
 
-Please let me know if you agree, and I will send this as v2.
+Looking again at the code, I think the irqdomain->exit() call can be done
+after the mutex locked block in irq_domain_remove() without any issue and
+so fix the "unpublish / call exit()" ordering issue.
 
-Thanks,
-Tzu-Ching
+I let you double-check on your side.
+
+Best regards,
+Hervé
