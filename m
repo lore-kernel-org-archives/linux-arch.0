@@ -1,73 +1,41 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.75
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797582600;
-	b=4UGsxnW1ig7NCFILx7Jnk5hXliJtzs2v+czBqGD2UF728XAAsGeS+saec8mRI+guV8hQ
-	 qoDzOYtA5nGbc1ev5GJpSW8oDmlH9MTdHcTud4KakwDqK+qq+mYL+QJgVdJ/dgzqTBZx7
-	 n9ITFEY+AUU/G63YXe2tQ96mmVuo6NCcResW3u/jvbuCHrErKUdKoYuSo+6EAGM8c3Zlr
-	 DFyfnsniVptS34Lrzsv0dBNFhsrXlW8bNJNF2XvNtD3fmUI1gLN/pRYHSMMxQOuUUMdUg
-	 AS+LVzDQYy88KXpYn5qTfeWXC4bEC6EKyXKD6ZJNaww+GQoQyyXiB+tiymmG/+HwJNw==
+	t=1797591648;
+	b=Xl3UMRyw5jymGRXkqTIEak205NPMGrH6nZ9EM2pbpNA6Xkz8Z+g080jr2REUbmfrDM90
+	 gcRcMhawCsg336y2HIJXB0QIeX9PaVgYgvxz3aWViPOJm5JBp5AmSXjRA9xq8uf6GQO9s
+	 CoapKaPMck6NuWG5eZLOdI4viPV/4xNgoLE5qxB1VlvxgbugK7sZphLlMJEmCUHB8xEtL
+	 0qFVzcmAqH5vZDs2kQRWtODL+635fH0oZhDJQIA/PlerSb9oxv7cd+Uz9w2o/if6yl/c7
+	 FI0eKQYRNinP6UV8dOSrTbEc6zS8ATt+A/WWDjUmoWgY4bOQfHL8IySRs110kWy40TA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797582600;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition;
-	bh=8a+3M060atJF2whl7hivg/Z2C/TpkpaI9GF+beVeDMM=;
-	b=FTKDjZZW8zmQ9EMjvHJkQIC6z7+aa9Qv5cJIVxPWaL3XVlMH46CqiE8M2arywtKDr6w8
-	 OcrVdXubGo9liEqrLwcZXxcDKrVgDgN9IbSgn/6nvzzAF0CTdd6UZxnWFZ67oSkKkf57G
-	 B1qBe0p8XA8CsDMARnLiOBqm2KtvuCZcLrQP8Mty1/Q8TvMfDL5WzjqtAOJPNfkM89hbi
-	 W6NaWfj9AyG8mc/XLDnxNue85rv1vFp8P98PRzd4ADQSqgRQq84SsWtvJ1fbasjCJhee5
-	 R5HrcXgn1p8CPF1CIlWJvyMA0grvqWgc66YN1Rzyxxl7goqi594f6m+jN+SVxSXaKEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797591648;
+	h=DMARC-Filter:X-Alimail-AntiSpam:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=wXelK+GIlL+hlPvAMban78trDD/6lK8AmzHBZFB/wqc=;
+	b=Hwevv3Hea1TNKc1dM0kqSIqcepHl5FRMU8MsR0yg5wu/EFHAnSXrB/dtn/VdnkNmlRIX
+	 pieipNSPiwV4BGORLnwj6ALSCYz6wCtEuvJtgxG3vwpfyM5XGATBMiN1qiXcP5di9NzmD
+	 1NhIqIT/zaxL9+geEZmQ1IS72IGk9zCtnrzXYya/rpajKpKqF+Z5yMgYAn4tvH7seGaVG
+	 4ztK5aZZiSBf7Yxqq0g7eQPLwUFVgql54T1NnTmYUu0WYgEpBnLT37fmaTcMPF4Wz0LnL
+	 OMaRfbvJ1oTyKxmhmCRG4kRulehylc5CqkJLhne1Ujrxn2M/JUjMvQP6znp84A8HFQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hNKuosVA;
-	arc=none smtp.remote-ip=192.198.163.6
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=open-hieco.net;
+	spf=pass smtp.mailfrom=open-hieco.net;
+	arc=none smtp.remote-ip=115.124.28.75
+Received: from out28-75.mail.aliyun.com (out28-75.mail.aliyun.com [115.124.28.75])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74244606A32E;
-	Fri, 18 Dec 2026 08:29:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74244606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hNKuosVA
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797582599; x=1829118599;
-  h=date:from:to:cc:subject:message-id:mime-version;
-  bh=XVas+ieyEFxnrf0xj3FvNGI1F/dcuXmdpCpQP3zE5As=;
-  b=hNKuosVAxQ16dt8IybD3J/TeGt7erHkIHA/5G1xbTXjFSt3u7fgz75EG
-   D1nJoZMjVixggUTNCowM5uSxqnVeadqM4Zr/FefWBiFLrgfEg/dE7XM6q
-   NYs/W38x7xVdepeIvhnDKDXS8JYGlOJGq3/9VuAutwU+XBgZJotAEW/oh
-   iHrZE3BPpYI7s6wQwATyaXNTNQ1bsU4wM/viYVeFCGIvZs8U72pHX40wn
-   rp/ax9R+Unl7luHBIdrKlnp1u3jBm5kYPFWBUVbDzEBg8+FVFkL+EZGdJ
-   10vayKc3Q9KcUbkRwld1arI7lwKjArFgogb6e1LrwJ07yhfE+akzn/47O
-   w==;
-X-CSE-ConnectionGUID: 3VJ/USo1TPiihjffzY+u7A==
-X-CSE-MsgGUID: EEy/XOiQRRyJ5uhfYb+7Ag==
-X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="183507"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="183507"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 00:29:58 -0800
-X-CSE-ConnectionGUID: 5KqOXCKFQ5KQaMHl8nBXeA==
-X-CSE-MsgGUID: fV0zy1+uTn+dDweXPMfbBg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="19569440"
-Received: from ly-workstation.sh.intel.com (HELO ly-workstation) ([10.239.182.64])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 00:29:56 -0800
-Date: Fri, 18 Dec 2026 16:29:52 +0800
-From: kernel test robot <yi1.lai@intel.com>
-To: Ard Biesheuvel <ardb@kernel.org>
-Cc: oe-lkp@lists.linux.dev, lkp@intel.com, linux-kernel@vger.kernel.org,
-	linux-arch@vger.kernel.org, linux-input@vger.kernel.org,
-	yi1.lai@intel.com
-Subject: [ardb:x86-saferet-intr-fixup-v2] [x86]  cfdd485427:
- stress-ng.sigsegv.ops_per_sec 2.4% regression
-Message-ID: <20261218161028.39b0e7ae-lkp@intel.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83D93606A32E;
+	Fri, 18 Dec 2026 11:00:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83D93606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=open-hieco.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=open-hieco.net
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07436261|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_alarm|0.0212642-0.00754688-0.971189;FP=18102197811556392154|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034020;MF=likunyu@open-hieco.net;NM=1;PH=DS;RN=25;RT=25;SR=0;TI=SMTPD_---.kQwkZBo_1797591634;
+Received: from 172.18.25.145(mailfrom:likunyu@open-hieco.net fp:SMTPD_---.kQwkZBo_1797591634 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Fri, 18 Dec 2026 19:00:35 +0800
+Message-ID: <58d4b633-19ff-417b-947f-59044d6ce142@open-hieco.net>
+Date: Fri, 18 Dec 2026 19:00:39 +0800
 X-Mailing-List: linux-arch@vger.kernel.org
 List-Id: <linux-arch.vger.kernel.org>
 List-Post: <mailto:linux-arch@vger.kernel.org>
@@ -77,65 +45,222 @@ List-Unsubscribe: <mailto:linux-arch+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arch+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH v3 05/13] MIPS: Initialize sbm topology on multi-node
+ systems
+To: K Prateek Nayak <kprateek.nayak@amd.com>,
+ Peter Zijlstra <peterz@infradead.org>, Chen Yu <yu.c.chen@intel.com>,
+ Tim Chen <tim.c.chen@linux.intel.com>, Ingo Molnar <mingo@redhat.com>,
+ Juri Lelli <juri.lelli@redhat.com>,
+ Vincent Guittot <vincent.guittot@linaro.org>,
+ Andrew Morton <akpm@linux-foundation.org>, Arnd Bergmann <arnd@arndb.de>,
+ linux-kernel@vger.kernel.org, linux-arch@vger.kernel.org,
+ linux-s390@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+ linux-mips@vger.kernel.org, loongarch@lists.linux.dev,
+ driver-core@lists.linux.dev, Thomas Bogendoerfer
+ <tsbogend@alpha.franken.de>, Huacai Chen <chenhuacai@kernel.org>,
+ Jiaxun Yang <jiaxun.yang@flygoat.com>
+Cc: Dietmar Eggemann <dietmar.eggemann@arm.com>,
+ Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>,
+ Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>,
+ Shrikanth Hegde <sshegde@linux.ibm.com>
+References: <20261001192849.74788-1-kprateek.nayak@amd.com>
+ <20261001192849.74788-6-kprateek.nayak@amd.com>
+Content-Language: en-US
+From: Li kunyu <likunyu@open-hieco.net>
+In-Reply-To: <20261001192849.74788-6-kprateek.nayak@amd.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
+Hi Prateek,
 
-Hello,
+On 10/2/2026 3:28 AM, K Prateek Nayak wrote:
+> For MIPS systems that support NUMA, configure the sparsebitmap (sbm)
+> topology.
+> 
+> The two systems that toggle NUMA - loongson64 and sgi-ip27, find the
+> number of nodes and the maximum threads present in an instance. The
+> data structures used to parse the topology are marked __initdata to
+> allow reclaim post init.
+> 
+> In both cases - loongson64 and sgi-ip27, loongson3_smp_setup() and
+> node_scan_cpus() sets node IDs for all possible CPUs ensuring
+> configure_sbm_topology() captures the full possible system.
+> 
+> arch_sbm_cpu_instance_id() returns the cpu_to_node() mapping to derive
+> the instance ID and group the CPUs sharing the node on the same sbm
+> instance (leaf).
+> 
+> Signed-off-by: K Prateek Nayak <kprateek.nayak@amd.com>
+> ---
+> Tested on QEMU with loongson3_defconfig from
+> https://gitlab.postmarketos.org/royka1/linux/-/blob/apollo-7.1.0-r3/arch/mips/configs/loongson3_defconfig?ref_type=tags
+> 
+> QEMU cmdline:
+> 
+>   qemu-system-mips64el \
+>   -M loongson3-virt,accel=tcg \
+>   -smp sockets=2,cores=4 \
+>   -cpu Loongson-3A1000 \
+>   -kernel vmlinux \
+>   -append "console=ttyS0 root=/dev/ram" \
+>   -nographic
+> ---
+>  arch/mips/include/asm/topology.h |  6 +++++
+>  arch/mips/kernel/topology.c      | 43 ++++++++++++++++++++++++++++++++
+>  arch/mips/loongson64/smp.c       |  3 +++
+>  arch/mips/sgi-ip27/ip27-smp.c    |  3 +++
+>  4 files changed, 55 insertions(+)
+> 
+> diff --git a/arch/mips/include/asm/topology.h b/arch/mips/include/asm/topology.h
+> index 5158c802eb65..7a57cbd59819 100644
+> --- a/arch/mips/include/asm/topology.h
+> +++ b/arch/mips/include/asm/topology.h
+> @@ -21,4 +21,10 @@ extern struct cpumask __cpu_primary_thread_mask;
+>  #define cpu_primary_thread_mask ((const struct cpumask *)&__cpu_primary_thread_mask)
+>  #endif
+>  
+> +#ifdef CONFIG_NUMA
+> +extern void configure_sbm_topology(void);
+> +#else /* !CONFIG_NUMA */
+> +static void __maybe_unused configure_sbm_topology(void) { }
+> +#endif /* CONFIG_NUMA */
+> +
+>  #endif /* __ASM_TOPOLOGY_H */
+> diff --git a/arch/mips/kernel/topology.c b/arch/mips/kernel/topology.c
+> index 9429d85a4703..729a811e8b99 100644
+> --- a/arch/mips/kernel/topology.c
+> +++ b/arch/mips/kernel/topology.c
+> @@ -5,9 +5,52 @@
+>  #include <linux/node.h>
+>  #include <linux/nodemask.h>
+>  #include <linux/percpu.h>
+> +#include <linux/sbm.h>
+>  
+>  static DEFINE_PER_CPU(struct cpu, cpu_devices);
+>  
+> +#ifdef CONFIG_NUMA
+> +/* sbm setup data - only needed during init */
+> +static struct cpumask cpu_sbm_setup_map __initdata;
+> +static int __node_thread_count[NR_CPUS] __initdata;
+> +
+> +int arch_sbm_cpu_instance_id(int cpu)
+> +{
+> +	return cpu_to_node(cpu);
+> +}
+> +
+> +void __init configure_sbm_topology(void)
+> +{
+> +	int num_sbm_instances, max_threads_per_instance = 1;
+> +	int i;
+> +
+> +	for_each_possible_cpu(i) {
+> +		bool found = false;
+> +		int j;
+> +
+> +		for_each_cpu(j, &cpu_sbm_setup_map) {
+> +			if (cpu_to_node(i) == cpu_to_node(j)) {
+> +				found = true;
+> +				break;
+> +			}
+> +		}
+> +
+> +		if (!found) {
+> +			cpumask_set_cpu(i, &cpu_sbm_setup_map);
+> +			__node_thread_count[i] = 1;
+> +			continue;
+> +		}
+> +
+> +		__node_thread_count[j] += 1;
+> +		max_threads_per_instance = max(max_threads_per_instance,
+> +					       __node_thread_count[j]);
+> +	}
+> +
+> +	num_sbm_instances = cpumask_weight(&cpu_sbm_setup_map);
+> +	sbm_set_topology(num_sbm_instances, max_threads_per_instance);
+> +}
 
-kernel test robot noticed a 2.4% regression of stress-ng.sigsegv.ops_per_sec on:
+I checked the subsequent patches in this series and noticed that
+cpu_sbm_setup_map is not used. Do you think changing configure_sbm_topology() to
+the form below changes the original logic?
 
+void __init configure_sbm_topology(void)
+{
+	int num_sbm_instances = 0;
+	int max_threads_per_instance = 1;
+	int nid;
 
-commit: cfdd48542788faf0feeb5b347dba34d900cd6fcf ("x86: Use PIE codegen for the 64-bit KASLR kernel") https://git.kernel.org/cgit/linux/kernel/git/ardb/linux.git x86-saferet-intr-fixup-v2
+	for_each_node(nid) {
+		int count = cpumask_weight_and(cpumask_of_node(nid),
+					  cpu_possible_mask);
+		if (!count)
+			continue;
 
-testcase: stress-ng
-config: x86_64-rhel-9.4
-compiler: gcc-14
-test machine: 224 threads 2 sockets Intel(R) Xeon(R) Platinum 8480CTDX (Sapphire Rapids) with 256G memory
-parameters:
+		num_sbm_instances++;
+		max_threads_per_instance =
+			max(max_threads_per_instance, count);
+	}
 
-	nr_threads: 100%
-	testtime: 60s
-	test: sigsegv
-	cpufreq_governor: performance
+	sbm_set_topology(num_sbm_instances, max_threads_per_instance);
+}
 
+For this series of patches, I came up with an idea. For example, we could define
+struct cpumask nohz_llc[llc_size] and associate each entry with the
+corresponding LLC scheduling domain. When a global NOHZ mask is needed, we can
+merge the per-LLC masks into a complete NOHZ mask (for example, by tracking a
+NOHZ_LLC state; if nothing has changed in NOHZ_LLC, we can keep using the
+previous NOHZ mask). Would this simplify the topology handling and improve most
+scenarios? What do you think of this idea?
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <yi1.lai@intel.com>
-| Closes: https://lore.kernel.org/oe-lkp/20261218161028.39b0e7ae-lkp@intel.com
-
-
-Details are as below:
--------------------------------------------------------------------------------------------------->
-
-
-The kernel config and materials to reproduce are available at:
-https://download.01.org/0day-ci/archive/20261218/20261218161028.39b0e7ae-lkp@intel.com
-
-=========================================================================================
-compiler/cpufreq_governor/kconfig/nr_threads/rootfs/tbox_group/test/testcase/testtime:
-  gcc-14/performance/x86_64-rhel-9.4/100%/debian-13-x86_64-20250902.cgz/lkp-spr-r02/sigsegv/stress-ng/60s
-
-commit: 
-  5d49846256 ("x86: Suppress all GOT indirections when PIE codegen is enabled")
-  cfdd485427 ("x86: Use PIE codegen for the 64-bit KASLR kernel")
-
-5d49846256548cfa cfdd48542788faf0feeb5b347db
----------------- --------------------------- 
-         %stddev     %change         %stddev
-             \          |                \  
- 4.397e+08            -2.4%  4.292e+08        stress-ng.sigsegv.ops
-   7346921            -2.4%    7173484        stress-ng.sigsegv.ops_per_sec
-    227.58           +12.9%     256.87        stress-ng.time.user_time
-
-
-Disclaimer:
-Results have been estimated based on internal Intel analysis and are provided
-for informational purposes only. Any difference in system hardware or software
-design or configuration may affect actual performance.
-
+> +#endif /* CONFIG_NUMA */
+> +
+>  static int __init topology_init(void)
+>  {
+>  	int i, ret;
+> diff --git a/arch/mips/loongson64/smp.c b/arch/mips/loongson64/smp.c
+> index e584299d0fde..22174ae2b574 100644
+> --- a/arch/mips/loongson64/smp.c
+> +++ b/arch/mips/loongson64/smp.c
+> @@ -17,6 +17,7 @@
+>  #include <asm/smp.h>
+>  #include <asm/time.h>
+>  #include <asm/tlbflush.h>
+> +#include <asm/topology.h>
+>  #include <asm/cacheflush.h>
+>  #include <loongson.h>
+>  #include <loongson_regs.h>
+> @@ -493,6 +494,8 @@ static void __init loongson3_smp_setup(void)
+>  	if (smp_group[0])
+>  		ipi_write_enable(0);
+>  
+> +	configure_sbm_topology();
+> +
+>  	cpu_set_core(&cpu_data[0],
+>  		     cpu_logical_map(0) % loongson_sysconf.cores_per_package);
+>  	cpu_data[0].package = cpu_logical_map(0) / loongson_sysconf.cores_per_package;
+> diff --git a/arch/mips/sgi-ip27/ip27-smp.c b/arch/mips/sgi-ip27/ip27-smp.c
+> index 62733e049570..244f8d987f13 100644
+> --- a/arch/mips/sgi-ip27/ip27-smp.c
+> +++ b/arch/mips/sgi-ip27/ip27-smp.c
+> @@ -15,6 +15,7 @@
+>  #include <asm/page.h>
+>  #include <asm/processor.h>
+>  #include <asm/ptrace.h>
+> +#include <asm/topology.h>
+>  #include <asm/sn/agent.h>
+>  #include <asm/sn/arch.h>
+>  #include <asm/sn/gda.h>
+> @@ -80,6 +81,8 @@ void cpu_node_probe(void)
+>  		highest = node_scan_cpus(nasid, highest);
+>  	}
+>  
+> +	configure_sbm_topology();
+> +
+>  	printk("Discovered %d cpus on %d nodes\n", highest + 1, num_online_nodes());
+>  }
+>  
 
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+thanks,
+kunyu
 
