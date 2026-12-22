@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797946508;
-	b=OK1O+cmHR0vvkMhpiuY3Sw9u3H989ol1qZ4aaKhDtV0Fv9xeDDH6ygrp/K2UqhZBRjqx
-	 EEh5iM4FPyH5np5ONfQLWp7ois702OYRq8P3dwBJhbtzut76hoIxTMYaSSXy9u0sVOU7X
-	 i5soUoh9I0u3rHZyma6RMISBYImxLROO1i4QlZLcjdna/09vt7oR0etR2rO0/PhejTkk+
-	 LgyOqSwSGSitKb3F5teRorHyog5Kh5aYGIbWGFzQ+k4p754FozDpCSyD8VLIQBeIZge+B
-	 4oqjkY0nbnvW+b2x7+U9yDStDETcpWdHLXmsNKvAeWxHdNTMb1FKPz3ppDa3NExuSzQ==
+	t=1797946515;
+	b=yFryEcNPK+w7cxw1vUjlX5+ceZEfizkxKMuifLG6/M0o4ZoLkU7z7bPqn2S8Ne/LW1dn
+	 WcTRHRlezs8SAC3kedkdsM53k1c4I0L1+udYhquM9kaaZVIjabVFaosN0gcigyMuUo5Uf
+	 9MyknunrXcEe1DwjnR95iwvdvcE0bu8ZrhP1EVX4uxc4LbWKP7qc1wI2v6e2yRbeSxvGo
+	 vVyaMiwl9XImmuUbB+bsAcpTkKHUZddseN1wiOgeOuEviXt17WkeHY17vMTMxRpbN3o3x
+	 CKvqQM6wx0GhlTqizGEJzoS3uhTi464cvBojz4dLTlinZ5AHNnKt7gM5e27wA2RxqwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797946508;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797946515;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=0UBlETGq4AZFhVLp424eNL8Ch+OwMqfXVrtt6Ou5sqI=;
-	b=vu9vugaqg0y+gf0jmrGbleeqlN5vtqITHjjKKzDUB6UpQEeA4uK6AXhk+LMNxNvPm7SQ
-	 SCVest4vpXVJ64UAeEHiaAjrwMLc2FAHVLnJr/oUc7kWta3TxyCDixJFW3OQurvuWXJiy
-	 VJ6a8treGfgLU6sz8CQLt9S5reKfOABoimErAah1e2M+JJFTXrobUppsoxF3B5DLgCu8V
-	 NNz23qVAjqUDw6F8TBB7dbg+4RDsbka1vBZuprDzLyFqLxU/mSuHVXwNgpKupo94+MyXX
-	 npCl616YZ9PUaCJpH3ee4EgTU1Eu6N+/YuYQ/nKWOiIlHcmZZbldh3eiSVrHD9k0zlg==
+	bh=t6YsZ7gniXDsLuCKdXebH9i1IWehaUfUAZfCDuOrKkY=;
+	b=yeol/GBSik7aejZ56PVuwmBfJ9qzKIJQtyITtaEteVs79X/loYnlS4wUMwm9p0qCkIkc
+	 6xRS0oGE0b0z5NwUQDJeNWGGH+delhIHmR1pNgE3ZPNTHSCslBryKY9vgdgP5yzf1n3+W
+	 I2dNgliXnrNB1x+/aTJMIzNCNbYpg6nnwJgIRUGAQWZSMqYDp5hjifNEyY4ETHDys0uHN
+	 Fu+t/pdeBDn9oUHSjyx/himpNO7KxrnGnCmmmA00DovBaVRLdeAkeJHC/zIpC3E5b7f15
+	 6budRWbFPuOfHVYUdFcqUm1IAFsHUzyUIalUm8U1pHkSZByPm/sO2Y7QdsuFq7sBQjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xz4i1ixK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OvMUeU3F;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EB65606A33D;
-	Tue, 22 Dec 2026 13:35:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11EFE606A68D;
+	Tue, 22 Dec 2026 13:35:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xz4i1ixK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1E6F1F000DA;
-	Tue, 22 Dec 2026 13:35:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OvMUeU3F
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6DF1A1F000DC;
+	Tue, 22 Dec 2026 13:35:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797946508;
-	bh=0UBlETGq4AZFhVLp424eNL8Ch+OwMqfXVrtt6Ou5sqI=;
+	s=k20260515; t=1797946514;
+	bh=t6YsZ7gniXDsLuCKdXebH9i1IWehaUfUAZfCDuOrKkY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Xz4i1ixK3SLreXcIH4x+YVCnjNnXqqCpm7xzLr8XYliRw8EHOOz6BL/IVDjtl0wVE
-	 x7YGWzBcsbQyLUlrf580hzDDk96BIj6yBOUyULfU+Y7KIpJWM9P2iZYK9mwsBchcKa
-	 r9cPRza4/kPeJJjWhFPxln4ke9jM5UN3wigTADZ10xI4Pgm/H3O/us3LahKwMxoogm
-	 CeNuy1mM9d4PHNeWmAgNC5KlLydRabGhQ91+QbyGnPQ6haSa3hvM1S1dCdRiDq9ZVH
-	 Ugyt3bZ5CdU6X7H9TTXERPyu93ivWMC7dkjynPlfJAqHoBFP+G5e3rNHKSavDoOo3v
-	 Thqz2QcTS8uQg==
+	b=OvMUeU3FZfVb3gWRuH0fEawALeqSAe0sQ9pri+R/+bfzCAizRqTuGU61axhhyxzFw
+	 NgmegD+NAct7+LOIuM2PhQ0ZQJsKS52xrQIw424WKVnguSntkBi3rLnaxxFbCcAXnA
+	 Z4wWR1Nx7mpEGxjeId7+rC+vNGE+VfLk0HX+mtKh0UXgB0hR8s2OfX9BqC8jZoPMv3
+	 JxC5pWgMVhjNukAMUU5NYwjpcEgqE2JQHFs5pqV0CTudZh3Z0HGBaAGFtFygkajS4t
+	 eXoAcS7VxbNT0G+3aslcXDFU3Nm2Luhap50SqpvTI3zmhq6A5ax9BrxEiYKAWWjUY3
+	 xux5ydB6oAzKA==
 From: Puranjay Mohan <puranjay@kernel.org>
 To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 Cc: Puranjay Mohan <puranjay@kernel.org>,
@@ -77,12 +77,12 @@ Cc: Puranjay Mohan <puranjay@kernel.org>,
 	Daniel Lustig <dlustig@nvidia.com>,
 	linux-arch@vger.kernel.org,
 	lkmm@lists.linux.dev
-Subject: Re: [RFC PATCH v2 13/15] Documentation/litmus-tests: Add RCU pseudo-transaction tests
-Date: Tue, 22 Dec 2026 05:34:18 -0800
-Message-ID: <20261222133421.1669848-14-puranjay@kernel.org>
+Subject: Re: [RFC PATCH v2 15/15] samples: Add a cache on RCU pseudo-transactions with a lock per node
+Date: Tue, 22 Dec 2026 05:34:20 -0800
+Message-ID: <20261222133421.1669848-16-puranjay@kernel.org>
 X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261219155230.1085431-14-mathieu.desnoyers@efficios.com>
-References: <20261219155230.1085431-1-mathieu.desnoyers@efficios.com> <20261219155230.1085431-14-mathieu.desnoyers@efficios.com>
+In-Reply-To: <20261219155230.1085431-16-mathieu.desnoyers@efficios.com>
+References: <20261219155230.1085431-1-mathieu.desnoyers@efficios.com> <20261219155230.1085431-16-mathieu.desnoyers@efficios.com>
 X-Mailing-List: linux-arch@vger.kernel.org
 List-Id: <linux-arch.vger.kernel.org>
 List-Post: <mailto:linux-arch@vger.kernel.org>
@@ -94,93 +94,95 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Sat, Dec 19, 2026 at 10:52:26AM -0500, Mathieu Desnoyers wrote:
+On Sat, Dec 19, 2026 at 10:52:28AM -0500, Mathieu Desnoyers wrote:
+> Show RCU pseudo-transactions under fine-grained locking.  The sample is
+> the cache of the mutex sample, with a spinlock in every entry, every
+> bucket and the head of the list.  A writer holds the lock of every node
+> whose links its transaction changes, except a new entry, which no other
+> writer can reach yet.  So deletions and updates of entries that are not
+> neighbours, in a bucket or in the list, run in parallel.  Insertions,
+> evictions and second chances still meet at the head of the list.
+
+On the workload it ships, the per-node-lock cache is slower than the
+single mutex at every writer count.  7/8 of the writes are insertions
+or updates, and with 512 keys over 128 entries most of those are new
+keys going into a full cache.  Each of those is up to CACHE_CHANCES + 2
+separate commits (the second chances, the eviction, the link), each
+with its own plan, lock and validate, and all of them take
+cache_lru.lock.  Writes per second, nr_lookups=2, 5 s per point, a
+kernel without debug options, in a 32-vCPU arm64 KVM guest:
+
+  writers   mutex   node_lock
+     1      1.12M     283K
+     2       998K     322K
+     4       828K     326K
+     8       811K     305K
+    16       830K     266K
+
+Even one writer is 4x slower, and from two writers on it retries more
+plans than it completes writes (1.89M retries for 1.61M writes in 5 s
+at two writers).
+
+The protocol does pay off on a workload the sample doesn't run.  With
+12 hash bits, 4096 keys and CACHE_SIZE 4096, nothing is evicted and
+most writes (78%) are updates in place; there it wins, 3.84M against
+1.84M writes/s at two writers, 6.36M against 1.52M at four, and 3.69M
+against 1.44M at 16.
+
+Since the cover letter points at this sample for fine-grained locking,
+could the report print writes per second, the defaults (or module
+parameters for the key space, the size and the insert/update/delete mix)
+pick a workload where per-node locking helps?  A short comparison like
+the above in the cover letter would back the claim better than the
+sample alone.
+
+On "entries that are not neighbours ... run in parallel": deleting A
+and C from A -> B -> C both take B's lock (A's next, C's prev), and the
+same holds in a bucket through pprev and hnext.  "Entries whose lock
+sets are disjoint" is what holds.  The
+comment at the top of the file and rcu_txn.rst say the same.
+
 [...]
 
-> +++ b/Documentation/litmus-tests/rcu/RCU-txn+remove.litmus
-[...]
+> +static void cache_lock_init(spinlock_t *lock)
 > +{
-> +int jv = 9;
-> +int *junk = &jv;
-> +int *sel = &jv;
+> +	spin_lock_init(lock);
+> +	lock_set_cmp_fn(lock, cache_lock_cmp, NULL);
+> +}
+
+The cmp_fn lives in the lock class, and every cache lock is of the one
+class of this spin_lock_init() call site, so the bucket locks set up in
+cache_init() already set it for all of them.  As is, every insertion
+pays an irqs-off class lookup under PROVE_LOCKING, and it reads as if
+the order were set per lock.  One call at init, with a comment that it
+covers the class, would be clearer.
+
 [...]
-> +	synchronize_rcu();		// both kfree_rcu()
-> +	WRITE_ONCE(*o, 0);		// the allocator reuses the object
-> +	*sel = 2;			// and the descriptor
+
+> + * A writer does each operation in four steps.  The operation is one RCU
+> + * read-side critical section, from the plan to the commit.
+
+An insertion into a full cache is several sections (one per
+cache_evict() round, then cache_link()), so this holds per
+transaction, not per operation.  "Each transaction, from its plan to
+its commit, is one RCU read-side critical section" matches the code,
+and the lifetime argument only needs that.
+
 [...]
-> +exists ((1:r0=rg /\ (1:r1=junk \/ 1:r2=jv \/ 1:t=junk)) \/ (1:t=o /\ 1:d=0))
 
-The garbage here is not all addresses, and the reader dereferences what
-it resolves (t = *r3, then READ_ONCE(*t)).  A reader that loads the
-stale group gets r1 = junk, r2 = jv, t = 9, and then reads from address
-9.  A reader that loads the freed selector gets r2 = 2 and reads from
-address 2.  herd7 discards those executions without a word, so the
-"1:r1=junk \/ 1:r2=jv" part of the exists clause can never be
-satisfied, and the freed selector isn't in it at all.  The same goes for
-"int jv = 9" in RCU-txn+publish and for the variants of both.  The
-payload and stale-target checks still work, and RCU-txn+install is not
-affected because its reader stops at the target.
+> + * that the writer drops.  An insertion is dropped when another writer inserted
+> + * the key first.  An update is dropped when another writer removed the entry
+> + * first.
 
-With valid sentinels, "int *jv = &junk;" and a dead cell stored into the
-selector on free (added to the exists clause), the two main tests stay
-Never, but the variants find more: RCU-txn+publish+once-install and
-RCU-txn+remove+once-install go from 1 to 3 positive witnesses, the two
-new ones being exactly the stale-group and stale-selector states, and
-RCU-txn+remove+nosync goes from 4 to 6.  So the stale-group and
-stale-selector checks of these tests are vacuous today.  A good rule for
-the suite would be that every garbage value stays a valid address down
-to the reader's last dereference, and that each disjunct of an exists
-clause is reached by some variant.
+An update goes by key (want == NULL), so if another writer deletes the
+entry and inserts the key again, the update replaces that new entry
+and counts as an update.  "When the writer no longer finds the key" is
+what the code does.
 
-> +++ b/Documentation/litmus-tests/rcu/RCU-txn+recycle.litmus
-[...]
-> +	r0 = smp_load_acquire(done);	// rcu_txn_local_reap()
-> +	if (r0) {			// RCU_TXN_BATCH_DONE
-> +		*rg = junk;		// reuse
-> +		*ro = junk;
-> +		*rn = junk;
-> +	}
-
-The first store of a real reuse is the plain group->selector = 0 in
-rcu_txn_init_local() (__rcu_txn_group_init()), and the reader loads
-that word with smp_load_acquire().  The reuse here, in
-RCU-txn+recycle+own-section and in RCU-txn+steal leaves it out, and
-it's the store that would make a late reader resolve to the wrong
-target.  Adding "*sel = ro;" before the other stores keeps these tests
-Never with patch 12 (and the +nosync form of it reports the race), so
-it costs nothing and checks one more race.
-
-> +++ b/Documentation/litmus-tests/rcu/RCU-txn+recycle+once-mark.litmus
-[...]
-> + * As RCU-txn+recycle, but the callback marks the batch with WRITE_ONCE(),
-> + * and the owning CPU loads the mark with READ_ONCE().
-
-Only the acquire half is load-bearing in the model: weakening just the
-store-release gives Never with no race, weakening just the
-load-acquire gives Sometimes with a race.  In the model,
-synchronize_rcu() before the mark already orders the callback's side.
-Two single-change variants, or a sentence saying so here, in the README
-and in the comment of rcu_txn_local_batch_done(), would be more
-accurate than "this pair orders the plain stores of the reuse".
-Keeping the release in C is fine.
-
-Smaller things:
-
- - The README says "Two variants drop more than one" and names
-   +recycle+once-mark and +monotonic+unordered.  +unordered differs by
-   one line from each of +dep, +acquire and +rmb.  The ones that change
-   more are +once-mark and +remove+nolock, which also moves
-   rcu_read_lock() and narrows the exists clause ("The rest is the
-   same" in its header is too broad).
- - RCU-txn+publish and RCU-txn+remove build and read the object with
-   WRITE_ONCE()/READ_ONCE(), where embedders use plain accesses.  Plain
-   accesses still give Never and also check that the target reached
-   through the proxy is bounded for a plain read.
- - The +noreload headers: "The steal need not wait for a section that
-   begins after the settle" is not quite it, since a section that
-   begins after the settle but before the wait is waited for.  The
-   failing schedule is a proxy loaded before the wait (or the grace
-   period) and resolved in a section that begins after it.
+The points from my reply to patch 14 apply here too: cache_init()
+returns 0 whatever the checks found, the run sits in module_init(),
+the thread names drop the index (and clang W=1 fails the same way),
+and the thread counts are clamped silently.
 
 Thanks,
 Puranjay
