@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797946498;
-	b=H37BtG0dCHhL7sQJq38sV/rd2trL+1DZOKTL6JJpp2wwEL+66Ye/GRfmtMvZuCtc5OiW
-	 vecBZJbwV6xxBNbBJAhuGNgO1L5qQPzY91t37BorwPdqltM3INjwn28EbZzRi/ax2Cvov
-	 9Apq4YlRDvTcjZYQS065nGl9jqx5jP3nrlFyp20B6s7hrcN4xgrI66bRRzjVAbDDoni3U
-	 rI8ZI3KDAwdX57uBV2jjcgdja1T8qp1unRi65vARaevtkG6sAey1CwNohpYMEj8Oo+XHV
-	 WrbyNVjwwAY1xtE6LCNWZZ7Q9Z/LLmAFe+6+SZ4TQjLVa9rkaFrQAuohXMlTMvK/N1g==
+	t=1797946505;
+	b=2MR5hrdr1p7caE5vI3PunCy1Sv2QheXbrSwDvAvMuIePxRdupCWtv928JVIX+TE5xmMy
+	 OwzSzgY9C9ZDKHQJFtjmYnUdfUhSzKX1ptE8/v5sKRkbcqiuEH7JgzuDL0yAKS0BNx3we
+	 Ur+4hBQnI2B6NLpE0nYRVcURhC0/ICjVBVDrwweQlXEBqhZuWRf7+AwT/o5KjoEV/dOk5
+	 ge4kNAt50X+vPOBSgGFeyoGFUeNM1eQXHl3fFI2G8nPypXaqUegvWVlZuS1iujAeIjYhA
+	 8fR/CMXDn9oTyb0r489lBzazIa3LGbEFH7geQnsygnzFTtVdJ4IZH9nOfsHQPFLM3hQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797946498;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797946505;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=V5YCMO8bQg2PButHovK8b8K9ypuLnG+yWQ9tgnKbOBM=;
-	b=Oy2EUc0LCnbUJm8GnUIGvJZa8LEYdg55874qXM6fQgY1fWhtBak2uY1D2JJz+d7IER07
-	 omZZuzLI0HklvchjNHRUt3QpXCj+knuy+3kdq22vyypfZKnSv9GwNA33Qq29AxRSTjly2
-	 pgJb9IMrCdGf3ng1y3UN01MGweb21Lu0NJSB+sz5S9AtWEKg3D+1f096eUKMdagS1oo05
-	 c+9DVw+31Uo4cbxRK25mw1zrw+dT7arKL4weXCK2aVhXlw92wG2bgpWGWmel7rGQVIHbY
-	 9R3sU6EfmZTs2dWqtf5xKBodhucWyg6N5Fmw4eZMVWd2mtpXstaPGGHZd9G1p5dzDbA==
+	bh=fx3h2zbCK3lH2pQtGHrMQikHHbSvLkdCdqmvJx8NGoc=;
+	b=mjlpJKajoWYm/AbrLpw6+NPPGsg441TNea5Z9sc0GA38oV/QfkSftiHHPAj0KfpUqtTV
+	 HN7fhjix/k3k28oa1WVz1v76U7kktPmM2V8zxqVfaFexBaOizgSq1UxpyTIV3UOwr0jMu
+	 TlS4tghBs6GNK6xbFZINbU7eFp7o8ThtX51pnDdpybkn/FOJwFQkW73ExDnzT84q6FPW+
+	 gO0ABJdmhIJHmrZPhKNLBLFWPlVrQG0TJJtBoNnqzWw5OL/bNpVKQ+Q6NGmK24OceFDVr
+	 zHWjG51vYSQ3ZUtrRDQFufn+6GNA25o2BI/oEwwyvHp4jBYd0c1tirRsg8lzjuPevEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MzoNVV+M;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dBrkDJkY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A89F606A33D;
-	Tue, 22 Dec 2026 13:34:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A70E606A33D;
+	Tue, 22 Dec 2026 13:35:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MzoNVV+M
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0925F1F000D9;
-	Tue, 22 Dec 2026 13:34:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dBrkDJkY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B6051F000D9;
+	Tue, 22 Dec 2026 13:35:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797946498;
-	bh=V5YCMO8bQg2PButHovK8b8K9ypuLnG+yWQ9tgnKbOBM=;
+	s=k20260515; t=1797946504;
+	bh=fx3h2zbCK3lH2pQtGHrMQikHHbSvLkdCdqmvJx8NGoc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MzoNVV+Mi0OKuOkxvZLTLHPvFAiQu+vgJWwcb76pD2W0EbgsQ08/8woIyHG00xUMn
-	 kvuXQExlzfe7zeFVSx0jtUe9sCHARGkIMA+rlTnRB6IDuUIIOx9FQ0mgwUEZsBy5uU
-	 FnoL1GbOwly8TkCf6dCLKt0VVo0q3v6p0mzMj///fTu7BShzdeOb1wONAcJJkGGCEc
-	 9ebY830ftUBIu3WC0Odvc45eQ9jXd9QloW+gE1Kbm2BMMTwZuXsgMcw1gUvX3diWNA
-	 kVmF6biUO2MgeBVS/mLwyCVv/WV736BUidHizHe17ciVTfihBsLnie9yFI2nffRYzh
-	 bKyGWKoOKCYWA==
+	b=dBrkDJkYRle+ECHeXXnFe42kgiITBsXYqSoXIEvRcBhHE6ytJD3c+++BaYfL4bwi5
+	 K2QyeT6XPNOr9UitA6LRH1OcvNy4lU1lh+f5o4MumApqL1EEd1b2mfcbbht1FeD3ub
+	 M7myjsbej56wQkn7SyvVJeNXDATzlKnhoyjHuhCvfsMbMhkVxsiVA9qJ7iKqqZ1wc2
+	 vGr+2qMnPcEssJ6Ix9Cy4kH83qR4WvFJ1r5tmYMvyukavPUUhgR28iMS6NsgHd3Rbz
+	 UYUU9IZYy68DS6xBImDldw5XmAydurEdKFd5vbcA5kA/35F54yAphCmxFgYyo2sXRt
+	 ulYWxKfy39GWg==
 From: Puranjay Mohan <puranjay@kernel.org>
 To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 Cc: Puranjay Mohan <puranjay@kernel.org>,
@@ -77,12 +77,12 @@ Cc: Puranjay Mohan <puranjay@kernel.org>,
 	Daniel Lustig <dlustig@nvidia.com>,
 	linux-arch@vger.kernel.org,
 	lkmm@lists.linux.dev
-Subject: Re: [RFC PATCH v2 10/15] rcu_txn: Test a list writer against concurrent readers
-Date: Tue, 22 Dec 2026 05:34:15 -0800
-Message-ID: <20261222133421.1669848-11-puranjay@kernel.org>
+Subject: Re: [RFC PATCH v2 12/15] tools/memory-model: Let a grace period bound a plain load
+Date: Tue, 22 Dec 2026 05:34:17 -0800
+Message-ID: <20261222133421.1669848-13-puranjay@kernel.org>
 X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261219155230.1085431-11-mathieu.desnoyers@efficios.com>
-References: <20261219155230.1085431-1-mathieu.desnoyers@efficios.com> <20261219155230.1085431-11-mathieu.desnoyers@efficios.com>
+In-Reply-To: <20261219155230.1085431-13-mathieu.desnoyers@efficios.com>
+References: <20261219155230.1085431-1-mathieu.desnoyers@efficios.com> <20261219155230.1085431-13-mathieu.desnoyers@efficios.com>
 X-Mailing-List: linux-arch@vger.kernel.org
 List-Id: <linux-arch.vger.kernel.org>
 List-Post: <mailto:linux-arch@vger.kernel.org>
@@ -94,68 +94,164 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Sat, Dec 19, 2026 at 10:52:23AM -0500, Mathieu Desnoyers wrote:
+On Sat, Dec 19, 2026 at 10:52:25AM -0500, Mathieu Desnoyers wrote:
 [...]
 
-> forward and backward.  There is one fewer reader than there are CPUs
-> online, and at least one.  This leaves a CPU for the writer.
+> --- a/tools/memory-model/linux-kernel.cat
+> +++ b/tools/memory-model/linux-kernel.cat
+> @@ -164,6 +164,7 @@ let rec rcu-order = rcu-gp | srcu-gp |
+>  let rcu-fence = po ; rcu-order ; po?
+>  let fence = fence | rcu-fence
+>  let strong-fence = strong-fence | rcu-fence
+> +let nonrw-fence = nonrw-fence | rcu-fence
+
+You asked in the cover letter whether this is right for the model.  I
+think it is.  explanation.txt already says r- and w-bounds differ only
+because smp_rmb() orders only loads and smp_wmb() only stores,
+"otherwise the two types of bounds are the same".  nonrw-fence is
+defined as strong-fence | po-rel | acq-po, and the later "let
+strong-fence = strong-fence | rcu-fence" only rebinds the name, so
+strong-fence silently stopped being a subset of nonrw-fence; this line
+puts that back.  And every rcu-fence link is po ; rcu-order ; po?,
+whose end points are rcu_read_lock()/rcu_read_unlock(),
+srcu_read_lock()/srcu_read_unlock() or synchronize_*() events, all
+compiler barriers, so the compiler can't move any part of the plain
+access across them.  A short comment next to this line saying that
+nonrw-fence must include strong-fence might keep the next rebinding
+from repeating this.
+
+Of the litmus tests in tools/memory-model/litmus-tests and
+Documentation/litmus-tests with this series applied, only the four you
+expect change with this patch.  In a couple of thousand generated
+three-process RCU/SRCU hand-off tests, races only disappear and
+final-state sets only shrink, and the negative cases (use
+after rcu_read_unlock(), mismatched srcu_struct, ONCE hand-off to a
+plain store, two critical sections against one grace period) still
+race.
+
+The changelog needs a few corrections, though.
+
+> Fix this by adding rcu-fence to nonrw-fence as well.  rcu-fence then
+> bounds a reader's plain load, as it already bounds a plain store.  Below
+> the new line, only r-pre-bounded and r-post-bounded use nonrw-fence.  So
+> the change affects only the bounds of plain loads.  It bounds them in
+> both directions.  A load in a reader that ends before a grace period is
+> bounded, and so is a load in a reader that begins after one.
+
+It doesn't affect only loads.  A plain store has to be r-bounded as
+well, because the compiler may add a load to it: ww-nonrace requires
+rw-xbstar for a plain first store and wr-vis for a plain second store,
+and those are built from r-post-bounded and r-pre-bounded.  So
+store/store races change too.  RCU+sync+handoff with the reader's load
+turned into a store shows it:
+
+C RCU+sync+handoff+store
+
+{
+int x = 1;
+int *y = &x;
+int z = 1;
+int done = 0;
+}
+
+P0(int *z, int **y, int *done)
+{
+	rcu_assign_pointer(*y, z);
+	synchronize_rcu();
+	smp_store_release(done, 1);
+}
+
+P1(int **y)
+{
+	int *r0;
+
+	rcu_read_lock();
+	r0 = rcu_dereference(*y);
+	*r0 = 2;
+	rcu_read_unlock();
+}
+
+P2(int *x, int *done)
+{
+	int r0;
+
+	r0 = smp_load_acquire(done);
+	if (r0)
+		*x = 0;
+}
+
+exists (1:r0=x /\ 2:r0=1 /\ x=2)
+
+Without this patch herd7 7.58 gives "Never" with "Flag data-race"; with
+it, "Never" and no flag.  I'd say so in the changelog and add this test
+next to the other two.
+
+Also, what gets bounded is not only the accesses within the critical
+section.  In the "before" direction it is any plain access po-before
+the reader's rcu_read_unlock(), including one before rcu_read_lock().
+In the "after" direction it is any plain access po-after
+rcu_read_lock(), including one after rcu_read_unlock().  Both are sound
+by the compiler-barrier argument above, but I'd describe the bounded
+accesses that way.
+
+A smaller one: "P1 found x in y, so its critical section began before
+the grace period" is more than is needed or known.  What follows from
+P1 finding x is that its critical section ends before the grace period
+ends; a reader that starts during the grace period may still be waited
+for.
 
 [...]
 
-> The test is marked slow.  It runs for about a second on 4 CPUs.
+> Real code does this: an RCU callback marks an object free, and another
+> CPU reuses it.  The descriptor pool of rcu_txn in this series does so
+> (RCU-txn+recycle in the next patch).
 
-On one CPU it runs for about half an hour.  The writer sleeps a jiffy at
-each phase handshake and again mid-phase, over 80041 phases.  In an
-arm64 KVM guest with one vCPU and HZ=250, it did 2000 of the 8-key
-rounds every 96 s, so the 40000 rounds take ~32 minutes.  That is past
-both kunit.py's default 300 s timeout and the 900 s limit for slow
-cases.  And one CPU is what kunit.py gives by default: UML's defconfig
-is !SMP, and none of the qemu_configs pass -smp.  So "kunit.py run
---arch=x86_64" times out in this case, a plain "kunit.py run" on UML
-times out too, and the cases after it never report.  As the changelog
-says, on one CPU no reader can meet a commit in flight, so the case
-can't test what it is for there.  The other SMP cases skip below two
-CPUs; this one could too:
-
-	if (num_online_cpus() < 2)
-		kunit_skip(test, "needs at least two CPUs");
+This patch is independent of rcu_txn and changes the model for every
+herd7 user, so I'd send it on its own to the LKMM maintainers, and have
+the rcu_txn series list it as a prerequisite, since RCU-txn+recycle and
+RCU-txn+recycle+own-section in patch 13 report a data race without it.
+"In this series" and "the next patch" won't mean anything there; the
+callback example stands by itself.
 
 [...]
 
-> One writer inserts, deletes and replaces nodes of a key-sorted
-> rcu_txn_list, with the _rcu forms.  Up to four kthreads walk the list
+> Fixes: 15aa25cbf0cc ("tools/memory-model: Change definition of rcu-fence")
 
-So a move, the largest operation with six edges, never runs against
-readers, and neither does a composed _prepare transaction.  For moves I
-wrote a checker that needs no sorted keys.  The writer moves random
-nodes after random anchors, and around each commit it publishes a
-sequence count and the nodes involved.  After each step P -> Q, a reader
-loads the opposite link of Q.  When no other commit overlapped, that
-link must lead back to P.  A writer that does the move with six separate
-rcu_assign_pointer() stores trips it ~455k times; real moves gave none,
-on arm64 and x86 KVM, also under KCSAN.  I'm happy to send it as a move
-phase for this test.  A phase that commits composed transactions (a move
-plus an add, two adjacent deletes) on an allocated handle would cover
-the rest.
+The history in the changelog is right, but the false positive is older
+than 15aa25cbf0cc.  With the linux-kernel.cat of 0031e38adf38,
+15aa25cbf0cc's parent, 15aa25cbf0cc and 4289ee7d5a83, RCU+sync+handoff
+reports a data race every time.  What 15aa25cbf0cc changed is that a
+plain store in the critical section, against a READ_ONCE() after the
+hand-off, went from racy to race-free while the load stayed racy; that
+is where the asymmetry comes from.  I'd drop the tag, which also keeps
+a change to the model's semantics away from stable backports, or point
+it at 0031e38adf38.
 
-[...]
+Finally, I think explanation.txt should describe this.  PLAIN ACCESSES
+AND DATA RACES explains bounds only with fences on one CPU, and its
+only rcu-fence example is the store case where no bound is needed.
+Something like this, after the "y = 2" / "y = 3" example, with
+RCU+sync+handoff as the example:
 
-> +		if (!c->live[key])
-> +			ok = conc_insert(c, key);
-> +		else if (!(rng & 0x300))
-> +			ok = conc_replace(c, key);
-> +		else
-> +			conc_del(c, key);
+    The rcu-fence relation can also act as a bound, even though the
+    marked access doing the bounding may be on a different CPU.  An
+    rcu-fence link from X to Y starts with a po link from X to an
+    rcu_read_unlock(), srcu_read_unlock() or grace-period event, and
+    ends at, or with a po link to Y from, an rcu_read_lock(),
+    srcu_read_lock() or grace-period event, possibly after a chain of
+    several grace periods and critical sections.  All of these are
+    compiler barriers.  Hence all the machine instructions for a plain
+    access X must be po-before the first of these events and those for
+    a plain access Y must be po-after the last one, and the
+    Grace-Period Guarantee then says that X executes before Y.
 
-The _rcu forms return nothing, so the test can't see an operation that
-was skipped.  When I made __rcu_txn_local_put() lose the descriptor,
-every operation failed with a CHECK_DATA_CORRUPTION() splat and the
-test kept going: 16438 splats on arm64 before the run was killed.
-Using the _prepare forms on a local handle, checking rcu_txn_commit(),
-and stopping at the first failure would turn that into a clean
-failure.  Also, proxies > 0 is required once over the whole run.
-Requiring it per kind of phase would show that the cross-checks of
-each kind actually met commits in flight.
+    These bounds depend only on program order relative to the calls
+    delimiting the critical section.  A load before rcu_read_lock()
+    can be post-bounded through the matching rcu_read_unlock(), and a
+    load after rcu_read_unlock() can be pre-bounded through the
+    matching rcu_read_lock().  And since the read bounds also apply to
+    the loads a compiler may add to a plain store, rcu-fence can
+    remove a race between two stores as well.
 
 Thanks,
 Puranjay
