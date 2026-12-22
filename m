@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797946484;
-	b=T1l1wHdk+G0dcPNap039jvGJfAFo0WPzP0kmfUlojw+faZkhTADMUbG1NN2YNuZvPXPx
-	 1wgDWf1sZzGhmAjvMz0fYSeg6QtgyGKfWnFh+SCtaoN53SX0EnMMJHl1zJMAGUA2babU6
-	 lhJk47KJgaThala8DTgI93R5oHoxQ/ubjczq0JGYSaVJ2oqM5eQWS0Ryt1edmqcRdOTXN
-	 MsGAz1eP36uqYTyOLAZNeOFRJuu0L3zSOpsLdwBFwlj5zDzK3lBgo1S9wpdW33u0xDPsn
-	 HrZpxcHo1lGrCMV2fIojsXTYfa94K0WQD5zm74HtIznBYw4NDflGF25+WBD4fLSS9Sw==
+	t=1797946492;
+	b=2lgOf4zgRemLkaX3xh4xLSb6cOjqrNkOeglcVvAulD4SvMRLaJHvWRjp/AqHSsQIiT5e
+	 ku9vzl0ZOQINuog1JOnGijDvHaTbj2C2SZI4ua/OTPO37jwJLSTtV6de2uEw4SAE5ZLX5
+	 4yiFd/bTB1dFsx3wKnrBKoE+2Uwl/IGn1OTjCAKmYsPEpufJ8DC5gGGnmVmUjP3tJdYiZ
+	 Q5gvKMe65T/MBNw2xE5nBPLytWAdHI0LkKW4rFMjSlN5N3luEPgHZWjOQdl6GUFkjSRzS
+	 3JC8GQbHpNJSblpwP020LOPG4Z3gQ4FiRGcm2LoDKNkMNPuIR/gnMYzWkDxC7AmvIQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797946484;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797946492;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=3g1awgnnsBR0y/vCIXlKr9Xk3wPfzSpRmSrL1nwk9jM=;
-	b=S2bF0iA9B1lGj3ibNM4a7MK9eiZCfKsR0pmrL4VUK6PG3I8S2OVBoNWC0Lw7k4aUZxuA
-	 Qz6wymQBaZ4RCilZCja5f3cAAXQRZj5brOZxWoWzIA90jShCuIGJ+kln3FjMYJgpR76Wg
-	 LMnDuksw9Q+X1YLr33jnQZoynJDCA++97db/QVQqJUIAAuu/PWDrySTtWm/doIH1hBerq
-	 RkRvIe1zUfytPjXmpmgHuJpQiFU9jQutKlYX/4leYzN0iJxUbd/SM2QYN8j05D+SBUNy0
-	 uTiz49+Ofnqjc4TfdmOvtkKUdZwnFVVM2Klv3ZLsVT9RpkMrn6nzdF+z+L6EG5eAT9Q==
+	bh=b3sFmj6nYUY0NJsRhqjQY0kUj+G6Xy4i/ReQYP4HFOU=;
+	b=R18edW3Llfe2cT3It6sQFg9p4DdnVDlsguKyz2l0OxFeIq2Xs1eqJ/mz1zOlrQ1dN7YB
+	 VeFaXWhNqcrOIvnw3QwTm6IIr7C1HftE+QqhZhUaJoXZeUPoYtI0zXCxlnKvxB4Oa9v12
+	 Sm3XS0HQnfzm0QLpUDRyLEbDIsO0ABDLZ6PBC+iiBdw0CvyspFlJpF0IBlKpJtZA34uAj
+	 nMEaUXphHCwac46mxIsdQdOcVNZsWHKmX+r92M55uU7mUlw4jNu7T+n+JkL6woraffqRw
+	 pDjY3lJPQbyz44PeVoWnKeAQc6Z8bchrFlHABxbPVUl3VmxQlr37V4jbxEHjbJZV6cw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FSHfy7mO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AH5YP8UE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7199606A33E;
-	Tue, 22 Dec 2026 13:34:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFC01606A338;
+	Tue, 22 Dec 2026 13:34:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FSHfy7mO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 381E91F000DA;
-	Tue, 22 Dec 2026 13:34:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AH5YP8UE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34FF21F000DA;
+	Tue, 22 Dec 2026 13:34:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797946484;
-	bh=3g1awgnnsBR0y/vCIXlKr9Xk3wPfzSpRmSrL1nwk9jM=;
+	s=k20260515; t=1797946491;
+	bh=b3sFmj6nYUY0NJsRhqjQY0kUj+G6Xy4i/ReQYP4HFOU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FSHfy7mO9jQzgLzsIsP9AULCZ3nDU/RggcNvndpEHQoEZzE1tiXWHTC4kDmcQaX8e
-	 M8hAQYlBeMbVt+Qwa1kNp2jmFTaeXU8lMxffP0KJ+2YxW2oE+JvPbVfUiXN849KPEu
-	 NI6MhePnsB4kX9sEbUYhwucPzLSgc45yPPlFgokThBF0ZA42XP51MWAHkmyHwRd0aS
-	 Z7zvb74Y9uT1u7RJv7Ne/hOvM0BUR5aScH0aGKpvc9HsFW+hRNQONhFnHlky4EVWxF
-	 S2KZTRuvvtnoXGd+WAufQKP1C2HY1mYzKh6R8/9b4T6r+YS6zME4V5YcJKu6rPBgCd
-	 GM/4z7Ndlct2A==
+	b=AH5YP8UEWMprcfmWSGGLZ1krw4jL40245qoqAPS+WalDK5vgr8DGDNIhBasecqK7A
+	 RsU2I+oNcUY/C6reoLU52GNy3zCONuyrtcjFx6O4EXrUw2cyfWU+dt38mLaegDpXuw
+	 /s9DI6oGeDNdEPiPvardk+b3ZtkvQ1ikLYUGxtWn4RM4c7jmQtwBTAw/w4G2DYg+Ap
+	 6vDEsvhfJARCushVlGXwH921tb602CON4xGzflsc5VzMSK49XOPIjA9U2+yMPshfe7
+	 c3iPuFcd67FnLlcaGsg4TPytXvHOoUKVL6v/WB7EVJ0bpyYURBd/Zd3dwa1On/bIDZ
+	 YZWkBL3SzCPGQ==
 From: Puranjay Mohan <puranjay@kernel.org>
 To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 Cc: Puranjay Mohan <puranjay@kernel.org>,
@@ -77,12 +77,12 @@ Cc: Puranjay Mohan <puranjay@kernel.org>,
 	Daniel Lustig <dlustig@nvidia.com>,
 	linux-arch@vger.kernel.org,
 	lkmm@lists.linux.dev
-Subject: Re: [RFC PATCH v2 06/15] rcu_txn: Add local transactions, from a per-CPU pool of descriptors
-Date: Tue, 22 Dec 2026 05:34:11 -0800
-Message-ID: <20261222133421.1669848-7-puranjay@kernel.org>
+Subject: Re: [RFC PATCH v2 08/15] rcu_txn: Add an hlist edited through transactions
+Date: Tue, 22 Dec 2026 05:34:13 -0800
+Message-ID: <20261222133421.1669848-9-puranjay@kernel.org>
 X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261219155230.1085431-7-mathieu.desnoyers@efficios.com>
-References: <20261219155230.1085431-1-mathieu.desnoyers@efficios.com> <20261219155230.1085431-7-mathieu.desnoyers@efficios.com>
+In-Reply-To: <20261219155230.1085431-9-mathieu.desnoyers@efficios.com>
+References: <20261219155230.1085431-1-mathieu.desnoyers@efficios.com> <20261219155230.1085431-9-mathieu.desnoyers@efficios.com>
 X-Mailing-List: linux-arch@vger.kernel.org
 List-Id: <linux-arch.vger.kernel.org>
 List-Post: <mailto:linux-arch@vger.kernel.org>
@@ -94,125 +94,187 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Sat, Dec 19, 2026 at 10:52:19AM -0500, Mathieu Desnoyers wrote:
+On Sat, Dec 19, 2026 at 10:52:21AM -0500, Mathieu Desnoyers wrote:
 [...]
 
-> The wait of a steal sums the counters of every possible CPU, so it
-> grows with their number.  The resolve sections share one atomic SRCU
-> domain, so the steals of all CPUs take turns.  A steal may first wait
-> for an SRCU grace period of that domain, which a steal of another CPU
-> drives.  If a resolve section that began before it is still in flight,
-> the steal also spins in steps of 5 us, the default
-> srcu_retry_check_delay.  These cases were not measured.
+> + * A removed node keeps its next.  So a reader standing on it still reaches
+> + * the live chain.
 
-I measured them with this series on its base, in KVM guests on an AMD
-EPYC (Zen 5) host: CONFIG_PREEMPT, no lockdep, no DEBUG_RCU_TXN, no
-readers.  Writer kthreads commit two-record local transactions without a
-pause for 10 s, and I time each rcu_txn_init_local() call that steals
-(local_clock() around the call, so it also covers the call_rcu_hurry()
-after interrupts come back on). "Share" is the total time of those calls
-over the writers' wall time.
+The hlist has the same hole as the list in patch 9.  On
+head -> A -> B, with a fresh Z:
 
-  vCPUs   one writer      a writer on every vCPU
-          (most steals)   mean steal    share
-     16    1-2 us           2.4 us       18%
-     64    2-4 us           7.6 us       41%
-    128    4-8 us          15.2 us       57%
-    255    8-16 us         27.7 us       69%
+	rcu_txn_hlist_add_behind_prepare(&txn, z, a);
+	rcu_txn_hlist_del_prepare(&txn, a);
+	rcu_txn_hlist_del_prepare(&txn, z);
+	rcu_txn_commit(&txn);	/* returns 0, bucket is head -> B */
 
-The pool stole once per 64 commits in every run, as the changelog
-says.  A lone writer at 255 vCPUs spends 59% of its time in steals,
-about 250 ns per commit, and with every vCPU writing, per-vCPU commit
-throughput drops from 5.2 M/s at 8 vCPUs to 1.6 M/s at 255.  With
-PREEMPT_RT at 128 vCPUs the mean is 17 us and the worst call 0.8 ms.
-
-The "Steals" comment in rcu_txn.c describes this, but rcu_txn.rst only
-says that the steal spins with interrupts disabled.  Could it also say
-that the wait grows with the number of possible CPUs and that the
-steals of all CPUs take turns?  On the design side, see my reply to
-the cover letter.
+The add records A->next: B -> Z, and neither delete goes back to it,
+so A commits with next = Z.  A reader standing on A then steps to Z,
+which was never in a committed bucket.  My KUnit case prints "removed
+A->next is key 9".  The fix or the rule should be the same as for the
+list.
 
 [...]
 
->  - Repeated bursts of up to half a pool, 32 commits, do not steal if a
->    grace period separates them.  Early in a burst, both batches get
->    queued.  The other descriptors of the burst then stay settled.  The
->    next burst queues them, and they are free one burst after that.  So
->    a descriptor comes back two bursts after its use, and the pool
->    serves two bursts at a time.  The test local_recycle checks this.
+> +static inline void
+> +rcu_txn_hlist_insert_at_slot_prepare(struct rcu_txn *txn,
+> +				     struct rcu_txn_hlist_node *new,
+> +				     struct rcu_txn_hlist_node __rcu **slot,
+> +				     struct rcu_txn_hlist_node *succ)
+> +{
+> +	/* Build the fresh node's next before it becomes reachable. */
+> +	RCU_INIT_POINTER(new->next, succ);
+> +
+> +	rcu_txn_record_chain(txn, rcu_txn_slot(slot), succ, new,
+> +			     RCU_TXN_HLIST_TAG);
 
-A batch comes back once its callback has run, and the end of a grace
-period doesn't guarantee that.  With synchronize_rcu() between 200
-bursts of 32 (x86 KVM, 8 vCPUs), I get 99 steals, with and without
-rcu_nocbs=all.  local_recycle passes because it separates the bursts
-with rcu_barrier().  Please say "once the callbacks of the previous
-burst have run" here and in the "Steals" comment.
+This plain store loses to any record that the same transaction already
+holds on new->next.  Empty bucket, two fresh nodes X (key 1) and Y
+(key 2), one transaction:
 
-[...]
+	rcu_txn_hlist_add_head_prepare(&txn, x, &head);
+	rcu_txn_hlist_add_behind_prepare(&txn, y, x);
+	rcu_txn_hlist_del_prepare(&txn, x);
+	rcu_txn_hlist_add_behind_prepare(&txn, x, y);
+	rcu_txn_commit(&txn);	/* returns 0 */
 
->  - 64 descriptors per pool.  A benchmark capped pools at 16, 64 and 256
->    descriptors, with bursts of 32 and of 512 updates.  A cap of 64 was
->    faster than a cap of 16, by 20 to 50 ns per add and delete pair.  A
->    cap of 256 was no faster, for four times the memory.
+The second line records x->next: NULL -> Y.  The last one stores
+x->next = NULL with a plain store, and the commit settles the record
+over it, so the bucket ends up head -> Y -> X -> Y -> X ...  A walk
+of it gives keys 2, 1, 2, 1, ... until the step cap of my test, and an
+RCU reader would spin there and hold back grace periods.  Nothing warns,
+with or without CONFIG_DEBUG_RCU_TXN.  If the re-add goes to another
+bucket instead (a = {1}, b = {7}: add_head(T, a), add_behind(Y, T),
+del(T), add_head(T, b)), b commits as T -> Y -> 1: key 7 is lost and
+the two buckets share a tail.  There CONFIG_DEBUG_RCU_TXN only gives
+the generic install warning.
 
-How many CPUs did this run on?  A writer that runs its pool dry, as
-the bursts of 512 do, steals once per pool's worth of commits, so the
-pool size divides the per-commit cost of the steal, and that cost grows
-with the CPU count: about 20 ns per commit for a lone nonstop writer at
-16 vCPUs, about 250 ns at 255.  A cap of 256 may well pay off on a
-large machine.  Could you rerun it on one?
+As far as I can tell this follows every rule in the header: X has a
+NULL pending pprev and no reader ever reached it, and the anchor Y is
+in the chain.  rcu_txn_list.h has a rule for exactly this case ("A
+transaction must not add a node that one of its earlier edits removed
+or moved ... The record of the earlier edit would also overwrite the
+next that the add stores").  The hlist has neither the rule nor a
+check, and here the result is a committed cycle.
 
-[...]
+Building new->next through the transaction when it already has a record
+for that slot fixes it.  The same change goes into add_before_prepare()
+and replace_prepare():
 
-> list_del_rcu(), it takes 6.3 ns.  A steal takes about 180 ns, with a
-> writer that never pauses.
+static inline void __rcu_txn_hlist_build_next(struct rcu_txn *txn,
+					      struct rcu_txn_hlist_node *new,
+					      struct rcu_txn_hlist_node *succ)
+{
+	void __rcu **slot = rcu_txn_slot(&new->next);
 
-At 16 vCPUs, with a single writer, I get 1-2 us per stealing call on
-x86 and 0.25-0.5 us in an arm64 KVM guest.  How was the 180 ns
-measured?
+	if (!txn->disjoint && __rcu_txn_scan(txn, slot))
+		rcu_txn_record_chain(txn, slot,
+				     rcu_txn_load(txn, slot, RCU_TXN_HLIST_TAG),
+				     succ, RCU_TXN_HLIST_TAG);
+	else
+		RCU_INIT_POINTER(new->next, succ);
+}
 
-[...]
-
->  * A handle must end in commit() or in cancel().  A handle that is merely
->  * dropped leaks its descriptor.  A handle in the OOM state may be cancelled
-
-For a local handle, an early return on an error path does more than
-leak memory.  It leaves preemption disabled and takes the descriptor
-out of its CPU's pool for good (the pool count goes from 64 to 63, with
-and without DEBUG_RCU_TXN and on PREEMPT_RT).  With DEBUG_RCU_TXN,
-open[] also stays up, so every later correct local handle in that
-context on that CPU, including the ones inside the rcu_txn_list _rcu
-operations, warns "second local handle in one context".  The warning
-blames the wrong code.  A DEFINE_CLASS() from <linux/cleanup.h> that
-cancels the handle at scope exit unless commit() or cancel() already
-consumed it would make this hard to get wrong.  In debug builds,
-recording the init site of the open handle would let the warning name
-the leaked one.
-
-[...]
-
-> +static DEFINE_PER_CPU(struct rcu_txn_local_cpu, rcu_txn_local_cpu);
-
-On x86_64 without DEBUG_RCU_TXN, this is 27776 bytes of static per-CPU
-data for every possible CPU as soon as RCU_TXN=y, whether or not a CPU
-ever opens a local handle: 8.4 MiB on a 316-CPU host, and guests that
-advertise many hotpluggable CPUs pay for those too.  Allocating each
-pool from a CPU-online callback would keep "a local transaction
-allocates nothing" and charge only the CPUs that come online.
-
-[...]
-
-> + * Each of these is a bug.  It warns and puts the handle in the OOM state.
+With it (and the check below), the cycle case commits head -> Y -> X,
+the cross-bucket case commits the intended buckets, and the 16 hlist
+cases plus the 7 I added all pass, with and without
+CONFIG_DEBUG_RCU_TXN.  If you'd rather forbid the sequence, as the list
+does, I think it needs a check in every build, given what it produces.
 
 [...]
 
-> +	if (WARN_ON_ONCE(in_nmi())) {
+> + * A node must be unhashed when it is added.  With CONFIG_DEBUG_RCU_TXN, the
+> + * _prepare forms warn otherwise.  The _rcu forms do not check it.
 
-This, the exhausted-pool check below it, and the over-cap check in
-__rcu_txn_resize() are all WARN_ON_ONCE(), so only the first
-occurrence of each on the system warns.  Patch 3 argues against
-once-only warnings for exactly this reason.  Either use WARN_ON() or
-say "warns once".
+A second delete is now a CHECK_DATA_CORRUPTION() in every build, but
+the mirror mistake, adding a node that is already in a chain, still
+goes through unchecked.  add_head_rcu() of a node that is already
+first in its bucket sets N->next = N, and every reader that reaches N
+spins.  The _prepare check doesn't help much:
+__rcu_txn_hlist_record_hashed() runs after the plain store to
+new->next, so the cycle is already visible to readers when the warning
+fires, and a cancel doesn't remove it.
+
+The warning promised here also misses the likeliest form of the bug,
+a move by delete + add of the same node:
+
+	/* bucket a = {1, 2, 3}, n is node 2; bucket b = {7, 8} */
+	rcu_txn_hlist_del_prepare(&txn, n);
+	rcu_txn_hlist_add_head_prepare(&txn, n, &b);
+
+The check reads n's pending pprev, which the delete has just set to
+NULL, so nothing warns.  The add's plain store points n->next at 7
+while n is still in a.  So before the commit, readers of bucket a miss
+3 and walk into b.  After a cancel, or a later -ENOMEM, bucket a stays
+that way.
+
+Both are caller bugs under the header's rules, so this is about the
+diagnostics.  But the symmetric delete is checked in every build, and
+checking the committed pprev as well as the pending one, before
+new->next is written, is cheap:
+
+static inline bool __rcu_txn_hlist_new_ok(struct rcu_txn *txn,
+					  struct rcu_txn_hlist_node *new,
+					  const char *what)
+{
+	bool hashed = rcu_access_pointer(new->pprev) ||
+		      (txn && rcu_txn_load(txn, rcu_txn_slot(&new->pprev),
+					   RCU_TXN_HLIST_TAG));
+
+	return !CHECK_DATA_CORRUPTION(hashed, NULL,
+			"rcu_txn_hlist: %s: node %p is already in a list\n",
+			what, new);
+}
+
+called first in every add and replace, with txn == NULL in the _rcu
+forms.  With it, both cases above give one report and leave the
+buckets intact.
+
+[...]
+
+> + *   - Every node an operation is anchored on must be in a chain, and no
+> + *     earlier edit of the transaction may have removed it.  A removed anchor
+> + *     has a NULL pending pprev.  An edit anchored on it is a caller bug.
+> + *     The edit is reported through CHECK_DATA_CORRUPTION() and skipped.  The
+> + *     rest of the transaction still commits.
+
+The top comment promises that an object kept in a bucket and in a
+second structure "enters both, or leaves both, in one commit".  With a
+skipped edit that no longer holds: the object can end up in the second
+structure but not in the bucket, and commit() returns 0, so the caller
+can't tell.  Have you considered putting the handle in the OOM state
+on such a report, as a local handle already does for its caller bugs,
+so that commit() publishes nothing and returns an error?  The same
+goes for the list in the next patch.
+
+As in my reply to patch 1, these rules also need the one that
+rcu_txn_list.h has against rcu_txn_declare_disjoint() on a transaction
+that composes edits.
+
+[...]
+
+> The 16 new KUnit cases check the forward order and every pprev after
+> each edit.
+
+All of them are single-threaded, so nothing runs a bucket against
+readers, or checks the two-probe lookup.  When I replaced the
+rcu_assign_pointer() that publishes an _rcu add with WRITE_ONCE(), or
+dropped the store-release of the NULL pprev in del_rcu, the suite still
+passed on arm64 and on x86.  I have a concurrent case: two buckets of
+stable nodes, churn nodes edited through every _rcu form and through
+composed _prepare transactions, and a key moved between the buckets.
+Readers check order, termination, the unhashed-then-unlinked claim,
+and the two-probe lookup.  It passes on this series (9.4M operations
+on arm64 KVM, no KCSAN report on x86).  Happy to send it.
+
+Two smaller things in the comments:
+
+ - rcu_txn_hlist_unhashed(): of the three orderings in "Ordering", only
+   smp_rmb() applies.  A NULL pprev carries no address dependency, and
+   there is no acquire form.  herd7 agrees: never with smp_rmb(),
+   sometimes without.  I'd name smp_rmb() there.
+ - The slot list under "Write side" leaves out new->next, which add and
+   replace write.
 
 Thanks,
 Puranjay
