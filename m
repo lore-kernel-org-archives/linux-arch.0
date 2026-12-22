@@ -1,74 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797914686;
-	b=GQaerkxPOjfwf4oP/JSGGMgSTzRisrCMn1WHhm0AKy//y/nw9OmC++NszF7XkR9lyfhE
-	 jhSUWomHK/XcD0tlvoQ2ztQmCaJDdhv0LnxALrAxpN/k7w3HQaFICPaX2LYb4a5s7XMU4
-	 +za16QmmGNIRiLhRHoFR35SDlFmSQ2Ej+B15s+W/tV5X3W24+J2hUzshaiRtyGQ7HaT6L
-	 Crz4d2G0SkZPkU3oBSb4Xp01TG1MItAaKAfXMvo+VjQur8n0HhTgw2OQrYC7vQ85B9HO7
-	 7Ljwg3GBukSMXrS1wfn7Atq2P1veVIpk0Z/W5by7YN2k3Bopk6qbje1p8PHySTYi8kw==
+	t=1797946465;
+	b=GTkZNwug86loRAMTZIaYSn+D57U26MO9+O2Jb9Xtz4vLJbBrWiOpjsus6p42S/Lr6xEo
+	 ouKVY0eTQkc6Lv6OMoBL4LeMseHSRxSlzTZ3CZfQzJlG+MSgf9pPVgYR4pad1NM8Pzy/g
+	 4o4TsQs7+2lAF6FYJykD2rMU9+sEoT+JWSz+yxpUfV7MFVOMJoEHUPC4FXIgZYv11TQI0
+	 ePkDa7HqnaDJ1u4DVbDCHMH69cla9iRMuhhKFVibBAGwrNsfZsXPDMQWyTVIhE1e9e5vL
+	 iPvKpaIF79zAsciM1Iy8CYwIB18XpsZtk0fcE9fG8gcUCKQ8HE8YSvulkPwGYog7Swg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797914686;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=DI5TwSgoSB4nBGGUuFfUpD4lQgXEOlpRFSkuaLgWA3A=;
-	b=EkkdW5tFvK+CNb16HqNPwhLQgaAzoaN/Gda5p9QdaiQzyWZA44ndHwbf++VsWPRQCMzx
-	 sUL6l5eHWWCMCZZilLO3v+5LTfBKuZRYm6nkAzppAIkl5hkeDa1Qpk1kU6LG/FIDHCtfo
-	 5wQ2lPV5gsAKw3emzs7QDgDh94T5EFiTbTmTiT8F4ycNLIHKlL7eVZVfjp9mW4aqEWUWM
-	 Gv2lO/8mgz2gqTFNoqwCrP2A1w3GgseFQrjulR4fmRX0k2Q0KALtFHof8qY6vq4ZwT3Vu
-	 lEscDyWXh4fnaLpjnl8Hh7+1x5polHoWInaIlc2MCdm08bq61UcNKOWneraqsYAzQ2g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797946465;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=XAIhgPzpdRClmTYw3bMl0ipgsQ4QHcKreAGcVHViTog=;
+	b=Qsa5Szzvqf4M2kYoQWUwd8nvEjzt0cD/d7Ir4iOrVyzs9kvqELz/yo1bLe7hMHztanOf
+	 lEEOshhfUSvxW9je3cVHMATK2AC02RdTp5Lb3CLSJ+uxrx4E6Qtwj2ZugW6KvTpojwZS+
+	 RTL9SvkHmbnKXbL42E568M+nQMzsPavbJMGKeFNok6INBiRG1+64yqX6jyxEenzYE3BQ5
+	 hkuOYfGew/sZMwEZqIgI+RRKAov7c92YeJumLamvOdzJFTidL15wEOQCkoHpCyS2Tg9uc
+	 TH/hDA7XaPiJETpBKPJLEkGCJnZ1Csjdn/B51t+tw3p6Jl16Ng0hhszoe9Ubxz4oBlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=l89rKIrY;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 76E53606A336;
-	Tue, 22 Dec 2026 04:44:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76E53606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fO8d8IKe;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBAF0606A31A;
+	Tue, 22 Dec 2026 13:34:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=l89rKIrY
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id BB6251576;
-	Mon, 21 Dec 2026 20:44:42 -0800 (PST)
-Received: from a079125.blr.arm.com (a079125.arm.com [10.164.21.43])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 12A873F628;
-	Mon, 21 Dec 2026 20:44:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797914685; bh=ptoBBSPHiss4Y8xYrNI/EOLTM5ofNHIGMTUokMGGAmI=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=l89rKIrY09oAZVXAWXPtEk8tdj00r01NCF/Tia1m1zZ2LDJCLCzGblPjYlUEw79yj
-	 G0LEFYD1Pf95+V0kb90W0RQadz4JmhoOFzYN4p/jmVNgQhKHg8ssHRak9+67BPilZy
-	 hK4Ngw//36TXfn5cudMw0wkrPlLbfZOk2UXBkTXI=
-From: Linu Cherian <linu.cherian@arm.com>
-To: Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>
-Cc: Mark Rutland <mark.rutland@arm.com>,
-	Ryan Roberts <ryan.roberts@arm.com>,
-	David Hildenbrand <david@kernel.org>,
-	Dev Jain <dev.jain@arm.com>,
-	"Aneesh Kumar K . V" <aneesh.kumar@kernel.org>,
-	Nick Piggin <npiggin@gmail.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mm@kvack.org,
-	linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fO8d8IKe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5CD9A1F000D9;
+	Tue, 22 Dec 2026 13:34:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797946464;
+	bh=XAIhgPzpdRClmTYw3bMl0ipgsQ4QHcKreAGcVHViTog=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=fO8d8IKeB2oPSsTHPg4cxeTHNbKM8VDsWIbcLB5qhV/Qy/hB48TxxUPikTg+Uyl45
+	 Fvln/ebELdCwp86cbKZlhyjMP1Lg63ec8K/xn3x03PcsGonpS6n5BDlCW4xj6Eso+c
+	 9qvTxd8e7EYkDyQ1vhKGd0KcpSbMWUF2cadc4wMBudBuWHaqQ6rTdINY/f8YerX9Zo
+	 m4O7+KdO/ctzgtq258gLF+ef0b+xTWehje+sA8HPoSaVWBmfUiwauecciDQfYTkkbW
+	 XzV8yfVS+iTf3s4uSztLlilqPIAhe7gAVMtKOnbzmg9GS/wMg8n20Zy/3GLk82Nuht
+	 zYk/Z6EC225uQ==
+From: Puranjay Mohan <puranjay@kernel.org>
+To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Cc: Puranjay Mohan <puranjay@kernel.org>,
+	"Paul E . McKenney" <paulmck@kernel.org>,
 	linux-kernel@vger.kernel.org,
-	Linu Cherian <linu.cherian@arm.com>,
-	stable@vger.kernel.org
-Subject: [PATCH 2/2] arm64: Remove level 3 TTL hint from flush_tlb_page
-Date: Tue, 22 Dec 2026 10:14:04 +0530
-Message-ID: <20261222044404.275475-3-linu.cherian@arm.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261222044404.275475-1-linu.cherian@arm.com>
-References: <20261222044404.275475-1-linu.cherian@arm.com>
+	rcu@vger.kernel.org,
+	Boqun Feng <boqun@kernel.org>,
+	Josh Triplett <josh@joshtriplett.org>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
+	Joel Fernandes <joelagnelf@nvidia.com>,
+	Uladzislau Rezki <urezki@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Lai Jiangshan <jiangshanlai@gmail.com>,
+	Zqiang <qiang.zhang@linux.dev>,
+	Linus Torvalds <torvalds@linux-foundation.org>,
+	Matthew Wilcox <willy@infradead.org>,
+	Christian Brauner <brauner@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Liam R . Howlett" <liam@infradead.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Andrew Ballance <andrewjballance@gmail.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Ingo Molnar <mingo@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Andrea Parri <parri.andrea@gmail.com>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	David Howells <dhowells@redhat.com>,
+	Jade Alglave <j.alglave@ucl.ac.uk>,
+	Luc Maranget <luc.maranget@inria.fr>,
+	Akira Yokosawa <akiyks@gmail.com>,
+	Daniel Lustig <dlustig@nvidia.com>,
+	linux-arch@vger.kernel.org,
+	lkmm@lists.linux.dev
+Subject: Re: [RFC PATCH v2 00/15] RCU pseudo-transactions
+Date: Tue, 22 Dec 2026 05:34:05 -0800
+Message-ID: <20261222133421.1669848-1-puranjay@kernel.org>
+X-Mailer: git-send-email 2.53.1
+In-Reply-To: <20261219155230.1085431-1-mathieu.desnoyers@efficios.com>
+References: <20261219155230.1085431-1-mathieu.desnoyers@efficios.com>
 X-Mailing-List: linux-arch@vger.kernel.org
 List-Id: <linux-arch.vger.kernel.org>
 List-Post: <mailto:linux-arch@vger.kernel.org>
@@ -80,42 +94,86 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-flush_tlb_page API callers do not guarantee the cached translation
-to be always present in level 3 of the page table.
+Hi Mathieu,
 
-Fix this by partially reverting commit 752a0d1d483e
-("arm64: mm: Provide level hint for flush_tlb_page()")
-to remove the level 3 TTL hint from __flush_tlb_page().
+On Sat, Dec 19, 2026 at 10:52:13AM -0500, Mathieu Desnoyers wrote:
+[...]
 
-Fixes: 752a0d1d483e ("arm64: mm: Provide level hint for flush_tlb_page()")
-Cc: stable@vger.kernel.org
-Signed-off-by: Linu Cherian <linu.cherian@arm.com>
----
- arch/arm64/include/asm/tlbflush.h | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The bugs I found, testing the series on e13d2db252dd, are in my
+replies to the patches:
 
-diff --git a/arch/arm64/include/asm/tlbflush.h b/arch/arm64/include/asm/tlbflush.h
-index a05520d3a013..618ec7480242 100644
---- a/arch/arm64/include/asm/tlbflush.h
-+++ b/arch/arm64/include/asm/tlbflush.h
-@@ -347,7 +347,7 @@ static inline void __tlbi_sync_s1ish_hyp(void)
-  *	__flush_tlb_page(vma, addr, flags)
-  *		Invalidate a single user mapping for address 'addr' in the
-  *		address space corresponding to 'vma->mm'.  Note that this
-- *		operation only invalidates a single level 3 page-table entry
-+ *		operation only invalidates a single last level page-table entry
-  *		and therefore does not affect any walk-caches. flags may contain
-  *		any combination of TLBF_NONOTIFY (don't call mmu notifiers),
-  *		TLBF_NOSYNC (don't issue trailing dsb) and TLBF_NOBROADCAST
-@@ -647,7 +647,7 @@ static inline void __flush_tlb_page(struct vm_area_struct *vma,
- 	unsigned long start = round_down(uaddr, PAGE_SIZE);
- 	unsigned long end = start + PAGE_SIZE;
- 
--	__do_flush_tlb_range(vma, start, end, PAGE_SIZE, 3,
-+	__do_flush_tlb_range(vma, start, end, PAGE_SIZE, TLBI_TTL_UNKNOWN,
- 			     TLBF_NOWALKCACHE | flags);
- }
- 
--- 
-2.43.0
+ - patch 8: an add, a delete and a re-add of one node in one
+   transaction commit a cycle into the bucket, with no warning;
+ - patch 9: a cancelled or failed add leaves the node looking linked,
+   so a later delete of it corrupts the list; and a reader standing on
+   a node deleted in a transaction can step onto a node that was never
+   in the list (the hlist of patch 8 has the same problem);
+ - patch 1: after an allocation failure, a loop in the documented
+   rcu_txn_load()/rcu_txn_record_chain() style never terminates, so
+   "may ignore the return values of reserve() and record()" is not
+   safe advice;
+ - patches 5, 7 and 10: a test that hangs with an unstable sched_clock,
+   a 32-bit build failure, and a test that would run for about half an
+   hour on one CPU, which is what kunit.py gives by default.
 
+[...]
+
+> - Where this should live (kernel/rcu/, lib/?).
+
+kernel/rcu/ for the engine, I think.  Its correctness and its progress
+rest on RCU and atomic SRCU (the resolve sections, the steal, the
+batches retired through call_rcu_hurry()), so the RCU maintainers
+should see changes to it.  Today get_maintainer.pl on lib/rcu_txn.c
+reaches only Andrew, you, rcu@ and LKML.  The containers can stay in
+include/linux/.
+
+> - Subsystems where this could apply.
+
+A first in-tree user, with a written account of which existing checks
+it removes and which stay, would make the case better than the
+samples.  For the dcache, the links are only part of what rename_lock
+and d_seq protect: the name, the hash and the parent are covered by the
+same retries, and taking a reference has its own check.
+
+On the planned rcu_txn_hlist_bl: with bit 0 as the lock and bit 1 as the
+tag, the engine would install record | 2 into the head (records are
+16-byte aligned), which clears the held lock bit between install and
+settle.  Another writer can then take the bucket lock in that window.  I
+think the tag would have to be 3, or the engine would have to keep the
+lock bit.  Could you post that variant?
+
+Also, rcu_txn_hlist moves an entry to another bucket only by copying it
+("delete its node and add the node of a copy"), and rcu_txn_list cannot
+move a node to another list without a grace period in between.  So
+"removes the need to copy data structure nodes" needs a qualifier.  How
+would d_move(), which rehashes the dentry itself, fit?
+
+> - The single SRCU domain of the resolve sections (patch 5).  Writers
+>   that hold unrelated locks still wait for each other when they steal.
+
+They do, and the wait grows with the number of CPUs.  In KVM guests on
+an AMD EPYC (Zen 5) host, a lone writer's steal takes 1-2 us at 16
+vCPUs and 8-16 us at 255; with a writer on every vCPU, steals take 18%
+of the writers' time at 16 vCPUs and 69% at 255 (the table is in my
+reply to patch 6).  Could the steal wait without a global grace-period
+owner, as the per-CPU counters your v1 replies described would have?
+Unrelated writers would then not serialize, though each steal would
+still scan every possible CPU.
+
+> - The write-side cost (see "Costs").  Part of it is cache misses on
+>   the descriptors of the pool.  A descriptor sized for the common case
+>   would touch fewer cache lines.
+
+On a large machine the steal is most of it (patch 6 again), so I'd
+look at the steal before the size of a descriptor.  The pool's
+footprint is in my reply to patch 6, and the preemption-disabled
+section on PREEMPT_RT in my reply to patch 11.
+
+> - The change to the kernel memory model (patch 12).
+
+Yes, I think it is right.  The reasons, a changelog fix and a
+suggestion to send it to the LKMM maintainers on its own are in my
+reply to patch 12.
+
+Thanks,
+Puranjay
