@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797946465;
-	b=GTkZNwug86loRAMTZIaYSn+D57U26MO9+O2Jb9Xtz4vLJbBrWiOpjsus6p42S/Lr6xEo
-	 ouKVY0eTQkc6Lv6OMoBL4LeMseHSRxSlzTZ3CZfQzJlG+MSgf9pPVgYR4pad1NM8Pzy/g
-	 4o4TsQs7+2lAF6FYJykD2rMU9+sEoT+JWSz+yxpUfV7MFVOMJoEHUPC4FXIgZYv11TQI0
-	 ePkDa7HqnaDJ1u4DVbDCHMH69cla9iRMuhhKFVibBAGwrNsfZsXPDMQWyTVIhE1e9e5vL
-	 iPvKpaIF79zAsciM1Iy8CYwIB18XpsZtk0fcE9fG8gcUCKQ8HE8YSvulkPwGYog7Swg==
+	t=1797946471;
+	b=kqYVXg2OO0+y2eSUI0rMoIIAh0x+JGecQoU5sGTMERSaIRRSZPSFgKZ9jwH4NxYxrlwj
+	 eeHNRi5j9TNeyLw/FEF4FrZmms0U3DhmkxyorCIESkARsl23t2l+cF/FyKnrBlB1zWg3Q
+	 L3ZQ+A89MhXYDhLpBCQ3IUN4U1UD1PRHdKpo4VAF3r34j5MnRu+A/iVVKU0cWvpmqGZ1q
+	 6PAdYE936VSfFcDvut5c5hfi2TpKDobAq/PkpL5aVOQBRN2YTgnLKo94752M3TesRgMdG
+	 +sYodVj2zjM0dsMJbwiBQ4JJf7Np76rVzdvoRDTkLSdKFeV32B3lztmRLhrWnjzIQiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797946465;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797946471;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=XAIhgPzpdRClmTYw3bMl0ipgsQ4QHcKreAGcVHViTog=;
-	b=Qsa5Szzvqf4M2kYoQWUwd8nvEjzt0cD/d7Ir4iOrVyzs9kvqELz/yo1bLe7hMHztanOf
-	 lEEOshhfUSvxW9je3cVHMATK2AC02RdTp5Lb3CLSJ+uxrx4E6Qtwj2ZugW6KvTpojwZS+
-	 RTL9SvkHmbnKXbL42E568M+nQMzsPavbJMGKeFNok6INBiRG1+64yqX6jyxEenzYE3BQ5
-	 hkuOYfGew/sZMwEZqIgI+RRKAov7c92YeJumLamvOdzJFTidL15wEOQCkoHpCyS2Tg9uc
-	 TH/hDA7XaPiJETpBKPJLEkGCJnZ1Csjdn/B51t+tw3p6Jl16Ng0hhszoe9Ubxz4oBlQ==
+	bh=xOyKneG+Rtn3G3OdcFQAbl3ue6oZ8j90dv4foi0K1Qo=;
+	b=q2985IBBp06Ks8L+V6nG4/mx3IzAgOJ1v+JtuwBmcFOV9EgoNdbbHCEX6TEZRX2tLMSW
+	 Zum1WZfysrEz+HYZFx7xPr7U+wtmssRzOKTU0Zdq9Uf48XY3Fm017Bp0bJxpbnSwRbigP
+	 +6pPWjbXbsvi0JH2FQXLo9NoQmtkrrh/hM/Hn+3SrvaKkYK0LeERlftrdxgyhez7xr5dN
+	 PtXTJPjO2npyqaUsn5aXmDIv9GkcB2qyBZBj0hFDQZ7mdrlp1wJ2funKZnL3vF6Uw6wkN
+	 3CA9M7wJU8Bt8s/gz6L6e/m1Dm6/QhWT1hT9yTewA9KNYSPW4uzAHWfbqGbCf+dHqKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fO8d8IKe;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BxhlvpD3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBAF0606A31A;
-	Tue, 22 Dec 2026 13:34:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B80C8606A33A;
+	Tue, 22 Dec 2026 13:34:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fO8d8IKe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5CD9A1F000D9;
-	Tue, 22 Dec 2026 13:34:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BxhlvpD3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D6371F000DD;
+	Tue, 22 Dec 2026 13:34:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797946464;
-	bh=XAIhgPzpdRClmTYw3bMl0ipgsQ4QHcKreAGcVHViTog=;
+	s=k20260515; t=1797946471;
+	bh=xOyKneG+Rtn3G3OdcFQAbl3ue6oZ8j90dv4foi0K1Qo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fO8d8IKeB2oPSsTHPg4cxeTHNbKM8VDsWIbcLB5qhV/Qy/hB48TxxUPikTg+Uyl45
-	 Fvln/ebELdCwp86cbKZlhyjMP1Lg63ec8K/xn3x03PcsGonpS6n5BDlCW4xj6Eso+c
-	 9qvTxd8e7EYkDyQ1vhKGd0KcpSbMWUF2cadc4wMBudBuWHaqQ6rTdINY/f8YerX9Zo
-	 m4O7+KdO/ctzgtq258gLF+ef0b+xTWehje+sA8HPoSaVWBmfUiwauecciDQfYTkkbW
-	 XzV8yfVS+iTf3s4uSztLlilqPIAhe7gAVMtKOnbzmg9GS/wMg8n20Zy/3GLk82Nuht
-	 zYk/Z6EC225uQ==
+	b=BxhlvpD3lczzjl2xFp50jwBGDamCdG3/ZPtXJ4YUUJ7c8zmiCQ+jl/Mc8gxr4S0J+
+	 3IrNavq8XxKn13KqyHazOJx9jpQKEamDvarQoleEODzrbdFBK5kRtvO3UXC4m+AeZb
+	 S4HgdB8TFA8CqN2snIxvTKjERPeUgFraW6NnB0VG4hlz1gB6dS7VdjDsAxgde0+Nsd
+	 5Y+drA7ws6EC3eMsK3VwFauyX9v1VXXd3Zt7aW1co8gsgg4h3BRZUis5onbYAdWcMw
+	 vBtFcAaXA8cZsNj2Z+yg7N47cTPRjXRENSOxuakJGa5ux6DdWjiiYBOWAJ4LPPZnCU
+	 PVv8JZuQj5iNw==
 From: Puranjay Mohan <puranjay@kernel.org>
 To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 Cc: Puranjay Mohan <puranjay@kernel.org>,
@@ -77,12 +77,12 @@ Cc: Puranjay Mohan <puranjay@kernel.org>,
 	Daniel Lustig <dlustig@nvidia.com>,
 	linux-arch@vger.kernel.org,
 	lkmm@lists.linux.dev
-Subject: Re: [RFC PATCH v2 00/15] RCU pseudo-transactions
-Date: Tue, 22 Dec 2026 05:34:05 -0800
-Message-ID: <20261222133421.1669848-1-puranjay@kernel.org>
+Subject: Re: [RFC PATCH v2 02/15] rcu_txn: Add KUnit tests
+Date: Tue, 22 Dec 2026 05:34:07 -0800
+Message-ID: <20261222133421.1669848-3-puranjay@kernel.org>
 X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261219155230.1085431-1-mathieu.desnoyers@efficios.com>
-References: <20261219155230.1085431-1-mathieu.desnoyers@efficios.com>
+In-Reply-To: <20261219155230.1085431-3-mathieu.desnoyers@efficios.com>
+References: <20261219155230.1085431-1-mathieu.desnoyers@efficios.com> <20261219155230.1085431-3-mathieu.desnoyers@efficios.com>
 X-Mailing-List: linux-arch@vger.kernel.org
 List-Id: <linux-arch.vger.kernel.org>
 List-Post: <mailto:linux-arch@vger.kernel.org>
@@ -94,86 +94,83 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Mathieu,
-
-On Sat, Dec 19, 2026 at 10:52:13AM -0500, Mathieu Desnoyers wrote:
+On Sat, Dec 19, 2026 at 10:52:15AM -0500, Mathieu Desnoyers wrote:
 [...]
 
-The bugs I found, testing the series on e13d2db252dd, are in my
-replies to the patches:
+> rcu_txn_commit() runs the three steps back to back, so a test cannot
+> stop between two of them.  The tests call the helper of each step by
+> hand instead.  After each one, the test thread reads the slot as a
+> reader does, and checks what it resolves.  The helpers of install and
+> flip come from lib/rcu_txn_internal.h.
 
- - patch 8: an add, a delete and a re-add of one node in one
-   transaction commit a cycle into the bucket, with no warning;
- - patch 9: a cancelled or failed add leaves the node looking linked,
-   so a later delete of it corrupts the list; and a reader standing on
-   a node deleted in a transaction can step onto a node that was never
-   in the list (the hlist of patch 8 has the same problem);
- - patch 1: after an allocation failure, a loop in the documented
-   rcu_txn_load()/rcu_txn_record_chain() style never terminates, so
-   "may ignore the return values of reserve() and record()" is not
-   safe advice;
- - patches 5, 7 and 10: a test that hangs with an unstable sched_clock,
-   a 32-bit build failure, and a test that would run for about half an
-   hour on one CPU, which is what kunit.py gives by default.
+So nothing checks deterministically that rcu_txn_commit() itself runs
+the steps in that order, and, through the end of the series, no
+concurrent case commits through a heap (rcu_txn_init()) handle.  I
+tried a few broken variants of the library against the whole suite at
+patch 15.  A heap commit that never flips passes every case, and so
+does a kfree() of a heap descriptor instead of the kfree_rcu(), even
+under KASAN.  A commit that settles every slot before it flips is
+caught only by list_concurrent (patch 10): in 6 of 6 arm64 runs
+without debug options, 4 of 6 with them, and none of 6 on x86 with
+them.
+
+Two things would close this.  A concurrent case through a heap handle:
+two slots committed together, readers that load s[0], then s[1] after
+an acquire, and check that s[1] is never older than s[0], plus one
+reader that holds a proxy across the commit, so that KASAN catches an
+early free.  And a deterministic check of rcu_txn_commit() itself.  On
+x86 that needs no hook in the library: hardware watchpoints
+(perf_event_create_kernel_counter() with HW_BREAKPOINT_W) on both slots
+and on the selector, with a handler that resolves both slots after each
+of the five stores and requires old/old before the flip and new/new
+from the flip on.  My prototype passes on the series, and fails for a
+commit that settles before it flips, one that flips right after the
+first install, and a heap commit that never flips (happy to send it).
+arm64 can't do this, since a watchpoint with a custom handler is not
+stepped over, so there a reader parked on another CPU would be needed.
 
 [...]
 
-> - Where this should live (kernel/rcu/, lib/?).
+> +	/* Every slot is recorded: loads return the pending values. */
+> +	for (i = 0; i < NR; i++) {
+> +		void *v = rcu_txn_load(&txn, &slots[i], TAG);
+> +
+> +		KUNIT_EXPECT_PTR_EQ(test, v, T(20 + i));
+> +		rcu_txn_record_chain(&txn, &slots[i], v, T(100 + i), TAG);
+> +	}
 
-kernel/rcu/ for the engine, I think.  Its correctness and its progress
-rest on RCU and atomic SRCU (the resolve sections, the steal, the
-batches retired through call_rcu_hurry()), so the RCU maintainers
-should see changes to it.  Today get_maintainer.pl on lib/rcu_txn.c
-reaches only Andrew, you, rcu@ and LKML.  The containers can stay in
-include/linux/.
+This checks the pending values, but not that the second chain kept the
+committed old value.  If __rcu_txn_chain() also overwrote ptr[0] with
+the pending value, readers would resolve T(20 + i) instead of T(i)
+before the flip, and every case still passes.  With DEBUG_RCU_TXN the
+install check fires 38 times in a full run, but a WARN outside
+kunit_warning_suppress() doesn't fail a case.  Checking
+txn.records[i].ptr[0] == T(i) here would catch it.  More generally, it
+would help if an unexpected warning failed the case it happened in.
 
-> - Subsystems where this could apply.
+> +/* The proxy tag: bit 0.  No T() value below carries it. */
+> +#define TAG	1UL
 
-A first in-tree user, with a written account of which existing checks
-it removes and which stay, would make the case better than the
-samples.  For the dcache, the links are only part of what rename_lock
-and d_seq protect: the name, the hash and the parent are covered by the
-same retries, and taking a reference has its own check.
+Apart from zero_tag and the debug misuse cases, every case in the
+series uses tag 1 (the list and hlist tags are 1 too), so if
+rcu_txn_is_proxy() tested any tag bit, or bit 0 whatever the tag, every
+case would still pass.  Since the cover letter plans an
+rcu_txn_hlist_bl with a bit-1 tag, it would be worth running
+commit_steps and multi_record with tags 2 and 3 as well, with slot
+values that carry the other tag bits.
 
-On the planned rcu_txn_hlist_bl: with bit 0 as the lock and bit 1 as the
-tag, the engine would install record | 2 into the head (records are
-16-byte aligned), which clears the held lock bit between install and
-settle.  Another writer can then take the bucket lock in that window.  I
-think the tag would have to be 3, or the engine would have to keep the
-lock bit.  Could you post that variant?
+Two smaller things:
 
-Also, rcu_txn_hlist moves an entry to another bucket only by copying it
-("delete its node and add the node of a copy"), and rcu_txn_list cannot
-move a node to another list without a grace period in between.  So
-"removes the need to copy data structure nodes" needs a qualifier.  How
-would d_move(), which rehashes the dentry itself, fit?
-
-> - The single SRCU domain of the resolve sections (patch 5).  Writers
->   that hold unrelated locks still wait for each other when they steal.
-
-They do, and the wait grows with the number of CPUs.  In KVM guests on
-an AMD EPYC (Zen 5) host, a lone writer's steal takes 1-2 us at 16
-vCPUs and 8-16 us at 255; with a writer on every vCPU, steals take 18%
-of the writers' time at 16 vCPUs and 69% at 255 (the table is in my
-reply to patch 6).  Could the steal wait without a global grace-period
-owner, as the per-CPU counters your v1 replies described would have?
-Unrelated writers would then not serialize, though each steal would
-still scan every possible CPU.
-
-> - The write-side cost (see "Costs").  Part of it is cache misses on
->   the descriptors of the pool.  A descriptor sized for the common case
->   would touch fewer cache lines.
-
-On a large machine the steal is most of it (patch 6 again), so I'd
-look at the steal before the size of a descriptor.  The pool's
-footprint is in my reply to patch 6, and the preemption-disabled
-section on PREEMPT_RT in my reply to patch 11.
-
-> - The change to the kernel memory model (patch 12).
-
-Yes, I think it is right.  The reasons, a changelog fix and a
-suggestion to send it to the LKMM maintainers on its own are in my
-reply to patch 12.
+ - With CONFIG_BUG=n (arm64), consumed_handle fails, since nothing
+   warns; by the end of the series 9 cases fail without DEBUG_RCU_TXN
+   and 32 with it.  Skipping the warning counts when
+   !IS_ENABLED(CONFIG_BUG), as KUnit's own backtrace-suppression test
+   does, would fix it.
+ - KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(x), ...) prints the
+   whole expansion of rcu_access_pointer() when it fails.  The line
+   gets truncated before the two values are printed, so the failure
+   doesn't say what the slot held.  Loading into a local first keeps
+   the message readable.
 
 Thanks,
 Puranjay
