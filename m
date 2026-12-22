@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797946502;
-	b=OLQelYsMIN7LET+ehOBzZopnQLCsCPkeb7eARzIjRHdnMG9h9lfmu0nvq+y/pjymmHxA
-	 QtysFmmv0zcvzZQlQBIQtQVN1fg2TGGf4dQQfW01z8F410DHghm058A1/s/2ox6du7GlK
-	 d2/T8fQZKuWGptf+EzSL66wvRtnus2ZkHtKmYevtO0j02SVxdt77dPiywDdvemSl/PCiV
-	 wevlxggEYWEoLAe6RIPnA8OQTPJZX6PNJzOzXC9RR3EZBPqax4MDeuGSGDDOnkEEkjpEn
-	 7BUGAvm/rmrqXQeosnB+0Lgw+/raXCgakZJU1DkCTCrZhRIcbFodj41acGhdv2hko6Q==
+	t=1797946508;
+	b=OK1O+cmHR0vvkMhpiuY3Sw9u3H989ol1qZ4aaKhDtV0Fv9xeDDH6ygrp/K2UqhZBRjqx
+	 EEh5iM4FPyH5np5ONfQLWp7ois702OYRq8P3dwBJhbtzut76hoIxTMYaSSXy9u0sVOU7X
+	 i5soUoh9I0u3rHZyma6RMISBYImxLROO1i4QlZLcjdna/09vt7oR0etR2rO0/PhejTkk+
+	 LgyOqSwSGSitKb3F5teRorHyog5Kh5aYGIbWGFzQ+k4p754FozDpCSyD8VLIQBeIZge+B
+	 4oqjkY0nbnvW+b2x7+U9yDStDETcpWdHLXmsNKvAeWxHdNTMb1FKPz3ppDa3NExuSzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797946502;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797946508;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=fQrwV5CangO/pSkhLsxz1D8HezgqML9dtH7u8mcGnS4=;
-	b=NNtTUD+SXJ0Z5x+YI8ZzBYV04T0qjBsVd6tlTUeRC7K5IqHE3F1XGjJ7Qq/cvm+BKnqQ
-	 Ll9EYH9EJ8KoICjEiRH5bkyMYBVPwk8kGcjiOQOV7ZoM1puWMwGw0uN8B4S4QyhGvlkCY
-	 HWjquqqD7Dtlf/xuucYJASfgG8ypKPGlDD/z7zfUAqTQEm5hA/tEKF7U2SuBE4Y0rmw4U
-	 bRD/DDJdLyQIT11vN7Ln4+B34nt1CntIHgW0vhLKkuORpZXBang8STgmnkWn8pqiIMNID
-	 TWBnM/bfnYpuAj5Zcnit/kidd9gsExGiGxXpzy6urtgitHppUq5cDMggijKdDuYXjHA==
+	bh=0UBlETGq4AZFhVLp424eNL8Ch+OwMqfXVrtt6Ou5sqI=;
+	b=vu9vugaqg0y+gf0jmrGbleeqlN5vtqITHjjKKzDUB6UpQEeA4uK6AXhk+LMNxNvPm7SQ
+	 SCVest4vpXVJ64UAeEHiaAjrwMLc2FAHVLnJr/oUc7kWta3TxyCDixJFW3OQurvuWXJiy
+	 VJ6a8treGfgLU6sz8CQLt9S5reKfOABoimErAah1e2M+JJFTXrobUppsoxF3B5DLgCu8V
+	 NNz23qVAjqUDw6F8TBB7dbg+4RDsbka1vBZuprDzLyFqLxU/mSuHVXwNgpKupo94+MyXX
+	 npCl616YZ9PUaCJpH3ee4EgTU1Eu6N+/YuYQ/nKWOiIlHcmZZbldh3eiSVrHD9k0zlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A8aI4CLQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xz4i1ixK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CE90606A33A;
-	Tue, 22 Dec 2026 13:35:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EB65606A33D;
+	Tue, 22 Dec 2026 13:35:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A8aI4CLQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5DE3B1F000DA;
-	Tue, 22 Dec 2026 13:35:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xz4i1ixK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1E6F1F000DA;
+	Tue, 22 Dec 2026 13:35:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797946501;
-	bh=fQrwV5CangO/pSkhLsxz1D8HezgqML9dtH7u8mcGnS4=;
+	s=k20260515; t=1797946508;
+	bh=0UBlETGq4AZFhVLp424eNL8Ch+OwMqfXVrtt6Ou5sqI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=A8aI4CLQjuSneq2DDSgsh099d3le7fkEcrTXCElZR0Xc2aY5RtPPa+tRwUik0sU6e
-	 UXOg3YLcCsln8ayMPbuLSzeGdmBnLnQdu1cWBBC9/WPE+jcKKXFODDNuyEpgW9D0GV
-	 pDSkNP3VO+CBVK8gTaeqiNdqx9SYEXdE/d47wE0YLd8Fso4+1GEXaUnHhJCyJVh6G+
-	 6HiEc4ZglBilTZYr5ws7z1x9mhHwz8vPl9psAHn2WQalSsYZQEDjcd29UEGMtn5kXM
-	 iWgAQCPV6b3ctzZ8tGWpWO8Wt4icnJBvJHvHxrdqPkjmYx6wS/H3Td7uA2I+wOj2TY
-	 QFN2d+NhlIUQw==
+	b=Xz4i1ixK3SLreXcIH4x+YVCnjNnXqqCpm7xzLr8XYliRw8EHOOz6BL/IVDjtl0wVE
+	 x7YGWzBcsbQyLUlrf580hzDDk96BIj6yBOUyULfU+Y7KIpJWM9P2iZYK9mwsBchcKa
+	 r9cPRza4/kPeJJjWhFPxln4ke9jM5UN3wigTADZ10xI4Pgm/H3O/us3LahKwMxoogm
+	 CeNuy1mM9d4PHNeWmAgNC5KlLydRabGhQ91+QbyGnPQ6haSa3hvM1S1dCdRiDq9ZVH
+	 Ugyt3bZ5CdU6X7H9TTXERPyu93ivWMC7dkjynPlfJAqHoBFP+G5e3rNHKSavDoOo3v
+	 Thqz2QcTS8uQg==
 From: Puranjay Mohan <puranjay@kernel.org>
 To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 Cc: Puranjay Mohan <puranjay@kernel.org>,
@@ -77,12 +77,12 @@ Cc: Puranjay Mohan <puranjay@kernel.org>,
 	Daniel Lustig <dlustig@nvidia.com>,
 	linux-arch@vger.kernel.org,
 	lkmm@lists.linux.dev
-Subject: Re: [RFC PATCH v2 11/15] Documentation/RCU: Describe RCU pseudo-transactions
-Date: Tue, 22 Dec 2026 05:34:16 -0800
-Message-ID: <20261222133421.1669848-12-puranjay@kernel.org>
+Subject: Re: [RFC PATCH v2 13/15] Documentation/litmus-tests: Add RCU pseudo-transaction tests
+Date: Tue, 22 Dec 2026 05:34:18 -0800
+Message-ID: <20261222133421.1669848-14-puranjay@kernel.org>
 X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261219155230.1085431-12-mathieu.desnoyers@efficios.com>
-References: <20261219155230.1085431-1-mathieu.desnoyers@efficios.com> <20261219155230.1085431-12-mathieu.desnoyers@efficios.com>
+In-Reply-To: <20261219155230.1085431-14-mathieu.desnoyers@efficios.com>
+References: <20261219155230.1085431-1-mathieu.desnoyers@efficios.com> <20261219155230.1085431-14-mathieu.desnoyers@efficios.com>
 X-Mailing-List: linux-arch@vger.kernel.org
 List-Id: <linux-arch.vger.kernel.org>
 List-Post: <mailto:linux-arch@vger.kernel.org>
@@ -94,89 +94,93 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Sat, Dec 19, 2026 at 10:52:24AM -0500, Mathieu Desnoyers wrote:
+On Sat, Dec 19, 2026 at 10:52:26AM -0500, Mathieu Desnoyers wrote:
 [...]
 
-> +API
-> +===
-> +
-> +.. kernel-doc:: include/linux/rcu_txn.h
-> +
-> +.. kernel-doc:: lib/rcu_txn.c
-> +   :identifiers: rcu_txn_init_local
-> +
-> +.. kernel-doc:: include/linux/rcu_txn_hlist.h
-> +
-> +.. kernel-doc:: include/linux/rcu_txn_list.h
-
-This reference only has 29 entries: the engine calls, the _prepare
-operations and a few macros.  None of the _rcu operations
-(rcu_txn_list_add_rcu(), _del_rcu(), _move_rcu(), _replace_rcu(),
-rcu_txn_hlist_add_head_rcu(), _del_rcu(), ...), iterators or most
-accessors have kernel-doc, so none of them show up.  That includes
-rcu_txn_list_next_acquire_rcu() and rcu_txn_hlist_unhashed(), which this
-page tells the reader to use, and rcu_txn_list_del_rcu() has no comment
-at all.  Those are what most users will call.  Could they get kernel-doc
-comments (with Context:), or at least one per family?
-
+> +++ b/Documentation/litmus-tests/rcu/RCU-txn+remove.litmus
 [...]
-
-> +An ``_rcu`` operation does not see the records of an open transaction.  So
-> +a writer does not call one on a list or a bucket while a transaction holds
-> +records there.  The commit of that transaction would overwrite the change
-> +of the ``_rcu`` operation.
-
-This is broader than what is needed.  "Write side" in rcu_txn_list.h
-allows per-node locks, and the patch 15 sample uses them: there,
-another writer's transaction may hold records on other nodes of the
-same list at any time, so read literally, no _rcu operation could ever
-be used under such locks.  What matters is that no open transaction
-holds records on the slots the _rcu operation reads or writes.  The
-same wording is in rcu_txn_list.h and rcu_txn_hlist.h.
-
+> +{
+> +int jv = 9;
+> +int *junk = &jv;
+> +int *sel = &jv;
 [...]
-
-> +Three things are bugs: a record beyond ``RCU_TXN_LOCAL_CAP``, a call from
-> +NMI, and a CPU whose open local handles hold its whole pool.
-
-A reserve beyond RCU_TXN_LOCAL_CAP is one too; the kernel-doc of
-rcu_txn_init_local() says "a record or a reserve".
-
+> +	synchronize_rcu();		// both kfree_rcu()
+> +	WRITE_ONCE(*o, 0);		// the allocator reuses the object
+> +	*sel = 2;			// and the descriptor
 [...]
+> +exists ((1:r0=rg /\ (1:r1=junk \/ 1:r2=jv \/ 1:t=junk)) \/ (1:t=o /\ 1:d=0))
 
-> +commits in a loop steals once per 64 commits that install proxies.  A commit
-> +of one record, or a cancel, gives its descriptor back at once.  Repeated
-> +bursts of up to half a pool, 32 commits, do not steal if a grace period
-> +separates them.
+The garbage here is not all addresses, and the reader dereferences what
+it resolves (t = *r3, then READ_ONCE(*t)).  A reader that loads the
+stale group gets r1 = junk, r2 = jv, t = 9, and then reads from address
+9.  A reader that loads the freed selector gets r2 = 2 and reads from
+address 2.  herd7 discards those executions without a word, so the
+"1:r1=junk \/ 1:r2=jv" part of the exists clause can never be
+satisfied, and the freed selector isn't in it at all.  The same goes for
+"int jv = 9" in RCU-txn+publish and for the variants of both.  The
+payload and stale-target checks still work, and RCU-txn+install is not
+affected because its reader stops at the target.
 
-This doesn't hold as stated.  With synchronize_rcu() between 200
-bursts of 32 two-record local commits, I get 99 steals (the
-rcu_txn_test_local_recycle case uses rcu_barrier() between bursts,
-which is why it sees none; details in my reply to patch 6).  "If the
-callbacks of the previous burst have run" would be accurate.
+With valid sentinels, "int *jv = &junk;" and a dead cell stored into the
+selector on free (added to the exists clause), the two main tests stay
+Never, but the variants find more: RCU-txn+publish+once-install and
+RCU-txn+remove+once-install go from 1 to 3 positive witnesses, the two
+new ones being exactly the stale-group and stale-selector states, and
+RCU-txn+remove+nosync goes from 4 to 6.  So the stale-group and
+stale-selector checks of these tests are vacuous today.  A good rule for
+the suite would be that every garbage value stays a valid address down
+to the reader's last dereference, and that each disjunct of an exists
+clause is reached by some variant.
 
-> +- Preemption stays disabled from ``rcu_txn_init_local()`` until the commit or
-> +  the cancel.  The writer must not sleep in between.
+> +++ b/Documentation/litmus-tests/rcu/RCU-txn+recycle.litmus
+[...]
+> +	r0 = smp_load_acquire(done);	// rcu_txn_local_reap()
+> +	if (r0) {			// RCU_TXN_BATCH_DONE
+> +		*rg = junk;		// reuse
+> +		*ro = junk;
+> +		*rn = junk;
+> +	}
 
-On PREEMPT_RT this also rules out spinlock_t, local_lock and any
-allocation between rcu_txn_init_local() and the commit, so "init,
-lock, record, commit" is wrong there; the locks have to be taken
-first, as the node-lock sample does.  The kernel-doc of
-rcu_txn_init_local() hints at it ("a lock that never sleeps, such as a
-raw spinlock or a bit spinlock"), but it would be worth saying so
-explicitly here.
+The first store of a real reuse is the plain group->selector = 0 in
+rcu_txn_init_local() (__rcu_txn_group_init()), and the reader loads
+that word with smp_load_acquire().  The reuse here, in
+RCU-txn+recycle+own-section and in RCU-txn+steal leaves it out, and
+it's the store that would make a late reader resolve to the wrong
+target.  Adding "*sel = ro;" before the other stores keeps these tests
+Never with patch 12 (and the +nosync form of it reports the race), so
+it costs nothing and checks one more race.
 
-A few smaller things:
+> +++ b/Documentation/litmus-tests/rcu/RCU-txn+recycle+once-mark.litmus
+[...]
+> + * As RCU-txn+recycle, but the callback marks the batch with WRITE_ONCE(),
+> + * and the owning CPU loads the mark with READ_ONCE().
 
- - "An ``_rcu`` operation re-points a single slot" (hlist):
-   rcu_txn_hlist_del_rcu() also writes next->pprev and elem->pprev.  It
-   publishes a single edge that readers follow, which is what makes the
-   single store enough.
- - "A writer may therefore ignore the return values of
-   rcu_txn_reserve() and rcu_txn_record()" has the problem I described
-   in my reply to patch 1.
- - The skip list misses the two skips of the atomic-context case,
-   "lockdep is already off" and "TAINT_WARN is already set".
+Only the acquire half is load-bearing in the model: weakening just the
+store-release gives Never with no race, weakening just the
+load-acquire gives Sometimes with a race.  In the model,
+synchronize_rcu() before the mark already orders the callback's side.
+Two single-change variants, or a sentence saying so here, in the README
+and in the comment of rcu_txn_local_batch_done(), would be more
+accurate than "this pair orders the plain stores of the reuse".
+Keeping the release in C is fine.
+
+Smaller things:
+
+ - The README says "Two variants drop more than one" and names
+   +recycle+once-mark and +monotonic+unordered.  +unordered differs by
+   one line from each of +dep, +acquire and +rmb.  The ones that change
+   more are +once-mark and +remove+nolock, which also moves
+   rcu_read_lock() and narrows the exists clause ("The rest is the
+   same" in its header is too broad).
+ - RCU-txn+publish and RCU-txn+remove build and read the object with
+   WRITE_ONCE()/READ_ONCE(), where embedders use plain accesses.  Plain
+   accesses still give Never and also check that the target reached
+   through the proxy is bounded for a plain read.
+ - The +noreload headers: "The steal need not wait for a section that
+   begins after the settle" is not quite it, since a section that
+   begins after the settle but before the wait is waited for.  The
+   failing schedule is a proxy loaded before the wait (or the grace
+   period) and resolved in a section that begins after it.
 
 Thanks,
 Puranjay
