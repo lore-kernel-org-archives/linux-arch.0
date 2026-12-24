@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798144130;
-	b=Ea0VggkEp7S1wWzfNFAavIJ/lmWE0OXdGMEOAa04reCIfgNJY48V+Ggl9lei01tyPTaS
-	 fq9/WLk8/Lh1CXY6/K3TxsVBa9H7eB+bXHrRpLMc+3nXUVf0/LcEjCopRGb1EAzB2diqZ
-	 vrVKZqLIzeiQtcBk5DOaLzWXkjAsxHSVY7LObVv7j0a84nAH2OYrlklQekRxoEmePZbJG
-	 3/7+lwfQxpVavK+9bXziOGuoKziYV/wo3cwMTflIL5iLxAujF31HuCurkvpqcv51uiGpA
-	 qe6y/aRnMpd1kdrRIP7tu/hVhtDdaEajE5WeGd+iHcjBVaLyhqzJWDBrDZDPXmL5D0g==
+	t=1798144131;
+	b=xcv2jqhuwchNNmcWo2bhcbFuPI9FOLgaUNHv8XXg5vSEhZzAXpSnlUtoEwfuHUb0SJvD
+	 n1FQ7hnGxJmkMt9J7+GA9xLJx2i214VLq6ZXmmBTBjMrtSD5cLZclyg46HFK+UT4B/2YP
+	 rOSd8pnQ15sRnnTBKtmG/8JB4SKk3cWNLeoXTlc30EQy8zb6cjSeIYNQajrXsuNfcCn95
+	 2sQPcKmzvzqPC715YfpTMBJ7gbmBqdlNDa3WlEnN5jecGixJq0E+R6teQ3BJaLhZQ0MZb
+	 oPQX1ADXjZwem7WH48yXa7p686CXpms8SyJyUhem+3HxOa+Hhnfi7ytCrS/i/f7f0Lw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798144130;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798144131;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=3PYz0yNNmhhAh5Mg75LXm9O9fwl87w4DwHuoeV7DEqo=;
-	b=akNeBh/mEffnzB3p2TrzY8PTdTVEH/MbpS9fGixZGtUxs0SuHwGz2bMGvDJXp/Lpj5VM
-	 HJVxybYYGLG6Mqsh8x/Ej0PpO/p547CBGpi5E4RWjwwIFC3OHdoP44FRjJ0SrNdmo1vWr
-	 2nAwAJQX4ZqIK7no1yYt6ZmMQ0DdqrYs3TTmcFio9ZCgvxesazir/z+nLBuWmRpYRjkAn
-	 rvS7DpVWwFqNdqdTzXgVZAyLaHWKDfUXfTm+0c+LgDtiu5ThHsrm4VOf142q2rVI8IqgJ
-	 1YjyCxhar6cxASgQNkvj5wvNPUdHjAan9W5S6wyaerfCcSG6BmFYc0iK/qo7IhPRc7g==
+	bh=GGficX8wtVxq/jNGtxD36Zv2pIaaAQP9Mla2JcN0vd4=;
+	b=D9nAevhDUMTO5lvYigf0uEMXS6ZM+4b7busoDW6bujTYqlUQ8Z9g/ffarOOY0VqYDndE
+	 8lwABczIanBtZGqz2hEGhmbsL3YEQmj4mSKYQFb+pQ2Qx1E0BL6DR68mfspEiuAVCNhsb
+	 qpUHm1M3vkA8ScubMxUKf6p3X7L0LfKpreIGTJIuth9j0B5/71Qg4GLPUZ70chaLpkuGa
+	 1+hibNMACUyH7n40LfqjYqaP22qlFb2V+R4N0dMneiB5ewcHC22sjGw0H2vIMq2SWBb5F
+	 ocItITquWSFgHnqnOzQpSgPKX2zIdwD/l/rwEWQU1IjYaMB96wgYaDJxE68L6SnUQoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PmFDwyUr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H5+bpmfh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAEA9606A33A;
-	Thu, 24 Dec 2026 20:28:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB274606A689;
+	Thu, 24 Dec 2026 20:28:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PmFDwyUr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44CA91F000DC;
-	Thu, 24 Dec 2026 20:28:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H5+bpmfh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE5DD1F008B5;
+	Thu, 24 Dec 2026 20:28:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798144129;
-	bh=3PYz0yNNmhhAh5Mg75LXm9O9fwl87w4DwHuoeV7DEqo=;
+	s=k20260515; t=1798144131;
+	bh=GGficX8wtVxq/jNGtxD36Zv2pIaaAQP9Mla2JcN0vd4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PmFDwyUrsvf8RnvH2fYef8kxm39pGueywQgralLviUCQ5FfCBc8tdDwEaS4dUnPzw
-	 Za5vcP9kMzlTux0VcqtOggZbt1O61Q8+MQzrZxg5wrCOxiJpNzFaQ1Vfmi9i5kp4n3
-	 j+MDHyN68ADF5ZWW7OiNQ0EtiqlE+ZZwqOeQexebxX+7jJLslP+9UeM96O4KYQdyCn
-	 PjdT26ERyHZdnPduNS3jIh9BL84TIVY0+6GhnQC3ZKCBjSe2m4DWQMpkP50bXX7UzG
-	 N6aNKt3U4pvjveqwAgghLL7rYxJkaI23anvf4TcuSHhrC6rudaafGA8arhnlJMw8Ah
-	 C1P2Dag5hSPMA==
+	b=H5+bpmfhXeFZG8ufhJ5KCekoJiEfhcRUBqB/RQ29dXCskp2yhAJQK/lArF5O2BrG8
+	 ndqV5QHk88F1/il5XjdMgt+2OZsXwhuMBusUfeselGsxpTufL83Vo1dwYHpjIVisXX
+	 a/fKaAjuxiwcMA+cQg/bvHFEsjxzcc6zK/Bhc87B0cl8+2nb5NbKyaGe11IbEjD5t0
+	 YA65fFOrlLa33kLN2YWu5CJpjYY+9hEZEjYHItjm4Hzx9DnwcUdmviAaPnPznh/oSy
+	 dZNQOr5D0CuzuCo2ANYlTb8kr8SF+ZrYBf5p861FiU06Kgz87w4gnnRhaZzO7nsjIV
+	 L+QHkKAudAdyw==
 From: Pasha Tatashin <tatashin@kernel.org>
 To: akpm@linux-foundation.org,
 	arnd@arndb.de,
@@ -64,9 +64,9 @@ Cc: baoquan.he@linux.dev,
 	msalter@redhat.com,
 	nivedita@alum.mit.edu,
 	vbabka@kernel.org
-Subject: [PATCH v1 4/7] mm/early_ioremap: check the mapping size before counting pages
-Date: Thu, 24 Dec 2026 15:28:36 -0500
-Message-ID: <20261224202839.438231-5-tatashin@kernel.org>
+Subject: [PATCH v1 5/7] kho: validate the bootmem array address and length
+Date: Thu, 24 Dec 2026 15:28:37 -0500
+Message-ID: <20261224202839.438231-6-tatashin@kernel.org>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
 In-Reply-To: <20261224202839.438231-1-tatashin@kernel.org>
 References: <20261224202839.438231-1-tatashin@kernel.org>
@@ -81,69 +81,104 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-__early_ioremap() converts the rounded mapping size to an unsigned int
-page count before checking whether it fits in a fixmap slot. On a
-64-bit kernel with 4 KiB pages, a page-aligned request for 16 TiB plus
-one page truncates to one page. The caller receives a non-NULL pointer
-but only the first page is mapped.
+early_memremap() checks whether a range fits in a mapping slot, but it
+cannot tell whether the address is aligned for struct kho_bootmem or
+whether the length describes a whole number of entries. A partial last
+entry would be silently ignored when computing the entry count.
 
-Check the original byte count against the space left in the slot after
-accounting for the offset into the first page. This bounds both the
-addition used to round up the mapping size and the resulting page count.
-Reuse the same slot limit as copy_from_early_mem().
+Reject a zero or misaligned address, an empty or partial array, and a
+range that wraps or exceeds one early mapping slot. Account for the
+offset into the first page when applying the 256 KiB limit. This lets
+kho report invalid handover data and skip revival without triggering a
+WARN_ON() in __early_ioremap().
 
-Fixes: 9e5c33d7aeee ("mm: create generic early_ioremap() support")
+Put the checks in a shared helper so the x86 decompressor can use them
+before choosing a physical KASLR slot. It reads the array directly,
+before the receiving kernel calls early_memremap().
+
 Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
 ---
- mm/early_ioremap.c | 21 ++++++++-------------
- 1 file changed, 8 insertions(+), 13 deletions(-)
+ include/asm-generic/kexec_handover.h | 14 ++++++++++++++
+ kernel/liveupdate/kho_core.c         | 12 +++++++++++-
+ 2 files changed, 25 insertions(+), 1 deletion(-)
 
-diff --git a/mm/early_ioremap.c b/mm/early_ioremap.c
-index 6215b90dfef3..5c257aa1a1f7 100644
---- a/mm/early_ioremap.c
-+++ b/mm/early_ioremap.c
-@@ -76,6 +76,8 @@ static inline void __init __late_clear_fixmap(enum fixed_addresses idx)
- }
- #endif
+diff --git a/include/asm-generic/kexec_handover.h b/include/asm-generic/kexec_handover.h
+index cf73d9b34c3c..06b0052452e8 100644
+--- a/include/asm-generic/kexec_handover.h
++++ b/include/asm-generic/kexec_handover.h
+@@ -2,11 +2,25 @@
+ #ifndef __ASM_GENERIC_KEXEC_HANDOVER_H
+ #define __ASM_GENERIC_KEXEC_HANDOVER_H
  
-+#define MAX_MAP_CHUNK	(NR_FIX_BTMAPS << PAGE_SHIFT)
++#include <linux/sizes.h>
+ #include <linux/types.h>
+ 
++#include <asm/page.h>
 +
- static void __iomem *prev_map[FIX_BTMAPS_SLOTS] __initdata;
- static unsigned long prev_size[FIX_BTMAPS_SLOTS] __initdata;
- static unsigned long slot_virt[FIX_BTMAPS_SLOTS] __initdata;
-@@ -136,20 +138,15 @@ __early_ioremap(resource_size_t phys_addr, unsigned long size, pgprot_t prot)
- 	if (WARN_ON(!size || last_addr < phys_addr))
- 		return NULL;
+ struct kho_bootmem {
+ 	phys_addr_t addr;
+ 	phys_addr_t size;
+ };
  
--	prev_size[slot] = size;
--	/*
--	 * Mappings have to be page-aligned
--	 */
-+	/* Check the slot limit before rounding up or narrowing the page count. */
- 	offset = offset_in_page(phys_addr);
--	phys_addr &= PAGE_MASK;
--	size = PAGE_ALIGN(last_addr + 1) - phys_addr;
-+	if (WARN_ON(size > MAX_MAP_CHUNK - offset))
-+		return NULL;
++/* The bootmem array must fit in one early_memremap() slot. */
++#define KHO_BOOTMEM_MAX_BYTES SZ_256K
++
++static inline bool kho_bootmem_valid(u64 addr, u64 len)
++{
++	return addr && len && addr + len - 1 >= addr &&
++	       !(addr % __alignof__(struct kho_bootmem)) &&
++	       !(len % sizeof(struct kho_bootmem)) &&
++	       len <= KHO_BOOTMEM_MAX_BYTES - (addr & (PAGE_SIZE - 1));
++}
++
+ #endif /* __ASM_GENERIC_KEXEC_HANDOVER_H */
+diff --git a/kernel/liveupdate/kho_core.c b/kernel/liveupdate/kho_core.c
+index 282821eab729..d2202dd4c9f4 100644
+--- a/kernel/liveupdate/kho_core.c
++++ b/kernel/liveupdate/kho_core.c
+@@ -10,6 +10,7 @@
  
--	/*
--	 * Mappings have to fit in the FIX_BTMAP area.
--	 */
-+	prev_size[slot] = size;
-+	phys_addr &= PAGE_MASK;
-+	size = PAGE_ALIGN(offset + size);
- 	nrpages = size >> PAGE_SHIFT;
--	if (WARN_ON(nrpages > NR_FIX_BTMAPS))
--		return NULL;
+ #define pr_fmt(fmt) "KHO: " fmt
  
- 	early_ioremap_dbg("%s(%pa, %08lx) [%d] => %08lx + %08lx\n",
- 			  __func__, &phys_addr, size, slot, slot_virt[slot], offset);
-@@ -255,8 +252,6 @@ early_memremap_prot(resource_size_t phys_addr, unsigned long size,
- }
- #endif
++#include <linux/build_bug.h>
+ #include <linux/cleanup.h>
+ #include <linux/cma.h>
+ #include <linux/crash_dump.h>
+@@ -34,6 +35,7 @@
+ #include <linux/vmstat.h>
  
--#define MAX_MAP_CHUNK	(NR_FIX_BTMAPS << PAGE_SHIFT)
--
+ #include <asm/early_ioremap.h>
++#include <asm/fixmap.h>
+ 
  /*
-  * If no empty slot, handle that and return -ENOMEM.
+  * KHO is tightly coupled with mm init and needs access to some of mm
+@@ -53,6 +55,7 @@
   */
+ #define BOOTMEM_ALIGNMENT_BYTES (PAGE_SIZE * MAX_ORDER_NR_PAGES)
+ static_assert(BOOTMEM_ALIGNMENT_BYTES >= CMA_MIN_ALIGNMENT_BYTES);
++static_assert(NR_FIX_BTMAPS * PAGE_SIZE >= KHO_BOOTMEM_MAX_BYTES);
+ 
+ /* The magic token for preserved pages */
+ #define KHO_PAGE_MAGIC 0x4b484f50U /* ASCII for 'KHOP' */
+@@ -2059,13 +2062,20 @@ void __init kho_memory_init(void)
+ void __init kho_populate(phys_addr_t fdt_phys, u64 fdt_len,
+ 			 phys_addr_t bootmem_phys, u64 bootmem_len)
+ {
+-	unsigned int bootmem_cnt = bootmem_len / sizeof(*kho_bootmem);
++	unsigned int bootmem_cnt;
+ 	struct kho_bootmem *bootmem = NULL;
+ 	phys_addr_t mem_map_phys;
+ 	void *fdt = NULL;
+ 	bool populated = false;
+ 	int err;
+ 
++	if (!kho_bootmem_valid(bootmem_phys, bootmem_len)) {
++		pr_warn("invalid bootmem array at %pa (size %llu)\n",
++			&bootmem_phys, bootmem_len);
++		goto report;
++	}
++	bootmem_cnt = bootmem_len / sizeof(*kho_bootmem);
++
+ 	/* Validate the input FDT */
+ 	fdt = early_memremap(fdt_phys, fdt_len);
+ 	if (!fdt) {
