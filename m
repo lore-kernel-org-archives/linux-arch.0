@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798144128;
-	b=vMlrk3Hc/b5SYFGmhfYNAdzrycwFCUv+pVvq/HVXgAtgyeV3tmEpcW0QHQTD0ibboDFP
-	 VRnQhl20ux7xao4fN9HqAvNNMPjlgzi2aXpJMNpHOxVTOgoVWXkCvT3X6RLbRRQ870dUX
-	 TkhL+jUJBPuw9uXYjB5+yzBVLmw+ZiIe081YlIKnb9ALOTTfZ0tb6bin35OT7um3692+I
-	 cCtbMhQ3ms+mKv/PsjgPj72ClwQ1afC6ELgJiHhuPuiRQW6EnxFh+kEd/NuQ2sFolR41O
-	 RM5rWHvjrnaq3tQtMh57BTep0Z7S010p3t8JHlvOiaBPcEeiNV6l3Nmq/+o8YtgYzCg==
+	t=1798144123;
+	b=JDKUKboLQZ+h8Z7MpC/nNGWDnPqfskLdFTt1SFCE4la08Zn1WfR+PpZajUhIwB7d3z9m
+	 Sb+D/1lJZQqLjdODK5fLdsbjKZubFvFL1mBqKHn1ISktmYRKlJJlHDzqoA8cteGSZqkG1
+	 RqHSaCBnZCsFxhKKdfYUGS5oGBkiW/qN3mozzamvKgFsOQbwexluzrN/NmPnw9PfWQloc
+	 43yAUdBcyFaQT1bKyaxWpqhIkVkzc9C3um1crQzwqWBDcIZ/4bRHAM+JAlQubMm7cHrlb
+	 iVE3xv4WI6aNfD6DdBlE++/VGvBZJLdNtThQDvnB1KGB7G1+wZvyFWiGpmTDi6IYJfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798144128;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798144123;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=120bGFvqxuS8CZnAi7T9tO0Rkp32WTd7Ui/IyyQd1/E=;
-	b=k/bmi4RIdPdGotyaEPlLTv9jXqO2pH0RHWFxur7NnH55upTQcxTe921RQ0AOh8tbT93J
-	 rDLL7SyugAzbHjcqxm8d/zbjPkca0iPP9wdoqeCJ0zpj9IQ3nQrzKnfMYMABp9GzXVAIh
-	 DifhMtakYuRyFJhjZ5v251xs1mpS3bL3Xns2fBMXlIEeio+s0ukpi3RGavnhFlvq99odj
-	 PPFUHPGS2xUdG0lA1PVbRq8qn57iDcRWnKchbBBncHJyqh9PsjSSHuB0gsb73o55bocN+
-	 sZcy2soGUviaCh4KE3+Ir3uiE3/gQNDBHKtFtEwDJ2uXXJavin245YkeMrq3itI1vTA==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=bmiwbvMDPgQ1G/XmT4s6Vtgtxp3n85iYa/r6Cfrgm8w=;
+	b=XEO7jbG/RKrnk6UJnZlWVRrRUnbvoZk3ELnENl7B2NAxwvqBUesXDcKTdqznJYtKzoz8
+	 HvYLLr/boP/fV0bkI9IqhCKaoEUIyqGk7BS1NufiXN/sSH9LlFQALEX7eZ4JMTV3Nu5Yz
+	 /zJdAjmbLY7b0QbfI/PvWyQbOIZvwo3xwTYVhBNN9TQZz01Sgzok9cP0K9db6BwfalQyy
+	 iLmh11NIh0TkfOo0b3LZ2yHfdtcWyiJm6UPiptuVrPaltvro4J+Lr2bngnr0O9+/hP7dp
+	 YxuYY5bsjVbFOasVYRPAWWkrm3QjbcYPY+R+g2+xi8YvXvZ3G2Wu0j88JAGH21TTtPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HZGwaBxG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ORPA5Kej;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 680C1606A699;
-	Thu, 24 Dec 2026 20:28:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E2BF606A33C;
+	Thu, 24 Dec 2026 20:28:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HZGwaBxG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F9731F000D9;
-	Thu, 24 Dec 2026 20:28:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ORPA5Kej
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B9B921F000D9;
+	Thu, 24 Dec 2026 20:28:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798144128;
-	bh=120bGFvqxuS8CZnAi7T9tO0Rkp32WTd7Ui/IyyQd1/E=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HZGwaBxGjleCRWB3h9CT1o8duGMQVdeD1id1bplSdHhz7pMell2QkK1N9C2mGY94O
-	 7Wvj0EX01pPCEv0b5Lt/NryenHfpFbxBrDwgY48yeOGxf7RIvURyZUoQgI4cmKFrAb
-	 Japht5CdiQaLg0xOXo9XH6IveqcfZWuyVXzurrbNv0EQpXukhtiTcd0Jei+XaEQe+X
-	 P8Mie8nr7n6pUzWwCicPstJv4UHzQq/OAopb/TW28o3KlD08GQQCF+RUpYLpZwqzEF
-	 1hBaBRHDtdX5LYSRYgdtbfhcb/0JBxj3elCWd5gOla7B9f6nVuBTkIpQ4Uxb5GEDCW
-	 O5JKepQwthpmg==
+	s=k20260515; t=1798144123;
+	bh=bmiwbvMDPgQ1G/XmT4s6Vtgtxp3n85iYa/r6Cfrgm8w=;
+	h=From:To:Cc:Subject:Date;
+	b=ORPA5Kej3ZFHQbIHtw3vxQA1LZyrrjFoW1oa/8tIN8d3G9JMlbf4VKCFBmTLEt9WC
+	 WBobGaXnFmDy+04Qm/dBHfHIdFvffpWn7nCT9u7LtHM+AapEKCpBC913CilSUSUkQ+
+	 dMHOGLHxFjHolpBAzxbcQ8qXy8n4hGkY+bThmfHxEm+Vy2FYjsucaheijqRoz3LxiR
+	 TSiafguFtUjoa15owf53Eo1Fx01QjF5ysqfkjbZARoiThwjuakbmqrVUf0k6rltyJV
+	 Fxpvz1k4xiUiO6wsrCXA9uAGcsC4+f0w2QTP5Jb+GfhtsJK1MYWFw3APB3ggERxEHb
+	 MIcboUyL+ZW9g==
 From: Pasha Tatashin <tatashin@kernel.org>
 To: akpm@linux-foundation.org,
 	arnd@arndb.de,
@@ -64,12 +64,10 @@ Cc: baoquan.he@linux.dev,
 	msalter@redhat.com,
 	nivedita@alum.mit.edu,
 	vbabka@kernel.org
-Subject: [PATCH v1 3/7] x86/boot: skip huge page arguments without a value
-Date: Thu, 24 Dec 2026 15:28:35 -0500
-Message-ID: <20261224202839.438231-4-tatashin@kernel.org>
+Subject: [PATCH v1 0/7] kho: fix vmalloc restore and harden early boot
+Date: Thu, 24 Dec 2026 15:28:32 -0500
+Message-ID: <20261224202839.438231-1-tatashin@kernel.org>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-In-Reply-To: <20261224202839.438231-1-tatashin@kernel.org>
-References: <20261224202839.438231-1-tatashin@kernel.org>
 X-Mailing-List: linux-arch@vger.kernel.org
 List-Id: <linux-arch.vger.kernel.org>
 List-Post: <mailto:linux-arch@vger.kernel.org>
@@ -81,33 +79,35 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A bare hugepagesz or a bare hugepages after hugepagesz=1G causes a
-NULL pointer dereference in the x86-64 decompressor when KASLR is enabled.
+While I was working on the kho-ro series, my AI agents found several
+latent issues.
 
-Without an '=' sign, next_arg() sets val to NULL. parse_gb_huge_pages()
-passes it to memparse() or boot_kstrtoul(). Since the decompressor can
-identity-map address zero, the parser may read unrelated memory as the
-option value instead of faulting.
+This series addresses those issues independently of kho-ro. Patches
+1-4 and 7 fix specific bugs and carry Fixes: tags. I omitted the tags
+from patches 5 and 6 because they harden the early boot paths against
+malformed handover records.
 
-Skip these options as the kernel does and continue scanning for memory
-limits.
+The patches are ordered by priority, taking both impact and likelihood
+into account. The two vmalloc fixes come first because both problems
+can occur with valid handover data.
 
-Fixes: 747ff6265db4 ("x86/boot/KASLR: Skip specified number of 1GB huge pages when doing physical randomization (KASLR)")
-Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
----
- arch/x86/boot/compressed/kaslr.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Patch 6 needs the helper in patch 5. Patches 3, 4 and 7 also apply to
+boots without kho. The series is based on liveupdate/next.
 
-diff --git a/arch/x86/boot/compressed/kaslr.c b/arch/x86/boot/compressed/kaslr.c
-index 290153818d0f..79294b375d75 100644
---- a/arch/x86/boot/compressed/kaslr.c
-+++ b/arch/x86/boot/compressed/kaslr.c
-@@ -258,7 +258,7 @@ static void handle_mem_options(void)
- 
- 		if (!strcmp(param, "memmap")) {
- 			mem_avoid_memmap(val);
--		} else if (IS_ENABLED(CONFIG_X86_64) && strstr(param, "hugepages")) {
-+		} else if (IS_ENABLED(CONFIG_X86_64) && val && strstr(param, "hugepages")) {
- 			parse_gb_huge_pages(param, val);
- 		} else if (!strcmp(param, "mem")) {
- 			char *p = val;
+Pasha Tatashin (7):
+  kho: free restored vmalloc pages on failure
+  kho: account restored vmalloc pages in NR_VMALLOC
+  x86/boot: skip huge page arguments without a value
+  mm/early_ioremap: check the mapping size before counting pages
+  kho: validate the bootmem array address and length
+  x86/boot: validate kho bootmem before choosing a KASLR slot
+  x86/boot: reject out-of-range memory regions before KASLR alignment
+
+ arch/x86/boot/compressed/kaslr.c     | 11 ++++++++++-
+ include/asm-generic/kexec_handover.h | 14 ++++++++++++++
+ kernel/liveupdate/kho_core.c         | 22 +++++++++++++++++++++-
+ mm/early_ioremap.c                   | 21 ++++++++-------------
+ 4 files changed, 53 insertions(+), 15 deletions(-)
+
+
+base-commit: 507b1167dcd868ab7ad0fdb92051a723aa4bb44d
