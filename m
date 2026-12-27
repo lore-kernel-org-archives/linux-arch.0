@@ -1,79 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798310140;
-	b=lZ/iSL42GsJhlMfLQYD8ZTTD46Oo9M/MQevCVgo+8yAWid74p12N5OiCgOPzB4BS3+R3
-	 C4SR6Htv3kqhkv82kCVQgo2p7goHKAIs1fnDgYFmmQZGTFVGopugrALQCy/v6ouU5qHu8
-	 3m+l44g2K9ZXp3KeUbWbhljrJBDhwhMFcKeSmFZswnC8VYtuKVaUJkKSlKWFxugQvM+80
-	 Cl2qgSWlRgmP3fdtIjtnxbGYONvmWmm+dKktS5yjcGJXBs3rC2VKv1oyZ0O+xHl0URO4n
-	 Yp3cP0UnrN51v7rfrUqTj2M2h5k8b0SstKsKhrjaTlJrPm1xcYwI9ktQkHpKntE9xuw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798310140;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=OmqFxWrDCNtaqcQK+M6eyLX4zVIqKh3I7CrMDf4M1zY=;
-	b=SQE8P+jXa/KrMMsn47ls88mpm28srer7nffS9ouU6AGkAFGza89oe7CpX/ZubbNrBXnQ
-	 furOObN6BLxAiMZ6vKSX2Vc7g72ZF64UE9m5wbd4ZmjZmzvIe+FvMy5QMcfqD0xg72JZP
-	 2C5kMArwH/ZnGFIZ2UmzCxE7IluJzHa81v9nhSfSKek+01YWqBDwvWjKIIhgi7rHqXjON
-	 lNTvc4X9U2WyVAY6gYBR935pZd6svrH+k1D3wQwhpr0eKpqKFqTQZHnTNBnVMG2HCK6Gt
-	 I4pSZ5JWgUpwaX6x7O5XMtEVLc+/RY5/wQxEzr8Yq5k4unp9HDG9n2nP5iXCxWZkDUg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZnBNGOad;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE2CB606A689;
-	Sat, 26 Dec 2026 18:35:39 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZnBNGOad
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798310139;
-	b=xIHe9QEQ47l0AYXQRcstjerS/9Mpm0AeNKMRlvQNh/e9S3Mxozz9qCkx41/ZccK+FIEk
-	 qf7PCBnWbQScPSDU7UoBW7SsTro+z5A1MAc3Bidp+dzBGuAqVkCvOFsTx6q3gnvq5axGu
-	 W3Wz9AAamHoMCh0YssHYRtSsHPhInG2LovWM3S/GUd307kY0BZlvcglIesC7bWjBz4JMK
-	 CO8ElMqhUgOQfk49PeLBhI/7rkKfWNX84Q3u4R8GqFv0HchoUlVyYEWgeDCsNPbhie2kt
-	 AzmfJLWDKgaQCSEQ/uC22al96Vdg3FDKeMKhWpf2L7H1obomTVRTzYAuQUA58J+323w==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798310139;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=OmqFxWrDCNtaqcQK+M6eyLX4zVIqKh3I7CrMDf4M1zY=;
-	b=e/joN7fd0Jv8a3q2LBiLfc8wH6WIN3Nwh7OULv/NfzlUyl1d1q8b1WMWl6w1DqNd+dfK
-	 3IW+5Qy5hev3+DI1yDz7keJF2DHeUkSDc7v6MjHak9r/vFHG5Ke20VAsLLb6zRIItuU2U
-	 LhGuuIrdUS+R7tKn8+55S88ev3yu6U+tjZedowA36TE5c7K6bbb2liEf7yuxJbs7aqG/w
-	 ZSZZCTDA2Ju82U17yI5Zgg2Dd8GYU+D0DGmOpO0kwYgrjTNQoDqf4utIwWOKkDQjn6fhP
-	 fs27yA/qC0bdUNAmzxn9Uh4WTjTwhg2eeNfS6aKiwvtYmB/rbHAQROHHg3iAO51GebQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798403558;
+	b=tJbtm4rj4zG/7SSTV7IbElnbanKwZWcfMxjjHbVrKJ6Rx8rrZVF9GegWCHBbTWQwkWOW
+	 GiQaCZDoym3FhweszgJ5K8s65ulrZSVx7BNBxjqfpQ14i7G0pWvgs5hgB+uwkxgh0XRPy
+	 GBteoizTmzYiOMpZTbX02DH6O1Uo6vecCe+bxVhvoXESxfRwAXa13pPI6lRzyAT/+CY/w
+	 +HDKoUsaqfyQHU9AjDQWPYKBmigzHXJeMHGH2U1s+tCc3NKKhhHPixCOYdN86gULfVujl
+	 7ejdemZRGuujAgAukeHNnEeh4/jRBJLRy8xuF3YlBGSMbHM0VIQU4FjY2Vn1Kl6EyEg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798403558;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=hk1EcXDUIFroQ//V/LOiKrA6b4MU1oNio3mIL4NPS9w=;
+	b=lWmNE6xzPpZQru8QSBxv/CW8yyrbQiynIgBLHGG/Ypc1FCNZn6k6UvmL2DpeVu0RtXsQ
+	 M8c6BMfpw+ej9AzvjbBp8XYsjIJkv5qO4hi+ZXoQNLSDOjU2D/SfZb6laBM9ozHBdIof/
+	 ziZislKp95X18HN0rJgprgBzZkBgcGFNzm28U3VpXzgxjMl7+mqjwIhVhJJAXHNKzY6Kt
+	 osPKqG2Ez9xrk6YUPfVeNCWpdKsv7LbqgnRf3klM/BkGRNxumv9GqsBdi0riYbPp5LMYj
+	 DzSSs5E9kYyn5fpfDTi0VB8Qg43q1cCLBkRkMV517+ERQlJdF6DadQ6qv2ErRbIdagQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=efficios.com;
+	spf=pass smtp.mailfrom=efficios.com;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=O8glIC77;
+	arc=none smtp.remote-ip=158.69.130.18
+Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B41F31F000D9;
-	Sat, 26 Dec 2026 18:35:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798310139;
-	bh=OmqFxWrDCNtaqcQK+M6eyLX4zVIqKh3I7CrMDf4M1zY=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ZnBNGOadB9aO4I4AHKBKCGxQuU6HUfRbJXZqV3xUYq6tG9Ng/Xj60cYyAZewFkbaR
-	 YtPBVVPzEr8CNGtsJRuXYDDtxkpzi7SYfO/Q98E4ha3SkqfXYoiEACMMK8L3+4VnQR
-	 RyEgmLZIjZxY11b4+3hN5f0RRT7EgfmtDvBuWpTD9xZMNhWVGw2C5WeYJTlPiQ1/zu
-	 GSSGio6KQH+7qWW/s8A5veUSIiawoDX26FuvzFLmihZBdfOdYwzeBOwumhz6M2za7u
-	 qGALB0j/KT0UQW9JkWdDW9NqvqSJPQPRlrvpnooc/UOKmS0jLDvtqc1HfZtYQwhmUK
-	 /HZctJVsU2ijw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1F34857E14;
-	Sat, 26 Dec 2026 18:35:38 +0000 (UTC)
-From: Jim Cromie via B4 Relay <devnull+jim.cromie.gmail.com@kernel.org>
-Date: Sat, 26 Dec 2026 11:35:19 -0700
-Subject: [PATCH v3 5/6] dyndbg.lds.h: keep __dyndbg sections explicitly in
- module linker script
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2023606A31F;
+	Sun, 27 Dec 2026 20:32:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2023606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=O8glIC77
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
+	s=smtpout1; t=1798403550;
+	bh=hk1EcXDUIFroQ//V/LOiKrA6b4MU1oNio3mIL4NPS9w=;
+	h=From:To:Cc:Subject:Date:From;
+	b=O8glIC775WZ3MwDGDUG0SIwGm3erVQpUqmdx54CdoelfkAg3nRMEsImQbv6e9Ju7C
+	 R/vEOlAuAGfjQBYp47SvIxzqLF3oIbm3eNFTRDk0QJMqwm1kTORnNRQD5JgdghIetS
+	 izCIf+U+qBPK2fP4fhWF9ksZoFMKho1mTmeVl0lHwG/Q4g+HmwG/bXsIA2K41r+yam
+	 uQ2y6GNR9L+0Shhu/81Cfm/9R1yfJGPj26qV5rMThBGpz8b98Mptr8gmCqoq1OYCL8
+	 DUxTYa+Oke5g4eUsW8qmUtdZTphkRccNv/2vGvWy0ffmsRdqn/bBsgCpxQ8taig+Z0
+	 2LltEc12o7AWQ==
+Received: from thinkos.internal.efficios.com (unknown [146.71.12.245])
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jyB3d6Gpjzkb0;
+	Sun, 27 Dec 2026 15:32:29 -0500 (EST)
+From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+To: "Paul E. McKenney" <paulmck@kernel.org>
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	rcu@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Andrea Parri <parri.andrea@gmail.com>,
+	Will Deacon <will@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Boqun Feng <boqun@kernel.org>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	David Howells <dhowells@redhat.com>,
+	Jade Alglave <j.alglave@ucl.ac.uk>,
+	Luc Maranget <luc.maranget@inria.fr>,
+	lkmm@lists.linux.dev,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Mark Rutland <mark.rutland@arm.com>,
+	linux-arm-kernel@lists.infradead.org,
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	Helge Deller <deller@gmx.de>,
+	linux-parisc@vger.kernel.org,
+	linux-arch@vger.kernel.org,
+	Frederic Weisbecker <frederic@kernel.org>,
+	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
+	Joel Fernandes <joelagnelf@nvidia.com>,
+	Josh Triplett <josh@joshtriplett.org>,
+	Uladzislau Rezki <urezki@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Lai Jiangshan <jiangshanlai@gmail.com>,
+	Zqiang <qiang.zhang@linux.dev>,
+	netdev@vger.kernel.org,
+	Arnd Bergmann <arnd@arndb.de>,
+	Christian Brauner <brauner@kernel.org>,
+	Akira Yokosawa <akiyks@gmail.com>,
+	Daniel Lustig <dlustig@nvidia.com>
+Subject: [RFC PATCH 0/4] rcu: Order initialization before the stores after rcu_assign_pointer()
+Date: Sun, 27 Dec 2026 15:32:22 -0500
+Message-ID: <cover.1798403086.git.mathieu.desnoyers@efficios.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-arch@vger.kernel.org
 List-Id: <linux-arch.vger.kernel.org>
 List-Post: <mailto:linux-arch@vger.kernel.org>
@@ -83,180 +93,125 @@ List-Unsubscribe: <mailto:linux-arch+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arch+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261226-vmlinux-lds-v3-5-245fba1c80de@gmail.com>
-References: <20261226-vmlinux-lds-v3-0-245fba1c80de@gmail.com>
-In-Reply-To: <20261226-vmlinux-lds-v3-0-245fba1c80de@gmail.com>
-To: Arnd Bergmann <arnd@arndb.de>, Jason Baron <jbaron@akamai.com>, 
- Luis Chamberlain <mcgrof@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>, 
- Daniel Gomez <da.gomez@kernel.org>, Sami Tolvanen <samitolvanen@google.com>, 
- Aaron Tomlin <atomlin@atomlin.com>, 
- Andrew Morton <akpm@linux-foundation.org>
-Cc: linux-kernel@vger.kernel.org, linux-arch@vger.kernel.org, 
- linux-modules@vger.kernel.org, Andy Whitcroft <apw@canonical.com>, 
- Joe Perches <joe@perches.com>, Jim Cromie <jim.cromie@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798310136; l=5222;
- i=jim.cromie@gmail.com; s=20260203; h=from:subject:message-id;
- bh=L1HMpRxC4JJbob+T0IS2tcoSqE4oBh6uiUSABBkrhnU=;
- b=y/73CpxPZWQEgj0eLO61DvcxP8yG2mbkVx/KHsqg5dgmlHgdRwBLtTZE1a5htebTRhst5iW36
- 21zrh0Vvj3PBBxUlnMMdFiaB31mnojj5OlHxc1+wjl5Ru2MFF62XxLA
-X-Developer-Key: i=jim.cromie@gmail.com; a=ed25519;
- pk=C6E5ODlPQo7ZBynATXH9wg7K6HxP0pIXyf4s38Qw0XE=
-X-Endpoint-Received: by B4 Relay for jim.cromie@gmail.com/20260203 with
- auth_id=958
-X-Original-From: Jim Cromie <jim.cromie@gmail.com>
-Reply-To: jim.cromie@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Jim Cromie <jim.cromie@gmail.com>
+On arm64 and parisc, the memory model allows an RCU reader to see an object
+before its initialization. The reader would then follow an invalid pointer,
+and could crash the kernel.
 
-Isolate dynamic-debug's linker script sections into
-include/asm-generic/dyndbg.lds.h with 2 macros:
+This needs an updater which does two steps in the same critical section:
 
-- DYNDBG_SECTIONS(): move the 2 BOUNDED_SECTION_BY(__dyndbg*) calls
-  out of vmlinux.lds.h DATA_DATA into dyndbg.lds.h, preserving their
-  __dyndbg_classes then __dyndbg order.  vmlinux.lds.h now includes
-  dyndbg.lds.h and calls DYNDBG_SECTIONS().  DYNDBG_SECTIONS() stays
-  unguarded here to match existing vmlinux.lds.h behavior.
+- it publishes an object with rcu_assign_pointer(),
+- it then stores a pointer to this object in another place, without
+  rcu_assign_pointer().
 
-- MOD_DYNDBG_SECTIONS(): keeps the 2 sections by name with KEEP(),
-  aligns them to 8 bytes, and sets the output section base address to
-  0 for relocatable module linking.
+rcu_assign_pointer() orders the initialization of the object before its own
+store, but not before this later store. These updaters do the two steps:
 
-dyndbg.lds.h includes bounded_sections.lds.h for BOUNDED_SECTION_BY().
+- RCU lists, when an entry is added and the entry before it is then
+  deleted: sctp, nf_tables, mac80211 and TCP congestion control.
+- RCU lists which are also read backward. list_add_rcu() alone does both
+  steps, for ->next and then for ->prev: the namespace tree.
+- rbtrees, when the insertion does a rotation: xfrm and nexthop.
 
-scripts/module.lds.S now includes dyndbg.lds.h and calls
-MOD_DYNDBG_SECTIONS() right before MOD_SEPARATE_CODETAG_SECTIONS()
-(consistent with their placements in vmlinux.lds.h).
+Only the list users in networking and most users of the rbtree were
+checked. Other code can have the same problem.
 
-This isolates vmlinux.lds.h from further __dyndbg section additions.
+The comment of RCU_INIT_POINTER() allows the second store without any
+ordering. This was correct until v3.15, when rcu_assign_pointer() had a
+write barrier. Commit 88c1863066cc ("rcu: Define rcu_assign_pointer() in
+terms of smp_store_release()") replaced it with a store-release. The order
+was lost on arm64 then, and on parisc in v5.9. This series gives it back,
+and keeps the store-release. The other architectures did not lose it.
 
-Cc: Arnd Bergmann <arnd@arndb.de>
-Signed-off-by: Jim Cromie <jim.cromie@gmail.com>
----
-v3:
-- Restore __dyndbg_classes before __dyndbg order.
-- Add blank line after #include.
-- Tighten v2 description wording.
-- Drop Reviewed-by: Petr Pavlu from v1 pending re-ack on the rewritten
-  MOD_DYNDBG_SECTIONS().
+This was found by reading the code. The Linux kernel memory model (LKMM),
+the arm64 model of herd7 and the PA-RISC 2.0 manual allow it. It was not
+reproduced on hardware, and I know of no report.
 
-v2: Address linker script review feedback for relocatable modules.
+The patches do the following:
 
-MOD_DYNDBG_SECTIONS() previously used BOUNDED_SECTION_BY(), which
-proved problematic for kernel modules for two reasons:
+- Patch 1 adds smp_wmb__before_release(). It is a write barrier on arm64
+  and parisc, and is empty on the other architectures.
+- Patch 2 adds it to the LKMM.
+- Patch 3 uses it in rcu_assign_pointer(), with litmus tests.
+- Patch 4 fixes the ->prev updates for the readers which walk a list
+  backward.
 
-1. Unwanted Empty Sections:
-   BOUNDED_SECTION_BY() automatically generates `__start` and `__stop`
-   symbols. When applied to `MOD_DYNDBG_SECTIONS()`, the linker assumes
-   the sections are populated due to the symbol definitions, forcing
-   empty `__dyndbg` and `__dyndbg_classes` output sections in every
-   compiled module, even those without `__dyndbg*` input sections.
-   Since the module loader uses `section_objs()` to locate data via
-   ELF headers instead of relying on `__start`/`__stop` symbols, these
-   assignments are completely unnecessary.
+The cost is one more "dmb ishst" on arm64, and one more "sync" on parisc,
+for each rcu_assign_pointer() of a pointer which is not a constant NULL. In
+an arm64 defconfig, without drivers/ and arch/, this adds about 1270
+barriers. I did not measure the cost at run time.
 
-2. Non-zero Output Addresses:
-   During relocatable linking (e.g., `ld.bfd -r`), omitting an explicit
-   base address causes the section to inherit the current location
-   counter. This results in non-zero sh_addr values in `.ko` files,
-   which is confusing, degrades compressibility, and can cause issues
-   with external tools parsing the ELF.
+Two other ways add fewer barriers on arm64. Neither covers the code which
+has its own RCU lists and trees. This is why the fix is in
+rcu_assign_pointer() for now. One of them could replace it later, once the
+users are checked:
 
-Fix both issues by dropping `BOUNDED_SECTION_BY()` in favor of a simple
-`KEEP(*(...))` constraint and explicitly defining the sections with a `0`
-base address: `__dyndbg_classes 0 : ALIGN(8) { ... }`.
----
- MAINTAINERS                       |  1 +
- include/asm-generic/dyndbg.lds.h  | 19 +++++++++++++++++++
- include/asm-generic/vmlinux.lds.h |  6 ++----
- scripts/module.lds.S              |  2 ++
- 4 files changed, 24 insertions(+), 4 deletions(-)
+- Use the new barrier only in the RCU list and rbtree functions.
+- Use a store-release in the RCU deletion functions. This needs no new
+  barrier function. But it adds a barrier to each deletion on architectures
+  which do not have the problem, such as riscv and powerpc. The rbtree
+  would need its own fix, in the rotations.
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index f5e41ccacbdb..6ea8a28a76e0 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -9575,6 +9575,7 @@ DYNAMIC DEBUG
- M:	Jason Baron <jbaron@akamai.com>
- M:	Jim Cromie <jim.cromie@gmail.com>
- S:	Maintained
-+F:	include/asm-generic/dyndbg.lds.h
- F:	include/linux/dynamic_debug.h
- F:	lib/dynamic_debug.c
- F:	lib/test_dynamic_debug.c
-diff --git a/include/asm-generic/dyndbg.lds.h b/include/asm-generic/dyndbg.lds.h
-new file mode 100644
-index 000000000000..065d9dd0ee8e
---- /dev/null
-+++ b/include/asm-generic/dyndbg.lds.h
-@@ -0,0 +1,19 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+#ifndef __ASM_GENERIC_DYNDBG_LDS_H
-+#define __ASM_GENERIC_DYNDBG_LDS_H
-+
-+#include <asm-generic/bounded_sections.lds.h>
-+
-+#define DYNDBG_SECTIONS()						\
-+	BOUNDED_SECTION_BY(__dyndbg_classes, ___dyndbg_classes)		\
-+	BOUNDED_SECTION_BY(__dyndbg, ___dyndbg)
-+
-+#define MOD_DYNDBG_SECTIONS()						\
-+	__dyndbg_classes 0 : ALIGN(8) {					\
-+		KEEP(*(__dyndbg_classes))				\
-+	}								\
-+	__dyndbg 0 : ALIGN(8) {						\
-+		KEEP(*(__dyndbg))					\
-+	}
-+
-+#endif /* __ASM_GENERIC_DYNDBG_LDS_H */
-diff --git a/include/asm-generic/vmlinux.lds.h b/include/asm-generic/vmlinux.lds.h
-index aff2a57daede..a85789a4493d 100644
---- a/include/asm-generic/vmlinux.lds.h
-+++ b/include/asm-generic/vmlinux.lds.h
-@@ -52,6 +52,7 @@
- 
- #include <asm-generic/bounded_sections.lds.h>
- #include <asm-generic/codetag.lds.h>
-+#include <asm-generic/dyndbg.lds.h>
- 
- #ifndef LOAD_OFFSET
- #define LOAD_OFFSET 0
-@@ -346,10 +347,7 @@
- 	*(.data..do_once)						\
- 	STRUCT_ALIGN();							\
- 	*(__tracepoints)						\
--	/* implement dynamic printk debug */				\
--	. = ALIGN(8);							\
--	BOUNDED_SECTION_BY(__dyndbg_classes, ___dyndbg_classes)		\
--	BOUNDED_SECTION_BY(__dyndbg, ___dyndbg)				\
-+	DYNDBG_SECTIONS()						\
- 	CODETAG_SECTIONS()						\
- 	LIKELY_PROFILE()		       				\
- 	BRANCH_PROFILE()						\
-diff --git a/scripts/module.lds.S b/scripts/module.lds.S
-index d0f200428957..5950ff8edc31 100644
---- a/scripts/module.lds.S
-+++ b/scripts/module.lds.S
-@@ -5,6 +5,7 @@
-  */
- 
- #include <asm-generic/codetag.lds.h>
-+#include <asm-generic/dyndbg.lds.h>
- 
- SECTIONS {
- 	/DISCARD/ : {
-@@ -56,6 +57,7 @@ SECTIONS {
- 		*(.rodata..L*)
- 	}
- 
-+	MOD_DYNDBG_SECTIONS()
- 	MOD_SEPARATE_CODETAG_SECTIONS()
- }
- 
+The patches are marked for the stable kernels. Patches 1 and 2 are there
+because patch 3 needs them.
 
+Question for the reviewers: is the cost in rcu_assign_pointer() acceptable
+on arm64 and parisc for now, or do you prefer one of the two other ways?
+
+Request to the arm64 and parisc maintainers: could you please test this
+series? It was not run on these architectures. These results would help:
+
+- a build and a boot test,
+- the cost of the new barrier, for a workload with many RCU updates,
+- if you know it, whether your CPUs reorder a store-release and a later
+  store in practice.
+
+Testing: each patch was built on x86-64. The series adds no instruction
+there. On arm64, the main directories were compiled, but no kernel was
+linked. parisc was not built, and nothing was booted. The ordering was only
+checked with herd7.
+
+This series was developed with assistance from an LLM.
+
+Based on v7.4.
+
+Mathieu Desnoyers (4):
+  locking/barriers: Introduce smp_wmb__before_release()
+  tools/memory-model: Add smp_wmb__before_release()
+  rcu: Order initialization before the stores after rcu_assign_pointer()
+  rculist: Fix the ->prev updates for the readers of
+    list_bidir_prev_rcu()
+
+ Documentation/RCU/whatisRCU.rst               |  3 +-
+ Documentation/litmus-tests/README             | 11 ++++++
+ .../rcu/RCU-list-add+assign+del.litmus        | 38 +++++++++++++++++++
+ .../rcu/RCU-list-add+release+del.litmus       | 38 +++++++++++++++++++
+ .../rcu/RCU-rbtree-link+assign+rotate.litmus  | 35 +++++++++++++++++
+ .../rcu/RCU-rbtree-link+release+rotate.litmus | 34 +++++++++++++++++
+ Documentation/memory-barriers.txt             | 24 ++++++++++++
+ arch/arm64/include/asm/barrier.h              |  3 ++
+ arch/parisc/include/asm/barrier.h             |  6 +++
+ include/asm-generic/barrier.h                 | 33 ++++++++++++++++
+ include/linux/rculist.h                       | 13 +++++--
+ include/linux/rcupdate.h                      | 10 ++++-
+ scripts/checkpatch.pl                         |  1 +
+ .../Documentation/explanation.txt             | 10 ++++-
+ .../Documentation/herd-representation.txt     |  3 +-
+ .../Documentation/litmus-tests.txt            |  7 ++--
+ tools/memory-model/Documentation/ordering.txt |  5 ++-
+ tools/memory-model/Documentation/recipes.txt  |  7 ++--
+ tools/memory-model/linux-kernel.bell          |  1 +
+ tools/memory-model/linux-kernel.cat           |  3 +-
+ tools/memory-model/linux-kernel.def           |  3 +-
+ 21 files changed, 270 insertions(+), 18 deletions(-)
+ create mode 100644 Documentation/litmus-tests/rcu/RCU-list-add+assign+del.litmus
+ create mode 100644 Documentation/litmus-tests/rcu/RCU-list-add+release+del.litmus
+ create mode 100644 Documentation/litmus-tests/rcu/RCU-rbtree-link+assign+rotate.litmus
+ create mode 100644 Documentation/litmus-tests/rcu/RCU-rbtree-link+release+rotate.litmus
+
+
+base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
 -- 
-2.56.1
-
+2.47.3
 
