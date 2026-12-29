@@ -1,107 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.192.75
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798558704;
-	b=1cvan8uBz0MRMSs9QcWrzmAdlI8mQs97My22MzJuMzYyRLijJYbXe8FjCtGjxFm/ZoV/
-	 CrIrb29tQhNoC0zkCDvzRroDsTSAM/cC/yKh5KzlQopsTtEsIMsNoPP9w/Fv9PMW4HDnU
-	 rxbb08AqVcNTSScmE28jxjfhkrUU8dJdDhHOzKY/D+BGs8DYRDXcDCTKAbUPEPGnsHF6W
-	 59u8vNyzWgHr6Z6JERqljOTsO0JiapDPf0ucSyP9uGQoxuJ7J8OyRLIbWlgPFOXuOlqsb
-	 Sify/lm66To2hS8sW9eY60C0+3IPJKA1FzQTWeN2yUcRw7/6dUiwJEL/obC0mBTOaVg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798558704;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=9s4C5hrp/b1MdfWD8Di5J1Z1UHZvnj+9I/wfljh9Izc=;
-	b=bmlaE0JxGPh7GG8oToNuCKFTmIolo34YRGN/JiwUq2gRU10+3hogoPzk0bnamkL25Rqc
-	 8Q/VFfSNUsvRAWdb89/LisJtqYPqaksPbEaaQzJ9DQ/RjCiw1ZnbWw2LqGB5xD1dpKbBf
-	 Jto4h4d/NFBXUQgZvWKxLPWU3dI6sgWKwGb+XezYTmrDUMkRYRzpANvkIhyYxQOrtnOqT
-	 fuwvkk49uIsoD2Kd1XCVzxb7jW4tKNHlCA3M+hKerzOIhhEVGM1xWW2sE9uiPZ3HcyaVP
-	 gu6PfynmMMoiEu0Q4VyIzyitFS5Is/3oKjpucqSXROBxKM7qyoEPsodQsnUtHCkzlOw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=efficios.com;
-	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=DRvxt8IL;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.192.75
-Received: from YT5PR01CU002.outbound.protection.outlook.com (mail-canadacentralazon11021075.outbound.protection.outlook.com [40.107.192.75])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798577983;
+	b=PzIs4SP8ewz04oIrYR7nf/pLcXD1XFMrb1ufKNA2w8dlHCpQtAC2IDckJV8aYcmhWaxE
+	 7c4otPj1eIjI5dXe/q610YUI+fuQ8JV2X++flsjv6dYjn882CIKYcms9iHhuLQdXjLs8F
+	 K8Cj/c0+e1IY7buZ41pwcaJk/mCRoPcXnUHmWMbeKlRXOllPC6kgbpns4vArJBmibmeVZ
+	 Qo+ejuZXjhJ22qhtpjM7r98ufRBQOJOfL2ZlvYF8HdERs1J0grglqsN5b97mAl81HRCEC
+	 kRvyPwT04SbLnEsJJTSHGVVV1VLqpEr08h2PiyBs3CI/PvgxMlKLOEVhkZI8YY1zuAA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798577983;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=XQdZtqL97D1FrrjKXEnQb/ThVm5jJ5qfCyKsmFToFCk=;
+	b=XF74bdBTZWUu78963AIXZz7OEIHdnb1zOwDTmj3MWXOgF6IbRY8KbOqaWa2GdCIbzRRA
+	 VHTtcmKywUoisDvH5wYeLtWUJ0kQEo6Jdcnz5JmDLBdTBUTV4Axd7NCG0NlIWwcWMXQi5
+	 8EMtn3YK2iSe1RXZ/5s6Asb1SdHYHJ6wpb+Jfn9kb3k9R/pkbYnRbMqv/jC3NXBJg5QIb
+	 uHViXbPrBrbQ3Xfb5KjfYNwSNevXTDE1gnJCTRYJw3WISyumVX2UinAEgnN9/9k86MCxs
+	 CKR5KmcLpJdACXOmcq1Shm5rchmmjNGQnBu3ibAg36huZ6xHE5d9vJ5jOCGNIcSEkog==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IKDMQ2i7;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55713606A31F;
-	Tue, 29 Dec 2026 15:38:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55713606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86AE9606A31F;
+	Tue, 29 Dec 2026 20:59:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=DRvxt8IL
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=WFALlUnbmSNt9Ey2vlELMJMEh1oa1abfoG4sS8oY2epwG+W9MoSJgEVkUEI6RndCVZfoc4kjkwevbS7LdGIFfgZvLm5xv5FLwyVb3rRm4xIzJoFegJYQ7emu2YN3VXAp5sYvomLXzq09y7k0h71n+UhASJ+mymgTTYKZLEVsYjuJo+KkJgvBxxHDfiVQYwFS7dKUHQyV1CGhSqrpKcC2RMTO4OQe+u4WBgsRNI2AbfhFy4AKMuhietZTRyDDmGaT5rzqzYhPyzEsrupVth52WaY7MuLYe3Fne0oXuxiDW3FtMtK84/fWM1+XzHqgMOaxpnbN8Lw/PLB595U1HOWTOA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=9s4C5hrp/b1MdfWD8Di5J1Z1UHZvnj+9I/wfljh9Izc=;
- b=RcET/pyB3aPLCc6EpfnqAAxysbglgK6g7aOqm/okSvX9BAV5QoEy4PkKtAFm9t2oJyxAxGXsBV9jef+f+Lvj34kMlSlQeFLh4rVUB/iCyUSJZQtv9Cgdj08YKun4K4fQCL68n2bFZyBq97GcZrF0C1sgM0CjUV2um54AG6pza8h5rXwUHP7wTlE8OXzT7GJ2m74SK8IEM50ZGRk+kQ/zbAB1t7kHzP9lVwkMLvsDhwnLvdFOibSMc1moyG9bdzI0q0IhdSdFxsb666HAl1myCMRSa17pTz7YodWdNjk7F8mEqX5nwfSO125S9EVsXV5RRd6TEqpUKhbVukWGRtNecQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=efficios.com; dmarc=pass action=none header.from=efficios.com;
- dkim=pass header.d=efficios.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=9s4C5hrp/b1MdfWD8Di5J1Z1UHZvnj+9I/wfljh9Izc=;
- b=DRvxt8ILdz0F3bZA9GhvJaO/08dRCKJEj940osxJKx+ZiptjqpmFDdmgevojay+myRV7NW2lKQGUZsudhqtstkEb/YEzdCIfuIhRjYEj//724QM4VxuTdhdS8KPDWzPDIkZa+rEA/qk2Cg/My0+okxbsoFPUi0vCHg2jJANQHpnkvlxQ4648uV6TStelity89G40S063ey4nNTy0G3Glyo8ri9rYEj1yClyDY3RyVkME8qvuCNfNZw9dx+hFCEKRU3gYhkZPAOWmeNutdW0p42OdNk4Jdkc1voyBJGVegjmGHIc+4iPLTENj0pNC52NTo+o6IVR6dAOiNLE42hGKEw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=efficios.com;
-Received: from YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:1d0::10) by YQXPR01MB6381.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:c01:4c::17) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.7; Tue, 29 Dec
- 2026 15:38:20 +0000
-Received: from YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
- ([fe80::6b9e:a901:67c5:7ddc]) by YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
- ([fe80::6b9e:a901:67c5:7ddc%6]) with mapi id 15.21.0779.007; Tue, 29 Dec 2026
- 15:38:20 +0000
-Message-ID: <4eb0c07c-2c1b-4ee6-b91f-5c34940469c6@efficios.com>
-Date: Tue, 29 Dec 2026 10:38:18 -0500
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH 1/4] locking/barriers: Introduce
- smp_wmb__before_release()
-To: Gary Guo <gary@garyguo.net>, "Paul E. McKenney" <paulmck@kernel.org>
-Cc: rcu@vger.kernel.org, linux-kernel@vger.kernel.org,
- Alan Stern <stern@rowland.harvard.edu>, Andrea Parri
- <parri.andrea@gmail.com>, Will Deacon <will@kernel.org>,
- Peter Zijlstra <peterz@infradead.org>, Boqun Feng <boqun@kernel.org>,
- Nicholas Piggin <npiggin@gmail.com>, David Howells <dhowells@redhat.com>,
- Jade Alglave <j.alglave@ucl.ac.uk>, Luc Maranget <luc.maranget@inria.fr>,
- lkmm@lists.linux.dev, Catalin Marinas <catalin.marinas@arm.com>,
- Mark Rutland <mark.rutland@arm.com>, linux-arm-kernel@lists.infradead.org,
- "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
- Helge Deller <deller@gmx.de>, linux-parisc@vger.kernel.org,
- Arnd Bergmann <arnd@arndb.de>, linux-arch@vger.kernel.org,
- linux-doc@vger.kernel.org, Akira Yokosawa <akiyks@gmail.com>,
- Daniel Lustig <dlustig@nvidia.com>, Joel Fernandes <joelagnelf@nvidia.com>
-References: <cover.1798403086.git.mathieu.desnoyers@efficios.com>
- <09e0c91e1698a864e9bd9dea5aef5439d0677077.1798403086.git.mathieu.desnoyers@efficios.com>
- <DNX8HZY2K4LA.1ZJXEISAFX92Y@garyguo.net>
-From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Content-Language: en-US
-In-Reply-To: <DNX8HZY2K4LA.1ZJXEISAFX92Y@garyguo.net>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: YQZPR01CA0118.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:c01:83::6) To YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:1d0::10)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IKDMQ2i7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6CC2D1F000D9;
+	Tue, 29 Dec 2026 20:59:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798577983;
+	bh=XQdZtqL97D1FrrjKXEnQb/ThVm5jJ5qfCyKsmFToFCk=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=IKDMQ2i7XBxnrR+T2KSu1eQZxxizj2EYhs1zh3jQsuMkdvUzQ0yDVFQQhISlv2AoV
+	 Y4zjApJl1Vd4Uys31M1NxLYbc/xY5abWZKBj87Y03kEMGDgdJCg5aeayQ4KggMYyYs
+	 VaK22dvTQGsVVK3Db5l/hxG4gTrh6S90ZPjo3+BtLtLhh/DIGTlx2FZ/fDb2KBT4wX
+	 ONJhMQmoNP8cq9WADUpFIKsGKvuNEaLmGeZE3Y6l4tQHtmrjLu50EwCrBRDQpv0O29
+	 deXvM1/0TSaqM0l9wRqGBjcbd7uSJsJWCR78l0PwnyuFW0xs974//H1s2TaV9tG18J
+	 oYr/ORn1p0Zyg==
 X-Mailing-List: linux-arch@vger.kernel.org
 List-Id: <linux-arch.vger.kernel.org>
 List-Post: <mailto:linux-arch@vger.kernel.org>
@@ -111,124 +49,65 @@ List-Unsubscribe: <mailto:linux-arch+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arch+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: YT6PR01MB491026:EE_|YQXPR01MB6381:EE_
-X-MS-Office365-Filtering-Correlation-Id: f64eb768-da7a-43fd-df2f-08df65c1c3ca
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|261223233116899003|23010399003|366016|7416014|376014|1800799024|56012099006|4143699003|18002099003|22082099003|261028144727099003|261026121527099003|261026140227099003|261009223027099003|261022105027099003|261021123027099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	sZ9xfIfCgWwfy3Bek8vzok+B+I41hZspmTBeYlnesxIdBSOlXZYsqFZXNdZRggLtBuKALK+f/LwC/ORYpETUA2sNhvWMK494mtLzbw2L3BZDJCFisjlKa1Hdi7l9HZYqodfRiavOSyCBFrJ19SJAj8HUVIYO2Z0gwNQrVKVttBSGTdLPAIDN/fhwEoiJOSVOfJd/cZiONTW+O3AUPcr1r1f3sybC1ls4AqVjPurgHZqm+BIKa05VjuolXdhERCJ1a2w742iXm4Eynn23okzTmzR4PnGSwShQf5kiP/3UcSDureoCf+zvcxTruxkjKiSC7pBR2MMUn1LfNvStA7F8QdkLpwyR+l+epQRclEjYZvjr6yJelAtsvZMIEbCFuHYvSWtf5utar/ymum1I1cxUZfWGlGBgSPgbhj0ntHuvw92b59sC37xef1DCl8KwJr9xDh9DAMAqxdNQLRucJXEX3P8JEGUakn4bBhVYknL/tCXJox4tSwuYpr43llXDWERSPI6H4PsYMAwLcyTEiPkMaZo7QaUHAgkFL8Wx91NK5DK0stVn869QiCfXmhB6cayNOq37i4NNkswMpYeMF2MeNKhORMmhjjPkGZ6LmIOH8ho=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(261223233116899003)(23010399003)(366016)(7416014)(376014)(1800799024)(56012099006)(4143699003)(18002099003)(22082099003)(261028144727099003)(261026121527099003)(261026140227099003)(261009223027099003)(261022105027099003)(261021123027099003)(10067099003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?RU1ZZFhxSXdVS0tLcjNzM0N4NHZDVDRodUlQUUloK1IyU2VUVVB3c1NuZFhl?=
- =?utf-8?B?TmJ2L05XQjd5L1ZYUzhXVXM4T0ZNQkt3aTRpYk92L1I4SFZNM2x1MUJrZWFI?=
- =?utf-8?B?YTVxV3EvNnB1UGpHbTVxUFRWcWNJOGJSR1lXb0tTa2dVN3JwbFU4VEZ2dDBa?=
- =?utf-8?B?L29ocHFyc09HM1p6c0U3V1FGdnhaM0xPaG1MU0VueUREYTlEQnZQK2JsUTRw?=
- =?utf-8?B?cm1WUVpMQmlYWDNjQXB6VkpsMGs2OEZYWTVDUXgrTEZVZlhZdjBuaE1QV1F4?=
- =?utf-8?B?SnhEdE9zY1I1dzRmakduYzROc1lzZXdaemgwRnRGYmc0WWNZeldzS0lqaWox?=
- =?utf-8?B?T0JKUGM5SnR1ZXg3R2w2RlV6R25oeUhNQlNUY0x5c1d3cHdNK0tnV1JHMVJp?=
- =?utf-8?B?SExYd3d3bGhUaS9ZcWIyajRCcXhXYTdjR1ZCb05lb2hpeDkydHpYZmpaektC?=
- =?utf-8?B?K2k5NW4ybStCc1ZicFlNZjZnUVJtaDFVL3BKQzVCUC9YRmJMTy9GclNPYzhH?=
- =?utf-8?B?dTl6ZU8zdkRUWWNHWjhSWEdjYVdBdG1FTElPdGVvNSsremhrVnVjVTlLUjdB?=
- =?utf-8?B?MUtVSjhDOFE2WCtrbkd2b2N5Sy9jWkRNVnNoeHhobVpkdlNqYkpCaG5qNFp2?=
- =?utf-8?B?U0hPdXd2a0d3WHVrbjVQVmlKZDBqY29JMmZQaGxSUHpYcjJoMjVyV0pxanNY?=
- =?utf-8?B?T0g5QVRvOUFDM0pHQWVmUlBLT1cwNHgyWGpIZ1hldkxVckwwTHJraitjbzlH?=
- =?utf-8?B?MmE0MXBMdENhNlZWT1FhUStoWmkzQkp1Vm4vU2pMenRKVUI5dHpGQmZMdzVv?=
- =?utf-8?B?MzFQaVlJZkxITS9WaDVTZ3RlbVZoZkRGTFZTUVRhVzl0N3NjamxLdEp6OU9x?=
- =?utf-8?B?bmFIcVgyK0l3dkR5K0U2M2xRZkpSbWZpSFFjTExKZWNIRjRGekMrOHphUmRp?=
- =?utf-8?B?MWhPODZmSHQrdWxhcTc1NzlvbHNvUG5DQU1XZkVUYXkraVQ5TEV1azBTc3lu?=
- =?utf-8?B?d1B1M0RYaElOQkJOSnFnaHV6Ym9pS201OVIzMlR6YnB3RGRpYzJpamhHdkNz?=
- =?utf-8?B?YWtXd0RIQlF3eFM3c3lHd0hnVjNKcnY5UC8wNjZuRU80QWsyaXpOY1BrNUN2?=
- =?utf-8?B?K0s0MVdGQ3ZoNk8zNVkzVVk0WlRsVkI0bWpKNmJiOUVuMDRKSDVMN3ovUnF3?=
- =?utf-8?B?SzVodHBGMWpiMHB2c2wxV2VnTWo0NTJYS1ZCV1BmRXRkT3hSR0hmaloyZm5U?=
- =?utf-8?B?TkhoUU5kZi9FM3dHbTM0N0hTaXF0cDRwMmJjL05uWklWeHJZQXBMNkZJYkZH?=
- =?utf-8?B?OTVsTFFmOGJnc3U1TEZaOUxmTmthOFFmSUp6TzIrSVR2dlRkZnFsem8wajdF?=
- =?utf-8?B?WGVUREVuYWkrVEMyZ0F4N0UrTmpJeUFJK2h5U0tJNjF4Tms2Ny83SDJUeXMr?=
- =?utf-8?B?a2JYL29aWDJIQVQ1cHlZWlNRSGpQb0NXbVl0clpNSXBCUzB6NUZxTUxwcjVO?=
- =?utf-8?B?WnFoeDVkbENyN1NxUFA1MDlRZldLTmJNVTNGQjZNZE9jSVNyT0llOGhvQXZj?=
- =?utf-8?B?U3RFQjlTZy9NWFFRWmRUaEtuQ21vb1ZjY3VyMDRNSGdDbXdwQzJLZE41ak9R?=
- =?utf-8?B?LzI1bnJGZWRMbTBjaXlxYjZsR0ZTNk9rMXFwOE1XOHhVUE1QaTJ5YkVEdmUy?=
- =?utf-8?B?bXFsdDduNDlSRDhoNnpFRnR6Y3h6ckJvUVU1MGV5TVpkNVAxYUlmemVvbEhj?=
- =?utf-8?B?R0dvbUdwb1BsQ2E4WElyZzQ5R3l4aGM4TWNkaG1JL2FuU0tjQnZkNE5PZmhx?=
- =?utf-8?B?eDhYcCt6U2g4bUdrc3Q5eW9DdjEweGh6cDAxODFOZ094RmV5VmkvRW0wQUFC?=
- =?utf-8?B?SXZ3NEdmQUE2ZmFObTZIVDY3b3pMbzlaaCtUTDJiNFcvSy8rdzJzeDVXcG5j?=
- =?utf-8?B?YXhNRnRVZ2FFSmdYa2pESmlYd1pFbUdsclBaSDAzeVRLblNtMkM5MTBQT3Jq?=
- =?utf-8?B?VDEvaldkV1JlQUFrZEhadzVNeC9IN25sWno0dmhlenFwY3l4dzlvUEloa29X?=
- =?utf-8?B?cG1rSFo5dGNWMThmWDlNeFVySUhOK0VGak1lTTd5Y1JWeVhCdkg5QlBlTVZE?=
- =?utf-8?B?N2R2cENiNjhqSHduSmt6Z0gwRzVhRVpqeHR6VFEwak5ZRU4yRkFhSjA3MDdq?=
- =?utf-8?B?Zm9HWkwzWkRIZTQ1UWdHeDlmbS9sSGxFbjNOVjh4YVlidWUrWTI2cHN5WVpq?=
- =?utf-8?B?K3ZYM2lnN3JkUE5jK282L3p3eVlia0Uza2JNcm93YkI5MWhkNWtrR2FPdnJz?=
- =?utf-8?B?RitwODk5Lzg3NE56UkgwNy9JWkJQNUQydzRFNVhHekZWaEI4c0NlRFRWeEQr?=
- =?utf-8?Q?MprKdA/rXgHUjNrE=3D?=
-X-OriginatorOrg: efficios.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: f64eb768-da7a-43fd-df2f-08df65c1c3ca
-X-MS-Exchange-CrossTenant-AuthSource: YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Dec 2026 15:38:19.8913
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 4f278736-4ab6-415c-957e-1f55336bd31e
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: hZaESfOB7msMRfqC+vnE0sEoc5xtdmERmbDyPhp/Jhke5Y+I3KKIJyzdFjaCsnPTaaVer7DHLRLR3jB4Wifcc7d0ln7Z+DwsKgnc69m8EvA=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: YQXPR01MB6381
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v1 3/7] x86/boot: skip huge page arguments without a
+ value
+From: Pasha Tatashin <tatashin@kernel.org>
+To: Chris Down <chris@chrisdown.name>
+Cc: Pasha Tatashin <tatashin@kernel.org>, akpm@linux-foundation.org, 
+ arnd@arndb.de, bp@alien8.de, dave.hansen@linux.intel.com, david@kernel.org, 
+ mingo@redhat.com, pratyush@kernel.org, rppt@kernel.org, tglx@kernel.org, 
+ x86@kernel.org, baoquan.he@linux.dev, catalin.marinas@arm.com, 
+ graf@amazon.com, hpa@zytor.com, liam@infradead.org, 
+ linux-arch@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-mm@kvack.org, liveupdate@lists.linux.dev, mhocko@suse.com, 
+ msalter@redhat.com, nivedita@alum.mit.edu, vbabka@kernel.org
+In-Reply-To: <ay6_H5DMDhe04pJ5@chrisdown.name>
+References: <20261224202839.438231-1-tatashin@kernel.org>
+ <20261224202839.438231-4-tatashin@kernel.org>
+ <ay6_H5DMDhe04pJ5@chrisdown.name>
+Date: Tue, 29 Dec 2026 15:59:40 -0500
+Message-Id: <179857798018.942462.980846065312020988.b4-reply@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=582; i=tatashin@kernel.org;
+ h=from:subject:message-id; bh=Y82LPiotOFbC00S9lhmiOP3xFYoES26Jwx0nlf4FvqI=;
+ b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrNB88ERtT94tLPt+/Q9HMQL2bnwygAHqvhlkuy
+ I9aaY6rlAKJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCazQfPAAKCRC7dyhM23N6
+ 3g8eD/wI6bhVM84jrLDtwRrz5UetN19fh4uPRVrevU0b6iLd9DF+HB2AqBYfWXSA0a6T8Rx/6B6
+ jTGGZMs0tsG+uHIeZ5hl72mJ1bdTFDk4IBHr5uOScpCKWdF61d6Cz5LSm7ol8YhVyVLYlNR/R2w
+ aykCbvFSfQIA6fs1ln0D13gN9nJUTCfZT30UM7h0oXzAawIU7wEar7nJKnYHpJAq+lmlP+LA3Nu
+ a0YLZg4iS0MMELWpSN/bExcZ5kZeyKFNxwHzvmK6qtTx0yBsM/9U5lTWwfZQ7tTKf4/0Vd1sXiZ
+ J7xWmbZZjULeY7aUSG9zImBEoUzEYgUTT8YYS3CtYMqbJ7XfqUDqeKYVtZpJM3/lOOKjl3mOIGD
+ 45kYyeZLmtjHRsGVRYMYD/ts3IHlT6dGC0F3b6Yi9JQnnOskiNP0JxE/C5nw+ITJG2nMpJGI/yi
+ IpG6hV3KaWZwcX1VHX5MZ3iUo+/XFAoEdlouRKq4EzkGPlAgqEwur+cTI9oauqBlmajWhkwAwRo
+ 2fsRpLCzemjY/mV7WLq0bWsWNPX4bK9gSxsVYr8IUlwSUMkmQqlrbWCIv+oph5/yvXwNKksZ0o8
+ HG0J14K5/wNl5h2jRwfEhdMraj2SYRCaFEL5pP47MGd4Y584dA0o5eBH3dEfH50MniPgTIv1RxI
+ w1sCD332ouTPODw==
+X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
+ fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
 
-On 2026-12-29, Gary Guo wrote:
-> It looks like what you're trying to achieve here is to actually want the release
-> barrier + WRITE_ONCE semantics?
-[...]
->     obj->value = 42;
->     smp_release_mb();
->     WRITE_ONCE(a->next, obj);
->     WRITE_ONCE(b->next, obj);
+On 2026-12-25 19:08:15+00:00, Chris Down wrote:
+> Hi Pasha,
+> 
+> Pasha Tatashin writes:
+> 
+> >-		} else if (IS_ENABLED(CONFIG_X86_64) && strstr(param, "hugepages")) {
+> >+		} else if (IS_ENABLED(CONFIG_X86_64) && val && strstr(param, "hugepages")) {
+> > 			parse_gb_huge_pages(param, val);
+> > 		} else if (!strcmp(param, "mem")) {
+> > 			char *p = val;
+> 
+> "mem" has the same problem just below since we then call strcmp(p,
+> "nopentium") with p as NULL.
+> 
+> Please could you skip that one too?
 
-That would fix it, and your example is easier to read than mine. But it
-also orders the earlier loads, which this series does not need. So I see
-two separate problems.
-
-1. This series: earlier stores -> later stores
-
-A write barrier before the store-release is enough. On arm64, this is
-"dmb ishst" before the STLR. The next version uses a plain smp_wmb() in
-rcu_assign_pointer() for this, and drops smp_wmb__before_release(). This
-adds a second barrier on architectures such as arm, powerpc and riscv. My
-follow-up to Alan [1] has the reasons.
-
-2. Your release barrier: earlier loads and stores -> later stores
-
-I would tie this order to a store, with something like
-smp_store_release_mb(). It would replace the barrier and the first store
-of your example:
-
-    obj->value = 42;
-    smp_store_release_mb(&a->next, obj);
-    WRITE_ONCE(b->next, obj);
-
-The reason is arm64. A barrier alone needs "dmb ish", which is a full
-barrier, or both "dmb ishld" and "dmb ishst". With the store, one
-"dmb ishst" after the STLR is enough. I checked this with the arm64 model
-of herd7. I did not measure the cost.
-
-On parisc, it would be the ordered store followed by "sync". On the other
-architectures, smp_store_release() already gives this order, as you noted.
-
-It would not promise an order between its own store and the later stores.
-On powerpc and riscv, the barrier is before that store. The name is open:
-smp_store_mb() has a full barrier after its store, and this one does not.
-
-Would this work for your users, or do some of them need a barrier without a
-store, for example for DMA?
+Good catch! I will do that in v2.
 
 Thanks,
-
-Mathieu
-
-[1] https://lore.kernel.org/lkml/cbe6dcf6-a9d5-4a4e-bc0c-bec7520a4d17@efficios.com/
+Pasha
 
 -- 
-Mathieu Desnoyers
-EfficiOS Inc.
-https://www.efficios.com
+Pasha
+
