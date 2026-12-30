@@ -1,41 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.75
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798599630;
-	b=ZL3Ff9WC9/3BoJTYtDl13JF925c+iIMSO6yqAEwPLFdZHt76gZAz9NcqCZmSWtlcKG57
-	 HhSVoFGtc9YWCYmZ4VyCB3eIRzLmtbzNnW8SO36hxUT+et+z6/Wdos1yFuGRwV/vkrbwK
-	 l6g0P6EdnEYNHn9fAT0+r+X905KM1fIXaQuk2RLsWpJgHWSh+G/C0YhvIRlG1SEVrFlN1
-	 mUwJJ+HRi4p9/Hp16dClMtAN0WajB0XRckBKWM4UPtc3/SB7Jh/QpezB8v9TDtwUTfMUT
-	 FzMOLuNyTNkUEbAkizEUiY60DlVAbM3v9ub1ku23EyGMd9XNOYoOdMsCo00zDoEP0Kw==
+	t=1798617769;
+	b=LARJ/TM9w0D0pZn5TZMn7mBrSmjNUxj6dmeUczYfdCJZ3RZzGNi+gKAx2Wxbl+7GOe0R
+	 4QWn5mmletHd11HblbiyEcqPre0g65g5lC/tpRR6lOmdxwW3LNuee+C9UKkjBybLIrixv
+	 TMCiKlkYoPtm6B5BE+7QxeTNyYaxc4K9Lh2f9k9Z3nYupZUidSiJH2ozxplCweu5/rOPx
+	 Pi5BKvgnU3kKsqw8n4tgWZOzY3Lx4nV16wvfOybAjrmzEM7dLRMrEbNJvWbDJfL881Gp6
+	 cmzOZVKGOmVisgi5ud6VpTLthTF1xHn3Ms0wrsyho/3J+81R5fOVy0V2R1QBWfHSJWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798599630;
-	h=DMARC-Filter:X-Alimail-AntiSpam:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Content-Language:To:Cc:From:Subject:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=30D+9OObaI9OP5MaQAGNLQzkMEocyEwYR0j6O9w3QgY=;
-	b=kynnUYg+1VDZ0NJ1u5fKQ4Yx01b8+lGtPZCSGrgzUNJEFMznVSepIDSA3AcRg9pILz4a
-	 2t/vU03TMvP99MHrzMPT7Hg2Aur/EVS78/ZQ+5bO1bEG08XFm90ld1geeO1ZVp3LLALqD
-	 nOYk6ucHbd4gXvMQ79phlLSEuju6hKUjY37fFfRwpN+zB6nbI/HoL5RE3eS73MwybZElQ
-	 yowHM9B0UGXEHclM+n0wh6DmU4QNvEj0yYRhRT15yumA8Yvh5tK1IXZBPJiAhVp5YjlKx
-	 AG2LJLm8KUvxI7AMVW3grRIvgi4gYEAHSAVXkwQuwknE+CkNkZaNmPMdHBbVcFMEHJw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798617769;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer;
+	bh=W/Q6c/B0Yle7Ip5MMDk+0Xhv0ZEd+c2iHcuGRaowptU=;
+	b=OPgMJ/swig+JijRqHbRf/oiT6vbOFWut2Dj6MPcO7SjA3xcUsiAGaIYGWvk+a6Iz4I5O
+	 ikmqBhg7W7MN7QWJJg1+HfZXjMAsfApqNh2v5E1ro9fi3cE262QO8SF5cghO+IvR74/+x
+	 dD7WwbZ5uLCFfFriPDkh1i3cKf6qlV5DoYOvqzEH21RdE72J41Wnj5W08rhatA0ertiXH
+	 di9t6cspvm4bFy4gYmmLSBnv79Zh07EOa2fu18gLV9kjMFXT3cwQvH3If8V7Rx8So2Nwn
+	 cYQCPbV35zW+HZqkjJZRrUjM6HwTcBjOlMN5aROf7I6nW4zqPaqPeN0g/XA1IYYx98g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=allwinnertech.com;
-	spf=pass smtp.mailfrom=allwinnertech.com;
-	arc=none smtp.remote-ip=115.124.28.75
-Received: from out28-75.mail.aliyun.com (out28-75.mail.aliyun.com [115.124.28.75])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L2pex4tR;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44873606A31F
-	for <linux-arch@vger.kernel.org>; Wed, 30 Dec 2026 03:00:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44873606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=allwinnertech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=allwinnertech.com
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.4471879|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.0236826-0.00250181-0.973816;FP=5292513861895666409|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034254;MF=victor@allwinnertech.com;NM=1;PH=DS;RN=10;RT=10;SR=0;TI=SMTPD_---.kZEV8vD_1798599623;
-Received: from 192.168.220.176(mailfrom:victor@allwinnertech.com fp:SMTPD_---.kZEV8vD_1798599623 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Wed, 30 Dec 2026 11:00:25 +0800
-Message-ID: <9ce3a23c-6481-2b4b-afca-8502607ef1ea@allwinnertech.com>
-Date: Wed, 30 Dec 2026 11:00:23 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0835606A683;
+	Wed, 30 Dec 2026 08:02:49 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L2pex4tR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3EC3E1F000DA;
+	Wed, 30 Dec 2026 08:02:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798617769;
+	bh=W/Q6c/B0Yle7Ip5MMDk+0Xhv0ZEd+c2iHcuGRaowptU=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=L2pex4tRRZlzFFhFfFMQ27IuqmD92FpX0pry7QFy9MaZfJ2dAoy737IYPNdHW7EIu
+	 4IWEvAoc0jwQVQeCSpkAqzCRM7DTNt0wWdTVIwOPx/dHCBQImCbO8P8xJbbMHXNsH8
+	 e7/ID/6IM+UHQ5CcprtLPB5Y1LMIcbIVA/e65wYEhBvsWCUbpqzoGTYNwq11H4338h
+	 P2OQxZo2OROSFUj3St2FgJezP9LaQ0zwHyrb48mJX8qp30ua23IA4KSIUc6KWFEtWN
+	 8EdCv5g//jbcLhqeXxxokGmwYogAZ0eHQbuXreVvskNJp6wGjKLrw6GLpitik9lVu6
+	 3Few2+D3nt9mQ==
 X-Mailing-List: linux-arch@vger.kernel.org
 List-Id: <linux-arch.vger.kernel.org>
 List-Post: <mailto:linux-arch@vger.kernel.org>
@@ -45,80 +49,83 @@ List-Unsubscribe: <mailto:linux-arch+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arch+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:91.0) Gecko/20100101
- Thunderbird/91.9.0
-Content-Language: en-US
-To: Russell King <linux@armlinux.org.uk>
-Cc: Will Deacon <will@kernel.org>, "Aneesh Kumar K.V"
- <aneesh.kumar@kernel.org>, Andrew Morton <akpm@linux-foundation.org>,
- Nick Piggin <npiggin@gmail.com>, Peter Zijlstra <peterz@infradead.org>,
- linux-arch@vger.kernel.org, linux-mm@kvack.org,
- linux-arm-kernel@lists.infradead.org,
- allwinner-opensource-support <allwinner-opensource-support@allwinnertech.com>
-From: Victor Hassan <victor@allwinnertech.com>
-Subject: [PATCH] ARM: tlb: make pmd_free_tlb() a no-op for folded PMD
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v1 1/7] kho: free restored vmalloc pages on failure
+From: Mike Rapoport <rppt@kernel.org>
+To: Pasha Tatashin <tatashin@kernel.org>
+Cc: akpm@linux-foundation.org, arnd@arndb.de, bp@alien8.de, 
+ dave.hansen@linux.intel.com, david@kernel.org, mingo@redhat.com, 
+ pratyush@kernel.org, rppt@kernel.org, tglx@kernel.org, x86@kernel.org, 
+ baoquan.he@linux.dev, catalin.marinas@arm.com, graf@amazon.com, 
+ hpa@zytor.com, liam@infradead.org, linux-arch@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+ liveupdate@lists.linux.dev, mhocko@suse.com, msalter@redhat.com, 
+ nivedita@alum.mit.edu, vbabka@kernel.org
+In-Reply-To: <20261224202839.438231-2-tatashin@kernel.org>
+References: <20261224202839.438231-1-tatashin@kernel.org>
+ <20261224202839.438231-2-tatashin@kernel.org>
+Date: Wed, 30 Dec 2026 10:02:40 +0200
+Message-Id: <179861776034.2345675.9804063641727108753.b4-review@b4>
+X-Mailer: b4 0.16.1-dev
 
-With CONFIG_ARM_LPAE=n, arch/arm uses the classic 2-level page tables:
-the PMD level is folded into the PGD (pgtable-2level.h defines
-__PAGETABLE_PMD_FOLDED), so there is no PMD page to free.
+Hi Pasha,
 
-free_pmd_range() still calls pmd_free_tlb() once for every fully
-covered 2 MiB range.  ARM defines its own pmd accessors and so cannot
-include asm-generic/pgtable-nopmd.h, whose pmd_free_tlb() is a no-op;
-instead the call resolves to the generic macro.  That macro marks a
-cleared PUD, sets tlb->freed_tables, and calls __pmd_free_tlb(), which
-is an empty function without LPAE.  As a result,
-tlb_flush_mmu_tlbonly() does not take its early return and tlb_flush()
-calls flush_tlb_range() across a range extended by every covered block,
-although no page table page was freed or cleared.  On ARMv7 this calls
-v7wbi_flush_user_tlb_range(), which issues one TLBIMVA per 4 KiB page.
+> kho_restore_vmalloc() can permanently leak the physical pages backing
+> an entire vmalloc allocation even when the handover metadata is valid.
 
-This was measured on an ARMv7 system (Cortex-A55 in 32-bit mode) running
-Linux 5.15 with CONFIG_ARM_LPAE=n, using a populate=0 mmap()/munmap()
-microbenchmark: a 16 MiB anonymous mapping takes 79.6 us before the fix
-and 3.5-4.4 us after, while a 32 MiB mapping takes 162 us before and
-5.6 us after.  A 1 MiB mapping, which covers no complete 2 MiB range,
-measures 4.8 us and is not affected.
+How metadata validity is relevant here? ;-) 
 
-The affected code path is unchanged in v7.4-rc7, on which this patch is
-based: free_pmd_range() still calls pmd_free_tlb(), the generic macro
-still sets freed_tables and extends the invalidation range, and ARMv7
-still issues one TLBIMVA per page.
+> It restores all the pages before reserving the virtual address range
+> with __get_vm_area_node() and populating the page tables with
+> vmap_pages_range(). Either step can fail under memory pressure.
 
-Make pmd_free_tlb() a no-op when !CONFIG_ARM_LPAE, matching
-asm-generic/pgtable-nopmd.h.  The real page table freeing path still
-uses pte_free_tlb(), and the LPAE path is unchanged.
+If we have memory pressure at restore time we are fscked anyway, so I
+doubt the importance of backporting this.
 
-Signed-off-by: Victor Hassan <victor@allwinnertech.com>
+> Restoring a run clears its kho marker and sets each page's reference
 
-diff --git a/arch/arm/include/asm/tlb.h b/arch/arm/include/asm/tlb.h
-index ea4fbe7b17f6..543952c51e5c 100644
---- a/arch/arm/include/asm/tlb.h
-+++ b/arch/arm/include/asm/tlb.h
-@@ -27,6 +27,20 @@
- #else /* !CONFIG_MMU */
- 
- #include <asm/tlbflush.h>
-+
-+#ifndef CONFIG_ARM_LPAE
-+/*
-+ * With the classic 2-level page tables the PMD level is folded into the
-+ * PGD (pgtable-2level.h sets __PAGETABLE_PMD_FOLDED).  We cannot include
-+ * asm-generic/pgtable-nopmd.h because ARM defines its own pmd accessors,
-+ * so provide the folded-level no-op here: free_pmd_range() calls
-+ * pmd_free_tlb() for every fully covered range, and the generic macro
-+ * would otherwise record freed_tables and widen the TLB invalidation
-+ * range for a PMD page that was never allocated.
-+ */
-+#define pmd_free_tlb(tlb, pmdp, addr)	do { } while (0)
-+#endif
-+
- #include <asm-generic/tlb.h>
- 
- static inline void
+A run where? ;-)
+
+> count to one. The error path frees the array of page pointers but
+> never drops those references. The caller gets NULL and has no mapping
+> to pass to vfree(). Retrying the restore cannot recover the pages
+> because the kho marker is gone.
+> 
+> Call free_pages_bulk() before freeing the array. Release only the idx
+> pages recorded so far, since a later chunk can fail before the array
+> is full.
+> 
+> Fixes: a667300bd53f ("kho: add support for preserving vmalloc allocations")
+> Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
+> ---
+>  kernel/liveupdate/kho_core.c | 2 ++
+>  1 file changed, 2 insertions(+)
+>
+> diff --git a/kernel/liveupdate/kho_core.c b/kernel/liveupdate/kho_core.c
+> index 055e0fa3e6048..f185cf24f7d98 100644
+> --- a/kernel/liveupdate/kho_core.c
+> +++ b/kernel/liveupdate/kho_core.c
+> @@ -15,6 +15,7 @@
+>  #include <linux/crash_dump.h>
+>  #include <linux/kmemleak.h>
+>  #include <linux/count_zeros.h>
+> +#include <linux/gfp.h>
+>  #include <linux/kasan.h>
+>  #include <linux/kexec.h>
+>  #include <linux/kexec_handover.h>
+> @@ -1575,6 +1576,7 @@ void *kho_restore_vmalloc(const struct kho_vmalloc *preservation)
+>  err_free_vm_area:
+>  	free_vm_area(area);
+>  err_free_pages_array:
+> +	free_pages_bulk(pages, idx);
+
+Does it work if we jump to err_free_pages_array from the middle of the
+loop that restores pages?
+Even if it does, it feels fragile to me as we rely on free_pages_bulk()
+being able to actually free KHO pages.
+
 -- 
-2.50.1
-
+Sincerely yours,
+Mike.
 
