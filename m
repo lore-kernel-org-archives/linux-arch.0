@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798617775;
-	b=H5nFqtf9egamjpWCPssQj7GvI5ExQXtjW+ECT2DeMl15ocFzZprbvge5FruzRwoRyhBG
-	 tnpAXoAtL1XaGASd4YKYvWRt7NT/UAmCKCuGh4Y7ApH1s5ihZkYuFtb9ck7c4puZp7Efo
-	 xRnRHQmEGEHHDHYqbtB89CftSz6XD3/8sKa6sTQEzEHyvRg3DyNwFvvKX0aXYxOlwL+jN
-	 /b8WIjDe2A877jMSkcfit7qUAefWdxelv8imvu3IPixFlPd3anJ2bteA5S4HeVwrQpUMQ
-	 IvVCw4Skm8UZBsXDXNMyxcVy9XzrhFEQSNYbtW2Z2YUvreENzfeEHjvzbK9+b8CglBA==
+	t=1798617780;
+	b=Ftfy7ucutISEgOaNgBpK9UKIaj7cKBrRDO3aWgScQ9+FAoySS4bDsN6TcbiXfdDcOdRD
+	 tjXrBk/R/YA0fZx08CmwUqAaU7WlL+aHqldlqDdrvsZDBAxVT4oZSevFsysmu22x3wqmh
+	 NPZUeJ2mg8C356Y1TISu5Mivc4btuDWZIh/qb0VO+7HEZfnSajqrXzCn7ztkg/hbV1wEi
+	 O22N8fGjvUQBGuGGBR6xR8O6tzF88BOAZb04rlHcEzvjDjjbZREY7YkB2msPDVGz3+VIq
+	 wmtxcwO5VyHOA1BeCEZ/8lZ530vozK9RweLLJSotdXFpGsHlsUp5WLcPb6RfR9hvZNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798617775;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798617780;
 	h=Received:DKIM-Signature:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
 	 Date:Message-Id:X-Mailer;
-	bh=DbimlGfl7cjT4eSqjtzIj4Kuov4dmz4Q9Fev4J5WADg=;
-	b=g1IoY4zvZcm7MVbNzak0bBAR72Tb9OrRvPeW+Azn+0Wqhba1GlIIft4H5v4/lK/yb52x
-	 DF5UD8dvD0rliUoFrPhbJSvIwfns9nXHyPVNhHAnzrBK4qwmKpA3oMO/Lf0UD+L6uN/a1
-	 bwUebQPm9F6XNVQcUTWkd9YwFv/oz4xrY9gzQfwPf35cKnUKwSIFxNswAC4h8My8JrcYL
-	 +UY6ijT5Rsnic3cXqLX8jNXOpdg5g+VFp7GwjaLgZBzX++uHcKbK8QwsfIIyKCxQmL7p1
-	 nnFMkCRMwePtb+BrEQIs3ZNcrczqy7yY/xTLLPCaMo1MllHfFwbbL2xYGtUaPJwH49Q==
+	bh=dPm1/7/6WDOhayfUObZewtdb7oUBEZZqv4q7jmkLK3Q=;
+	b=Na1SLvQzEi6ccTXnVNG8Ga53NwL9om+PSpi54rOU1NYZQo3IiJz3mQeBq5D5iHO8Q6L5
+	 EmaK5FmTbLJDfpLrnz9Sn/HCa22hPXmEle2LEnzAgM/bYHhXMPoiojZ2+xMy+FlWBVbuN
+	 o/CrOL7KICxOSn0t/wULo6TH55/arW/8Y3Kv3A8JUK+cYm6rIjzaqnXjBN0ctwRd9kuxj
+	 rl6RjdXE24ZPK9A4ZHnMXnmdqhe3TFQWVK94yap0vNE3bbuerDaDtr8gD5EtCMsWjmhVj
+	 rRN1M+vTIrZeiZXhxJd3zqk48DjQgAGmcIullChSKjrf+8apbYp7x9c/dlxBN0cmnlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UnlJMStS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mD5CwhXE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E12E6606A31F;
-	Wed, 30 Dec 2026 08:02:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FCAF606A683;
+	Wed, 30 Dec 2026 08:03:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UnlJMStS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B38431F000D9;
-	Wed, 30 Dec 2026 08:02:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mD5CwhXE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2FF6A1F008B5;
+	Wed, 30 Dec 2026 08:02:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798617774;
-	bh=DbimlGfl7cjT4eSqjtzIj4Kuov4dmz4Q9Fev4J5WADg=;
+	s=k20260515; t=1798617780;
+	bh=dPm1/7/6WDOhayfUObZewtdb7oUBEZZqv4q7jmkLK3Q=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=UnlJMStS1IWkKMvf1vZLgU2uZV/k6gqeV4qG0BT794lmCnhuq5aaL1YlGLhBmokll
-	 kjF+OIDECT2xLEcQdxoHLBpFuOKw1A9jumo8qLmNYqW1XaAkJBvwAk6l1Ln9/fFP5i
-	 8LgTSsd4If0xhKkYYVVSTwBn0frTA1BPRV/MgRsQRfhyOOiHRQHRbGFCvvXkCANfpc
-	 Sd0RQwVpHFwKey5NxX1A7U+Khfa9LXGnCqXcSJDtTu9gA39+Z9gytPYtyULffveW+V
-	 kOt2HQBbzMQ3Hhq/ZloVBHyR/q4OCatjdSrVGuZXdDSFWjPqh40c/VsaGt0MxbsTCs
-	 LBtDW4E5sO35w==
+	b=mD5CwhXEKFjRrwlQAi25qooPKm4E73rBkMMgyDQ8NYXwxHJqkRupU75qXttG5iU3u
+	 Zlsc9JnXKmREXCmcka2uECBa7IoEo93wsAYs6ZZO1QHhPvYP0eBVWX7EcCoOB3vFqJ
+	 ZcjedTyVBfUjW9C7eR2a7MogdHF5BdVYMRAhfcXsjeRBzbkgV23hskz4wsZsu0ok4+
+	 2X+X9aRwkiCWTgPxfie5gSPwloMELoHTMH7h1RnO/Vdf3eM0XN8c2uCW0dAjd1EQQm
+	 jEGvK89FBoL9nsVhKSow1GiOJfU9sk+wK8DnsmC3V8IDYsiid70urpwVcCGU/lnO9e
+	 nA9itaA/EyEIA==
 X-Mailing-List: linux-arch@vger.kernel.org
 List-Id: <linux-arch.vger.kernel.org>
 List-Post: <mailto:linux-arch@vger.kernel.org>
@@ -51,8 +51,8 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v1 2/7] kho: account restored vmalloc pages in
- NR_VMALLOC
+Subject: Re: [PATCH v1 3/7] x86/boot: skip huge page arguments without a
+ value
 From: Mike Rapoport <rppt@kernel.org>
 To: Pasha Tatashin <tatashin@kernel.org>
 Cc: akpm@linux-foundation.org, arnd@arndb.de, bp@alien8.de, 
@@ -63,57 +63,34 @@ Cc: akpm@linux-foundation.org, arnd@arndb.de, bp@alien8.de,
  linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
  liveupdate@lists.linux.dev, mhocko@suse.com, msalter@redhat.com, 
  nivedita@alum.mit.edu, vbabka@kernel.org
-In-Reply-To: <20261224202839.438231-3-tatashin@kernel.org>
+In-Reply-To: <20261224202839.438231-4-tatashin@kernel.org>
 References: <20261224202839.438231-1-tatashin@kernel.org>
- <20261224202839.438231-3-tatashin@kernel.org>
+ <20261224202839.438231-4-tatashin@kernel.org>
 Date: Wed, 30 Dec 2026 10:02:40 +0200
-Message-Id: <179861776034.2345675.12900014454240923729.b4-review@b4>
+Message-Id: <179861776034.2345675.15821874751270080741.b4-review@b4>
 X-Mailer: b4 0.16.1-dev
 
 Hi Pasha,
 
-> Restoring a vmalloc area bypasses the allocator that charges
-> NR_VMALLOC. VmallocUsed therefore omits the restored pages. When
-> vfree() eventually subtracts them, the counter stays too low even after
-> the area is gone.
+> A bare hugepagesz or a bare hugepages after hugepagesz=1G causes a
+> NULL pointer dereference in the x86-64 decompressor when KASLR is enabled.
 > 
-> Charge the pages after the mapping succeeds and before publishing the
-> vm_struct. This leaves the failure paths with no charge to undo.
+> Without an '=' sign, next_arg() sets val to NULL. parse_gb_huge_pages()
+> passes it to memparse() or boot_kstrtoul(). Since the decompressor can
+> identity-map address zero, the parser may read unrelated memory as the
+> option value instead of faulting.
 > 
-> Fixes: a667300bd53f ("kho: add support for preserving vmalloc allocations")
+> Skip these options as the kernel does and continue scanning for memory
+> limits.
+> 
+> Fixes: 747ff6265db4 ("x86/boot/KASLR: Skip specified number of 1GB huge pages when doing physical randomization (KASLR)")
 > Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
 > ---
->  kernel/liveupdate/kho_core.c | 8 ++++++++
->  1 file changed, 8 insertions(+)
->
-> diff --git a/kernel/liveupdate/kho_core.c b/kernel/liveupdate/kho_core.c
-> index f185cf24f7d98..282821eab7291 100644
-> --- a/kernel/liveupdate/kho_core.c
-> +++ b/kernel/liveupdate/kho_core.c
-> @@ -27,9 +27,11 @@
->  #include <linux/list.h>
->  #include <linux/memblock.h>
->  #include <linux/page-isolation.h>
-> +#include <linux/sched.h>
->  #include <linux/sort.h>
->  #include <linux/unaligned.h>
->  #include <linux/vmalloc.h>
-> +#include <linux/vmstat.h>
->  
->  #include <asm/early_ioremap.h>
->  
-> @@ -1561,6 +1563,12 @@ void *kho_restore_vmalloc(const struct kho_vmalloc *preservation)
->  	if (err)
->  		goto err_free_vm_area;
->  
-> +	/* Balance vm_area_free_pages() when the restored mapping is freed. */
-> +	for (unsigned long i = 0; i < total_pages; i++) {
-> +		mod_lruvec_page_state(pages[i], NR_VMALLOC, 1);
-> +		cond_resched();
-> +	}
+>  arch/x86/boot/compressed/kaslr.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
 
-If we charge only the first page in contiguous chunks like vmalloc does,
-this loop will be faster and we might drop cond_resched() here too.
+I believe this should go via the tip tree, it has nothing to do with
+KHO/liveupdate.
 
 -- 
 Sincerely yours,
