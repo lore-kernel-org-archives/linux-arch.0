@@ -1,108 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798584205;
-	b=ReTfew2Q6JVZQaJamyccH+YUOu/XOItRLUJBD8A42MCC7Y5+P1AR6aYc9TTDueyXmGL3
-	 5cM7OrL+TzXhDE5rKVqKbtcdl6GbXmlvqtbhnUihpL+aizpOVlE6VjHLUKQrHRzn5G3P5
-	 liNn0dhkMPDhLSHEwVlOWbJL3EZiM0E2ucVPJvH80HGO5byt2aVMUsmm4R4XLNjBfu1oV
-	 nCuC6Ku9X/1H4w77/YLAekAN972ER1FV1hQDUi1eRu+YPt8XuLHtDVhjNeUnOUBZRuoiT
-	 ZfT2htLCfFMScrTp+7r3okzNQ1LTlP0Pv+UjXw69heCF5vEqAnia71XKtLMrSuXPP8A==
+	t=1798589138;
+	b=maFTeuBOdDUGxw9mw2N82MPdVIoBWYi2oRHxOxl0+WRXCJVy2vwv++v3D4IOQS7dyewV
+	 bISSndZLTHL0dF11SbtPdXQbC0yN+lnT1e+9oUk1eiOpiU6738yMEKeP7nYygQAoiEyU0
+	 MPvZhWQhi4OEaSmiNVMFmcIjaKlUFpIoIbMo3A4MDn+YYeF/PsiYHCyfPcbNQ1/IerJpZ
+	 J6yibrj4FWbqntryypSSuiKJUR5Q72/LQUiAgZsd76pLjWbiSxjuoL+Bqi/AYboIEcflB
+	 aM5DmTPwcaswSrCQNZCAL5AdcinaFWLEmgN2r1fKMBV7M9adOkj8v8k91kVlF4B4uAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798584205;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=SWasWaTYM5nC34knHt9JFbecjxePj5IWUVJWZp13tTo=;
-	b=VC/paB+rU7wqfOG27J5XGA2GmALyVXsrxzBs4aLjaqUCxQPGomWYNV3YdNOK6UUaHL66
-	 glZsB6rBsMYtC2AG7yswqvdLX50ES310pj24seocmOqMM24rg2mloq3uffNJkTNpNqZQ1
-	 5TUy3bd64XPJLCdFzkuRkvUZs/WtNHT5/ZOeuXht2XPDCKzdwGykyHOdKBV8y+dMG2lgc
-	 LMaKaidJYkMfIIvyEgLBUgLPcot8PVOFlnenkbcLP8+GApejULm0X/n3B4o64dJv4N45x
-	 vnBsB9Hvbhv7F+THvES4ncF6Uym+yO8mFbdUbKaWe4gIZjxHHyT7ItB2h19f4ID1jLg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798589138;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=1+vvCcwRiRhskCLUDvfADDNntL6xK6PrtD+Lr3LdL6E=;
+	b=g9n/GA+xgoUZloXhOu3kfwNiWKOY6GDCR9fz9XeN0xhOYhZkDaLASiQ7KuPq07RjsU1h
+	 lbnwoc0A9nxDuogVtyUBi7zZV/NKOHh0kiE2NfrNCPyMdMaqco9xMUofuOLQ/UC+mtwAT
+	 ABshh+y1yF0gHHNP73K3AEgQ41CkahJSEhZMg2h0KoYMv3CZZUzVsiOcsCwZqbHxZBoR/
+	 0zH5t1daU6KlqE++samhMetH+SayPepkJ7Ks7mpDJMw6lCWHekSpGcv72jzxbWgkl7Nr2
+	 Mfz7gYaDt4w5+iCTrDOEcw6FM1Ki0/W0VB1+gPcqFb+RvXQdNdg0/5xnhQSayJ/w/ew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lhQbK7CH;
-	arc=none smtp.remote-ip=209.85.218.44
-Received: from mail-ej1-f44.google.com (mail-ej1-f44.google.com [209.85.218.44])
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=74.125.231.72
+Received: from mail-oa2-f8.google.com (mail-oa2-f8.google.com [74.125.231.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3BC2606A683
-	for <linux-arch@vger.kernel.org>; Tue, 29 Dec 2026 22:43:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3BC2606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lhQbK7CH
-Received: by mail-ej1-f44.google.com with SMTP id a640c23a62f3a-c5a89895a1dso51944566b.2
-        for <linux-arch@vger.kernel.org>; Tue, 29 Dec 2026 14:43:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798584203; x=1799189003; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=SWasWaTYM5nC34knHt9JFbecjxePj5IWUVJWZp13tTo=;
-        b=lhQbK7CHGU7BwES1ySS5ng9Yx4kkVCdrYSxyt0LkI1uYfqVGwFr6WiP72ZY2fwCPtJ
-         A58TQQCZAAdULmnIqcUYbucCHJd9d8Qys3Ld3SeMQe6vI7Uww7OgSHDbmB6VMUmJXfJi
-         lD2+8d0Yzdd7NEDvDjVaicrM1X8e+vsVxSofArKqVgEPklaHQnn/O3VkWaL6+/7akSW1
-         IAmDoG8fpTzoES+C1oPU/Q9SPSaFLWGilOd49a4STYdT6CiIE5qfm+kZnDJUDdlGrAK1
-         d/Rt3avftFr+m5cv5atAZq17XXZgjE4xN7VRCAL4s7mOd/34JvjG68O6Yy3vZeuWTxtf
-         6FAg==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C927606A682
+	for <linux-arch@vger.kernel.org>; Wed, 30 Dec 2026 00:05:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C927606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oa2-f8.google.com with SMTP id 586e51a60fabf-4ad654ea104so2254467fac.1
+        for <linux-arch@vger.kernel.org>; Tue, 29 Dec 2026 16:05:38 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798584203; x=1799189003;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=SWasWaTYM5nC34knHt9JFbecjxePj5IWUVJWZp13tTo=;
-        b=TGTZ9TCmJ2YoYAKwqDLICBHtA1M6DsqbMZ1JR35CjdsBPOVMB0PqwTDt2/ne0t7iLJ
-         Ib1xwQtl4u9bgnnouxU51iVweqwWBh3+JWAPVm7iemU6wSS0InyYxtXn0NyrYgLuAdUN
-         JYlYdCZU7f8T1kfrQUVHWEmQQsUug/y6qXWw3ZKlslhY0imdrdVAfQeNXIvYPnOW3u2C
-         tJMJA22TlQygyd5Big0RTm/uedQOWFnRdeZB7/oYHZ9ctNJlFUR7SqmdX0yDX2TZM9cQ
-         /b14ScEaX3O/WbAMYzT0miPnuEIK+rZpt35/1pvXe9eJxqmbGCEW7/EGmPea5OFvlyzp
-         sVLQ==
-X-Forwarded-Encrypted: i=1; AL+hErFTMh3jyd+fKiIwNCBtRnmHxY40lx+bFxhhMYhrkO15tE1mLDmXO4SnX/yh9SZyKKmhPR6xuTJxGp1e@vger.kernel.org
-X-Gm-Message-State: AB4q+uH2/1M+3XGxhrpKrqciylPzvK0uj592wuOjlbKQLwfSHWjbJ1/7
-	HyRW8GL4idxC4vv/clmNQZ5+KV84mSXPua3Fhc/OTZDe2nTaGMUYjH17
-X-Gm-Gg: AZFdTZfoLkQNRQzYRNtoMPjQVy8y6WzxzWvR2PqEsJJGUkJ9Szo3NP0tjYyxo+zLhXl
-	avWFIN7iTsSkh0g9fhlw0JtNgR5KyiDvc9yPupTvscZER6PLbwHu8qs6fTV2Y8q1jELiLlnxLKX
-	CqZps0UHCID7Q182xxu0sXjcoWeOKVRKxXAm2Q01M1b0+YDFtuU9zotQ42w8RjThmrSQZJqR6HQ
-	jst78XkJknX7pm4hM8SfZM9cuGwXsyKtlGC6UuCAEULpXDj2B+EEDv+EUqI0DCeKHOx5wouZkIK
-	ZUk7Kkc/H7JRSaWP/tEJd86ojLyQuVKpHeFZwgvnBsmx2gyRNIr97tCZ1NGj8Se5PGxHC1Ds/wQ
-	XmRWpLboQ1N3jB72ah5U7NDuyztvpXdYfunu3HxmZSNT2RDH9J0qFgLEy9y52Ur7RYO1KspxOGC
-	5qTXgQSzCe7yFveNy5ST4yHKYpJCkMmcfXGk2hOK4ND4hihEbFI6h9oZarEP6u7G8y/G8snHGHD
-	xRkGkEZdp0vZc9rxg+/dvSE4lNpXEj9KYVdiHz1g+uoYNZ3AeXAtHPPhFmaL38DUCeNA5+dJO7O
-	cRvhdWXtlBWHxkGOLN25yLPDqAw8eCCrOcXwV2IxyrKRZMFQaP0ackbudzGseAL7TitkmmidNsr
-	2N2AqUJQKHfffQ7DBQBulaqHA13he4nL7qnj6jUZFFGNK+XI26USod85AFPD30Di1+eNaZE+vv0
-	x1TiZKmbYcrA39iNmCd4BHabGzuuqSW6T2OzP9lxz0
-X-Received: by 2002:a17:907:b41d:b0:c59:a8e0:5280 with SMTP id a640c23a62f3a-c59ea82a182mr1305046566b.32.1798584202818;
-        Tue, 29 Dec 2026 14:43:22 -0800 (PST)
-Received: from DESKTOP-NFZVUTU.localdomain ([176.240.168.105])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a6326besm919317666b.50.2026.12.29.14.43.19
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 14:43:21 -0800 (PST)
-From: Utku Erol <utkuerol71@gmail.com>
-To: tsbogend@alpha.franken.de,
-	linux-mips@vger.kernel.org,
-	linux-arch@vger.kernel.org
-Cc: mic@digikod.net,
-	bpf@vger.kernel.org,
-	paulburton@kernel.org,
-	will@kernel.org,
-	peterz@infradead.org,
-	boqun@kernel.org,
-	mark.rutland@arm.com,
-	gary@garyguo.net,
-	nathan@kernel.org,
-	ndesaulniers@google.com,
-	morbo@google.com,
-	justinstitt@google.com,
-	linux-kernel@vger.kernel.org,
-	llvm@lists.linux.dev,
-	Utku Erol <utkuerol71@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] MIPS: atomic: Fix truncated return value of atomic64_fetch_*()
-Date: Wed, 30 Dec 2026 01:43:15 +0300
-Message-Id: <20261229224315.1656672-1-utkuerol71@gmail.com>
-X-Mailer: git-send-email 2.34.1
+        d=1e100.net; s=20260707; t=1798589137; x=1799193937;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1+vvCcwRiRhskCLUDvfADDNntL6xK6PrtD+Lr3LdL6E=;
+        b=ZN7KN6Wo9c5Mx1ByMRPkVaXOfVBeYOfdHO7P7dFefqGDq6s8WGW0pio4i2FQOprehN
+         JEdaf/wMUHu3kVl9WSDez9RCTeKpj8+UXaS3aBSVgo44eX9d3gwaiV0Tu3C8XtQUdFR1
+         ESYAal0HLduAVg0dIbLz22MzF50Qc1Kf0RQ48C2wcHpkx8ImnZoRzjg1BS65c66lSn6T
+         +x0CTZJuC8aODTl+WcO3g8V1Q3U8dBCykEmFs31vMwhxcpYMrCucwq/jcDd1r58KQcth
+         +I0LwbFcPhTDHwDLAv4hs8adVEGvfHb5811Je9oOWlWVSvN32cTR9BlSCfjUVAQ9agoA
+         1AGQ==
+X-Forwarded-Encrypted: i=1; AL+hErF3PetAX2rqNoPpkGY0S+Ya/3nf7xBLX/HVQn7pLMehIWVzTBUNjpJlD/7yfK336LtXoErc4vlsttoe@vger.kernel.org
+X-Gm-Message-State: AB4q+uGSdrShrzyf9xOH4za95A9rfkfT9aH4CNyXkR1qITYA1+dzQy3A
+	JRR4/RGJ1VKej0KLpAPW6wRKdRSTRn12eAXttx0xrr8HjiuNeQ/gE9BCHvel7aA1nPuy7rBrJDS
+	jZ+uSrLZhhmAwFtyNhGB1XNVENaWa9AEfEiffdoSMVs/5iVw6TvGT4iWgGlI=
 X-Mailing-List: linux-arch@vger.kernel.org
 List-Id: <linux-arch.vger.kernel.org>
 List-Post: <mailto:linux-arch@vger.kernel.org>
@@ -112,55 +58,195 @@ List-Unsubscribe: <mailto:linux-arch+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arch+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-Received: by 2002:a05:6808:c2ca:b0:588:9171:c74a with SMTP id
+ 5614622812f47-589a2f42e0cmr21825862b6e.36.1798589137480; Tue, 29 Dec 2026
+ 16:05:37 -0800 (PST)
+Date: Tue, 29 Dec 2026 16:05:37 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b344ad1.be6d0952.1f44bd.0023.GAE@google.com>
+Subject: [syzbot] [arch?] [kvm?] BUG: soft lockup in sys_mount (2)
+From: syzbot <syzbot+925ec48073c550eedcaf@syzkaller.appspotmail.com>
+To: jack@suse.cz, kvm@vger.kernel.org, linux-arch@vger.kernel.org, 
+	linux-ext4@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	syzkaller-bugs@googlegroups.com, tytso@mit.edu
+Content-Type: text/plain; charset="UTF-8"
 
-On a mips64 kernel built with clang 20, Landlock domain IDs are wrong and
-its KUnit tests fail. The IDs start at 2^32 plus a random value, but the
-audit log shows, for example, domain=ffffffffac68650f. All IDs seen there
-in three boots were sign-extended 32-bit values. Over six boots, 3 to 6 of
-the 12 landlock_id tests failed; the number varies because the tests use
-random start values.
+Hello,
 
-ATOMIC_FETCH_OP() declares its temporaries as int also when it generates
-the atomic64 functions, so atomic64_fetch_{add,sub,and,or,xor}() return
-only the low 32 bits of the old value, sign extended. The value in memory
-is correct. ATOMIC_OP_RETURN() uses the right type.
+syzbot found the following issue on:
 
-clang emits a sll for the conversion, which drops the high word. GCC 10
-happens to return the full register there: with the same config the tests
-pass and the IDs are correct. But GCC assumes the range of an int as well,
-and folds a comparison of the result with 2^32 to false. The path without
-LL/SC truncates with both compilers.
+HEAD commit:    9c9253b2eda8 Merge branch 'for-next/core' into for-kernelci
+git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/arm64/linux.git for-kernelci
+console output: https://syzkaller.appspot.com/x/log.txt?x=10f91839580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=17a56a55036ef4ac
+dashboard link: https://syzkaller.appspot.com/bug?extid=925ec48073c550eedcaf
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+userspace arch: arm64
 
-Use the type passed to the macro.
+Unfortunately, I don't have any reproducer for this issue yet.
 
-Found using my test setup and fixed with AI assistance (Claude).
-With the fix, all 12 tests pass and the IDs are above 2^32 in three boots,
-with both compilers. The interpreter uses these functions for BPF_ATOMIC as
-well: with clang, 2160 cases of a BPF test of the 64-bit fetch operations
-returned a wrong value before, and none after. All tests were run under
-qemu-system-mips64el (malta).
+Downloadable assets:
+disk image: https://storage.googleapis.com/syzbot-assets/e592b7e2107f/disk-9c9253b2.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/194ce61e5e54/vmlinux-9c9253b2.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/17c20f101264/Image-9c9253b2.gz.xz
 
-Fixes: a38ee6bb14a4 ("MIPS: atomic: Use one macro to generate 32b & 64b functions")
-Cc: stable@vger.kernel.org
-Signed-off-by: Utku Erol <utkuerol71@gmail.com>
+AI-generated root cause summary:
+CPU 0 triggered a softlockup report immediately upon re-enabling interrupts at
+raw_local_irq_restore(flags) in lock_acquire() (called via fast_dput() from
+do_lock_mount()), while CPU 1 was waiting in csd_lock_wait() for CPU 0 to
+acknowledge a kick_all_cpus_sync() IPI from KFENCE's toggle_allocation_gate().
+Inspection of do_lock_mount() and fast_dput() shows no deadlock, preemption
+leak, or uninterruptible loop (and CONFIG_DEBUG_ATOMIC_SLEEP=y would have caught
+invalid atomic context in dput()'s might_sleep()). Thus, the 29-second stall
+while IRQs were disabled inside lock_acquire() is attributable to
+lockdep/sanitizer execution combined with likely hypervisor vCPU preemption on
+arm64 GCE, where kvm_check_and_clear_guest_paused() is an unimplemented stub
+returning false.
+
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=925ec48073c550eedcaf
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+925ec48073c550eedcaf@syzkaller.appspotmail.com
+
+watchdog: BUG: soft lockup - CPU#0 stuck for 69s! [syz.5.782:12036]
+Modules linked in:
+irq event stamp: 1181
+hardirqs last  enabled at (1181): [<ffff8000869b3a10>] __raw_spin_unlock_irqrestore include/linux/spinlock_api_smp.h:210 [inline]
+hardirqs last  enabled at (1181): [<ffff8000869b3a10>] _raw_spin_unlock_irqrestore+0x38/0x98 kernel/locking/spinlock.c:221
+hardirqs last disabled at (1180): [<ffff8000869b3654>] __raw_spin_lock_irqsave include/linux/spinlock_api_smp.h:153 [inline]
+hardirqs last disabled at (1180): [<ffff8000869b3654>] _raw_spin_lock_irqsave+0x2c/0x7c kernel/locking/spinlock.c:181
+softirqs last  enabled at (1060): [<ffff80008013ab20>] local_bh_enable include/linux/bottom_half.h:33 [inline]
+softirqs last  enabled at (1060): [<ffff80008013ab20>] put_cpu_fpsimd_context arch/arm64/kernel/fpsimd.c:251 [inline]
+softirqs last  enabled at (1060): [<ffff80008013ab20>] fpsimd_restore_current_state+0x39c/0x9c8 arch/arm64/kernel/fpsimd.c:1780
+softirqs last disabled at (1058): [<ffff80008013a7c8>] local_bh_disable include/linux/bottom_half.h:20 [inline]
+softirqs last disabled at (1058): [<ffff80008013a7c8>] get_cpu_fpsimd_context arch/arm64/kernel/fpsimd.c:234 [inline]
+softirqs last disabled at (1058): [<ffff80008013a7c8>] fpsimd_restore_current_state+0x44/0x9c8 arch/arm64/kernel/fpsimd.c:1773
+CPU: 0 UID: 0 PID: 12036 Comm: syz.5.782 Not tainted syzkaller #0 PREEMPT 
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
+pstate: 63400005 (nZCv daif +PAN -UAO +TCO +DIT -SSBS BTYPE=--)
+pc : lock_acquire+0x168/0x320 arch/arm64/include/asm/irqflags.h:-1
+lr : lockdep_recursion_finish kernel/locking/lockdep.c:470 [inline]
+lr : lock_acquire+0x148/0x320 kernel/locking/lockdep.c:5945
+sp : ffff8000963e6dd0
+x29: ffff8000963e6e20 x28: 0000000000000000 x27: ffff0000f7c69d80
+x26: ffff800089894338 x25: 0000000000000000 x24: 0000000000000001
+x23: 0000000000000000 x22: ffff0000d4660740 x21: ffff8000811c379c
+x20: 0000000000000000 x19: 0000000000000000 x18: 00000000ffffffff
+x17: 0000000000000000 x16: 0000000000000000 x15: 0000000000000000
+x14: 00000000000e68fc x13: 0000000000000001 x12: 0000000000000003
+x11: 0000000000000000 x10: 0000000000000003 x9 : 0000000000000000
+x8 : 00000000000000c0 x7 : 0000000000000000 x6 : ffff8000804a39ac
+x5 : 0000000000000000 x4 : 0000000000000000 x3 : ffff8000804b386c
+x2 : 0000000100000002 x1 : ffff0000f7c69d80 x0 : 0000000000000000
+dump_backtrace(regs = 000000003a7f3915 tsk = 0000000000000000)
+Call trace:
+ __daif_local_irq_restore arch/arm64/include/asm/irqflags.h:175 [inline] (P)
+ arch_local_irq_restore arch/arm64/include/asm/irqflags.h:195 [inline] (P)
+ lock_acquire+0x168/0x320 kernel/locking/lockdep.c:5946 (P)
+ __raw_spin_lock include/linux/spinlock_api_smp.h:190 [inline]
+ _raw_spin_lock+0x48/0x60 kernel/locking/spinlock.c:173
+ spin_lock include/linux/spinlock.h:347 [inline]
+ do_get_write_access+0x904/0x1308 fs/jbd2/transaction.c:1054
+ jbd2_journal_get_write_access+0x1d8/0x214 fs/jbd2/transaction.c:1263
+ __ext4_journal_get_write_access+0x84/0x2dc fs/ext4/ext4_jbd2.c:265
+ __ext4_new_inode+0xf74/0x3368 fs/ext4/ialloc.c:1173
+ ext4_mkdir+0x328/0x9a8 fs/ext4/namei.c:2868
+ vfs_mkdir+0x2ec/0x4cc fs/namei.c:5428
+ ovl_do_mkdir fs/overlayfs/overlayfs.h:267 [inline]
+ ovl_workdir_create+0x2ec/0x6e4 fs/overlayfs/super.c:366
+ ovl_make_workdir fs/overlayfs/super.c:718 [inline]
+ ovl_get_workdir+0x298/0x1340 fs/overlayfs/super.c:878
+ ovl_fill_super_creds fs/overlayfs/super.c:1513 [inline]
+ ovl_fill_super+0x1170/0x3730 fs/overlayfs/super.c:1637
+ get_tree_super+0xb8/0x148 fs/super.c:1360
+ get_tree_nodev+0x2c/0x3c fs/super.c:1380
+ ovl_get_tree+0x28/0x38 fs/overlayfs/params.c:747
+ vfs_get_tree+0x90/0x28c fs/super.c:1881
+ fc_mount+0x24/0xac fs/namespace.c:1282
+ do_new_mount_fc fs/namespace.c:3910 [inline]
+ do_new_mount+0x2a4/0x538 fs/namespace.c:3986
+ path_mount+0x5f0/0xa88 fs/namespace.c:4337
+ do_mount+0xe8/0x148 fs/namespace.c:4350
+ __do_sys_mount fs/namespace.c:4563 [inline]
+ __se_sys_mount fs/namespace.c:4540 [inline]
+ __arm64_sys_mount+0x33c/0x388 fs/namespace.c:4540
+ __invoke_syscall arch/arm64/kernel/syscall.c:35 [inline]
+ invoke_syscall+0x98/0x244 arch/arm64/kernel/syscall.c:49
+ el0_svc_common+0xec/0x23c arch/arm64/kernel/syscall.c:121
+ do_el0_svc+0x4c/0x5c arch/arm64/kernel/syscall.c:140
+ el0_svc+0x60/0x1d8 arch/arm64/kernel/entry-common.c:797
+ el0t_64_sync_handler+0x44/0x104 arch/arm64/kernel/entry-common.c:816
+ el0t_64_sync+0x198/0x19c arch/arm64/kernel/entry.S:606
+Sending NMI from CPU 0 to CPUs 1:
+NMI backtrace for cpu 1
+CPU: 1 UID: 0 PID: 12041 Comm: syz-executor Not tainted syzkaller #0 PREEMPT 
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
+pstate: 83400005 (Nzcv daif +PAN -UAO +TCO +DIT -SSBS BTYPE=--)
+pc : __sanitizer_cov_trace_const_cmp8+0x24/0x30 kernel/kcov.c:337
+lr : __sanitizer_cov_trace_const_cmp8+0x24/0x30 kernel/kcov.c:335
+sp : ffff800096027170
+x29: ffff800096027170 x28: fffffdffc38c7880 x27: fffffdffc38c7880
+x26: 0010000000000001 x25: fffffdffc38c7880 x24: 0000ffffb05d4000
+x23: dfff800000000000 x22: 00e00001231e2fc3 x21: ffff800096027640
+x20: 0000000000000000 x19: 05ffc00000020028 x18: ffff8001235c3000
+x17: ffff0001ace733d2 x16: ffff0000c97f3b14 x15: 00000000000000f6
+x14: fffffffffffffff5 x13: 0000000000000001 x12: 0000000000000000
+x11: 0000000000000000 x10: ffff8000960270c0 x9 : 0000000000000000
+x8 : 0000000000000000 x7 : 0000000000000000 x6 : ffff800080cbad38
+x5 : 0000000000000000 x4 : 0000000000000000 x3 : ffff800080a87f98
+x2 : 0000000000000000 x1 : ffff0000c97f3b00 x0 : 0000000000000000
+dump_backtrace(regs = 00000000ab8c009f tsk = 0000000000000000)
+Call trace:
+ __sanitizer_cov_trace_const_cmp8+0x24/0x30 kernel/kcov.c:335 (P)
+ generic_test_bit include/asm-generic/bitops/generic-non-atomic.h:128 [inline]
+ folio_test_head include/linux/page-flags.h:848 [inline]
+ folio_test_large include/linux/page-flags.h:869 [inline]
+ folio_mapcount include/linux/mm.h:2095 [inline]
+ zap_present_folio_ptes mm/memory.c:1783 [inline]
+ zap_present_ptes mm/memory.c:1839 [inline]
+ do_zap_pte_range mm/memory.c:1941 [inline]
+ zap_pte_range mm/memory.c:2043 [inline]
+ zap_pmd_range mm/memory.c:2134 [inline]
+ zap_pud_range mm/memory.c:2162 [inline]
+ zap_p4d_range mm/memory.c:2183 [inline]
+ __zap_vma_range+0x1a7c/0x42fc mm/memory.c:2223
+ unmap_vmas+0x2e0/0x43c mm/memory.c:2292
+ exit_mmap+0x1e8/0x9e0 mm/mmap.c:1315
+ __mmput+0xe0/0x2e8 kernel/fork.c:1192
+ mmput+0x70/0xa8 kernel/fork.c:1215
+ exit_mm+0x13c/0x1f0 kernel/exit.c:586
+ do_exit+0x518/0x1a64 kernel/exit.c:967
+ do_group_exit+0x198/0x238 kernel/exit.c:1123
+ get_signal+0x104c/0x1130 kernel/signal.c:3113
+ arch_do_signal_or_restart+0x288/0x444c arch/arm64/kernel/signal.c:1646
+ __exit_to_user_mode_loop kernel/entry/common.c:66 [inline]
+ exit_to_user_mode_loop+0x70/0x17c kernel/entry/common.c:101
+ __exit_to_user_mode_prepare include/linux/irq-entry-common.h:207 [inline]
+ syscall_exit_to_user_mode_prepare include/linux/irq-entry-common.h:230 [inline]
+ arm64_syscall_exit_to_user_mode arch/arm64/kernel/entry-common.c:147 [inline]
+ el0_svc+0x12c/0x1d8 arch/arm64/kernel/entry-common.c:798
+ el0t_64_sync_handler+0x44/0x104 arch/arm64/kernel/entry-common.c:816
+ el0t_64_sync+0x198/0x19c arch/arm64/kernel/entry.S:606
+
+
 ---
- arch/mips/include/asm/atomic.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
 
-diff --git a/arch/mips/include/asm/atomic.h b/arch/mips/include/asm/atomic.h
-index ba188e77768b..9b246de2e2df 100644
---- a/arch/mips/include/asm/atomic.h
-+++ b/arch/mips/include/asm/atomic.h
-@@ -106,7 +106,7 @@ arch_##pfx##_##op##_return_relaxed(type i, pfx##_t * v)			\
- static __inline__ type							\
- arch_##pfx##_fetch_##op##_relaxed(type i, pfx##_t * v)			\
- {									\
--	int temp, result;						\
-+	type temp, result;						\
- 									\
- 	if (!kernel_uses_llsc) {					\
- 		unsigned long flags;					\
--- 
-2.34.1
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
 
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
+
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
