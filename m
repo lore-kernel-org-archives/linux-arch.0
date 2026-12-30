@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798646861;
-	b=3tpEBb+cI+RXUgoVK7gENQrDrBZZJtZi6Mo1pGvd02FAfQ0d/6D8Ps2I7hILAxYe/M+A
-	 0dCj1qB6b6MyRRMD4ERTAe7Has0R0Q1a6WLt9GB3z2A0/PE1ShhYdURkrMB4dOM0u/HYH
-	 v7oiDKRlBC8YpES7muBRIUU7kPqt6l9rELp4R33kjlmaOBfv6JeXV4jpor43MIuUGWO2t
-	 627M5Pu9F1S8Z0soVQKOG/X/UIOkn4dzOvH9PnsnxeYC0itqiHvkxr8H+ICcJoxWM+6aV
-	 KX4R8FP8K++vvcTOSpiH1cnLqk4zAxyPxUX46vKUkg3ug61WJ+XoQoSeHG6d9Xq0Tdw==
+	t=1798647883;
+	b=yhDoOWMpuM08I2xFD5dXHeibmw8fFKZ2jwF2rJCho3hYZYkl3BfH44DbKA+h3rSKEkuH
+	 S9qQA8s6SpC3uIiBzHDtSAYDQLfQ3NXVDfND/ua0QbqY8TgFYk0JK8WjQkb7o4jF7RhfZ
+	 lD87th0NA+Ieeqg7Z5jOqLQo2bNvmR5i1u2QW38sWJoS+zzGJClnWTlbinRTRCwfRBibR
+	 TT8jHI4pXCHCjCK4m0MnLcxLrVaUBGyQoI6iKDFyJpKC7olAC3IGKa3VVjXVp/p95iFos
+	 pV0jfRgfm1egGLKyaVpBUTGAJTY4mfHwocJ5hFb4r0j7r6Jel8eeATpCNw7e1WJ1h9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798646861;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798647883;
 	h=Received:DKIM-Signature:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
 	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=0+VgBL0UuC+5bo1YxT2EM5cBD+dpbRvQgpRuFMjNU2s=;
-	b=a4XumnAlMbH82HRqczWGIrf18quEcuy27vH4yZwMPYhwIGCUmTH1UdQKEGsBs8Lps42+
-	 o8BmEMem/wjwXQklkOoAAxxyHN37wbf12MDMcsi+YPdjmzUBtjKpD7GdtyYbXRxASwwko
-	 VBx+E3EUct4GT5RRx4dYc6dDcTNccrSuPazJye+AY8jPl274PsJC0z0g6vlVHaQgN8AvB
-	 cH78h5op7uYvi2JqROGBLG0pKvQQajAzuBcXbNm9O2lQx7hWF7QRVVajg2F5rBaVB22a8
-	 Ebbjqz7YxKtug3ag1wTwA0LU3HgCXVCU2YJNn0b/1Y9IZqPOk/Tr1vae5wruo/eqLtQ==
+	bh=0bwiNNm/7Gp0HYWwqwrYiAxkQmqiwcpeKOrv58F86ww=;
+	b=sssB/yX9t7yjfndi90O+EXYA8QiqY9S1yyNbeeEyydjnUP98k2mBJ2ol96NHx8Xz+sPU
+	 7PJTh753Z0mZ3APGj46S3stFGYEPk8Jfz6Or8pbJn7Qm/2iQJ/OfJU7fyosVHM/PCr+9A
+	 4gEaoZIerrwrPxVYUXWWQxl+SgFG51BAf5h+ez7gQeoQTcw8ZUd/1bSw50NjpC7xmtt3o
+	 nCQYtvU2sGuMU+EAMIjcWw0U8uWImaypLxXs44GEYNto9YBu8jvaHY0cXBlvQQhFCHa0K
+	 zCOCjSFTT4xfRuBVaKkd/8rMI2SFjACwWzl/X5F1skdbKRvimSmuyVyfXQ2uyRVZg9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=obxScStn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YvvkUxFz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8822D606A31F;
-	Wed, 30 Dec 2026 16:07:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11C29606A31F;
+	Wed, 30 Dec 2026 16:24:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=obxScStn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 921041F000D9;
-	Wed, 30 Dec 2026 16:07:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YvvkUxFz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E74D1F000D9;
+	Wed, 30 Dec 2026 16:24:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798646861;
-	bh=0+VgBL0UuC+5bo1YxT2EM5cBD+dpbRvQgpRuFMjNU2s=;
+	s=k20260515; t=1798647882;
+	bh=0bwiNNm/7Gp0HYWwqwrYiAxkQmqiwcpeKOrv58F86ww=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=obxScStnjyjsRKvmPz9xuigPIjg7VsrqolMEuCARPuj0qFIQawsaFD9Tv7kLCrld/
-	 HC3VnFx7UtGpjhbqvolQuIcpi7aHPWKhUsw8174sCbJcE9HQqiWIa6WsD/ZT0LFb1z
-	 E+Bz1NPY6FntI5ONxTPf7zPCeEa1zzu4ug1XINPw1QsmO5T95hPJT6U2vpwgOgkWVu
-	 mSX6aHkuchaaSr9ro5S2Tzg1SfVgVz4qaCUAvI25H6RM5D9uhnUeV7RYdFc+6sL7EM
-	 1dlj6lXLL76GWaN7qeBCo/vmV13e/fyVmPZN8g5gcps0HJNCrOuaN1vgRtxLDQcxQM
-	 SuwysmaL3aHLg==
+	b=YvvkUxFzgngucoasUu+K4ICtw3NjrYuxPW9IKxt7U8O5nwEVngsuaWnozmgVbAl+K
+	 e6b/kGwKi5+9WEl1ZPdhTpYB+9IEAkpMiZJU+YeYDewOvnkzrRcV3QgkmU01o7nIJ5
+	 YpM4nBfHe5d3l84iE/KQztAQYkUkmG9CwCHXBULsSKgsjuIasfvfy7vXz4SkuZn8IS
+	 3ulC1Bkg70629hXuzY9PD8JB7TMhyvxUTpXtxubFhR/iegIQeXbJmRseplwML4NEfA
+	 2Uo9TFyDfjXjC8LniwrfXlUiGjfhZVvuxb1oVlEPeCY1JIZT69FLUUx4knbAQJFRzw
+	 84ljuZDtViARg==
 X-Mailing-List: linux-arch@vger.kernel.org
 List-Id: <linux-arch.vger.kernel.org>
 List-Post: <mailto:linux-arch@vger.kernel.org>
@@ -51,8 +51,8 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v1 4/7] mm/early_ioremap: check the mapping size before
- counting pages
+Subject: Re: [PATCH v1 5/7] kho: validate the bootmem array address and
+ length
 From: Pasha Tatashin <tatashin@kernel.org>
 To: Mike Rapoport <rppt@kernel.org>
 Cc: Pasha Tatashin <tatashin@kernel.org>, akpm@linux-foundation.org, 
@@ -63,60 +63,65 @@ Cc: Pasha Tatashin <tatashin@kernel.org>, akpm@linux-foundation.org,
  linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
  liveupdate@lists.linux.dev, mhocko@suse.com, msalter@redhat.com, 
  nivedita@alum.mit.edu, vbabka@kernel.org
-In-Reply-To: <179861776034.2345675.9769484159773129082.b4-review@b4>
+In-Reply-To: <179861776034.2345675.12384196765224233417.b4-review@b4>
 References: <20261224202839.438231-1-tatashin@kernel.org>
- <20261224202839.438231-5-tatashin@kernel.org>
- <179861776034.2345675.9769484159773129082.b4-review@b4>
-Date: Wed, 30 Dec 2026 11:07:38 -0500
-Message-Id: <179864685836.942462.13747376399816006890.b4-reply@b4>
+ <20261224202839.438231-6-tatashin@kernel.org>
+ <179861776034.2345675.12384196765224233417.b4-review@b4>
+Date: Wed, 30 Dec 2026 11:24:40 -0500
+Message-Id: <179864788013.942462.9275114343775295826.b4-reply@b4>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1272; i=tatashin@kernel.org;
- h=from:subject:message-id; bh=zUrA6Ff6OKBBmuolWjG9iDb4OkGbF8NvlRKQPEcS0CQ=;
- b=kA0DAAoBu3coTNtzet4ByyZiAGs1LEqhsmmjDPYizhl8SFPLnahkdtQ2BOyzeexm4OHRkCk33
- okCMwQAAQoAHRYhBEExqpPstG8a8H82Yrt3KEzbc3reBQJrNSxKAAoJELt3KEzbc3reYlgP/371
- e/EhnJzp1Vwrjl/A+ep0/pz/nK7Mr8QmM0XNWbOdsRhrgfVdzIUb/iKfmOvh6VvgXvLy6XgzsXd
- 2rkJCGRRv0wGVJMsRQVc8wlzuZoRMxiw3oW82XbqlAqw+GkP+iry3rwVyi4XzLVC++apgE3FWSc
- KyL9d2rl0QwVQE3xHiSLJW1DCR/Dp/HGp+TqdN542v1tZoVukLoPW9hRUKvTEb+ppPDvcuhiyEp
- i6gGz35Q+T6/38Te4TTAOtYXJt0L0QArkDkzWlo/YVUYIspsreP5QAvCHUSYjrfMGR87iETRzmS
- VTz4b6P6iLKpcmu5IWL0XSzk7ZLCoN5EcJGC5COUq7+DWLF8mI8COuPIVLWq2FQB/gOX370srRQ
- /TN4f93hBxSmoYXF8tItmMmRhjBdEba2saz7iJpWBvO1dA4dScKcTt0bCpwubdsCmC3i3GPBsd2
- V8cwE+XLjxCIn+Ck9k0QlHl7g3LRglu7KoeuNUc294hrJyQsMnQv1h28UQn5m4OdxyQFsW/NX60
- AH5Aw5dQGRmW478HhelWl/mewS9kV3xTc2HQ9e6U+wBJrsAd1xzNgRjP6JAGOXPXA1j9P4u6JhC
- 3ojxfekZ5u1ZSe7JGQC8HRtdGDWaoTd9rkcpe1XBjFtm56zNJdqlrtAQ8SSVMEJS0pltheWl6Xp
- Tk+NK
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1746; i=tatashin@kernel.org;
+ h=from:subject:message-id; bh=3A9ejwJLtY89NCN2qrYxHq9JnRJ6T2zzXkViNxdGDp8=;
+ b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrNTBI/2BW1IdkhCwhqrB1Ds8+0kosuWBzNWWSy
+ IeBtY92F2aJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCazUwSAAKCRC7dyhM23N6
+ 3sEVEADH+yZPsEo/OO6KvUMepUIxbdCNHuSXH5ucUSHr+ic2RYmvO6u8WqHMwlttcnZDe2cjbTe
+ w9aZqnreStTtsz2dMaquXrGuZgte9u6M/WEgBMNWhm+YVXWLBtxNuw3f4oDS7/X+3meFWZKnq7P
+ Fooy13X4uRXLv0EgcJh9eY4wpsNtHl8t8csOsB95Zd5D2KR99beW6vondDab0C8iFsu78zGfEbR
+ XuJD7+zAgYVbGvAdIV46Bsi9WSlDAEieJPTYFQgx0xO6vo6a54c++dqGG71MYgUCvCVLTIBHCAS
+ xnF8GTz2JNnlwxbg1Rqgr8vN3sWlQPD/6YLlxb8LX3PpYNfY4Xx288g/impM1khxfQRnKMarYDt
+ mc7S5hVlVUOwWv+kLtJQdSrC1JNwNqnWp/vNA1OSSeZN1nLq7dTqOp6hKoaemE1J+s4TH+QL09M
+ YMNN9tHoKkqYPQcOreBJI0L2Yj/bfGOGDYm+oHv4X5976wsFy8fEWCNaIGvvhv1db6dSro/PrYO
+ SeaLtglJvRtPRieR97S1i2Rs0kDbRxny3EHQclQopyqcHl5uosJWYX6VFDeVVooSA5+wmXM1/8y
+ L2rxfmuUnJslV8ZoJxKDJsJ0ixQh+kWgWbC/5K4Y5rP/AIMe03jcaWR9fJFJYNp2Q8WSkWHlW+H
+ xtlFm5YrVivKJ/g==
 X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
  fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
 
 On 2026-12-30 10:02:40+02:00, Mike Rapoport wrote:
 > Hi Pasha,
 > 
-> > __early_ioremap() converts the rounded mapping size to an unsigned int
-> > page count before checking whether it fits in a fixmap slot. On a
-> > 64-bit kernel with 4 KiB pages, a page-aligned request for 16 TiB plus
-> > one page truncates to one page. The caller receives a non-NULL pointer
-> > but only the first page is mapped.
+> > early_memremap() checks whether a range fits in a mapping slot, but it
+> > cannot tell whether the address is aligned for struct kho_bootmem or
+> > whether the length describes a whole number of entries. A partial last
+> > entry would be silently ignored when computing the entry count.
 > 
-> How realistic it is to get an early_ioremap() request for 16 TiB plus
-> one page?
+> What is a real world scenario when this can happen?
 
-It's a defensive fix, not realistic with valid data. I'll drop the
-Fixes: tag and update the commit message accordingly.
+This is defensive hardening  (which is why I omitted Fixes:), and also
+emphasized about this in the cover letter.
 
 > 
-> > Check the original byte count against the space left in the slot after
-> > accounting for the offset into the first page. This bounds both the
-> > addition used to round up the mapping size and the resulting page count.
-> > Reuse the same slot limit as copy_from_early_mem().
+> > Reject a zero or misaligned address, an empty or partial array, and a
+> > range that wraps or exceeds one early mapping slot. Account for the
+> > offset into the first page when applying the 256 KiB limit. This lets
+> > kho report invalid handover data and skip revival without triggering a
+> > WARN_ON() in __early_ioremap().
 > > 
-> > Fixes: 9e5c33d7aeee ("mm: create generic early_ioremap() support")
-> > Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
-> > ---
-> >  mm/early_ioremap.c | 21 ++++++++-------------
-> >  1 file changed, 8 insertions(+), 13 deletions(-)
+> > Put the checks in a shared helper so the x86 decompressor can use them
+> > before choosing a physical KASLR slot. It reads the array directly,
+> > before the receiving kernel calls early_memremap().
 > 
-> MM material? :)
+> Do we really need to touch the decompressor? Isn't rejecting handover in
+> kho_populate() enough?
 
-Agreed, I'll drop it from this series and send it separately to mm.
+The decompressor runs before kho_populate(), and process_kho_entries()
+dereferences kho->bootmem_addr with no checks. So a bogus address/size
+can hang before kho_populate() is ever reached. Also, if bootmem_size
+is smaller than one entry, process_kho_entries() returns false and lets
+KASLR fall back to EFI/E820 instead of keeping the loaded address. Once
+kho-ro allows FDT-only records without bootmem, keeping the kernel at
+its loaded address is safer than randomizing into EFI/E820 if kho=ro is
+omitted or overridden.
 
 -- 
 Pasha
