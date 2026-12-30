@@ -1,68 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798645973;
-	b=boL4Id5BXnbTpZI7w+SMiknXIBJTsd2T1uxvj1IDXM4epf6YSNzF7mARF7MXyATcXxBp
-	 D/bgDWvSa4WPxqvWHd/fY2sdakeWrQPQmKEWpRrkfJg6L8nAaOmUeOyKEbCgDo9hp0hfY
-	 JyabQ089TI5DVhDAXV3uJPJWzmadpNETwXW09VFnWT+02kQmcOv4XZa8fKi9VipPmsc3s
-	 gnEQM5ix52XM2EOrHiC86YLzzOEk41kb82lWmglVLe+Z0wYCPoCG6euWaCapvLDcoyCLq
-	 1VywwmtgqShiJmoSeyfUueQl4xxN8+rq5q667pBbg1ZxqucaZeAgdeCfhiOJ/p0Kwow==
+	t=1798646861;
+	b=3tpEBb+cI+RXUgoVK7gENQrDrBZZJtZi6Mo1pGvd02FAfQ0d/6D8Ps2I7hILAxYe/M+A
+	 0dCj1qB6b6MyRRMD4ERTAe7Has0R0Q1a6WLt9GB3z2A0/PE1ShhYdURkrMB4dOM0u/HYH
+	 v7oiDKRlBC8YpES7muBRIUU7kPqt6l9rELp4R33kjlmaOBfv6JeXV4jpor43MIuUGWO2t
+	 627M5Pu9F1S8Z0soVQKOG/X/UIOkn4dzOvH9PnsnxeYC0itqiHvkxr8H+ICcJoxWM+6aV
+	 KX4R8FP8K++vvcTOSpiH1cnLqk4zAxyPxUX46vKUkg3ug61WJ+XoQoSeHG6d9Xq0Tdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798645973;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=JT4igdmq+ARvgkVpJpRnsXFmMxabfKz7drxl78YOpZc=;
-	b=v5zc4rEdVffB5S/3RUUJYplOr6xcu90HaF+yzoLN1YXXsFDWgc8DbbwJ6ZtSx4eJYfdL
-	 R+7N36NkUMEQbWIDHG9J8Sd0YxeFxVx8xWuOKwroeQ/m06uN9gId1HHUeKQiVNauZubAZ
-	 7n0BANGdOP7CLeEcl3ApIUiVzPmCriKLFo5FoOo65jJVTfNzn29711jheOB7cYdTDcFLJ
-	 5KC9ozxShYIhQrcgoyBZot/cfJjG5cHlX1QISuQHaYa+rFclcxCLcamXFOIbb1+j8jhdZ
-	 ZkDp3esUlLYB8psz3dQ7SgQfA5/JmI2ClqNJFlbUfkUg0MkIOLthTaiQDaDlbdd4ceg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798646861;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=0+VgBL0UuC+5bo1YxT2EM5cBD+dpbRvQgpRuFMjNU2s=;
+	b=a4XumnAlMbH82HRqczWGIrf18quEcuy27vH4yZwMPYhwIGCUmTH1UdQKEGsBs8Lps42+
+	 o8BmEMem/wjwXQklkOoAAxxyHN37wbf12MDMcsi+YPdjmzUBtjKpD7GdtyYbXRxASwwko
+	 VBx+E3EUct4GT5RRx4dYc6dDcTNccrSuPazJye+AY8jPl274PsJC0z0g6vlVHaQgN8AvB
+	 cH78h5op7uYvi2JqROGBLG0pKvQQajAzuBcXbNm9O2lQx7hWF7QRVVajg2F5rBaVB22a8
+	 Ebbjqz7YxKtug3ag1wTwA0LU3HgCXVCU2YJNn0b/1Y9IZqPOk/Tr1vae5wruo/eqLtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=t+AOg1Dc;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0F63B606A31F;
-	Wed, 30 Dec 2026 15:52:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F63B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=obxScStn;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8822D606A31F;
+	Wed, 30 Dec 2026 16:07:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=t+AOg1Dc
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id C8BF2497;
-	Wed, 30 Dec 2026 07:52:49 -0800 (PST)
-Received: from arm.com (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 3B1033F673;
-	Wed, 30 Dec 2026 07:52:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1798645972; bh=+PM3BA/v1GVYC4d7fvpmT/eElTOcPVUyS4LVpl5ZFIk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=t+AOg1Dcl3v3KHygiEVjq4yccpShMbSsHGqKh3pUpxOrbtgTfSZA9rJEtMV40IhJt
-	 s/YTaHcOttTpjTh0w8+SKmPAsd5jHUuG7PViVXX6APmmvp9cPHzGfiv/zo59o9G26P
-	 wLOyX4IQdqu5o4FE75YKWi9M/d+D2f+eswzFaBjk=
-Date: Wed, 30 Dec 2026 15:52:43 +0000
-From: Catalin Marinas <catalin.marinas@arm.com>
-To: Linu Cherian <linu.cherian@arm.com>
-Cc: Will Deacon <will@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Ryan Roberts <ryan.roberts@arm.com>,
-	David Hildenbrand <david@kernel.org>, Dev Jain <dev.jain@arm.com>,
-	"Aneesh Kumar K . V" <aneesh.kumar@kernel.org>,
-	Nick Piggin <npiggin@gmail.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	linux-arm-kernel@lists.infradead.org, linux-mm@kvack.org,
-	linux-arch@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 2/2] arm64: Remove level 3 TTL hint from flush_tlb_page
-Message-ID: <azUoy2DATc56T5S9@arm.com>
-References: <20261222044404.275475-1-linu.cherian@arm.com>
- <20261222044404.275475-3-linu.cherian@arm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=obxScStn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 921041F000D9;
+	Wed, 30 Dec 2026 16:07:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798646861;
+	bh=0+VgBL0UuC+5bo1YxT2EM5cBD+dpbRvQgpRuFMjNU2s=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=obxScStnjyjsRKvmPz9xuigPIjg7VsrqolMEuCARPuj0qFIQawsaFD9Tv7kLCrld/
+	 HC3VnFx7UtGpjhbqvolQuIcpi7aHPWKhUsw8174sCbJcE9HQqiWIa6WsD/ZT0LFb1z
+	 E+Bz1NPY6FntI5ONxTPf7zPCeEa1zzu4ug1XINPw1QsmO5T95hPJT6U2vpwgOgkWVu
+	 mSX6aHkuchaaSr9ro5S2Tzg1SfVgVz4qaCUAvI25H6RM5D9uhnUeV7RYdFc+6sL7EM
+	 1dlj6lXLL76GWaN7qeBCo/vmV13e/fyVmPZN8g5gcps0HJNCrOuaN1vgRtxLDQcxQM
+	 SuwysmaL3aHLg==
 X-Mailing-List: linux-arch@vger.kernel.org
 List-Id: <linux-arch.vger.kernel.org>
 List-Post: <mailto:linux-arch@vger.kernel.org>
@@ -72,20 +49,75 @@ List-Unsubscribe: <mailto:linux-arch+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arch+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261222044404.275475-3-linu.cherian@arm.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v1 4/7] mm/early_ioremap: check the mapping size before
+ counting pages
+From: Pasha Tatashin <tatashin@kernel.org>
+To: Mike Rapoport <rppt@kernel.org>
+Cc: Pasha Tatashin <tatashin@kernel.org>, akpm@linux-foundation.org, 
+ arnd@arndb.de, bp@alien8.de, dave.hansen@linux.intel.com, david@kernel.org, 
+ mingo@redhat.com, pratyush@kernel.org, tglx@kernel.org, x86@kernel.org, 
+ baoquan.he@linux.dev, catalin.marinas@arm.com, graf@amazon.com, 
+ hpa@zytor.com, liam@infradead.org, linux-arch@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+ liveupdate@lists.linux.dev, mhocko@suse.com, msalter@redhat.com, 
+ nivedita@alum.mit.edu, vbabka@kernel.org
+In-Reply-To: <179861776034.2345675.9769484159773129082.b4-review@b4>
+References: <20261224202839.438231-1-tatashin@kernel.org>
+ <20261224202839.438231-5-tatashin@kernel.org>
+ <179861776034.2345675.9769484159773129082.b4-review@b4>
+Date: Wed, 30 Dec 2026 11:07:38 -0500
+Message-Id: <179864685836.942462.13747376399816006890.b4-reply@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1272; i=tatashin@kernel.org;
+ h=from:subject:message-id; bh=zUrA6Ff6OKBBmuolWjG9iDb4OkGbF8NvlRKQPEcS0CQ=;
+ b=kA0DAAoBu3coTNtzet4ByyZiAGs1LEqhsmmjDPYizhl8SFPLnahkdtQ2BOyzeexm4OHRkCk33
+ okCMwQAAQoAHRYhBEExqpPstG8a8H82Yrt3KEzbc3reBQJrNSxKAAoJELt3KEzbc3reYlgP/371
+ e/EhnJzp1Vwrjl/A+ep0/pz/nK7Mr8QmM0XNWbOdsRhrgfVdzIUb/iKfmOvh6VvgXvLy6XgzsXd
+ 2rkJCGRRv0wGVJMsRQVc8wlzuZoRMxiw3oW82XbqlAqw+GkP+iry3rwVyi4XzLVC++apgE3FWSc
+ KyL9d2rl0QwVQE3xHiSLJW1DCR/Dp/HGp+TqdN542v1tZoVukLoPW9hRUKvTEb+ppPDvcuhiyEp
+ i6gGz35Q+T6/38Te4TTAOtYXJt0L0QArkDkzWlo/YVUYIspsreP5QAvCHUSYjrfMGR87iETRzmS
+ VTz4b6P6iLKpcmu5IWL0XSzk7ZLCoN5EcJGC5COUq7+DWLF8mI8COuPIVLWq2FQB/gOX370srRQ
+ /TN4f93hBxSmoYXF8tItmMmRhjBdEba2saz7iJpWBvO1dA4dScKcTt0bCpwubdsCmC3i3GPBsd2
+ V8cwE+XLjxCIn+Ck9k0QlHl7g3LRglu7KoeuNUc294hrJyQsMnQv1h28UQn5m4OdxyQFsW/NX60
+ AH5Aw5dQGRmW478HhelWl/mewS9kV3xTc2HQ9e6U+wBJrsAd1xzNgRjP6JAGOXPXA1j9P4u6JhC
+ 3ojxfekZ5u1ZSe7JGQC8HRtdGDWaoTd9rkcpe1XBjFtm56zNJdqlrtAQ8SSVMEJS0pltheWl6Xp
+ Tk+NK
+X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
+ fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
 
-On Tue, Dec 22, 2026 at 10:14:04AM +0530, Linu Cherian wrote:
-> flush_tlb_page API callers do not guarantee the cached translation
-> to be always present in level 3 of the page table.
+On 2026-12-30 10:02:40+02:00, Mike Rapoport wrote:
+> Hi Pasha,
 > 
-> Fix this by partially reverting commit 752a0d1d483e
-> ("arm64: mm: Provide level hint for flush_tlb_page()")
-> to remove the level 3 TTL hint from __flush_tlb_page().
+> > __early_ioremap() converts the rounded mapping size to an unsigned int
+> > page count before checking whether it fits in a fixmap slot. On a
+> > 64-bit kernel with 4 KiB pages, a page-aligned request for 16 TiB plus
+> > one page truncates to one page. The caller receives a non-NULL pointer
+> > but only the first page is mapped.
 > 
-> Fixes: 752a0d1d483e ("arm64: mm: Provide level hint for flush_tlb_page()")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Linu Cherian <linu.cherian@arm.com>
+> How realistic it is to get an early_ioremap() request for 16 TiB plus
+> one page?
 
-Reviewed-by: Catalin Marinas <catalin.marinas@arm.com>
+It's a defensive fix, not realistic with valid data. I'll drop the
+Fixes: tag and update the commit message accordingly.
+
+> 
+> > Check the original byte count against the space left in the slot after
+> > accounting for the offset into the first page. This bounds both the
+> > addition used to round up the mapping size and the resulting page count.
+> > Reuse the same slot limit as copy_from_early_mem().
+> > 
+> > Fixes: 9e5c33d7aeee ("mm: create generic early_ioremap() support")
+> > Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
+> > ---
+> >  mm/early_ioremap.c | 21 ++++++++-------------
+> >  1 file changed, 8 insertions(+), 13 deletions(-)
+> 
+> MM material? :)
+
+Agreed, I'll drop it from this series and send it separately to mm.
+
+-- 
+Pasha
+
