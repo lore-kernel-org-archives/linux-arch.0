@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798652279;
-	b=fze5RxjV3HBpOkggLxrIEk8Nime8YpI/vuAz77whOqj3bYDDNChLDye3NQlQoBT3c4AB
-	 2W522WE1Ahh/flPGZf2K7kY36sUGshY3LoWigED2AdRPRQHS8sG/lYJGXHYrUhXKA7XmV
-	 P8aQKZC0X5KS3TH3ZZ4lWMlO1YqTucbfIrqfOAvjCLb4vZLxGFOxQB5obJ+Af7DZknWib
-	 CSBzKBbocsnMu0T13QMHxjzMZUh0upH1BlGVaorv7U9tG24ab6iSMcH5qNXQ05og/IkNG
-	 j2bHPcf4mcx+POGDjdTRiCmV793/JsasEsUC/G+8EfTERwuyIgJgQeWMCc2osA8L+oA==
+	t=1798652284;
+	b=g/gTazwztreIUXLwasFg5AKkvkU74pf+2ubvv/oku4gNLf72rObZ4gy+8rKAEsqr94We
+	 6e4PEj+DNLCIpuuAsE17UKfZoDN9lFPr+dTTTCE/04Hr4hO9V9+9n/7H1K4CUhkdvZ4uu
+	 D3ta7WpEKUMThtEb+SbcViWR0HQWIhrGAvBNM35S/sVUP+G7cAgcyuOWNI4QdW4F12CDF
+	 Z8baYArGOEj8Uq0iHLYxAsGnq5vpO8T2X3nZMznuvsjm+sM24kEYdTEMSGzu4b1/alPtM
+	 oFEk4mnD+9073lF3zGeKxwOiXAmLprd+5A03/ilX2l7ZyfLQ1z4acx+54/t5Xr6TGsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798652279;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798652284;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=8aCLESdIpo6Tk/B1awaSpf7bcHaATDh9xv7FQZTUePs=;
-	b=3eJYekeBDW9CdTQ5Dxz1YLmln9vCT4FRAc917FV6j+p4NfQIUlSph7fGhJRVvRFH9ld1
-	 YJ7rmMrDfMvVqIPoRMdiRCcMErArOgvVHhDXTs1p4z/GNFa2CloiNJn7tDNSps1D/kiBV
-	 A7zZmgjzrDOuUYg6LBTDggwJq+uL0YE487gN0ywdo4Y5nnowLqVbFTmBcfI6niuRVrb8h
-	 f2K6/+U48NbOTB7pB5pUhBB8JIGdszEcxgqho/b2SQfyAvmZrsu3gSHX0xlzjgiRIhdW2
-	 0siloP2/z9Lpj6voe1nmx4Uy8iydQeklZRewWHNCr8/LKbq6fCVnwQAAReUigJAumMA==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=AQh8p/ZWPekuXEJOdE4z/icCCL63xAiNUPBfNDIM0Bo=;
+	b=s3TnqZam+Y//34kfXusofT4d5wZLqaR4fizdSHWt3XHKgS8s5LKxboutxkFUynYIpviI
+	 uocZf7aBygYx25s2pNc9ImY1To0URu/OgC87uKxCLajuFyYpQ9ua+oq1H8qLEuEWXZR1N
+	 UrnEPtYxk5uy02kxeWMnaHRtY4y2Z/ASjno99QQ6sNpYdJIknm/bAp39nqUHUkNNAs7ne
+	 34sCGOIl1CNC6l77guxOzO/seO/xttCF1/DV6Fe+KMPGCR1AwcpJl+DuVCVm9qIi5jg86
+	 lZfv8t0eQC4oMjJ51peU/GtYECriTix2Jk/dO6X3UkrYwPFmw614bU9SDOuUjOWY79A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JtM41RFR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VQfRfqkB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F22AB606A31F;
-	Wed, 30 Dec 2026 17:37:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 605B7606A6A9;
+	Wed, 30 Dec 2026 17:38:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JtM41RFR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE1BD1F000C2;
-	Wed, 30 Dec 2026 17:37:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VQfRfqkB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E4E0F1F00A0A;
+	Wed, 30 Dec 2026 17:38:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798652278;
-	bh=8aCLESdIpo6Tk/B1awaSpf7bcHaATDh9xv7FQZTUePs=;
-	h=From:To:Cc:Subject:Date;
-	b=JtM41RFRsDas1sygxgvYVx33wssJKDyFLofKi5g2ywp9rwXdvc17Y8Lubr1RQCTYg
-	 FxldLKCYML4ZYAI5QSUJMeV7eRlsn2G7546ucdacWDhBdHBJIb25or9MJKY89xnjSh
-	 tdJs/Gs4NQow2OfmHM1Io45oGvgCkRySklqA5mAiHmonOOdKzVoOCKOmnbhzx4LP5A
-	 sxFHCx4ZHkKVaO1QWWSTsZ0TZdzv7aUEATBpAZ64M+8MJj1rWE8D51elA1j3MjXgPE
-	 UpkF7egjnuz/RMn+bDrP7y/Wj5t5fYNjt8h/pgmQY3+iTqwJxjEKOwv6EiWpVNCdo7
-	 7KHTybLzpk2SA==
+	s=k20260515; t=1798652284;
+	bh=AQh8p/ZWPekuXEJOdE4z/icCCL63xAiNUPBfNDIM0Bo=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=VQfRfqkBsEo8NbjaTCBVcFr+3Uqn6Xmkg7lvvdVYYkfQsYotRQMs/BCQIK127JEeE
+	 lFuEmZXA1k7WfzDSwnpIn2I20AngspRM9rE9QnewrR4FTgaak7f9RveXHCl4L3AYR8
+	 0mie6ipY+P6A27qQ6zwfWOp/zT6RrXg0ddZtF9S+WuXPZ/zm375Tp7kvubgj8pBeaD
+	 +6Sqq5Kr7X8YGENrWIX/GHbnzLQYRrmEAYAl3HtNtQDfevzPjH7p7IU5Lu0WOYrTPz
+	 w2DtiXPQxWvuTYn4q9jeSZE9c80FiYdy4oQltZZgmk8ZPX3qCYEKVoWDLPYAd6NR3D
+	 OfuCln7X3Le5A==
 From: Pasha Tatashin <tatashin@kernel.org>
 To: arnd@arndb.de,
 	bp@alien8.de,
@@ -56,10 +56,12 @@ Cc: akpm@linux-foundation.org,
 	linux-kernel@vger.kernel.org,
 	linux-mm@kvack.org,
 	liveupdate@lists.linux.dev
-Subject: [PATCH v2 0/4] kho: fix vmalloc restore and harden early boot
-Date: Wed, 30 Dec 2026 12:37:52 -0500
-Message-ID: <20261230173756.3150552-1-tatashin@kernel.org>
+Subject: [PATCH v2 4/4] x86/boot: validate kho bootmem before choosing a KASLR slot
+Date: Wed, 30 Dec 2026 12:37:56 -0500
+Message-ID: <20261230173756.3150552-5-tatashin@kernel.org>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+In-Reply-To: <20261230173756.3150552-1-tatashin@kernel.org>
+References: <20261230173756.3150552-1-tatashin@kernel.org>
 X-Mailing-List: linux-arch@vger.kernel.org
 List-Id: <linux-arch.vger.kernel.org>
 List-Post: <mailto:linux-arch@vger.kernel.org>
@@ -71,41 +73,44 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-While I was working on the kho-ro series, my AI agents found several
-latent issues.
+If a kho setup record is present but its bootmem length yields no
+entries, process_kho_entries() treats the handover as absent. Physical
+KASLR then falls back to the EFI or E820 memory map.
 
-This series addresses the kho-specific issues independently of kho-ro.
-Only the second patch carries a Fixes: tag. The first patch fixes a
-leak only on restore failure under memory pressure, and the last two
-harden early boot against malformed bootmem handover records.
+Neither map distinguishes kho-preserved pages from ordinary RAM. The
+decompressor could therefore overwrite preserved pages with the kernel
+image before the receiving kernel validates the handover.
 
-The two vmalloc fixes come first because both problems can occur with
-valid handover data. The last patch needs the helper in the third. The
-series is based on liveupdate/next.
+This is defensive hardening against silent memory corruption. The
+in-tree kho loader needs usable bootmem to load the kernel, so a
+successful load should never produce an empty bootmem array.
 
-Changes in v2:
-- Split the generic x86/boot patches out for the tip tree and the
-  mm/early_ioremap patch out for the mm tree (Mike Rapoport).
-- Patch 1: drop the Fixes: tag and metadata-validity phrasing, and
-  reword "Restoring a run" to reference kho_restore_pages() (Mike
-  Rapoport).
-- Patch 2: charge NR_VMALLOC once per contig_pages chunk instead of per
-  page, and drop cond_resched() and the sched.h include (Mike Rapoport).
-- Collect Chris Down's Reviewed-by and Tested-by tags on patches 1, 3,
-  and 4 (omitted on patch 2 due to the code change).
+The decompressor reads the array directly from SETUP_KEXEC_KHO,
+before the kernel checks the kho FDT version. Check the setup record
+size and the bootmem array address and length before reading any
+entries. Keep the loaded address if either check fails.
 
-v1: https://lore.kernel.org/all/20261224202839.438231-1-tatashin@kernel.org
+Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
+Reviewed-by: Chris Down <chris@chrisdown.name>
+Tested-by: Chris Down <chris@chrisdown.name>
+---
+ arch/x86/boot/compressed/kaslr.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Pasha Tatashin (4):
-  kho: free restored vmalloc pages on failure
-  kho: account restored vmalloc pages in NR_VMALLOC
-  kho: validate the bootmem array address and length
-  x86/boot: validate kho bootmem before choosing a KASLR slot
-
- arch/x86/boot/compressed/kaslr.c     |  5 +++++
- include/asm-generic/kexec_handover.h | 14 ++++++++++++++
- kernel/liveupdate/kho_core.c         | 19 ++++++++++++++++++-
- 3 files changed, 37 insertions(+), 1 deletion(-)
-
-
-base-commit: 507b1167dcd868ab7ad0fdb92051a723aa4bb44d
+diff --git a/arch/x86/boot/compressed/kaslr.c b/arch/x86/boot/compressed/kaslr.c
+index 290153818d0f..780693f592fd 100644
+--- a/arch/x86/boot/compressed/kaslr.c
++++ b/arch/x86/boot/compressed/kaslr.c
+@@ -780,7 +780,12 @@ static bool process_kho_entries(unsigned long minimum, unsigned long image_size)
+ 	ptr = (struct setup_data *)(unsigned long)boot_params_ptr->hdr.setup_data;
+ 	while (ptr) {
+ 		if (ptr->type == SETUP_KEXEC_KHO) {
++			if (ptr->len < sizeof(*kho))
++				return true;
+ 			kho = (struct kho_data *)(unsigned long)ptr->data;
++			/* Do not fall back to unrestricted placement on bad data. */
++			if (!kho_bootmem_valid(kho->bootmem_addr, kho->bootmem_size))
++				return true;
+ 			kho_bootmem = (void *)(unsigned long)kho->bootmem_addr;
+ 			nr_areas = kho->bootmem_size / sizeof(*kho_bootmem);
+ 			break;
