@@ -1,45 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798645917;
-	b=PSrrHYe5VBEu52DslfM4D5GjHro9wM3w9I8YzJ4RT1VxwguZshIJCG6q1FMZMx7POJwQ
-	 Fstl31gleRho6S4r2HgwVVGpgl6EaR9b7QEbdF1VrAE/Ho8g1/txK3NYas63uLlb/FYJ+
-	 2DQnxQrPjQegur49Lzlyxi6C/v7pzcMOSMnfczdPo/DP866tHIH1tI85UVKwrpGdU7qtR
-	 s35Ndu1daul98AdRDegxvYQ8c/ciGKkWGSozHFIdr4FVSSk0sEHVOEUw5eu8rhQx0w8Zf
-	 aPaCSgMtI0Lp6spAhPtXB4d5PIZC2EJQ61vtwJudhkAdi9Kn4hT7Wdt5PXoRTrGVHuQ==
+	t=1798645941;
+	b=29SrRERr4S3dNLsNru+Cp+qkxiRPKC+3dOJnihsP+r2cBtLoAOXtd1ynYnuA/HbbvTtt
+	 Ek3VaT1XylsCMv0b/7l9k3erAT91g3pzm5EXOGRizZUf4WPPlV7vt3dKR+T7y9IDPFqEH
+	 osqS7ev3qTUOOVc+RCA1t9heCBC8LBW/xcCvt7YLHun0MvJtwuAye83QgCV9mGCavFBFy
+	 igKnNhzMgWp13qpjlM8u5U/pxPsVQFrcPhzMIynK6y42Rs0ulKexI+iuTgDj6ffCil5zj
+	 hzdLJ0vS0nRm28Ow+GbPUqZnuxUp4BC98sre6NmGF6GEsYfzov5NpviErmuhT81DFHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798645917;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=gJBa0BDmAwGkHoVU7MxDxqiKRa6bguM0KG6hXvCGbxc=;
-	b=ijgLE3PLlawWn6oM7OCJ4YwdQHLegE08l24XTTbiiIeORKE9mtSdEd2gDsTvcGVDLuK+
-	 SOLJB9qIE+zv7zOu6UORJPqEAcRYlOy/4ZlHBHxpIG7Zcl0RCZpg2+nmAPMmOCwQiZtic
-	 3veQD9WL4WEBm/x/o9dpij6JBi9T9TNNSQ5l+bq/Irl2g8FpydyCPylQ+q14vpjAhZG6n
-	 jU6VU3lC8SVJk8bvKEKNxUgEyczJKmSaZAmNkpPvV5QUNlC3lDa/BP5gLDOl5i7XlGxLq
-	 5QfKbsRXfh+ercfmZrkUxCoKVixTrzuuVn6hqusQIXKL5eqYNwVeMkIEH04Q36JTlVg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798645941;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=/BxAscgpkjKDwnuz5zrLQ2CdUsU/aAsR9OUN1uEVjas=;
+	b=yr5ea/omPZ90IxnkAhs2BKfLLolYE/3QWBIj2I4zlfWcrFM3rtkQvp1IgXYLHc7h9Iz/
+	 jvt/1rkEfSQcBFRNNjubtDcs5Vshg38/8F4KGGGOMSRf8thEASztDvDgyTieVPk8VLGqr
+	 tzfWdLf5ePIOMEUoUekhxsgIcg/FWma6N90T3q17tIJ7ktySo5POGMTGp0dOrIh7SdXE8
+	 Ix0zddtTImKYt8Gv3V3cEEhh61UA51Rj0Xs5cQRJwO8y8ZMwnbbC2+3ROw9BfLsq0rP75
+	 STyA8PxQG6+jIaowcelPQlgknCV4c8iz5xrw7GCkS244FrQjPdMIElrlHOHeeXSLV7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U5dKYnzO;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 669BC606A31F;
-	Wed, 30 Dec 2026 15:51:57 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=b91MHHAs;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7CCC6606A31F;
+	Wed, 30 Dec 2026 15:52:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CCC6606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U5dKYnzO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7450F1F000D9;
-	Wed, 30 Dec 2026 15:51:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798645917;
-	bh=gJBa0BDmAwGkHoVU7MxDxqiKRa6bguM0KG6hXvCGbxc=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=U5dKYnzOuFZj5VpWUGtUV82GlHXGq1eQdorTW+AfgiRWJIQTitGDBtrr6DKvOLEmz
-	 6dsIzMSEQSJNjs9Aga8Fm9Z8zi312Yi2xV2GVLknFmTNk8rf3Ucf32W5AZJ3j3fvFm
-	 /LE7JG/2czDMNl7l8nutRmB7idOxnd1XeNNqYUI9KnJjAtJ2YxBLrOgFB8VVRClza+
-	 iE3VPnLFln4GrhmR0LUvWo4RLaQS+hhdU81mXymeO1/8t+kX70USwUSuqOKVBrYjp0
-	 /IboYwdeG34BNcKjJttQPkHTabJHqkEmTG+qL/2X0BqaN80GyC0LBeDnc0cwizYi5X
-	 MMTbExS8uHLUQ==
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=b91MHHAs
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 8EF55497;
+	Wed, 30 Dec 2026 07:52:16 -0800 (PST)
+Received: from arm.com (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 6800E3F673;
+	Wed, 30 Dec 2026 07:52:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1798645939; bh=avCp38z1ypgZ/r4TQ1DrePHOXzs+KQRllaVqmbZYesE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=b91MHHAsuAGZcq/Wmmswe8Gr4jW9Q8UYod50R4YL4Ob0W6/WZjQbAe33d29cB/+sR
+	 nv1gbWy6t8uAefKqg6sNGuTFOQDZoB6lTYFRt2WyPcZsTE7N0PYyxqeFfG4toYINdK
+	 Yqo5Fi/ZCCKTz4sT9fzmr06xtHSicwosTnWCGLb4=
+Date: Wed, 30 Dec 2026 15:52:12 +0000
+From: Catalin Marinas <catalin.marinas@arm.com>
+To: Linu Cherian <linu.cherian@arm.com>
+Cc: Will Deacon <will@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Ryan Roberts <ryan.roberts@arm.com>,
+	David Hildenbrand <david@kernel.org>, Dev Jain <dev.jain@arm.com>,
+	"Aneesh Kumar K . V" <aneesh.kumar@kernel.org>,
+	Nick Piggin <npiggin@gmail.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	linux-arm-kernel@lists.infradead.org, linux-mm@kvack.org,
+	linux-arch@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org, Jason Gunthorpe <jgg@ziepe.ca>
+Subject: Re: [PATCH 1/2] mm: Clarify size/leaf level assumptions for
+ flush_tlb_page
+Message-ID: <azUorM4zp9D7Sefb@arm.com>
+References: <20261222044404.275475-1-linu.cherian@arm.com>
+ <20261222044404.275475-2-linu.cherian@arm.com>
 X-Mailing-List: linux-arch@vger.kernel.org
 List-Id: <linux-arch.vger.kernel.org>
 List-Post: <mailto:linux-arch@vger.kernel.org>
@@ -49,69 +73,63 @@ List-Unsubscribe: <mailto:linux-arch+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arch+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v1 3/7] x86/boot: skip huge page arguments without a
- value
-From: Pasha Tatashin <tatashin@kernel.org>
-To: Mike Rapoport <rppt@kernel.org>
-Cc: Pasha Tatashin <tatashin@kernel.org>, akpm@linux-foundation.org, 
- arnd@arndb.de, bp@alien8.de, dave.hansen@linux.intel.com, david@kernel.org, 
- mingo@redhat.com, pratyush@kernel.org, tglx@kernel.org, x86@kernel.org, 
- baoquan.he@linux.dev, catalin.marinas@arm.com, graf@amazon.com, 
- hpa@zytor.com, liam@infradead.org, linux-arch@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
- liveupdate@lists.linux.dev, mhocko@suse.com, msalter@redhat.com, 
- nivedita@alum.mit.edu, vbabka@kernel.org
-In-Reply-To: <179861776034.2345675.15821874751270080741.b4-review@b4>
-References: <20261224202839.438231-1-tatashin@kernel.org>
- <20261224202839.438231-4-tatashin@kernel.org>
- <179861776034.2345675.15821874751270080741.b4-review@b4>
-Date: Wed, 30 Dec 2026 10:51:54 -0500
-Message-Id: <179864591419.942462.11589336095605352372.b4-reply@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1062; i=tatashin@kernel.org;
- h=from:subject:message-id; bh=4VOac0RX3jorRdbWQNZVN4Dp3hHzyzBFke39nMFDV9g=;
- b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrNSiawO3ADrW7/hJLs70NaX4eEGP9xAfk6uUeH
- 10Jr8gfcfiJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCazUomgAKCRC7dyhM23N6
- 3vZ6EACDVWi9mSSeNQPoXTug0MoVSPaenMuRIWjNK2oshEF0rDY6PbzSkBkpfApu6IzvF7jccJ7
- SFunXqFI2vcUB2MkSGeLhVGOUxNZuqdQMMKRNq6K7AlZPPZZNaqRBsOss+cRAc9o3gZ86elc9Zs
- C8UB5G79YUra2q2r7CPTBKjz7DIZcxxPVIeeFqd1GtzTmt5FQVV3j9LjSc6VY0PhrnFY8q3m0OC
- ZdmtbBj17jw4m5BE7exDabeBryZGF9zHxIz2F4if4BKddS+3MQd0Qa+uPct4kxt4cEWRRNSH6jC
- V7UMtTQoHJe5DUJ0+5PhWnMRRdGb0hEVtTO93CHjmKgupPgt/X6WsgD0qgmsoTMagwSLLQRvf+L
- qFpKAP94+QEbj6uklksg0vK8/TKkisjZ/s22Bmb+XKsUgorJs2OU8xHSFLkQSoSkaDuPJKt9Oz+
- IXuQdxlEboxSzQvh68jUPORDRvoMKuklTuOBB9acLPQIsembrC+KzBVKn3rwYuIEhK4ivUV7MUT
- mdfoZbiyPvXjeLiBcqL9kbcWk30RyBU222q57wCG8GXznYja+dRDEZaSdxQ+ZkyrLBF7IA1S2pB
- xlSSDkg4fKi//p4oA0kTeJGbfeDthto9gInxzR3cportplqCSntbPXjq5yci9C1Iwa9y1SVtfUe
- t/bj+FHzY33VQ2Q==
-X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
- fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261222044404.275475-2-linu.cherian@arm.com>
 
-On 2026-12-30 10:02:40+02:00, Mike Rapoport wrote:
-> Hi Pasha,
+On Tue, Dec 22, 2026 at 10:14:03AM +0530, Linu Cherian wrote:
+> The existing wording describes a PAGE_SIZE-sized translation,
+> although the cached translation covering the requested page may
+> be larger.
 > 
-> > A bare hugepagesz or a bare hugepages after hugepagesz=1G causes a
-> > NULL pointer dereference in the x86-64 decompressor when KASLR is enabled.
-> > 
-> > Without an '=' sign, next_arg() sets val to NULL. parse_gb_huge_pages()
-> > passes it to memparse() or boot_kstrtoul(). Since the decompressor can
-> > identity-map address zero, the parser may read unrelated memory as the
-> > option value instead of faulting.
-> > 
-> > Skip these options as the kernel does and continue scanning for memory
-> > limits.
-> > 
-> > Fixes: 747ff6265db4 ("x86/boot/KASLR: Skip specified number of 1GB huge pages when doing physical randomization (KASLR)")
-> > Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
-> > ---
-> >  arch/x86/boot/compressed/kaslr.c | 2 +-
-> >  1 file changed, 1 insertion(+), 1 deletion(-)
+> Clarify that the flush_tlb_page API name does not imply
+> size or page table leaf level of the cached translation
+> on the TLB.
 > 
-> I believe this should go via the tip tree, it has nothing to do with
-> KHO/liveupdate.
+> Signed-off-by: Linu Cherian <linu.cherian@arm.com>
 
-Agreed, I will drop it from this series and send it separately
+I would add a bit more information here on which cases flush_tlb_page()
+needs to go beyond PAGE_SIZE. Otherwise I'm fine with the patch.
+
+Reviewed-by: Catalin Marinas <catalin.marinas@arm.com>
+
+(a bit more below)
+
+> diff --git a/Documentation/core-api/cachetlb.rst b/Documentation/core-api/cachetlb.rst
+> index 889fc84ccd1b..835f596e1da0 100644
+> --- a/Documentation/core-api/cachetlb.rst
+> +++ b/Documentation/core-api/cachetlb.rst
+> @@ -72,13 +72,16 @@ changes occur:
+>  
+>  4) ``void flush_tlb_page(struct vm_area_struct *vma, unsigned long addr)``
+>  
+> -	This time we need to remove the PAGE_SIZE sized translation
+> -	from the TLB.  The 'vma' is the backing structure used by
+> +	This time we need to remove the cached translation from the
+> +	TLB covering [start, start + PAGE_SIZE - 1] where start is the
+> +	page aligned 'addr'. The 'vma' is the backing structure used by
+>  	Linux to keep track of mmap'd regions for a process, the
+>  	address space is available via vma->vm_mm.  Also, one may
+>  	test (vma->vm_flags & VM_EXEC) to see if this region is
+>  	executable (and thus could be in the 'instruction TLB' in
+> -	split-tlb type setups).
+> +	split-tlb type setups). Implementations should not make assumptions
+> +	about the size or page table leaf level of the cached translation
+> +	that covers the requested range.
+
+I passed it by Claude and it spotted an SVA conflict.
+
+With 7ee96fdb091f ("iommu/arm-smmu-v3: Change how the tlbi describes the
+invalidation") in 7.5, the SMMUv3 SVA notifier infers
+PTE-only from the one-page range. arm_smmu_compute_range_ttl() then
+returns 3. A range-capable SMMU emits TTL=3/Leaf=0 which is not
+required to invalidate a stale level-2 PMD block in its IOTLB.
+
+Of course, it's not a bug introduced by your patch but given the CoW/zap
+case and the cachetlb.txt clarification, we should fix the SMMU code as
+well to invalidate all leaf levels.
+
+(adding Jason)
 
 -- 
-Pasha
-
+Catalin
